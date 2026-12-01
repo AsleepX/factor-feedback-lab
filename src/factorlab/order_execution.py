@@ -23,6 +23,20 @@ def _number(x):
     return float(x) if x is not None and pd.notna(x) and math.isfinite(float(x)) else None
 
 
+def real_shares(adjusted_amount, factor):
+    """Convert Qlib units, removing only near-integer float32 quote noise.
+
+    Qlib's daily adjustment factors and deal prices are float32. A position
+    carried at two rounded prices/factors can therefore land just below an
+    actual whole share. Keep fractional entitlements outside two float32 ULPs
+    and bound the correction to at most five hundredths of a share.
+    """
+    raw = float(adjusted_amount) * float(factor)
+    nearest = round(raw)
+    tolerance = min(0.05, 2 * abs(float(np.spacing(np.float32(nearest)))))
+    return float(nearest) if abs(raw - nearest) <= tolerance else raw
+
+
 def _iso(day):
     return day.date().isoformat()
 
@@ -115,7 +129,7 @@ class _ExplicitOrders(BaseStrategy):
         for code, amount in sorted(p.get_stock_amount_dict().items()):
             factor = _number(quotes.at[code, "$factor"]) if code in quotes.index else None
             holdings[code] = {
-                "shares": amount * factor if factor and factor > 0 else None,
+                "shares": real_shares(amount, factor) if factor and factor > 0 else None,
                 "adjusted_amount": float(amount),
                 "value_cny": float(amount * p.get_stock_price(code)),
             }
@@ -145,7 +159,7 @@ class _ExplicitOrders(BaseStrategy):
             price = adjusted / factor if adjusted and factor and factor > 0 else None
             hold = holdings.get(code, {})
             shares = hold.get("shares") if hold else 0.0
-            lots = max(0, math.floor((shares + 1e-5) / LOT_SIZE)) if shares is not None else 0
+            lots = max(0, math.floor(shares / LOT_SIZE)) if shares is not None else 0
             held_value = hold.get("value_cny", 0.0)
             max_buy = 0
             if price and price > 0 and rank is not None:
@@ -209,7 +223,7 @@ class _ExplicitOrders(BaseStrategy):
             if order.stock_id != row["instrument"]:
                 raise RuntimeError("Qlib reordered submitted instructions")
             factor = _number(order.factor)
-            filled = float(order.deal_amount * factor) if factor is not None else 0.0
+            filled = real_shares(order.deal_amount, factor) if factor is not None else 0.0
             requested = row["quantity_lots"] * LOT_SIZE
             if filled > requested + 1e-4:
                 raise RuntimeError("A Qlib fill exceeds the requested real shares")

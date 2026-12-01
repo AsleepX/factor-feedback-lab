@@ -5,7 +5,7 @@ import json
 import math
 from datetime import date
 
-from .order_execution import run_order_case, validate_orders
+from .order_execution import real_shares, run_order_case, validate_orders
 
 
 def _validate_decision(snapshot, decision, shortlist, max_turnover):
@@ -120,12 +120,21 @@ def _select_case(sessions):
     before_holding = before["holdings"].get(code, {})
     # Express the opening position using the execution-day share basis in case
     # an adjustment occurred between the signal and the next close.
-    shares_before = before_holding.get("adjusted_amount", 0.0) * fill["execution_factor"]
+    factor = fill["execution_factor"]
+    adjusted_before = before_holding.get("adjusted_amount", 0.0)
+    after_holding = after["holdings"].get(code, {})
+    shares_before = real_shares(adjusted_before, factor)
     signal_date_shares = before_holding.get("shares", 0.0)
-    shares_after = after["holdings"].get(code, {}).get("shares", 0.0)
-    signed_fill = fill["filled_shares"] * (1 if fill["side"] == "buy" else -1)
+    shares_after = after_holding.get("shares", 0.0)
+    sign = 1 if fill["side"] == "buy" else -1
+    signed_fill = sign * fill["filled_shares"]
     expected_shares = shares_before + signed_fill
-    if not math.isclose(shares_after, expected_shares, rel_tol=1e-8, abs_tol=1e-3):
+    # Each reported physical quantity is independently normalized to whole shares
+    # when the float32 feed is close enough. Allow only its measured rounding
+    # difference when reconciling the sum across a corporate action.
+    adjusted_legs = (adjusted_before, fill["filled_adjusted_amount"], after_holding.get("adjusted_amount", 0.0))
+    rounding_allowance = sum(abs(real_shares(qty, factor) - qty * factor) for qty in adjusted_legs)
+    if not math.isclose(shares_after, expected_shares, rel_tol=1e-8, abs_tol=1e-3 + rounding_allowance):
         raise ValueError("selected trade case does not reconcile to the executed holding")
     if not math.isclose(cash_after, after["cash_cny"], rel_tol=1e-9, abs_tol=0.01):
         raise ValueError("selected trade case does not reconcile to the executed account cash")

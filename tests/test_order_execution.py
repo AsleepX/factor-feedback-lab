@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 
 from factorlab.market import Market
-from factorlab.order_execution import run_order_case, validate_orders
+from factorlab.order_execution import real_shares, run_order_case, validate_orders
 
 
-def make_quotes(root, *, next_price_multiplier=1.0):
+def make_quotes(root, *, next_price_multiplier=1.0, later_factor=None):
     """Use non-unit adjustment factors to expose raw-vs-adjusted lot errors."""
     days = pd.bdate_range("2018-01-02", periods=20)
     codes = [f"SH60000{i}" for i in range(1, 7)]
@@ -29,6 +29,8 @@ def make_quotes(root, *, next_price_multiplier=1.0):
         if i == 5:
             raw[5:] *= 1.12
         factor = np.ones(len(days)) * (2 if i % 2 == 0 else 1)
+        if i == 0 and later_factor is not None:
+            factor[8:] = later_factor
         fields = {"close": raw * factor, "open": raw * factor, "factor": factor,
                   "change": np.r_[0, raw[1:] / raw[:-1] - 1], "volume": np.full(len(days), 1e7)}
         folder = root / "features" / code.lower()
@@ -97,6 +99,33 @@ class ExplicitOrderTests(unittest.TestCase):
         self.assertEqual(ledgers[0]["status"], "filled")
         self.assertEqual(ledgers[1]["status"], "partial")
         self.assertLess(ledgers[1]["filled_shares"], ledgers[0]["filled_shares"])
+
+    def test_lot_conversion_preserves_fractional_entitlements_and_tiny_positions(self):
+        self.assertEqual(real_shares(39_999.9927015, 1), 40_000)
+        self.assertEqual(real_shares(109_999.9933386, 1), 110_000)
+        self.assertEqual(real_shares(39_999, 1), 39_999)
+        self.assertEqual(real_shares(39_999.98, 1), 39_999.98)
+        self.assertEqual(real_shares(99.999, 1), 99.999)
+        self.assertEqual(real_shares(100, 1.09375), 109.375)
+        self.assertEqual(real_shares(1_000_000.125, 1), 1_000_000.125)
+
+    def test_full_exit_survives_float32_adjustment_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            days, codes = make_quotes(root, later_factor=1.999999642)
+            market = Market(root)
+            def decide(snapshot):
+                item = next(c for c in snapshot["candidates"] if c["instrument"] == codes[0])
+                if snapshot["signal_date"] == days[4].date().isoformat():
+                    return {"orders": [{"instrument": codes[0], "side": "buy", "quantity_lots": 400}]}
+                self.assertEqual(item["held_shares"], 40_000)
+                self.assertEqual(item["max_sell_lots"], 400)
+                return {"orders": [{"instrument": codes[0], "side": "sell", "quantity_lots": 400}]}
+            result = run_order_case(market, {"kind": "momentum", "window": 2}, days[[4, 9]],
+                                    decide, initial_cash=2_000_000, shortlist_size=6)
+            last = result["sessions"][-1]
+            self.assertEqual(last["orders"][0]["filled_shares"], 40_000)
+            self.assertNotIn(codes[0], last["account_after"]["holdings"])
 
     def test_collective_cash_minimum_fee_and_line_budget(self):
         snapshot = {

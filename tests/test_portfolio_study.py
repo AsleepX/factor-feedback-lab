@@ -44,7 +44,7 @@ class PortfolioStudyTests(unittest.TestCase):
         self.assertEqual(_select_case([{"orders": []}])["status"], "no_positive_fill")
 
     def test_earlier_buy_is_selected_before_later_sale_on_a_different_day(self):
-        fill = {"filled_shares": 100, "instrument": "A", "execution_factor": 2, "side": "buy",
+        fill = {"filled_shares": 100, "filled_adjusted_amount": 50, "instrument": "A", "execution_factor": 2, "side": "buy",
                 "trade_value_cny": 1000, "fee_cny": 5}
         first_rebalance = {
             "orders": [fill], "execution_date": "2014-02-10", "decision": {"orders": []},
@@ -59,6 +59,23 @@ class PortfolioStudyTests(unittest.TestCase):
         self.assertEqual(case["position"]["corporate_action_delta_shares"], 100)
         self.assertEqual(case["position"]["expected_shares_after"], 300)
         self.assertEqual(case["reconciliation"]["difference_cny"], 0)
+
+    def test_float32_share_noise_does_not_create_phantom_corporate_action_or_residual(self):
+        raw_shares = 39999.9927
+        fill = {"filled_shares": 40000, "filled_adjusted_amount": raw_shares, "instrument": "A",
+                "execution_factor": 1.0, "side": "sell", "trade_value_cny": 400000, "fee_cny": 600}
+        session = {
+            "orders": [fill], "execution_date": "2014-02-10", "decision": {"orders": []},
+            "snapshot": {"signal_date": "2014-02-07", "previous_date": "2014-01-30",
+                         "candidates": [{"instrument": "A"}], "cash_cny": 10000, "equity_cny": 410000},
+            "account_before": {"cash_cny": 10000, "holdings": {"A": {"shares": 40000, "adjusted_amount": raw_shares}}},
+            "account_after": {"cash_cny": 409400, "holdings": {}},
+        }
+        case = _select_case([session])
+        self.assertEqual(case["position"]["corporate_action_delta_shares"], 0)
+        self.assertEqual(case["position"]["shares_before"], 40000)
+        self.assertEqual(case["position"]["expected_shares_after"], 0)
+        self.assertEqual(case["position"]["difference_shares"], 0)
 
     def test_a_trade_requires_its_own_reason(self):
         snapshot = _snapshot()
