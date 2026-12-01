@@ -1,0 +1,13 @@
+{
+  "market": "csi300",
+  "periods": {
+    "development": ["2017-01-03", "2018-12-28"],
+    "validation": ["2019-01-02", "2019-12-31"],
+    "test": ["2020-01-02", "2020-09-24"]
+  },
+  "portfolio": {"topk": 30, "n_drop": 5, "open_cost": 0.0005, "close_cost": 0.0015, "min_cost": 5.0, "account": 10000000},
+  "rounds": 5,
+  "batch_size": 3,
+  "seed": 41,
+  "arms": ["blind", "feedback", "shuffled", "random"]
+}
