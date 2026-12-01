@@ -135,9 +135,11 @@ class Market:
             self._periods[key] = exchange, _next_close_returns(close)
         return days, self._periods[key]
 
+    _compile = staticmethod(compile_formula)
+
     def evaluate(self, formula: dict, start: str, end: str, *, nav_path=None, fills_path=None) -> dict:
         """Evaluate a formula on a closed split; optionally save NAV and executed orders to CSV."""
-        expression = compile_formula(formula)
+        expression = self._compile(formula)
         days, (exchange, label) = self._period(start, end)
         key = (expression, days[0], days[-1])
         if key not in self._results or fills_path is not None:

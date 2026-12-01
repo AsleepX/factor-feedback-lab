@@ -11,6 +11,7 @@ dependencies = ["pyqlib==0.9.7", "pandas>=2,<3", "numpy>=1.24,<3", "matplotlib>=
 
 [project.scripts]
 factorlab = "factorlab.cli:main"
+factorlab-auto = "factorlab.autoresearch:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
