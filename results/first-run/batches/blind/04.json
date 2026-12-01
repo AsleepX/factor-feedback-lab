@@ -1,0 +1,121 @@
+{
+  "round": 4,
+  "arm": "blind",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 3,
+        "lag": 1
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 5,
+        "lag": 1
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 40,
+        "smooth": 5,
+        "lag": 0
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 1,
+        "lag": 0
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "reversal",
+        "window": 10,
+        "smooth": 3,
+        "lag": 0
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 60,
+        "smooth": 5,
+        "lag": 0
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 10
+    },
+    {
+      "kind": "reversal",
+      "window": 3,
+      "smooth": 5,
+      "lag": 1
+    },
+    {
+      "kind": "low_volatility",
+      "window": 50,
+      "smooth": 10,
+      "lag": 1
+    }
+  ],
+  "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+  "usage": {
+    "review": {
+      "input_tokens": 10893,
+      "cached_input_tokens": 4736,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 73,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 11113,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 62,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

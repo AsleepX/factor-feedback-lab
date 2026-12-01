@@ -1,0 +1,94 @@
+{
+  "round": 3,
+  "arm": "blind",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 3,
+        "lag": 1
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 5,
+        "lag": 1
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 40,
+        "smooth": 5,
+        "lag": 0
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 1,
+      "lag": 0
+    },
+    {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 3,
+      "lag": 0
+    },
+    {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 5,
+      "lag": 0
+    }
+  ],
+  "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+  "usage": {
+    "review": {
+      "input_tokens": 10820,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 86,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 11051,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 62,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

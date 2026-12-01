@@ -1,0 +1,184 @@
+{
+  "round": 4,
+  "arm": "shuffled",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": -0.012513,
+        "turnover": 0.272242,
+        "annual_return": -0.165172,
+        "sharpe": -0.67542,
+        "max_drawdown": -0.417008
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": 0.00965,
+        "turnover": 0.141929,
+        "annual_return": -0.157757,
+        "sharpe": -1.473881,
+        "max_drawdown": -0.34624
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": 0.029153,
+        "turnover": 0.133742,
+        "annual_return": -0.180298,
+        "sharpe": -0.89307,
+        "max_drawdown": -0.371445
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 40,
+        "smooth": 20,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.008714,
+        "turnover": 0.078642,
+        "annual_return": -0.141327,
+        "sharpe": -0.584721,
+        "max_drawdown": -0.401303
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 10,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": -0.006618,
+        "turnover": 0.120449,
+        "annual_return": -0.19496,
+        "sharpe": -0.978184,
+        "max_drawdown": -0.379752
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "volume_surge",
+        "window": 40,
+        "smooth": 20,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.014791,
+        "turnover": 0.044901,
+        "annual_return": -0.093296,
+        "sharpe": -0.817743,
+        "max_drawdown": -0.27876
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20,
+        "smooth": 10,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": -0.006653,
+        "turnover": 0.108078,
+        "annual_return": -0.206797,
+        "sharpe": -1.014297,
+        "max_drawdown": -0.421939
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "momentum",
+        "window": 5,
+        "smooth": 10,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.012804,
+        "turnover": 0.087481,
+        "annual_return": -0.132025,
+        "sharpe": -1.164347,
+        "max_drawdown": -0.344558
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "volume_surge",
+        "window": 60,
+        "smooth": 20,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": -0.008817,
+        "turnover": 0.232831,
+        "annual_return": -0.209768,
+        "sharpe": -0.975542,
+        "max_drawdown": -0.452073
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 1
+    },
+    {
+      "kind": "momentum",
+      "window": 5,
+      "smooth": 20,
+      "lag": 0
+    },
+    {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    }
+  ],
+  "review": "The round 2 volume-surge signal had positive RankIC and the lowest turnover, yet its net annual return was negative, so predictive ranking did not translate into net profitability. Test a wider hold buffer with the same signal to reduce marginal trades and assess whether lower trading costs improve net return and Sharpe. Gross returns and fee attribution are absent, so costs cannot yet be identified as the cause.",
+  "usage": {
+    "review": {
+      "input_tokens": 11322,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 83,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 11554,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 63,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

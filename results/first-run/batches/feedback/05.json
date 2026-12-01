@@ -1,0 +1,232 @@
+{
+  "round": 5,
+  "arm": "feedback",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.029153,
+        "turnover": 0.133742,
+        "annual_return": -0.180298,
+        "sharpe": -0.89307,
+        "max_drawdown": -0.371445
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": -0.012513,
+        "turnover": 0.272242,
+        "annual_return": -0.165172,
+        "sharpe": -0.67542,
+        "max_drawdown": -0.417008
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": 0.00965,
+        "turnover": 0.141929,
+        "annual_return": -0.157757,
+        "sharpe": -1.473881,
+        "max_drawdown": -0.34624
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 3,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.026401,
+        "turnover": 0.158914,
+        "annual_return": -0.18228,
+        "sharpe": -0.894172,
+        "max_drawdown": -0.380335
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "reversal",
+        "window": 10,
+        "smooth": 5,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.008887,
+        "turnover": 0.171019,
+        "annual_return": -0.218239,
+        "sharpe": -1.082958,
+        "max_drawdown": -0.42764
+      }
+    },
+    {
+      "round": 2,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 60,
+        "smooth": 10,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.016286,
+        "turnover": 0.0443,
+        "annual_return": -0.106901,
+        "sharpe": -0.953641,
+        "max_drawdown": -0.296865
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "reversal",
+        "window": 3,
+        "smooth": 1,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.022185,
+        "turnover": 0.154209,
+        "annual_return": -0.165614,
+        "sharpe": -0.779506,
+        "max_drawdown": -0.347862
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 40,
+        "smooth": 5,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.013586,
+        "turnover": 0.070236,
+        "annual_return": -0.097994,
+        "sharpe": -0.85867,
+        "max_drawdown": -0.302503
+      }
+    },
+    {
+      "round": 3,
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 10,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.008714,
+        "turnover": 0.078642,
+        "annual_return": -0.141327,
+        "sharpe": -0.584721,
+        "max_drawdown": -0.401303
+      }
+    },
+    {
+      "round": 4,
+      "formula": {
+        "kind": "reversal",
+        "window": 4,
+        "smooth": 1,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.035936,
+        "turnover": 0.147752,
+        "annual_return": -0.220449,
+        "sharpe": -1.053543,
+        "max_drawdown": -0.418898
+      }
+    },
+    {
+      "round": 4,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 60,
+        "smooth": 20,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.016224,
+        "turnover": 0.038929,
+        "annual_return": -0.080437,
+        "sharpe": -0.68577,
+        "max_drawdown": -0.25941
+      }
+    },
+    {
+      "round": 4,
+      "formula": {
+        "kind": "momentum",
+        "window": 50,
+        "smooth": 15,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": 0.008367,
+        "turnover": 0.072797,
+        "annual_return": -0.131454,
+        "sharpe": -0.515629,
+        "max_drawdown": -0.387644
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "reversal",
+      "window": 4,
+      "smooth": 2,
+      "lag": 0
+    },
+    {
+      "kind": "low_volatility",
+      "window": 50,
+      "smooth": 20,
+      "lag": 0
+    },
+    {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    }
+  ],
+  "review": "The four-day reversal has the highest RankIC but a net annual return of -22.0%, so stronger rank prediction has not translated into profitable implementation. Gross returns and cost attribution are absent, leaving the cause uncertain. Test a no-trade buffer on this signal to reduce small position adjustments, checking whether lower turnover improves net return and Sharpe without materially weakening RankIC.",
+  "usage": {
+    "review": {
+      "input_tokens": 11533,
+      "cached_input_tokens": 4736,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 79,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 11759,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 62,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

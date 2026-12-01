@@ -1,0 +1,5248 @@
+[
+  {
+    "arm": "blind",
+    "round": 1,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02915349168319057,
+      "turnover": 0.13374223086668868,
+      "annual_return": -0.18029794517572528,
+      "sharpe": -0.8930701766028525,
+      "max_drawdown": -0.3714450878528138
+    },
+    "validation": {
+      "rank_ic": 0.023215557477127245,
+      "turnover": 0.32107523292260404,
+      "annual_return": 0.33400925953792093,
+      "sharpe": 1.3548881204938088,
+      "max_drawdown": -0.21620448180617047
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 1,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.012513311730169825,
+      "turnover": 0.2722418365125603,
+      "annual_return": -0.16517163131968626,
+      "sharpe": -0.6754204325149562,
+      "max_drawdown": -0.4170081709939598
+    },
+    "validation": {
+      "rank_ic": -0.023595288042252277,
+      "turnover": 0.2757691182130471,
+      "annual_return": 0.1765737814549735,
+      "sharpe": 0.7766517219603465,
+      "max_drawdown": -0.2518634380289996
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 1,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009649781300643803,
+      "turnover": 0.14192856401048512,
+      "annual_return": -0.15775704485745812,
+      "sharpe": -1.4738807577998445,
+      "max_drawdown": -0.34624009143608925
+    },
+    "validation": {
+      "rank_ic": 0.015706428234952465,
+      "turnover": 0.16397868966547946,
+      "annual_return": 0.20351826554796149,
+      "sharpe": 1.371184724441476,
+      "max_drawdown": -0.12092043977475742
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 3,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.021064830841345097,
+      "turnover": 0.17219334276794834,
+      "annual_return": -0.2114384925017152,
+      "sharpe": -1.026981955678657,
+      "max_drawdown": -0.44495258237124635
+    },
+    "validation": {
+      "rank_ic": 0.013758526068810083,
+      "turnover": 0.32364527836157975,
+      "annual_return": 0.2719132389261125,
+      "sharpe": 1.178757923665316,
+      "max_drawdown": -0.20750893178047258
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008203263153359312,
+      "turnover": 0.10641230283046693,
+      "annual_return": -0.14373163232350217,
+      "sharpe": -0.5608367424879018,
+      "max_drawdown": -0.40990228659271144
+    },
+    "validation": {
+      "rank_ic": -0.00623207460739038,
+      "turnover": 0.11219066438716513,
+      "annual_return": 0.3536333487069614,
+      "sharpe": 1.2691785175498058,
+      "max_drawdown": -0.2123618805663826
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.013586261187429217,
+      "turnover": 0.07023634523756805,
+      "annual_return": -0.09799395282043732,
+      "sharpe": -0.858670199452589,
+      "max_drawdown": -0.3025029704643373
+    },
+    "validation": {
+      "rank_ic": 0.009262110472424898,
+      "turnover": 0.06100199379194075,
+      "annual_return": 0.23476731034474851,
+      "sharpe": 1.559051604935621,
+      "max_drawdown": -0.11883322594754309
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.0033339354485775598,
+      "turnover": 0.18618406022357098,
+      "annual_return": -0.17939359176435776,
+      "sharpe": -0.7606236446244226,
+      "max_drawdown": -0.41318080520298484
+    },
+    "validation": {
+      "rank_ic": -0.010433856108269454,
+      "turnover": 0.20656377066469908,
+      "annual_return": 0.3286441824617574,
+      "sharpe": 1.1805492828250357,
+      "max_drawdown": -0.22159265838464215
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 3,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.013085531513034503,
+      "turnover": 0.16568547483455404,
+      "annual_return": -0.15240631848908925,
+      "sharpe": -0.7297324063744672,
+      "max_drawdown": -0.34484808322613225
+    },
+    "validation": {
+      "rank_ic": 0.02167748442327191,
+      "turnover": 0.3047828020380784,
+      "annual_return": 0.3149844011733536,
+      "sharpe": 1.3209803115853471,
+      "max_drawdown": -0.18296686857526945
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.015358480706927993,
+      "turnover": 0.05514860668667069,
+      "annual_return": -0.09350848760082975,
+      "sharpe": -0.8191277145995018,
+      "max_drawdown": -0.2770179170377596
+    },
+    "validation": {
+      "rank_ic": 0.006267419567045474,
+      "turnover": 0.052068984849871686,
+      "annual_return": 0.18364116385713136,
+      "sharpe": 1.250185489908402,
+      "max_drawdown": -0.12123945181300677
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 10
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009069384098758097,
+      "turnover": 0.10737357559314178,
+      "annual_return": -0.15362956342676382,
+      "sharpe": -0.6444627655538055,
+      "max_drawdown": -0.4374505018557602
+    },
+    "validation": {
+      "rank_ic": 0.007513916890267928,
+      "turnover": 0.11430221564942845,
+      "annual_return": 0.5757120990461728,
+      "sharpe": 1.8386649119816825,
+      "max_drawdown": -0.18318991070478885
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 3,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02041625344712351,
+      "turnover": 0.15836054142010755,
+      "annual_return": -0.24008348621008502,
+      "sharpe": -1.2426477464897752,
+      "max_drawdown": -0.4547112354543721
+    },
+    "validation": {
+      "rank_ic": 0.01532845847655843,
+      "turnover": 0.3181508739151627,
+      "annual_return": 0.25479663528876473,
+      "sharpe": 1.1206857037961053,
+      "max_drawdown": -0.20398691564999394
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 50,
+      "smooth": 10,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.0157595609096819,
+      "turnover": 0.04978648101372449,
+      "annual_return": -0.10290714650541943,
+      "sharpe": -0.9230762524567219,
+      "max_drawdown": -0.28937155587702945
+    },
+    "validation": {
+      "rank_ic": 0.006729336862295975,
+      "turnover": 0.04564934557777898,
+      "annual_return": 0.1485647707747868,
+      "sharpe": 1.0428405362231667,
+      "max_drawdown": -0.12302383451212717
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.006759062659559085,
+      "turnover": 0.10679158388720891,
+      "annual_return": -0.1724722508920007,
+      "sharpe": -0.7108352353249632,
+      "max_drawdown": -0.42766595107257876
+    },
+    "validation": {
+      "rank_ic": -0.0072935065338059785,
+      "turnover": 0.11028436309775778,
+      "annual_return": 0.3080856521347004,
+      "sharpe": 1.129580794764033,
+      "max_drawdown": -0.22524684323269795
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.004896367857649693,
+      "turnover": 0.18061358542767983,
+      "annual_return": -0.17554991667182507,
+      "sharpe": -0.8240839922625615,
+      "max_drawdown": -0.3523908525565338
+    },
+    "validation": {
+      "rank_ic": 0.017356408440589968,
+      "turnover": 0.28383156125228354,
+      "annual_return": 0.2873027935493302,
+      "sharpe": 1.198385078044161,
+      "max_drawdown": -0.19864672733752575
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016286244409387314,
+      "turnover": 0.044299739182466595,
+      "annual_return": -0.10690118210510113,
+      "sharpe": -0.9536410330740686,
+      "max_drawdown": -0.29686542340695843
+    },
+    "validation": {
+      "rank_ic": 0.005490380528388192,
+      "turnover": 0.04177081259987267,
+      "annual_return": 0.16537681718585717,
+      "sharpe": 1.1236055101425568,
+      "max_drawdown": -0.12268848266590482
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 1,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02915349168319057,
+      "turnover": 0.13374223086668868,
+      "annual_return": -0.18029794517572528,
+      "sharpe": -0.8930701766028525,
+      "max_drawdown": -0.3714450878528138
+    },
+    "validation": {
+      "rank_ic": 0.023215557477127245,
+      "turnover": 0.32107523292260404,
+      "annual_return": 0.33400925953792093,
+      "sharpe": 1.3548881204938088,
+      "max_drawdown": -0.21620448180617047
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 1,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.012513311730169825,
+      "turnover": 0.2722418365125603,
+      "annual_return": -0.16517163131968626,
+      "sharpe": -0.6754204325149562,
+      "max_drawdown": -0.4170081709939598
+    },
+    "validation": {
+      "rank_ic": -0.023595288042252277,
+      "turnover": 0.2757691182130471,
+      "annual_return": 0.1765737814549735,
+      "sharpe": 0.7766517219603465,
+      "max_drawdown": -0.2518634380289996
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 1,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009649781300643803,
+      "turnover": 0.14192856401048512,
+      "annual_return": -0.15775704485745812,
+      "sharpe": -1.4738807577998445,
+      "max_drawdown": -0.34624009143608925
+    },
+    "validation": {
+      "rank_ic": 0.015706428234952465,
+      "turnover": 0.16397868966547946,
+      "annual_return": 0.20351826554796149,
+      "sharpe": 1.371184724441476,
+      "max_drawdown": -0.12092043977475742
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 3,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.026401226501671624,
+      "turnover": 0.15891444375469505,
+      "annual_return": -0.1822802902620413,
+      "sharpe": -0.8941717352649076,
+      "max_drawdown": -0.3803351516242093
+    },
+    "validation": {
+      "rank_ic": 0.019791817766540203,
+      "turnover": 0.3233062502552527,
+      "annual_return": 0.307816745403269,
+      "sharpe": 1.299438517193139,
+      "max_drawdown": -0.19517820048022816
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008887496546812267,
+      "turnover": 0.1710189126837129,
+      "annual_return": -0.21823851487454882,
+      "sharpe": -1.0829583410695558,
+      "max_drawdown": -0.4276395115298577
+    },
+    "validation": {
+      "rank_ic": 0.020249546098074202,
+      "turnover": 0.2860261193783109,
+      "annual_return": 0.30319423071570495,
+      "sharpe": 1.2680025999839684,
+      "max_drawdown": -0.18990566647038976
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016286244409387314,
+      "turnover": 0.044299739182466595,
+      "annual_return": -0.10690118210510113,
+      "sharpe": -0.9536410330740686,
+      "max_drawdown": -0.29686542340695843
+    },
+    "validation": {
+      "rank_ic": 0.005490380528388192,
+      "turnover": 0.04177081259987267,
+      "annual_return": 0.16537681718585717,
+      "sharpe": 1.1236055101425568,
+      "max_drawdown": -0.12268848266590482
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 3,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 3,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 reduced RankIC and increased turnover, while net return remained negative, so this smoothing did not improve implementation efficiency. Test a no-trade band around target weights to retain short-term reversal exposure while reducing small rebalancing trades. Gross returns and fee attribution are absent, so trading costs cannot be identified as the cause of the losses.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02218454820079209,
+      "turnover": 0.15420875385515312,
+      "annual_return": -0.16561365628615854,
+      "sharpe": -0.7795058698328429,
+      "max_drawdown": -0.3478621010922993
+    },
+    "validation": {
+      "rank_ic": 0.020941114899503815,
+      "turnover": 0.32003588644786024,
+      "annual_return": 0.26252333277537043,
+      "sharpe": 1.1368483669211582,
+      "max_drawdown": -0.1961329038585501
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 3,
+    "slot": 2,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 reduced RankIC and increased turnover, while net return remained negative, so this smoothing did not improve implementation efficiency. Test a no-trade band around target weights to retain short-term reversal exposure while reducing small rebalancing trades. Gross returns and fee attribution are absent, so trading costs cannot be identified as the cause of the losses.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.013586261187429217,
+      "turnover": 0.07023634523756805,
+      "annual_return": -0.09799395282043732,
+      "sharpe": -0.858670199452589,
+      "max_drawdown": -0.3025029704643373
+    },
+    "validation": {
+      "rank_ic": 0.009262110472424898,
+      "turnover": 0.06100199379194075,
+      "annual_return": 0.23476731034474851,
+      "sharpe": 1.559051604935621,
+      "max_drawdown": -0.11883322594754309
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 3,
+    "slot": 3,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 reduced RankIC and increased turnover, while net return remained negative, so this smoothing did not improve implementation efficiency. Test a no-trade band around target weights to retain short-term reversal exposure while reducing small rebalancing trades. Gross returns and fee attribution are absent, so trading costs cannot be identified as the cause of the losses.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008713635428958151,
+      "turnover": 0.07864239686378123,
+      "annual_return": -0.1413270449850419,
+      "sharpe": -0.5847214709805162,
+      "max_drawdown": -0.4013032379290701
+    },
+    "validation": {
+      "rank_ic": -0.004438343941558149,
+      "turnover": 0.07974884372053707,
+      "annual_return": 0.5028387281372124,
+      "sharpe": 1.6247849574160809,
+      "max_drawdown": -0.20748682917799188
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 4,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 4,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 increased turnover, lowered RankIC, and worsened net annual return. This suggests smoothing failed to reduce trading churn; without gross returns or a cost breakdown, fees cannot be identified as the cause of losses. Next, keep the original signal and test a no-trade band to suppress small position changes, checking whether lower turnover improves net performance while preserving predictive exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.03593556309218042,
+      "turnover": 0.14775235071574905,
+      "annual_return": -0.2204487480720182,
+      "sharpe": -1.0535427986081953,
+      "max_drawdown": -0.4188977546771445
+    },
+    "validation": {
+      "rank_ic": 0.03171779038297367,
+      "turnover": 0.31824318709254945,
+      "annual_return": 0.27532498265551686,
+      "sharpe": 1.1863606858771603,
+      "max_drawdown": -0.1932590718321403
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 4,
+    "slot": 2,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 increased turnover, lowered RankIC, and worsened net annual return. This suggests smoothing failed to reduce trading churn; without gross returns or a cost breakdown, fees cannot be identified as the cause of losses. Next, keep the original signal and test a no-trade band to suppress small position changes, checking whether lower turnover improves net performance while preserving predictive exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016224387480664387,
+      "turnover": 0.038928935873631026,
+      "annual_return": -0.08043671531492114,
+      "sharpe": -0.6857698889758943,
+      "max_drawdown": -0.25941008394462695
+    },
+    "validation": {
+      "rank_ic": 0.003680794748129001,
+      "turnover": 0.03141317971732744,
+      "annual_return": 0.19629435144300356,
+      "sharpe": 1.320182344380627,
+      "max_drawdown": -0.10082274976087291
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 4,
+    "slot": 3,
+    "formula": {
+      "kind": "momentum",
+      "window": 50,
+      "smooth": 15,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      }
+    ],
+    "review": "Smoothing the five-day reversal from 1 to 3 increased turnover, lowered RankIC, and worsened net annual return. This suggests smoothing failed to reduce trading churn; without gross returns or a cost breakdown, fees cannot be identified as the cause of losses. Next, keep the original signal and test a no-trade band to suppress small position changes, checking whether lower turnover improves net performance while preserving predictive exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.0083668585302579,
+      "turnover": 0.0727969819610964,
+      "annual_return": -0.13145371989235732,
+      "sharpe": -0.5156286987723109,
+      "max_drawdown": -0.3876440227553688
+    },
+    "validation": {
+      "rank_ic": -0.004654001990890334,
+      "turnover": 0.079426353122964,
+      "annual_return": 0.380413852941099,
+      "sharpe": 1.3234405888709873,
+      "max_drawdown": -0.2023925347565313
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 4,
+      "smooth": 2,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 4,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.035936,
+          "turnover": 0.147752,
+          "annual_return": -0.220449,
+          "sharpe": -1.053543,
+          "max_drawdown": -0.418898
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 50,
+          "smooth": 15,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008367,
+          "turnover": 0.072797,
+          "annual_return": -0.131454,
+          "sharpe": -0.515629,
+          "max_drawdown": -0.387644
+        }
+      }
+    ],
+    "review": "The four-day reversal has the highest RankIC but a net annual return of -22.0%, so stronger rank prediction has not translated into profitable implementation. Gross returns and cost attribution are absent, leaving the cause uncertain. Test a no-trade buffer on this signal to reduce small position adjustments, checking whether lower turnover improves net return and Sharpe without materially weakening RankIC.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.03191541602052538,
+      "turnover": 0.14072715062286031,
+      "annual_return": -0.21435917760104906,
+      "sharpe": -1.0594693330791267,
+      "max_drawdown": -0.4174128643727123
+    },
+    "validation": {
+      "rank_ic": 0.02907245743066143,
+      "turnover": 0.32078743062145276,
+      "annual_return": 0.3831890432717868,
+      "sharpe": 1.543208632495875,
+      "max_drawdown": -0.19393485411907552
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 50,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 4,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.035936,
+          "turnover": 0.147752,
+          "annual_return": -0.220449,
+          "sharpe": -1.053543,
+          "max_drawdown": -0.418898
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 50,
+          "smooth": 15,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008367,
+          "turnover": 0.072797,
+          "annual_return": -0.131454,
+          "sharpe": -0.515629,
+          "max_drawdown": -0.387644
+        }
+      }
+    ],
+    "review": "The four-day reversal has the highest RankIC but a net annual return of -22.0%, so stronger rank prediction has not translated into profitable implementation. Gross returns and cost attribution are absent, leaving the cause uncertain. Test a no-trade buffer on this signal to reduce small position adjustments, checking whether lower turnover improves net return and Sharpe without materially weakening RankIC.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.01570159704894059,
+      "turnover": 0.040966729711339536,
+      "annual_return": -0.08501862050934139,
+      "sharpe": -0.7307331034081045,
+      "max_drawdown": -0.264076660556407
+    },
+    "validation": {
+      "rank_ic": 0.004382110525256471,
+      "turnover": 0.039872859194586,
+      "annual_return": 0.18463910298118558,
+      "sharpe": 1.236159799109266,
+      "max_drawdown": -0.11490464667450895
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.026401,
+          "turnover": 0.158914,
+          "annual_return": -0.18228,
+          "sharpe": -0.894172,
+          "max_drawdown": -0.380335
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008887,
+          "turnover": 0.171019,
+          "annual_return": -0.218239,
+          "sharpe": -1.082958,
+          "max_drawdown": -0.42764
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016286,
+          "turnover": 0.0443,
+          "annual_return": -0.106901,
+          "sharpe": -0.953641,
+          "max_drawdown": -0.296865
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.022185,
+          "turnover": 0.154209,
+          "annual_return": -0.165614,
+          "sharpe": -0.779506,
+          "max_drawdown": -0.347862
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.013586,
+          "turnover": 0.070236,
+          "annual_return": -0.097994,
+          "sharpe": -0.85867,
+          "max_drawdown": -0.302503
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 4,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.035936,
+          "turnover": 0.147752,
+          "annual_return": -0.220449,
+          "sharpe": -1.053543,
+          "max_drawdown": -0.418898
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 50,
+          "smooth": 15,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008367,
+          "turnover": 0.072797,
+          "annual_return": -0.131454,
+          "sharpe": -0.515629,
+          "max_drawdown": -0.387644
+        }
+      }
+    ],
+    "review": "The four-day reversal has the highest RankIC but a net annual return of -22.0%, so stronger rank prediction has not translated into profitable implementation. Gross returns and cost attribution are absent, leaving the cause uncertain. Test a no-trade buffer on this signal to reduce small position adjustments, checking whether lower turnover improves net return and Sharpe without materially weakening RankIC.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.010402006832667758,
+      "turnover": 0.06144295383351271,
+      "annual_return": -0.16280339103662533,
+      "sharpe": -0.7061532750376405,
+      "max_drawdown": -0.40965120869364735
+    },
+    "validation": {
+      "rank_ic": 0.002477825311057346,
+      "turnover": 0.06421546127203384,
+      "annual_return": 0.5118506320927818,
+      "sharpe": 1.6538011002051354,
+      "max_drawdown": -0.20500776245382923
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 1,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02915349168319057,
+      "turnover": 0.13374223086668868,
+      "annual_return": -0.18029794517572528,
+      "sharpe": -0.8930701766028525,
+      "max_drawdown": -0.3714450878528138
+    },
+    "validation": {
+      "rank_ic": 0.023215557477127245,
+      "turnover": 0.32107523292260404,
+      "annual_return": 0.33400925953792093,
+      "sharpe": 1.3548881204938088,
+      "max_drawdown": -0.21620448180617047
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 1,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.012513311730169825,
+      "turnover": 0.2722418365125603,
+      "annual_return": -0.16517163131968626,
+      "sharpe": -0.6754204325149562,
+      "max_drawdown": -0.4170081709939598
+    },
+    "validation": {
+      "rank_ic": -0.023595288042252277,
+      "turnover": 0.2757691182130471,
+      "annual_return": 0.1765737814549735,
+      "sharpe": 0.7766517219603465,
+      "max_drawdown": -0.2518634380289996
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 1,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009649781300643803,
+      "turnover": 0.14192856401048512,
+      "annual_return": -0.15775704485745812,
+      "sharpe": -1.4738807577998445,
+      "max_drawdown": -0.34624009143608925
+    },
+    "validation": {
+      "rank_ic": 0.015706428234952465,
+      "turnover": 0.16397868966547946,
+      "annual_return": 0.20351826554796149,
+      "sharpe": 1.371184724441476,
+      "max_drawdown": -0.12092043977475742
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.014791233909480506,
+      "turnover": 0.044900725368411026,
+      "annual_return": -0.09329586430828485,
+      "sharpe": -0.8177433628367453,
+      "max_drawdown": -0.27875955066755076
+    },
+    "validation": {
+      "rank_ic": 0.006009085710488387,
+      "turnover": 0.04301689936284442,
+      "annual_return": 0.18783358415035867,
+      "sharpe": 1.2379184269755659,
+      "max_drawdown": -0.11755117281397098
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008713635428958151,
+      "turnover": 0.07864239686378123,
+      "annual_return": -0.1413270449850419,
+      "sharpe": -0.5847214709805162,
+      "max_drawdown": -0.4013032379290701
+    },
+    "validation": {
+      "rank_ic": -0.004438343941558149,
+      "turnover": 0.07974884372053707,
+      "annual_return": 0.5028387281372124,
+      "sharpe": 1.6247849574160809,
+      "max_drawdown": -0.20748682917799188
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.006618102101967278,
+      "turnover": 0.12044856362121992,
+      "annual_return": -0.19495958480525433,
+      "sharpe": -0.9781842820174682,
+      "max_drawdown": -0.37975161620702247
+    },
+    "validation": {
+      "rank_ic": -0.0180213354796462,
+      "turnover": 0.16959540185217917,
+      "annual_return": 0.1630851503150188,
+      "sharpe": 0.7294185879256779,
+      "max_drawdown": -0.23553623455754058
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 3,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 20,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor had positive RankIC of 0.029153 but a net annual return of -18.03%, so predictive ranking did not translate into profitable implementation. Fees, portfolio construction, and market exposure could explain the gap, but the supplied evidence cannot distinguish them. Test a wider holding buffer while keeping the signal unchanged, to see whether reducing trades among similarly ranked stocks improves net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.012803641452595025,
+      "turnover": 0.08748066255104026,
+      "annual_return": -0.13202457503390952,
+      "sharpe": -1.1643473231744679,
+      "max_drawdown": -0.3445580507516719
+    },
+    "validation": {
+      "rank_ic": 0.011117986077621253,
+      "turnover": 0.07912317845440335,
+      "annual_return": 0.22649890533821626,
+      "sharpe": 1.504962406730486,
+      "max_drawdown": -0.11733227069622365
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 3,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 5,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor had positive RankIC of 0.029153 but a net annual return of -18.03%, so predictive ranking did not translate into profitable implementation. Fees, portfolio construction, and market exposure could explain the gap, but the supplied evidence cannot distinguish them. Test a wider holding buffer while keeping the signal unchanged, to see whether reducing trades among similarly ranked stocks improves net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.008816771043951463,
+      "turnover": 0.23283059455383115,
+      "annual_return": -0.20976762424204676,
+      "sharpe": -0.9755420635849509,
+      "max_drawdown": -0.45207272804036003
+    },
+    "validation": {
+      "rank_ic": -0.019765015184768184,
+      "turnover": 0.2563819129692506,
+      "annual_return": 0.20350634127451617,
+      "sharpe": 0.845780287001087,
+      "max_drawdown": -0.2550029339637476
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 3,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor had positive RankIC of 0.029153 but a net annual return of -18.03%, so predictive ranking did not translate into profitable implementation. Fees, portfolio construction, and market exposure could explain the gap, but the supplied evidence cannot distinguish them. Test a wider holding buffer while keeping the signal unchanged, to see whether reducing trades among similarly ranked stocks improves net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.006652965998540459,
+      "turnover": 0.1080775076029434,
+      "annual_return": -0.20679737913933027,
+      "sharpe": -1.014297348677426,
+      "max_drawdown": -0.4219385003398922
+    },
+    "validation": {
+      "rank_ic": -0.019844801844685563,
+      "turnover": 0.15118196938627887,
+      "annual_return": 0.15947215447963625,
+      "sharpe": 0.7297392953562514,
+      "max_drawdown": -0.2233752562473562
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 4,
+    "slot": 1,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      }
+    ],
+    "review": "The round 2 volume-surge signal had positive RankIC and the lowest turnover, yet its net annual return was negative, so predictive ranking did not translate into net profitability. Test a wider hold buffer with the same signal to reduce marginal trades and assess whether lower trading costs improve net return and Sharpe. Gross returns and fee attribution are absent, so costs cannot yet be identified as the cause.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.0063109284102740165,
+      "turnover": 0.11860627981090428,
+      "annual_return": -0.19414567955638795,
+      "sharpe": -0.9689310876611407,
+      "max_drawdown": -0.372170540160749
+    },
+    "validation": {
+      "rank_ic": -0.0157064663878662,
+      "turnover": 0.1708313471070986,
+      "annual_return": 0.200743080109121,
+      "sharpe": 0.8698121816751181,
+      "max_drawdown": -0.21963891806295044
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 4,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 5,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      }
+    ],
+    "review": "The round 2 volume-surge signal had positive RankIC and the lowest turnover, yet its net annual return was negative, so predictive ranking did not translate into net profitability. Test a wider hold buffer with the same signal to reduce marginal trades and assess whether lower trading costs improve net return and Sharpe. Gross returns and fee attribution are absent, so costs cannot yet be identified as the cause.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.007334141764768392,
+      "turnover": 0.19016052735489197,
+      "annual_return": -0.16434189568476976,
+      "sharpe": -0.64366230815088,
+      "max_drawdown": -0.4328487353615159
+    },
+    "validation": {
+      "rank_ic": -0.022960737409853108,
+      "turnover": 0.18361761182764877,
+      "annual_return": 0.22779194670960745,
+      "sharpe": 0.9235354573102582,
+      "max_drawdown": -0.25339517085846075
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 4,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      }
+    ],
+    "review": "The round 2 volume-surge signal had positive RankIC and the lowest turnover, yet its net annual return was negative, so predictive ranking did not translate into net profitability. Test a wider hold buffer with the same signal to reduce marginal trades and assess whether lower trading costs improve net return and Sharpe. Gross returns and fee attribution are absent, so costs cannot yet be identified as the cause.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016224387480664387,
+      "turnover": 0.038928935873631026,
+      "annual_return": -0.08043671531492114,
+      "sharpe": -0.6857698889758943,
+      "max_drawdown": -0.25941008394462695
+    },
+    "validation": {
+      "rank_ic": 0.003680794748129001,
+      "turnover": 0.03141317971732744,
+      "annual_return": 0.19629435144300356,
+      "sharpe": 1.320182344380627,
+      "max_drawdown": -0.10082274976087291
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 2
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 1
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006311,
+          "turnover": 0.118606,
+          "annual_return": -0.194146,
+          "sharpe": -0.968931,
+          "max_drawdown": -0.372171
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.007334,
+          "turnover": 0.190161,
+          "annual_return": -0.164342,
+          "sharpe": -0.643662,
+          "max_drawdown": -0.432849
+        }
+      }
+    ],
+    "review": "Adding a one-day lag to the 40-day volume-surge signal with 20-day smoothing improved RankIC and reduced turnover, but net annual return remained negative. This suggests delayed volume information may retain predictive value, although gross returns and cost attribution are absent, so the source of losses is unclear. Next, hold this signal fixed and test a wider no-trade band to see whether avoiding small position changes improves returns after fees.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.005128028059954838,
+      "turnover": 0.122478655813792,
+      "annual_return": -0.20865798637587818,
+      "sharpe": -1.061911891826928,
+      "max_drawdown": -0.3902848877147498
+    },
+    "validation": {
+      "rank_ic": -0.014502635502958366,
+      "turnover": 0.16940525408093457,
+      "annual_return": 0.15699462612178627,
+      "sharpe": 0.7204878803817598,
+      "max_drawdown": -0.22063682962409226
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 35,
+      "smooth": 20,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 1
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006311,
+          "turnover": 0.118606,
+          "annual_return": -0.194146,
+          "sharpe": -0.968931,
+          "max_drawdown": -0.372171
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.007334,
+          "turnover": 0.190161,
+          "annual_return": -0.164342,
+          "sharpe": -0.643662,
+          "max_drawdown": -0.432849
+        }
+      }
+    ],
+    "review": "Adding a one-day lag to the 40-day volume-surge signal with 20-day smoothing improved RankIC and reduced turnover, but net annual return remained negative. This suggests delayed volume information may retain predictive value, although gross returns and cost attribution are absent, so the source of losses is unclear. Next, hold this signal fixed and test a wider no-trade band to see whether avoiding small position changes improves returns after fees.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.00658596390067334,
+      "turnover": 0.12478631527793567,
+      "annual_return": -0.20067473102271727,
+      "sharpe": -1.0295566185728806,
+      "max_drawdown": -0.37466547546108986
+    },
+    "validation": {
+      "rank_ic": -0.015754913961337203,
+      "turnover": 0.17897069949273045,
+      "annual_return": 0.224519258878072,
+      "sharpe": 0.9414239459367113,
+      "max_drawdown": -0.22906028471168138
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "momentum",
+      "window": 5,
+      "smooth": 10,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.008714,
+          "turnover": 0.078642,
+          "annual_return": -0.141327,
+          "sharpe": -0.584721,
+          "max_drawdown": -0.401303
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006618,
+          "turnover": 0.120449,
+          "annual_return": -0.19496,
+          "sharpe": -0.978184,
+          "max_drawdown": -0.379752
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.014791,
+          "turnover": 0.044901,
+          "annual_return": -0.093296,
+          "sharpe": -0.817743,
+          "max_drawdown": -0.27876
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006653,
+          "turnover": 0.108078,
+          "annual_return": -0.206797,
+          "sharpe": -1.014297,
+          "max_drawdown": -0.421939
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 10,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.012804,
+          "turnover": 0.087481,
+          "annual_return": -0.132025,
+          "sharpe": -1.164347,
+          "max_drawdown": -0.344558
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.008817,
+          "turnover": 0.232831,
+          "annual_return": -0.209768,
+          "sharpe": -0.975542,
+          "max_drawdown": -0.452073
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "volume_surge",
+          "window": 40,
+          "smooth": 20,
+          "lag": 1
+        },
+        "metrics": {
+          "rank_ic": 0.016224,
+          "turnover": 0.038929,
+          "annual_return": -0.080437,
+          "sharpe": -0.68577,
+          "max_drawdown": -0.25941
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 5,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.006311,
+          "turnover": 0.118606,
+          "annual_return": -0.194146,
+          "sharpe": -0.968931,
+          "max_drawdown": -0.372171
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 20,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.007334,
+          "turnover": 0.190161,
+          "annual_return": -0.164342,
+          "sharpe": -0.643662,
+          "max_drawdown": -0.432849
+        }
+      }
+    ],
+    "review": "Adding a one-day lag to the 40-day volume-surge signal with 20-day smoothing improved RankIC and reduced turnover, but net annual return remained negative. This suggests delayed volume information may retain predictive value, although gross returns and cost attribution are absent, so the source of losses is unclear. Next, hold this signal fixed and test a wider no-trade band to see whether avoiding small position changes improves returns after fees.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.005058757696345205,
+      "turnover": 0.23509242986511306,
+      "annual_return": -0.15495747907518576,
+      "sharpe": -0.6608873555703199,
+      "max_drawdown": -0.4093292583426962
+    },
+    "validation": {
+      "rank_ic": -0.017389066014904267,
+      "turnover": 0.25864751229401184,
+      "annual_return": 0.18287853163823864,
+      "sharpe": 0.7829050021620402,
+      "max_drawdown": -0.24780102089455203
+    }
+  },
+  {
+    "arm": "random",
+    "round": 1,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02915349168319057,
+      "turnover": 0.13374223086668868,
+      "annual_return": -0.18029794517572528,
+      "sharpe": -0.8930701766028525,
+      "max_drawdown": -0.3714450878528138
+    },
+    "validation": {
+      "rank_ic": 0.023215557477127245,
+      "turnover": 0.32107523292260404,
+      "annual_return": 0.33400925953792093,
+      "sharpe": 1.3548881204938088,
+      "max_drawdown": -0.21620448180617047
+    }
+  },
+  {
+    "arm": "random",
+    "round": 1,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.012513311730169825,
+      "turnover": 0.2722418365125603,
+      "annual_return": -0.16517163131968626,
+      "sharpe": -0.6754204325149562,
+      "max_drawdown": -0.4170081709939598
+    },
+    "validation": {
+      "rank_ic": -0.023595288042252277,
+      "turnover": 0.2757691182130471,
+      "annual_return": 0.1765737814549735,
+      "sharpe": 0.7766517219603465,
+      "max_drawdown": -0.2518634380289996
+    }
+  },
+  {
+    "arm": "random",
+    "round": 1,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 20
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009649781300643803,
+      "turnover": 0.14192856401048512,
+      "annual_return": -0.15775704485745812,
+      "sharpe": -1.4738807577998445,
+      "max_drawdown": -0.34624009143608925
+    },
+    "validation": {
+      "rank_ic": 0.015706428234952465,
+      "turnover": 0.16397868966547946,
+      "annual_return": 0.20351826554796149,
+      "sharpe": 1.371184724441476,
+      "max_drawdown": -0.12092043977475742
+    }
+  },
+  {
+    "arm": "random",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 7,
+      "smooth": 15,
+      "lag": 6
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.004785717858908744,
+      "turnover": 0.21516694455034177,
+      "annual_return": -0.20002528933328756,
+      "sharpe": -1.0620380451290325,
+      "max_drawdown": -0.36841318894310904
+    },
+    "validation": {
+      "rank_ic": -0.021489981482106534,
+      "turnover": 0.3163897219729036,
+      "annual_return": 0.03393150834420244,
+      "sharpe": 0.2593657071881285,
+      "max_drawdown": -0.2773346189665542
+    }
+  },
+  {
+    "arm": "random",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 39,
+      "smooth": 15,
+      "lag": 3
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.014635987406452975,
+      "turnover": 0.050271709459694086,
+      "annual_return": -0.10115267284943408,
+      "sharpe": -0.8745652307488518,
+      "max_drawdown": -0.2904236484617345
+    },
+    "validation": {
+      "rank_ic": 0.006122255593899996,
+      "turnover": 0.043753929261110686,
+      "annual_return": 0.19639106002501272,
+      "sharpe": 1.304110117371509,
+      "max_drawdown": -0.11276271939823101
+    }
+  },
+  {
+    "arm": "random",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "reversal",
+      "window": 32,
+      "smooth": 16,
+      "lag": 9
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.010396528944911857,
+      "turnover": 0.09968852620381759,
+      "annual_return": -0.23108344575847783,
+      "sharpe": -1.1359238991018892,
+      "max_drawdown": -0.41428394378069366
+    },
+    "validation": {
+      "rank_ic": -0.0033419368023209642,
+      "turnover": 0.11679849101573274,
+      "annual_return": 0.4781177445925844,
+      "sharpe": 1.8961786275891306,
+      "max_drawdown": -0.15058946346811974
+    }
+  },
+  {
+    "arm": "random",
+    "round": 3,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 27,
+      "smooth": 2,
+      "lag": 7
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.014138187685109454,
+      "turnover": 0.12317299808525502,
+      "annual_return": -0.09528065202173597,
+      "sharpe": -0.7893026336895955,
+      "max_drawdown": -0.2939700110601037
+    },
+    "validation": {
+      "rank_ic": 0.00697147213454883,
+      "turnover": 0.10415901627070938,
+      "annual_return": 0.21183485505810173,
+      "sharpe": 1.3695749887302489,
+      "max_drawdown": -0.1337787059976051
+    }
+  },
+  {
+    "arm": "random",
+    "round": 3,
+    "slot": 2,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 54,
+      "smooth": 10,
+      "lag": 10
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.014885747021437573,
+      "turnover": 0.04691373533419746,
+      "annual_return": -0.11537123847184338,
+      "sharpe": -1.061603261493123,
+      "max_drawdown": -0.3015322594094807
+    },
+    "validation": {
+      "rank_ic": 0.0008140166718442747,
+      "turnover": 0.0370417062875532,
+      "annual_return": 0.1519104500455002,
+      "sharpe": 1.050305777029018,
+      "max_drawdown": -0.12260416422510423
+    }
+  },
+  {
+    "arm": "random",
+    "round": 3,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 28,
+      "smooth": 3,
+      "lag": 4
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008030772319012842,
+      "turnover": 0.23176534968704157,
+      "annual_return": -0.17308118339053025,
+      "sharpe": -0.86857594433015,
+      "max_drawdown": -0.37914390478790794
+    },
+    "validation": {
+      "rank_ic": -0.00956601795075185,
+      "turnover": 0.31591819192254894,
+      "annual_return": 0.12200517519930343,
+      "sharpe": 0.6030083498301335,
+      "max_drawdown": -0.2571252646488337
+    }
+  },
+  {
+    "arm": "random",
+    "round": 4,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 21,
+      "smooth": 6,
+      "lag": 9
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.011240584559179343,
+      "turnover": 0.1041105250465907,
+      "annual_return": -0.11151441969507081,
+      "sharpe": -0.97039057708328,
+      "max_drawdown": -0.28905119595312967
+    },
+    "validation": {
+      "rank_ic": 0.0022638397540293443,
+      "turnover": 0.0900276612264123,
+      "annual_return": 0.24339500748807286,
+      "sharpe": 1.511723797338062,
+      "max_drawdown": -0.12348084718266406
+    }
+  },
+  {
+    "arm": "random",
+    "round": 4,
+    "slot": 2,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 28,
+      "smooth": 19,
+      "lag": 8
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.004537605630649457,
+      "turnover": 0.11762965520080469,
+      "annual_return": -0.20390920560166215,
+      "sharpe": -1.0745875791417339,
+      "max_drawdown": -0.4202588754052823
+    },
+    "validation": {
+      "rank_ic": -0.0018786634500574052,
+      "turnover": 0.1920356678172881,
+      "annual_return": 0.1839727398629447,
+      "sharpe": 0.8298638678685859,
+      "max_drawdown": -0.2029533612735238
+    }
+  },
+  {
+    "arm": "random",
+    "round": 4,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 13,
+      "smooth": 4,
+      "lag": 0
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.006513891951103463,
+      "turnover": 0.24783587684661718,
+      "annual_return": -0.13032781841596974,
+      "sharpe": -0.6661160512946487,
+      "max_drawdown": -0.3037421254993242
+    },
+    "validation": {
+      "rank_ic": -0.01565727291873024,
+      "turnover": 0.31746262819045323,
+      "annual_return": 0.12885188809452175,
+      "sharpe": 0.6294415571462405,
+      "max_drawdown": -0.2556583011845013
+    }
+  },
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 11,
+      "smooth": 5,
+      "lag": 10
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.011899519845458284,
+      "turnover": 0.13729237329498095,
+      "annual_return": -0.12661762434573953,
+      "sharpe": -1.0585158040157543,
+      "max_drawdown": -0.32471637821947974
+    },
+    "validation": {
+      "rank_ic": 0.004904446246728003,
+      "turnover": 0.16245508103225986,
+      "annual_return": 0.22748409468906838,
+      "sharpe": 1.453968740258489,
+      "max_drawdown": -0.12660091505159088
+    }
+  },
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 54,
+      "smooth": 15,
+      "lag": 4
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.010793735117680267,
+      "turnover": 0.0691337989591043,
+      "annual_return": -0.12418045848661163,
+      "sharpe": -0.4938362081646511,
+      "max_drawdown": -0.4014645840853799
+    },
+    "validation": {
+      "rank_ic": 0.0008170521513923667,
+      "turnover": 0.07473189104134205,
+      "annual_return": 0.39660821369689847,
+      "sharpe": 1.3862813815639596,
+      "max_drawdown": -0.21479711180511896
+    }
+  },
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 53,
+      "smooth": 16,
+      "lag": 10
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.0038443329117912495,
+      "turnover": 0.12240612323282503,
+      "annual_return": -0.19717659866373116,
+      "sharpe": -1.0273140818636561,
+      "max_drawdown": -0.42858887249786315
+    },
+    "validation": {
+      "rank_ic": -0.005956721844820748,
+      "turnover": 0.17883916962628887,
+      "annual_return": 0.24275796187788679,
+      "sharpe": 1.044772577311143,
+      "max_drawdown": -0.2169595546512626
+    }
+  }
+]

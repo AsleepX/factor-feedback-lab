@@ -1,0 +1,306 @@
+{
+  "run_id": "a9ac761e41ee72e6d58246aca53d36f68cb8dde41ec917fb5bc2f256fe67f677",
+  "chosen": {
+    "blind": {
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 5,
+        "lag": 10
+      },
+      "validation": {
+        "rank_ic": 0.007513916890267928,
+        "turnover": 0.11430221564942845,
+        "annual_return": 0.5757120990461728,
+        "sharpe": 1.8386649119816825,
+        "max_drawdown": -0.18318991070478885
+      }
+    },
+    "feedback": {
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 20,
+        "lag": 0
+      },
+      "validation": {
+        "rank_ic": 0.002477825311057346,
+        "turnover": 0.06421546127203384,
+        "annual_return": 0.5118506320927818,
+        "sharpe": 1.6538011002051354,
+        "max_drawdown": -0.20500776245382923
+      }
+    },
+    "shuffled": {
+      "formula": {
+        "kind": "momentum",
+        "window": 60,
+        "smooth": 10,
+        "lag": 0
+      },
+      "validation": {
+        "rank_ic": -0.004438343941558149,
+        "turnover": 0.07974884372053707,
+        "annual_return": 0.5028387281372124,
+        "sharpe": 1.6247849574160809,
+        "max_drawdown": -0.20748682917799188
+      }
+    },
+    "random": {
+      "formula": {
+        "kind": "reversal",
+        "window": 32,
+        "smooth": 16,
+        "lag": 9
+      },
+      "validation": {
+        "rank_ic": -0.0033419368023209642,
+        "turnover": 0.11679849101573274,
+        "annual_return": 0.4781177445925844,
+        "sharpe": 1.8961786275891306,
+        "max_drawdown": -0.15058946346811974
+      }
+    },
+    "seed": {
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      },
+      "validation": {
+        "rank_ic": 0.023215557477127245,
+        "turnover": 0.32107523292260404,
+        "annual_return": 0.33400925953792093,
+        "sharpe": 1.3548881204938088,
+        "max_drawdown": -0.21620448180617047
+      }
+    },
+    "smooth5": {
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 5,
+        "lag": 0
+      },
+      "validation": {
+        "rank_ic": 0.014974138943267597,
+        "turnover": 0.3234375891446236,
+        "annual_return": 0.29868453126782524,
+        "sharpe": 1.2722605152372284,
+        "max_drawdown": -0.19990342565904895
+      }
+    }
+  },
+  "usage": {
+    "blind": [
+      {},
+      {
+        "review": {
+          "input_tokens": 10751,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 72,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 10968,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 10820,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 86,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11051,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 10893,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 73,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11113,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 10966,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 73,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11188,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 127,
+          "reasoning_output_tokens": 63
+        }
+      }
+    ],
+    "feedback": [
+      {},
+      {
+        "review": {
+          "input_tokens": 10891,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 72,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11114,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11105,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 82,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11332,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11317,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 88,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11554,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11533,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 79,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11759,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 62,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ],
+    "shuffled": [
+      {},
+      {
+        "review": {
+          "input_tokens": 10889,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 73,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11111,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 63,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11105,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 88,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11340,
+          "cached_input_tokens": 4736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 113,
+          "reasoning_output_tokens": 48
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11322,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 83,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11554,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 63,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "review": {
+          "input_tokens": 11541,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 90,
+          "reasoning_output_tokens": 0
+        },
+        "propose": {
+          "input_tokens": 11776,
+          "cached_input_tokens": 8832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 63,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ],
+    "random": [
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  "trials_sha256": "b1b2864db61a30c8c3987fa32c0ab1b49fa7b712a6bdc49c99ec6c2a1e4d2517"
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.006759062659559085,
+      "turnover": 0.10679158388720891,
+      "annual_return": -0.1724722508920007,
+      "sharpe": -0.7108352353249632,
+      "max_drawdown": -0.42766595107257876
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.004896367857649693,
+      "turnover": 0.18061358542767983,
+      "annual_return": -0.17554991667182507,
+      "sharpe": -0.8240839922625615,
+      "max_drawdown": -0.3523908525565338
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 10
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "reversal",
+          "window": 3,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 4,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 50,
+          "smooth": 10,
+          "lag": 1
+        }
+      }
+    ],
+    "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016286244409387314,
+      "turnover": 0.044299739182466595,
+      "annual_return": -0.10690118210510113,
+      "sharpe": -0.9536410330740686,
+      "max_drawdown": -0.29686542340695843
+    }
+  }
+]

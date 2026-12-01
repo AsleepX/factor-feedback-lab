@@ -1,0 +1,200 @@
+[
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.014791233909480506,
+      "turnover": 0.044900725368411026,
+      "annual_return": -0.09329586430828485,
+      "sharpe": -0.8177433628367453,
+      "max_drawdown": -0.27875955066755076
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008713635428958151,
+      "turnover": 0.07864239686378123,
+      "annual_return": -0.1413270449850419,
+      "sharpe": -0.5847214709805162,
+      "max_drawdown": -0.4013032379290701
+    }
+  },
+  {
+    "arm": "shuffled",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      }
+    ],
+    "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.006618102101967278,
+      "turnover": 0.12044856362121992,
+      "annual_return": -0.19495958480525433,
+      "sharpe": -0.9781842820174682,
+      "max_drawdown": -0.37975161620702247
+    }
+  }
+]

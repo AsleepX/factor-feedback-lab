@@ -1,0 +1,200 @@
+[
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 3,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.026401226501671624,
+      "turnover": 0.15891444375469505,
+      "annual_return": -0.1822802902620413,
+      "sharpe": -0.8941717352649076,
+      "max_drawdown": -0.3803351516242093
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008887496546812267,
+      "turnover": 0.1710189126837129,
+      "annual_return": -0.21823851487454882,
+      "sharpe": -1.0829583410695558,
+      "max_drawdown": -0.4276395115298577
+    }
+  },
+  {
+    "arm": "feedback",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        },
+        "metrics": {
+          "rank_ic": 0.029153,
+          "turnover": 0.133742,
+          "annual_return": -0.180298,
+          "sharpe": -0.89307,
+          "max_drawdown": -0.371445
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": -0.012513,
+          "turnover": 0.272242,
+          "annual_return": -0.165172,
+          "sharpe": -0.67542,
+          "max_drawdown": -0.417008
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        },
+        "metrics": {
+          "rank_ic": 0.00965,
+          "turnover": 0.141929,
+          "annual_return": -0.157757,
+          "sharpe": -1.473881,
+          "max_drawdown": -0.34624
+        }
+      }
+    ],
+    "review": "The five-day reversal signal has positive RankIC but negative net return and Sharpe, so its ranking ability has not translated into profitable implementation. Trading costs may contribute, but gross returns and cost attribution are absent. Test increasing reversal smoothing from one to three days to reduce trading driven by short-lived price noise, and compare turnover and net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.016286244409387314,
+      "turnover": 0.044299739182466595,
+      "annual_return": -0.10690118210510113,
+      "sharpe": -0.9536410330740686,
+      "max_drawdown": -0.29686542340695843
+    }
+  }
+]

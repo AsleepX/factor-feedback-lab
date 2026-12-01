@@ -1,0 +1,69 @@
+{
+  "run_id": "a9ac761e41ee72e6d58246aca53d36f68cb8dde41ec917fb5bc2f256fe67f677",
+  "freeze_sha256": "b37a88514d6bc2a8e1e6b5c9747e3e40532607328b42917015a0d6c5dcc447b3",
+  "data_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+  "rtol": 1e-08,
+  "atol": 1e-10,
+  "arms": {
+    "blind": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": -0.0016221368841782295,
+        "turnover": 0.10649199784952207,
+        "annual_return": 0.0334691438717134,
+        "sharpe": 0.27149500944255917,
+        "max_drawdown": -0.2860045252697947
+      }
+    },
+    "feedback": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": -0.004158363389625961,
+        "turnover": 0.05838016935038344,
+        "annual_return": 0.061444380811676025,
+        "sharpe": 0.3474104036617165,
+        "max_drawdown": -0.28267808392904004
+      }
+    },
+    "shuffled": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": -0.007582918862559795,
+        "turnover": 0.07469353656608191,
+        "annual_return": 0.09880653878365941,
+        "sharpe": 0.44590534139420757,
+        "max_drawdown": -0.2557373139614523
+      }
+    },
+    "random": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": -0.0015341802959474137,
+        "turnover": 0.11659487617681757,
+        "annual_return": 0.14051255665456552,
+        "sharpe": 0.6441762876225252,
+        "max_drawdown": -0.15641564123013785
+      }
+    },
+    "seed": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": 0.03562749304345157,
+        "turnover": 0.3116420638420915,
+        "annual_return": 0.2060111717030919,
+        "sharpe": 0.7634295531067766,
+        "max_drawdown": -0.23107754113656342
+      }
+    },
+    "smooth5": {
+      "trading_days": 179,
+      "test": {
+        "rank_ic": 0.029763121065794984,
+        "turnover": 0.31579820055368374,
+        "annual_return": 0.06181668658215633,
+        "sharpe": 0.34988198443434665,
+        "max_drawdown": -0.20798962427918788
+      }
+    }
+  }
+}

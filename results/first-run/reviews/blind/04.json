@@ -1,0 +1,10 @@
+{
+  "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+  "usage": {
+    "input_tokens": 10893,
+    "cached_input_tokens": 4736,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 73,
+    "reasoning_output_tokens": 0
+  }
+}

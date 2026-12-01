@@ -1,0 +1,37 @@
+{
+  "arm": "feedback",
+  "source": "Qlib simulated fills",
+  "fills": [
+    {
+      "signal_date": "2020-01-03",
+      "execution_date": "2020-01-06",
+      "instrument_alias": "S01",
+      "side": "sell",
+      "fee_cny": 458.08
+    },
+    {
+      "signal_date": "2020-01-03",
+      "execution_date": "2020-01-06",
+      "instrument_alias": "S02",
+      "side": "sell",
+      "fee_cny": 467.78
+    },
+    {
+      "signal_date": "2020-01-03",
+      "execution_date": "2020-01-06",
+      "instrument_alias": "S03",
+      "side": "buy",
+      "fee_cny": 212.8
+    },
+    {
+      "signal_date": "2020-01-03",
+      "execution_date": "2020-01-06",
+      "instrument_alias": "S04",
+      "side": "buy",
+      "fee_cny": 213.6
+    }
+  ],
+  "execution_date": "2020-01-06",
+  "fills_on_date": 7,
+  "total_fee_cny": 2247.57
+}

@@ -1,0 +1,10 @@
+{
+  "review": "The 60-day momentum variants change both smoothing and lag, so the hypothesis coverage does not isolate whether skipping recent returns helps avoid short-term reversal. Next, test lag 0 versus lag 10 with the 60-day window and smoothing fixed at 5. No outcome data is supplied, so predictive strength or performance after fees cannot be assessed.",
+  "usage": {
+    "input_tokens": 10966,
+    "cached_input_tokens": 8832,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 73,
+    "reasoning_output_tokens": 0
+  }
+}

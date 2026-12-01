@@ -1,0 +1,67 @@
+{
+  "round": 2,
+  "arm": "blind",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 3,
+      "lag": 1
+    },
+    {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 1
+    },
+    {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 5,
+      "lag": 0
+    }
+  ],
+  "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+  "usage": {
+    "review": {
+      "input_tokens": 10751,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 72,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 10968,
+      "cached_input_tokens": 4736,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 62,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

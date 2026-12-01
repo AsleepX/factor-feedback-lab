@@ -1,0 +1,218 @@
+[
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 1,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.0033339354485775598,
+      "turnover": 0.18618406022357098,
+      "annual_return": -0.17939359176435776,
+      "sharpe": -0.7606236446244226,
+      "max_drawdown": -0.41318080520298484
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 10,
+      "smooth": 3,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.013085531513034503,
+      "turnover": 0.16568547483455404,
+      "annual_return": -0.15240631848908925,
+      "sharpe": -0.7297324063744672,
+      "max_drawdown": -0.34484808322613225
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 3,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 60,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "Round 2 changes momentum from a 20-day to a 60-day window while also adding smoothing and a lag, so the hypotheses of longer trend persistence and reduced trading noise are confounded. Next, test 60-day momentum without smoothing or lag against the original 20-day version to isolate the economic effect of trend horizon. No outcome data is supplied, so predictive performance and net profitability cannot be assessed.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.015358480706927993,
+      "turnover": 0.05514860668667069,
+      "annual_return": -0.09350848760082975,
+      "sharpe": -0.8191277145995018,
+      "max_drawdown": -0.2770179170377596
+    }
+  }
+]

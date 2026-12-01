@@ -1,0 +1,24 @@
+{
+  "round": 1,
+  "arm": "blind",
+  "delivered_feedback": [],
+  "formulas": [
+    {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 1,
+      "lag": 0
+    },
+    {
+      "kind": "momentum",
+      "window": 20
+    },
+    {
+      "kind": "low_volatility",
+      "window": 20
+    }
+  ],
+  "review": null,
+  "usage": {},
+  "error": null
+}

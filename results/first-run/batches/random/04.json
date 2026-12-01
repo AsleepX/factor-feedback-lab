@@ -1,0 +1,28 @@
+{
+  "round": 4,
+  "arm": "random",
+  "delivered_feedback": [],
+  "formulas": [
+    {
+      "kind": "low_volatility",
+      "window": 21,
+      "smooth": 6,
+      "lag": 9
+    },
+    {
+      "kind": "volume_surge",
+      "window": 28,
+      "smooth": 19,
+      "lag": 8
+    },
+    {
+      "kind": "volume_surge",
+      "window": 13,
+      "smooth": 4,
+      "lag": 0
+    }
+  ],
+  "review": null,
+  "usage": {},
+  "error": null
+}

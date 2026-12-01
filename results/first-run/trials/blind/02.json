@@ -1,0 +1,137 @@
+[
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 1,
+    "formula": {
+      "kind": "reversal",
+      "window": 5,
+      "smooth": 3,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.021064830841345097,
+      "turnover": 0.17219334276794834,
+      "annual_return": -0.2114384925017152,
+      "sharpe": -1.026981955678657,
+      "max_drawdown": -0.44495258237124635
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.008203263153359312,
+      "turnover": 0.10641230283046693,
+      "annual_return": -0.14373163232350217,
+      "sharpe": -0.5608367424879018,
+      "max_drawdown": -0.40990228659271144
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 2,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 5,
+      "lag": 0
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      }
+    ],
+    "review": "The supplied formulas cover reversal, momentum, and low volatility, but no outcome data is available to assess predictive power or performance after fees. The five-day reversal signal has no lag and minimal smoothing, which may expose it to short-lived price noise. Test a one-day lag to examine whether the reversal hypothesis persists beyond the most recent price move.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.013586261187429217,
+      "turnover": 0.07023634523756805,
+      "annual_return": -0.09799395282043732,
+      "sharpe": -0.858670199452589,
+      "max_drawdown": -0.3025029704643373
+    }
+  }
+]

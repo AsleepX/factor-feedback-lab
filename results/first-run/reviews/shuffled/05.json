@@ -1,0 +1,10 @@
+{
+  "review": "Adding a one-day lag to the 40-day volume-surge signal with 20-day smoothing improved RankIC and reduced turnover, but net annual return remained negative. This suggests delayed volume information may retain predictive value, although gross returns and cost attribution are absent, so the source of losses is unclear. Next, hold this signal fixed and test a wider no-trade band to see whether avoiding small position changes improves returns after fees.",
+  "usage": {
+    "input_tokens": 11541,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 90,
+    "reasoning_output_tokens": 0
+  }
+}

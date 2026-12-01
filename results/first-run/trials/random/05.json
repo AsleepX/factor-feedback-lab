@@ -1,0 +1,65 @@
+[
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 1,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 11,
+      "smooth": 5,
+      "lag": 10
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.011899519845458284,
+      "turnover": 0.13729237329498095,
+      "annual_return": -0.12661762434573953,
+      "sharpe": -1.0585158040157543,
+      "max_drawdown": -0.32471637821947974
+    }
+  },
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 2,
+    "formula": {
+      "kind": "momentum",
+      "window": 54,
+      "smooth": 15,
+      "lag": 4
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.010793735117680267,
+      "turnover": 0.0691337989591043,
+      "annual_return": -0.12418045848661163,
+      "sharpe": -0.4938362081646511,
+      "max_drawdown": -0.4014645840853799
+    }
+  },
+  {
+    "arm": "random",
+    "round": 5,
+    "slot": 3,
+    "formula": {
+      "kind": "volume_surge",
+      "window": 53,
+      "smooth": 16,
+      "lag": 10
+    },
+    "delivered_feedback": [],
+    "review": null,
+    "status": "ok",
+    "metrics": {
+      "rank_ic": -0.0038443329117912495,
+      "turnover": 0.12240612323282503,
+      "annual_return": -0.19717659866373116,
+      "sharpe": -1.0273140818636561,
+      "max_drawdown": -0.42858887249786315
+    }
+  }
+]

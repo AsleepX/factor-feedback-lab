@@ -1,0 +1,88 @@
+{
+  "round": 2,
+  "arm": "shuffled",
+  "delivered_feedback": [
+    {
+      "round": 1,
+      "formula": {
+        "kind": "reversal",
+        "window": 5,
+        "smooth": 1,
+        "lag": 0
+      },
+      "metrics": {
+        "rank_ic": -0.012513,
+        "turnover": 0.272242,
+        "annual_return": -0.165172,
+        "sharpe": -0.67542,
+        "max_drawdown": -0.417008
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "momentum",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": 0.00965,
+        "turnover": 0.141929,
+        "annual_return": -0.157757,
+        "sharpe": -1.473881,
+        "max_drawdown": -0.34624
+      }
+    },
+    {
+      "round": 1,
+      "formula": {
+        "kind": "low_volatility",
+        "window": 20
+      },
+      "metrics": {
+        "rank_ic": 0.029153,
+        "turnover": 0.133742,
+        "annual_return": -0.180298,
+        "sharpe": -0.89307,
+        "max_drawdown": -0.371445
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "kind": "low_volatility",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    },
+    {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 10,
+      "lag": 0
+    },
+    {
+      "kind": "volume_surge",
+      "window": 40,
+      "smooth": 20,
+      "lag": 0
+    }
+  ],
+  "review": "The 20-day low-volatility factor has the highest RankIC, yet its net annual return is negative, so predictive ranking has not translated into profitable implementation. Fees may contribute, but gross returns and fee attribution are absent. Test a no-trade band that retains holdings through small rank changes to reduce turnover while preserving the low-volatility exposure.",
+  "usage": {
+    "review": {
+      "input_tokens": 10889,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 73,
+      "reasoning_output_tokens": 0
+    },
+    "propose": {
+      "input_tokens": 11111,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 63,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "error": null
+}

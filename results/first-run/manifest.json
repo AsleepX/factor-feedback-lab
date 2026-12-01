@@ -1,0 +1,56 @@
+{
+  "config": {
+    "market": "csi300",
+    "periods": {
+      "development": [
+        "2017-01-03",
+        "2018-12-28"
+      ],
+      "validation": [
+        "2019-01-02",
+        "2019-12-31"
+      ],
+      "test": [
+        "2020-01-02",
+        "2020-09-24"
+      ]
+    },
+    "portfolio": {
+      "topk": 30,
+      "n_drop": 5,
+      "open_cost": 0.0005,
+      "close_cost": 0.0015,
+      "min_cost": 5.0,
+      "account": 10000000
+    },
+    "rounds": 5,
+    "batch_size": 3,
+    "seed": 41,
+    "arms": [
+      "blind",
+      "feedback",
+      "shuffled",
+      "random"
+    ]
+  },
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "is_llm": true
+  },
+  "data_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+  "code_sha256": {
+    "experiment.py": "a9c1b775d097b41a5c1a91c1c113d07aaed6459018c6ffbe6a24ed0592122e89",
+    "formula.py": "07b776da9e08d2b5efe4d1ab79dcc6f96075d24d97050e7a95bfb8216266ac24",
+    "market.py": "21e4d8813299289d4ce824599ea0933aae47256237d4f0124cb6c1335b09044b",
+    "provider.py": "b5afa5c29b73de385370863cf3e79f256be1051d3fe37b4e8ee78984d6dd8413"
+  },
+  "runtime": {
+    "pyqlib": "0.9.7",
+    "pandas": "2.2.3",
+    "numpy": "2.5.3"
+  },
+  "python": "3.12.14",
+  "hash_seed": "0",
+  "run_id": "a9ac761e41ee72e6d58246aca53d36f68cb8dde41ec917fb5bc2f256fe67f677"
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 1,
+    "formula": {
+      "kind": "momentum",
+      "window": 60,
+      "smooth": 5,
+      "lag": 10
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.009069384098758097,
+      "turnover": 0.10737357559314178,
+      "annual_return": -0.15362956342676382,
+      "sharpe": -0.6444627655538055,
+      "max_drawdown": -0.4374505018557602
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 2,
+    "formula": {
+      "kind": "reversal",
+      "window": 3,
+      "smooth": 5,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.02041625344712351,
+      "turnover": 0.15836054142010755,
+      "annual_return": -0.24008348621008502,
+      "sharpe": -1.2426477464897752,
+      "max_drawdown": -0.4547112354543721
+    }
+  },
+  {
+    "arm": "blind",
+    "round": 4,
+    "slot": 3,
+    "formula": {
+      "kind": "low_volatility",
+      "window": 50,
+      "smooth": 10,
+      "lag": 1
+    },
+    "delivered_feedback": [
+      {
+        "round": 1,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "momentum",
+          "window": 20
+        }
+      },
+      {
+        "round": 1,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 20
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "reversal",
+          "window": 5,
+          "smooth": 3,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 5,
+          "lag": 1
+        }
+      },
+      {
+        "round": 2,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 40,
+          "smooth": 5,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "momentum",
+          "window": 60,
+          "smooth": 1,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "reversal",
+          "window": 10,
+          "smooth": 3,
+          "lag": 0
+        }
+      },
+      {
+        "round": 3,
+        "formula": {
+          "kind": "low_volatility",
+          "window": 60,
+          "smooth": 5,
+          "lag": 0
+        }
+      }
+    ],
+    "review": "The momentum variants use 20- and 60-day windows but do not explicitly exclude the most recent month, leaving longer-term persistence versus short-term reversal unresolved. Test 60-day momentum excluding the latest 20 days to isolate persistence from recent reversal. No outcome data is supplied, so this addresses hypothesis coverage rather than demonstrated predictive or net performance.",
+    "status": "ok",
+    "metrics": {
+      "rank_ic": 0.0157595609096819,
+      "turnover": 0.04978648101372449,
+      "annual_return": -0.10290714650541943,
+      "sharpe": -0.9230762524567219,
+      "max_drawdown": -0.28937155587702945
+    }
+  }
+]
