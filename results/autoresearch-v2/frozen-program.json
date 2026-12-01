@@ -1,0 +1,52 @@
+{
+  "winner": "v1",
+  "program": {
+    "op": "div",
+    "left": {
+      "op": "neg",
+      "arg": {
+        "op": "return",
+        "arg": {
+          "field": "close"
+        },
+        "window": 5
+      }
+    },
+    "right": {
+      "op": "std",
+      "arg": {
+        "op": "return",
+        "arg": {
+          "field": "close"
+        },
+        "window": 1
+      },
+      "window": 20
+    }
+  },
+  "validation": {
+    "v1": {
+      "rank_ic": 0.04630453,
+      "turnover": 0.28049962,
+      "annual_return": 0.0314872,
+      "sharpe": 0.2505341,
+      "max_drawdown": -0.21599505
+    },
+    "v2": {
+      "rank_ic": 0.03833687,
+      "turnover": 0.28059601,
+      "annual_return": -0.04094901,
+      "sharpe": -0.07885141,
+      "max_drawdown": -0.21659464
+    },
+    "v3": {
+      "rank_ic": -0.03833687,
+      "turnover": 0.29937856,
+      "annual_return": -0.19824064,
+      "sharpe": -0.79115509,
+      "max_drawdown": -0.25479751
+    }
+  },
+  "versions_digest": "f43e0db4e63ada7b6e0ce3c2cdc918a95dcb86977768154a10efce8bad9fb520",
+  "selection": "highest validation net Sharpe, then lowest turnover, then earliest"
+}

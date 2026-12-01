@@ -1,0 +1,21 @@
+{
+  "key": "v2-review",
+  "attempt": 1,
+  "prompt": "You are the diagnostic reviewer. Based only on the development backtest, select one or two available tools before suggesting a revision. Output JSON {tools:[...],why:string}. Write the review in Chinese.\nTools: {\"cost\":\"Net versus gross cumulative performance, mean daily fees and turnover.\",\"decay\":\"Mean RankIC for executable forward returns over 1, 5 and 10 sessions.\",\"stability\":\"Mean one-day RankIC by completed development calendar quarter.\"}\nCurrent experiment: {\"development\":{\"annual_return\":-0.20057828,\"max_drawdown\":-0.49768602,\"rank_ic\":0.03001198,\"sharpe\":-0.84755674,\"turnover\":0.31726347},\"hypothesis\":\"以过去20日的日收益波动率缩放5日反转，优先选择相对自身风险跌幅较大的股票。推测短期流动性冲击可能随后修复；风险缩放或可减少高波动股票主导排序，但净收益改善尚待验证。\",\"program\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20}}}",
+  "response": {
+    "tools": [
+      "cost",
+      "decay"
+    ],
+    "why": "开发期RankIC为0.0300，但年化收益为-20.06%、夏普为-0.85，且换手率为0.3173。先用cost比较毛收益与净收益并检查日均费用和换手，判断交易成本是否侵蚀信号收益；再用decay比较可执行的1、5、10日远期RankIC，判断反转信号的有效期限及持有期是否匹配。获得这两项证据后，再决定是否调整交易频率或持有期，暂不建议修改因子公式。"
+  },
+  "parse_error": null,
+  "usage": {
+    "input_tokens": 10866,
+    "cached_input_tokens": 8832,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 144,
+    "reasoning_output_tokens": 0
+  },
+  "validation_error": null
+}

@@ -1,0 +1,52 @@
+{
+  "key": "portfolio-2014-03-03",
+  "attempt": 1,
+  "prompt": "Act as the portfolio manager placing orders for the next Qlib close. Propose exact buy and sell quantities or explicitly hold by returning an empty orders list. Use only the attached as-of factor ranks/scores, historical rank changes, positions and fees. Higher factor scores rank better. Seek net returns while accounting for cost and turnover; cash is allowed. Prefer Chinese for the rationale and per-order reasons. Output one object with exactly signal_date, rationale, and orders. Every order MUST have instrument, side (buy or sell), quantity_lots (positive integer), rank and previous_rank (copy the observed numbers or null), and reason citing the evidence. Use each instrument once. Send sells before buys. Use at most max_orders. Each lot is lot_size actual shares. previous_rank and previous_score refer to the prior trading session, not the last monthly decision. Buy only from the ranked shortlist. Each quantity is bounded by max_sell_lots or max_buy_lots. Use cash_only_max_buy_lots if there are no sales to fund buys, and track aggregate cash across all orders including fees. Avoid spending the entire balance to allow for price moves. Sum buys AND sells at the as-of close for the per-session gross turnover cap. Actual execution prices and any fills become available after this decision.\n{\"frozen_factor_program\": {\"op\": \"div\", \"left\": {\"op\": \"neg\", \"arg\": {\"op\": \"return\", \"arg\": {\"field\": \"close\"}, \"window\": 5}}, \"right\": {\"op\": \"std\", \"arg\": {\"op\": \"return\", \"arg\": {\"field\": \"close\"}, \"window\": 1}, \"window\": 20}}, \"shortlist_size\": 8, \"max_gross_turnover_fraction\": 0.75, \"max_gross_order_notional_cny\": 766602.5869806489, \"snapshot\": {\"signal_date\": \"2014-03-03\", \"previous_date\": \"2014-02-28\", \"cash_cny\": 232387.14949552936, \"equity_cny\": 1022136.7826408652, \"lot_size\": 100, \"fees\": {\"open_cost\": 0.0005, \"close_cost\": 0.0015, \"min_cost\": 5.0}, \"max_orders\": 6, \"max_position_weight\": 0.25, \"candidates\": [{\"instrument\": \"SZ002038\", \"rank\": 1, \"previous_rank\": 1, \"score\": 6.430064678192139, \"previous_score\": 7.2141289710998535, \"close_cny\": 18.462199276970303, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 138, \"cash_only_max_buy_lots\": 125, \"max_sell_lots\": 0}, {\"instrument\": \"SZ002422\", \"rank\": 2, \"previous_rank\": 66, \"score\": 4.428731918334961, \"previous_score\": 3.4350674152374268, \"close_cny\": 14.30999963186602, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 178, \"cash_only_max_buy_lots\": 162, \"max_sell_lots\": 0}, {\"instrument\": \"SH600315\", \"rank\": 3, \"previous_rank\": 23, \"score\": 4.3604302406311035, \"previous_score\": 4.595061779022217, \"close_cny\": 31.570001834209272, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 80, \"cash_only_max_buy_lots\": 73, \"max_sell_lots\": 0}, {\"instrument\": \"SH600062\", \"rank\": 4, \"previous_rank\": 49, \"score\": 4.054922103881836, \"previous_score\": 3.7702083587646484, \"close_cny\": 13.75689961195855, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 185, \"cash_only_max_buy_lots\": 168, \"max_sell_lots\": 0}, {\"instrument\": \"SZ002236\", \"rank\": 5, \"previous_rank\": 3, \"score\": 3.889587163925171, \"previous_score\": 6.0693583488464355, \"close_cny\": 12.520001148256265, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 204, \"cash_only_max_buy_lots\": 185, \"max_sell_lots\": 0}, {\"instrument\": \"SH600188\", \"rank\": 6, \"previous_rank\": 5, \"score\": 3.824077606201172, \"previous_score\": 5.563687324523926, \"close_cny\": 6.489999481782025, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 393, \"cash_only_max_buy_lots\": 357, \"max_sell_lots\": 0}, {\"instrument\": \"SH600546\", \"rank\": 7, \"previous_rank\": 8, \"score\": 3.6501495838165283, \"previous_score\": 5.163153171539307, \"close_cny\": 3.6700000696826467, \"held_shares\": 0.0, \"held_lots\": 0, \"holding_weight\": 0.0, \"max_buy_lots\": 696, \"cash_only_max_buy_lots\": 632, \"max_sell_lots\": 0}, {\"instrument\": \"SH600157\", \"rank\": 8, \"previous_rank\": 6, \"score\": 3.5649733543395996, \"previous_score\": 5.530607223510742, \"close_cny\": 1.715379868063606, \"held_shares\": 60000.0, \"held_lots\": 600, \"holding_weight\": 0.10069375628758583, \"max_buy_lots\": 889, \"cash_only_max_buy_lots\": 889, \"max_sell_lots\": 600}, {\"instrument\": \"SZ002081\", \"rank\": 111, \"previous_rank\": 109, \"score\": 1.1015981435775757, \"previous_score\": 2.807932138442993, \"close_cny\": 8.217780238360268, \"held_shares\": 14500.0, \"held_lots\": 145, \"holding_weight\": 0.11657717831985752, \"max_buy_lots\": 165, \"cash_only_max_buy_lots\": 165, \"max_sell_lots\": 145}, {\"instrument\": \"SZ000423\", \"rank\": 134, \"previous_rank\": 204, \"score\": 0.8219070434570312, \"previous_score\": 1.234618067741394, \"close_cny\": 36.52000015833871, \"held_shares\": 2200.0, \"held_lots\": 22, \"holding_weight\": 0.07860395477293075, \"max_buy_lots\": 47, \"cash_only_max_buy_lots\": 47, \"max_sell_lots\": 22}, {\"instrument\": \"SH600598\", \"rank\": 135, \"previous_rank\": 191, \"score\": 0.8198763728141785, \"previous_score\": 1.577468752861023, \"close_cny\": 9.550000179803726, \"held_shares\": 23500.0, \"held_lots\": 235, \"holding_weight\": 0.21956457403293275, \"max_buy_lots\": 32, \"cash_only_max_buy_lots\": 32, \"max_sell_lots\": 235}, {\"instrument\": \"SZ000960\", \"rank\": 210, \"previous_rank\": 292, \"score\": -0.1929634064435959, \"previous_score\": -2.568863868713379, \"close_cny\": 11.949999925723834, \"held_shares\": 22000.0, \"held_lots\": 220, \"holding_weight\": 0.257206278876568, \"max_buy_lots\": 0, \"cash_only_max_buy_lots\": 0, \"max_sell_lots\": 220}]}}",
+  "response": {
+    "signal_date": "2014-03-03",
+    "rationale": "优先清理负分且超出25%权重上限的持仓，并减持低分大仓位，买入排名前二标的。按收盘价估算，双边成交总额约76.36万元，低于76.66万元上限；计入手续费后保留约28.03万元现金，以应对执行价格变化。其余持仓暂缓调整，控制换手成本。",
+    "orders": [
+      {
+        "instrument": "SZ000960",
+        "side": "sell",
+        "quantity_lots": 220,
+        "rank": 210,
+        "previous_rank": 292,
+        "reason": "排名虽由292升至210，但当前得分仍为-0.19296，为持仓最低；仓位25.72%超过25%上限，卖出全部220手。"
+      },
+      {
+        "instrument": "SH600598",
+        "side": "sell",
+        "quantity_lots": 150,
+        "rank": 135,
+        "previous_rank": 191,
+        "reason": "排名由191升至135，但得分由1.57747降至0.81988，明显落后入选标的；当前仓位21.96%，减持150手，为高分标的腾出资金及换手额度。"
+      },
+      {
+        "instrument": "SZ002038",
+        "side": "buy",
+        "quantity_lots": 120,
+        "rank": 1,
+        "previous_rank": 1,
+        "reason": "连续两日排名第一，当前得分6.43006明显领先；虽较前日7.21413回落，仍优先配置120手，估算仓位约21.67%，低于25%上限。"
+      },
+      {
+        "instrument": "SZ002422",
+        "side": "buy",
+        "quantity_lots": 95,
+        "rank": 2,
+        "previous_rank": 66,
+        "reason": "排名由66升至2，得分由3.43507升至4.42873，排名和得分同步改善；买入95手，估算仓位约13.30%，并保留充足现金。"
+      }
+    ]
+  },
+  "parse_error": null,
+  "usage": {
+    "input_tokens": 12522,
+    "cached_input_tokens": 8832,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 653,
+    "reasoning_output_tokens": 229
+  },
+  "validation_error": null
+}

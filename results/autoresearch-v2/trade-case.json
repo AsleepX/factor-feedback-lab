@@ -1,0 +1,158 @@
+{
+  "selector": "First post-initial session with a positive fill, preferring a sale within that session. If only the initial session has fills, use it. Ties use Qlib execution order.",
+  "status": "filled",
+  "signal_date": "2014-02-07",
+  "execution_date": "2014-02-10",
+  "input": {
+    "candidate": {
+      "instrument": "SH601238",
+      "rank": 120,
+      "previous_rank": 137,
+      "score": 1.2937464714050293,
+      "previous_score": 0.896344006061554,
+      "close_cny": 5.335710205081822,
+      "held_shares": 40000.0,
+      "held_lots": 400,
+      "holding_weight": 0.22396419751784974,
+      "max_buy_lots": 46,
+      "cash_only_max_buy_lots": 46,
+      "max_sell_lots": 400
+    },
+    "previous_date": "2014-01-30",
+    "cash_cny": 319159.7707003114,
+    "equity_cny": 952957.5335079803
+  },
+  "position": {
+    "instrument": "SH601238",
+    "signal_date_shares": 40000.0,
+    "corporate_action_delta_shares": 0.0,
+    "shares_before": 40000.0,
+    "filled_share_delta": -40000.0,
+    "expected_shares_after": 0.0,
+    "shares_after": 0.0,
+    "difference_shares": 0.0
+  },
+  "decision": {
+    "signal_date": "2014-02-07",
+    "rationale": "优先置换排名落后的持仓，买入前三名；保留由198名升至59名的SZ000960，减少额外交易成本。按收盘价估算，双边成交总额约70.03万元，低于71.47万元上限；计入费用后保留约22.55万元现金，应对执行价格变化。买入后各单股仓位低于25%。",
+    "orders": [
+      {
+        "instrument": "SH601238",
+        "side": "sell",
+        "quantity_lots": 400,
+        "rank": 120,
+        "previous_rank": 137,
+        "reason": "虽由137名升至120名、得分升至1.294，但仍是现有持仓中排名最弱者，全部卖出用于置换高分标的。"
+      },
+      {
+        "instrument": "SH600157",
+        "side": "sell",
+        "quantity_lots": 500,
+        "rank": 36,
+        "previous_rank": 33,
+        "reason": "排名由33降至36，得分2.533明显低于前三名；部分减仓，在改善组合评分的同时控制换手及卖出费用。"
+      },
+      {
+        "instrument": "SH600598",
+        "side": "buy",
+        "quantity_lots": 235,
+        "rank": 1,
+        "previous_rank": 1,
+        "reason": "连续两日排名第一，当前得分5.342为最高；虽然较前日5.928回落，仍优先配置，买入金额约19.79万元。"
+      },
+      {
+        "instrument": "SZ002081",
+        "side": "buy",
+        "quantity_lots": 145,
+        "rank": 2,
+        "previous_rank": 12,
+        "reason": "排名由12升至2，得分由3.523升至4.644，排名和得分同步改善，配置约12.03万元。"
+      },
+      {
+        "instrument": "SZ000423",
+        "side": "buy",
+        "quantity_lots": 22,
+        "rank": 3,
+        "previous_rank": 22,
+        "reason": "排名由22升至3，得分由2.912升至4.144；配置约7.82万元，分散新增持仓并保留现金余量。"
+      }
+    ]
+  },
+  "fill": {
+    "instrument": "SH601238",
+    "side": "sell",
+    "quantity_lots": 400,
+    "rank": 120,
+    "previous_rank": 137,
+    "reason": "虽由137名升至120名、得分升至1.294，但仍是现有持仓中排名最弱者，全部卖出用于置换高分标的。",
+    "status": "filled",
+    "filled_shares": 40000.0,
+    "filled_adjusted_amount": 244896.3606675409,
+    "execution_factor": 0.16333439946174622,
+    "fill_price_cny": 5.721430144511735,
+    "trade_value_cny": 228857.20578046938,
+    "fee_cny": 343.28580867070406,
+    "rejection_reason": null
+  },
+  "account_before": {
+    "cash_cny": 319159.7707003114,
+    "equity_cny": 952957.5335079803,
+    "holdings": {
+      "SH600157": {
+        "shares": 110000.0,
+        "adjusted_amount": 111760.34431628448,
+        "value_cny": 199269.3991754475
+      },
+      "SH601238": {
+        "shares": 40000.0,
+        "adjusted_amount": 244896.3159832675,
+        "value_cny": 213428.3692607042
+      },
+      "SZ000960": {
+        "shares": 22000.0,
+        "adjusted_amount": 60922.75625318666,
+        "value_cny": 221099.99437151718
+      }
+    }
+  },
+  "account_after": {
+    "cash_cny": 232387.14949552936,
+    "equity_cny": 982219.4424187865,
+    "holdings": {
+      "SH600157": {
+        "shares": 60000.0,
+        "adjusted_amount": 60960.187808882445,
+        "value_cny": 111692.39282824997
+      },
+      "SH600598": {
+        "shares": 23500.0,
+        "adjusted_amount": 81017.42534599891,
+        "value_cny": 200925.01279688938
+      },
+      "SZ000423": {
+        "shares": 2200.0,
+        "adjusted_amount": 6352.458186751715,
+        "value_cny": 81686.00063042897
+      },
+      "SZ000960": {
+        "shares": 22000.0,
+        "adjusted_amount": 60922.75625318666,
+        "value_cny": 230119.99034079723
+      },
+      "SZ002081": {
+        "shares": 14500.0,
+        "adjusted_amount": 8698.116374229738,
+        "value_cny": 125408.89632689148
+      }
+    }
+  },
+  "reconciliation": {
+    "cash_before_cny": 319159.7707003114,
+    "sales_cny": 321934.19980401103,
+    "purchases_cny": 408019.9097542098,
+    "fees_cny": 686.9112545831215,
+    "calculated_cash_after_cny": 232387.1494955295,
+    "reported_cash_after_cny": 232387.14949552936,
+    "difference_cny": 1.4551915228366852e-10
+  }
+}

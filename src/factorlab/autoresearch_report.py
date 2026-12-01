@@ -114,7 +114,7 @@ def _plot_nav(output, portfolios):
     return True
 
 
-def _case_report(output, case):
+def _case_report(output, case, shortlist=None):
     if not case:
         return []
     lines = ["## 从指令到成交的逐笔案例", ""]
@@ -134,7 +134,7 @@ def _case_report(output, case):
         ("本期因子排名", "rank", ".0f"), ("上期因子排名", "previous_rank", ".0f"),
         ("本期因子值", "score", ".6f"), ("上期因子值", "previous_score", ".6f"),
         ("信号日收盘价（元）", "close_cny", ",.4f"), ("信号日持股（股）", "held_shares", ",.2f"),
-        ("信号日仓位", "holding_weight", ".2%"), ("可以买入的手数上限", "max_buy_lots", ",.0f"),
+        ("信号日仓位", "holding_weight", ".2%"), ("仅按单票仓位估算的买入上限（手）", "max_buy_lots", ",.0f"),
         ("可以卖出的手数上限", "max_sell_lots", ",.0f")) if candidate.get(key) is not None]
     if inputs.get("previous_date"):
         lines += [f"前一交易日的排名和因子值取自 {inputs['previous_date']}。", ""]
@@ -142,6 +142,9 @@ def _case_report(output, case):
                  (("cash_cny", "信号日可用现金（元）"), ("equity_cny", "信号日总资产（元）")) if key in inputs]
     if observed:
         lines += _table(["下单时可见的数据", "数值"], observed)
+
+    if shortlist and (candidate.get("rank") is None or candidate["rank"] > shortlist):
+        lines += [f"该持仓位于可买入的前 {shortlist} 名之外，本次只允许保留或卖出。", ""]
 
     decision = case.get("decision") or {}
     if decision.get("rationale"):
@@ -248,6 +251,15 @@ def write_report(output: Path, research: dict, portfolios: dict) -> None:
         lines += _table(["账户", "区间费后收益", "年化收益", "夏普", "最大回撤", "日均换手", "交易费用（元）"], rows)
         if config.get("trading", {}).get("initial_cash") is not None:
             lines += [f"两账户各以 {_metric(config['trading'], 'initial_cash', ',.2f')} 元起始现金独立记账。净值使用逐日盯市和实际模拟交易费用；年化口径为 252 个交易日。", ""]
+        exposure = []
+        for title, result in entries:
+            nav = result.get("daily_nav") or []
+            if nav and all(day.get("equity_cny", 0) > 0 and "cash_cny" in day for day in nav):
+                weights = [1 - day["cash_cny"] / day["equity_cny"] for day in nav]
+                exposure.append((title, f"{sum(weights)/len(weights):.2%}", f"{weights[-1]:.2%}"))
+        if exposure:
+            lines += _table(["账户", "日均股票仓位（含首日现金）", "期末股票仓位"], exposure)
+            lines += ["固定规则先卖出掉出前三名的持仓。卖出也占用同次调仓的总成交额度，剩余额度会限制当期买入，因此账户可能持有较多现金。两条净值曲线同时反映持股选择和资金投入比例。", ""]
         if _plot_nav(output, portfolios):
             lines += ["![组合经理与固定规则的样本外费后净值](nav.png)", ""]
         agent_sessions = (portfolios.get("agent") or {}).get("sessions") or []
@@ -255,7 +267,7 @@ def write_report(output: Path, research: dict, portfolios: dict) -> None:
             lines += [f"组合经理在本窗口有 {len(agent_sessions)} 个决策日。收益差来自这一次市场路径与这批指令，"
                       "判断跨行情、跨采样的稳定性还需要重复评估。", ""]
         lines += _session_log(agent_sessions)
-    lines += _case_report(output, portfolios.get("case") or {})
+    lines += _case_report(output, portfolios.get("case") or {}, (portfolios.get("limits") or {}).get("shortlist_size"))
     lines += _version_journal(output, research.get("versions") or [], freeze)
     links = [(path, label) for path, label in (("research.json", "研究日志"), ("portfolios.json", "完整决策与成交账本"),
                                                ("versions.json", "各版语法树和诊断证据"), ("frozen-program.json", "冻结凭据"),

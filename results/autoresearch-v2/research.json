@@ -1,0 +1,286 @@
+{
+  "config": {
+    "market": "csi300",
+    "periods": {
+      "development": [
+        "2011-01-04",
+        "2012-12-31"
+      ],
+      "validation": [
+        "2013-01-04",
+        "2013-12-31"
+      ],
+      "test": [
+        "2014-01-02",
+        "2014-06-30"
+      ]
+    },
+    "portfolio": {
+      "topk": 30,
+      "n_drop": 5,
+      "open_cost": 0.0005,
+      "close_cost": 0.0015,
+      "min_cost": 5.0,
+      "account": 10000000
+    },
+    "research_versions": 3,
+    "trading": {
+      "signal_dates": [
+        "2014-01-02",
+        "2014-02-07",
+        "2014-03-03",
+        "2014-04-01",
+        "2014-05-05",
+        "2014-06-03"
+      ],
+      "end_date": "2014-06-30",
+      "initial_cash": 1000000,
+      "shortlist_size": 8,
+      "max_position_weight": 0.25,
+      "max_orders": 6,
+      "max_turnover": 0.75
+    }
+  },
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "is_llm": true
+  },
+  "versions": [
+    {
+      "id": "v1",
+      "parent": null,
+      "program": {
+        "op": "div",
+        "left": {
+          "op": "neg",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 5
+          }
+        },
+        "right": {
+          "op": "std",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 1
+          },
+          "window": 20
+        }
+      },
+      "hypothesis": "以过去20日的日收益波动率缩放5日反转，优先选择相对自身风险跌幅较大的股票。推测短期流动性冲击可能随后修复；风险缩放或可减少高波动股票主导排序，但净收益改善尚待验证。",
+      "diagnosis": "已测参考反转的年化收益为-0.19864881、最大回撤为-0.49712493、夏普为-0.73137867；rank_ic为0.04042157，但收益表现较差，换手率为0.31432892。正向排序相关性未转化为良好收益，具体原因无法由现有证据确定。",
+      "change": "将负5日收益除以过去20日日收益的标准差，形成无量纲风险调整反转分数。相比简单反转，目标是改善风险可比性；是否降低换手、回撤及交易成本影响均属待检验推测。",
+      "evidence_key": null,
+      "expression": "(If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 0, (0 - (If((Abs(Ref($close, 5)) < 1e-8), 0, ($close - Ref($close, 5))) / If((Abs(Ref($close, 5)) < 1e-8), 1, Ref($close, 5))))) / If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 1, Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)))",
+      "diff": "--- parent\n+++ child\n@@ -1,10 +1,24 @@\n {\n-  \"arg\": {\n+  \"left\": {\n     \"arg\": {\n-      \"field\": \"close\"\n+      \"arg\": {\n+        \"field\": \"close\"\n+      },\n+      \"op\": \"return\",\n+      \"window\": 5\n     },\n-    \"op\": \"return\",\n-    \"window\": 5\n+    \"op\": \"neg\"\n   },\n-  \"op\": \"neg\"\n+  \"op\": \"div\",\n+  \"right\": {\n+    \"arg\": {\n+      \"arg\": {\n+        \"field\": \"close\"\n+      },\n+      \"op\": \"return\",\n+      \"window\": 1\n+    },\n+    \"op\": \"std\",\n+    \"window\": 20\n+  }\n }",
+      "development": {
+        "rank_ic": 0.03001198,
+        "turnover": 0.31726347,
+        "annual_return": -0.20057828,
+        "sharpe": -0.84755674,
+        "max_drawdown": -0.49768602
+      },
+      "diagnostics": {
+        "tools": [
+          "cost",
+          "decay"
+        ],
+        "why": "开发期RankIC为0.0300，但年化收益为-20.06%、夏普为-0.85，且换手率为0.3173。先用cost比较毛收益与净收益并检查日均费用和换手，判断交易成本是否侵蚀信号收益；再用decay比较可执行的1、5、10日远期RankIC，判断反转信号的有效期限及持有期是否匹配。获得这两项证据后，再决定是否调整交易频率或持有期，暂不建议修改因子公式。",
+        "observations": {
+          "cost.mean_daily_fee_bps": 3.16393917,
+          "cost.mean_daily_turnover": 0.31726347,
+          "cost.gross_total_return": -0.24216245,
+          "cost.net_total_return": -0.35004652,
+          "decay.rank_ic_1d": 0.03001198,
+          "decay.rank_ic_5d": 0.01265728,
+          "decay.rank_ic_10d": -0.00963635
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "parent": "v1",
+      "program": {
+        "op": "div",
+        "left": {
+          "op": "mean",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            }
+          },
+          "window": 3
+        },
+        "right": {
+          "op": "std",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 1
+          },
+          "window": 20
+        }
+      },
+      "hypothesis": "推测风险缩放后的5日反转仍可能包含短期修复信息；对信号分子做3日均值平滑，可能减少排序抖动与交易成本，但能否改善净收益尚待验证。",
+      "diagnosis": "实测毛总收益为-24.22%，净总收益为-35.00%，说明成本侵蚀收益，但毛收益已为负，挑战了原公式能捕捉可交易反转收益的假设。1日RankIC为0.0300、10日为-0.0096，也表明预测关系随期限减弱，不能据此认定延长持有必然有效。",
+      "change": "将分子neg(return(close,5))替换为mean(neg(return(close,5)),3)，新增均值算子，保留20日日收益波动率分母。推测平滑可降低短暂冲击引发的频繁调仓；代价是响应变慢，且不能保证修复负毛收益。",
+      "evidence_key": "cost.gross_total_return",
+      "expression": "(If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 0, Mean((0 - (If((Abs(Ref($close, 5)) < 1e-8), 0, ($close - Ref($close, 5))) / If((Abs(Ref($close, 5)) < 1e-8), 1, Ref($close, 5)))), 3)) / If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 1, Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)))",
+      "diff": "--- parent\n+++ child\n@@ -2,12 +2,16 @@\n   \"left\": {\n     \"arg\": {\n       \"arg\": {\n-        \"field\": \"close\"\n+        \"arg\": {\n+          \"field\": \"close\"\n+        },\n+        \"op\": \"return\",\n+        \"window\": 5\n       },\n-      \"op\": \"return\",\n-      \"window\": 5\n+      \"op\": \"neg\"\n     },\n-    \"op\": \"neg\"\n+    \"op\": \"mean\",\n+    \"window\": 3\n   },\n   \"op\": \"div\",\n   \"right\": {",
+      "development": {
+        "rank_ic": 0.01892941,
+        "turnover": 0.31527542,
+        "annual_return": -0.22431656,
+        "sharpe": -0.97602917,
+        "max_drawdown": -0.52276007
+      },
+      "diagnostics": {
+        "tools": [
+          "cost",
+          "decay"
+        ],
+        "why": "开发期RankIC为正（0.0189），但年化收益为-22.43%、夏普为-0.976，需先用cost比较净、毛累计表现及日均费用和换手，判断交易成本对亏损的贡献；再用decay检查可执行的1、5、10日远期收益RankIC，判断反转信息的有效期限及3日平滑是否可能延迟信号。在明确成本拖累与信号衰减前，不宜直接建议修改平滑窗口。",
+        "observations": {
+          "cost.mean_daily_fee_bps": 3.14404141,
+          "cost.mean_daily_turnover": 0.31527542,
+          "cost.gross_total_return": -0.28557267,
+          "cost.net_total_return": -0.38668091,
+          "decay.rank_ic_1d": 0.01892941,
+          "decay.rank_ic_5d": 0.00153003,
+          "decay.rank_ic_10d": -0.01488979
+        }
+      }
+    },
+    {
+      "id": "v3",
+      "parent": "v2",
+      "program": {
+        "op": "div",
+        "left": {
+          "op": "mean",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 5
+          },
+          "window": 3
+        },
+        "right": {
+          "op": "std",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 1
+          },
+          "window": 20
+        }
+      },
+      "hypothesis": "推测风险缩放的短期动量可能比平滑反转更符合延续性行情；以3日均值平滑5日收益并除以20日日收益波动率，形成尺度可比的排序信号。净表现能否改善仍待验证。",
+      "diagnosis": "实测母程序毛累计收益为-28.56%、净累计收益为-38.67%，表明亏损不能仅归因于费用；10日远期RankIC为-0.01488979，挑战反转信息能持续的假设。但1日RankIC仍为正，不能据此断言动量有效。",
+      "change": "将分子mean(neg(return(close,5)),3)改为mean(return(close,5),3)，删除neg算子，翻转排序方向；保留平滑与风险缩放。推测这可能避开持续下跌股票，但不保证降低换手或改善净收益。",
+      "evidence_key": "decay.rank_ic_10d",
+      "expression": "(If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 0, Mean((If((Abs(Ref($close, 5)) < 1e-8), 0, ($close - Ref($close, 5))) / If((Abs(Ref($close, 5)) < 1e-8), 1, Ref($close, 5))), 3)) / If((Abs(Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)) < 1e-8), 1, Std((If((Abs(Ref($close, 1)) < 1e-8), 0, ($close - Ref($close, 1))) / If((Abs(Ref($close, 1)) < 1e-8), 1, Ref($close, 1))), 20)))",
+      "diff": "--- parent\n+++ child\n@@ -2,13 +2,10 @@\n   \"left\": {\n     \"arg\": {\n       \"arg\": {\n-        \"arg\": {\n-          \"field\": \"close\"\n-        },\n-        \"op\": \"return\",\n-        \"window\": 5\n+        \"field\": \"close\"\n       },\n-      \"op\": \"neg\"\n+      \"op\": \"return\",\n+      \"window\": 5\n     },\n     \"op\": \"mean\",\n     \"window\": 3",
+      "development": {
+        "rank_ic": -0.01892941,
+        "turnover": 0.30243349,
+        "annual_return": -0.2601433,
+        "sharpe": -1.25125209,
+        "max_drawdown": -0.52218395
+      }
+    }
+  ],
+  "freeze": {
+    "winner": "v1",
+    "program": {
+      "op": "div",
+      "left": {
+        "op": "neg",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 5
+        }
+      },
+      "right": {
+        "op": "std",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 1
+        },
+        "window": 20
+      }
+    },
+    "validation": {
+      "v1": {
+        "rank_ic": 0.04630453,
+        "turnover": 0.28049962,
+        "annual_return": 0.0314872,
+        "sharpe": 0.2505341,
+        "max_drawdown": -0.21599505
+      },
+      "v2": {
+        "rank_ic": 0.03833687,
+        "turnover": 0.28059601,
+        "annual_return": -0.04094901,
+        "sharpe": -0.07885141,
+        "max_drawdown": -0.21659464
+      },
+      "v3": {
+        "rank_ic": -0.03833687,
+        "turnover": 0.29937856,
+        "annual_return": -0.19824064,
+        "sharpe": -0.79115509,
+        "max_drawdown": -0.25479751
+      }
+    },
+    "versions_digest": "f43e0db4e63ada7b6e0ce3c2cdc918a95dcb86977768154a10efce8bad9fb520",
+    "selection": "highest validation net Sharpe, then lowest turnover, then earliest"
+  },
+  "reference_development": {
+    "rank_ic": 0.04042157,
+    "turnover": 0.31432892,
+    "annual_return": -0.19864881,
+    "sharpe": -0.73137867,
+    "max_drawdown": -0.49712493
+  },
+  "factor_test": {
+    "winner": {
+      "rank_ic": 0.0434707,
+      "turnover": 0.30781454,
+      "annual_return": -0.05906387,
+      "sharpe": -0.2125112,
+      "max_drawdown": -0.09636221
+    },
+    "seed": {
+      "rank_ic": 0.05516121,
+      "turnover": 0.29428215,
+      "annual_return": 0.00354614,
+      "sharpe": 0.11627902,
+      "max_drawdown": -0.08676395
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "config": {
+    "market": "csi300",
+    "periods": {
+      "development": [
+        "2011-01-04",
+        "2012-12-31"
+      ],
+      "validation": [
+        "2013-01-04",
+        "2013-12-31"
+      ],
+      "test": [
+        "2014-01-02",
+        "2014-06-30"
+      ]
+    },
+    "portfolio": {
+      "topk": 30,
+      "n_drop": 5,
+      "open_cost": 0.0005,
+      "close_cost": 0.0015,
+      "min_cost": 5.0,
+      "account": 10000000
+    },
+    "research_versions": 3,
+    "trading": {
+      "signal_dates": [
+        "2014-01-02",
+        "2014-02-07",
+        "2014-03-03",
+        "2014-04-01",
+        "2014-05-05",
+        "2014-06-03"
+      ],
+      "end_date": "2014-06-30",
+      "initial_cash": 1000000,
+      "shortlist_size": 8,
+      "max_position_weight": 0.25,
+      "max_orders": 6,
+      "max_turnover": 0.75
+    }
+  },
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "is_llm": true
+  },
+  "data_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+  "runtime": {
+    "pyqlib": "0.9.7",
+    "pandas": "2.2.3",
+    "numpy": "2.5.3"
+  },
+  "hash_seed": "0",
+  "research_code": {
+    "alpha_program.py": "52dfa578deba43df7b19a1e42b61cadbf685b139b0338d2c346f8095d5cc0669",
+    "program_research.py": "52a4e47f98da97ed6caa7eaa626391a5531a12bec184dc957b7534d32a6d5d15",
+    "market.py": "584d74f96443dabdd9bec4e4d86916e88dd45be3a5572d6b4a9227e301462d26",
+    "provider.py": "b5afa5c29b73de385370863cf3e79f256be1051d3fe37b4e8ee78984d6dd8413",
+    "autoresearch_provider.py": "d955551c7fc638b1967d705e72d9f5f50c4e77009e20354f7cbee70386aacb36"
+  }
+}

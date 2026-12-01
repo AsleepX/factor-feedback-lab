@@ -1,0 +1,16 @@
+{
+  "matched": {
+    "research.json": "989b8ef85c8c4c7984add408b99bba01cec940c4c00afc9e68877576961d457c",
+    "versions.json": "f43e0db4e63ada7b6e0ce3c2cdc918a95dcb86977768154a10efce8bad9fb520",
+    "frozen-program.json": "4d16f7d96c2bd16ec5fee1c44ffe65f85bb56f752741273814baf4ee573ed707",
+    "portfolios.json": "621b127201e2f8a76977df7e635a53fdb4a95d5ec96c756d558891c46558bc9b",
+    "trade-case.json": "4f3d00bc310085dc2611c446e98dbc8d328d656eb5dce840a9fcb349eb13d445",
+    "dev-nav/v1.csv": "95bbaea2cac21490b09a028dc226e9eaa7ebe6afd88b4b107be3cc95b449b59e",
+    "dev-nav/v2.csv": "51507f06a122af329731b039f91cdfbbd74dcb14fd286b1c02fe09f4a5ae7d54",
+    "dev-nav/v3.csv": "872de500f3f4700bc0017c1542a1855038c5472f1314961679b700a017d1069f",
+    "factor-nav/seed.csv": "6fec2147fe1176dce627673766a53a820d7be3b68900c9599ec018a3a4da9e00",
+    "factor-nav/winner.csv": "3e2a181771f679d2f5ab908692153ce2ee620d040981099aa8e3bc3dcbf2d45e"
+  },
+  "model_calls_replayed": 11,
+  "data_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d"
+}
