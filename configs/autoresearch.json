@@ -11,6 +11,9 @@
     "signal_dates": ["2014-01-02", "2014-02-07", "2014-03-03", "2014-04-01", "2014-05-05", "2014-06-03"],
     "end_date": "2014-06-30",
     "initial_cash": 1000000,
-    "shortlist_size": 8
+    "shortlist_size": 8,
+    "max_position_weight": 0.25,
+    "max_orders": 6,
+    "max_turnover": 0.75
   }
 }
