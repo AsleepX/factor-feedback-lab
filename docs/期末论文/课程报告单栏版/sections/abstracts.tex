@@ -1,0 +1,26 @@
+\begingroup
+\begin{center}
+  {\heiti\zihao{3}\reporttitle\par}
+  \vspace{\baselineskip}
+  {\heiti\zihao{3}摘\quad 要\par}
+\end{center}
+\vspace{\baselineskip}
+\songti\zihao{4}\noindent\hspace*{2\ccwd}%
+量化研究智能体可以依据回测修改因子，也可以依据因子排名调整持仓。两种能力能否改善样本外表现，需要分别检验。本文以沪深300历史成分股为样本，在 Qlib 中实现研究员、评审员与组合经理协作的流程。第一项实验控制候选数量。在 179 个样本外交易日中，真实反馈组日均双边换手最低（5.84\%），但其费后夏普比率为 0.347，低于错配反馈组（0.446）和随机搜索组（0.644）。第二项实验让研究员根据费用和信号衰减数据两次改写公式，验证期仍选中初版。在 2014 年上半年的固定日频组合中，初版的费后夏普为 $-0.213$，五日反转基线为 0.116。固定两条公式追加检验，初版的费后夏普在 2015 年领先、2016 年落后。在使用同一冻结因子的两个月度账户中，组合经理与固定规则的区间费后收益分别为 5.60\% 和 $-4.90\%$，平均股票仓位分别为 72.92\% 和 38.91\%。对一笔 400 手卖单的追踪将决策时可见的排名、次日模拟成交及账户现金逐项对应。现有证据能够验证研究与执行过程，但两账户的收益差还包含股票敞口的影响。
+\par\vspace{\baselineskip}
+\noindent{\heiti 关键词：}多智能体，因子搜索，回测反馈，组合调仓，交易成本\par
+\endgroup
+\clearpage
+\begingroup
+\englishabstractfont
+\begin{center}
+  {\zihao{3}\bfseries Multi-Agent Factor Research and Portfolio Rebalancing in the CSI 300 Universe\par}
+  \vspace{\baselineskip}
+  {\zihao{3}\bfseries Abstract\par}
+\end{center}
+\vspace{\baselineskip}
+\zihao{5}
+We examine two decisions that a language-model agent can make in quantitative investing: how to revise a factor after a backtest, and how much to trade once the factor is fixed. Using historical constituents of the CSI 300 Index, we implement a researcher, a reviewer, and a portfolio manager in Qlib. Across 179 out-of-sample trading days, correctly matched feedback yielded the lowest average daily two-sided turnover (5.84\%) but a lower net Sharpe ratio (0.347) than shuffled feedback (0.446) or random search (0.644). In a separate historical window, the researcher revised its formula twice using cost and signal-decay diagnostics. Validation retained the initial version, whose out-of-sample net Sharpe ratio was $-0.213$, compared with 0.116 for five-day reversal under the same daily portfolio rule. With both formulas frozen, the initial version led on net Sharpe in 2015 and trailed in 2016. With the selected factor held fixed, the agent and a ranking rule earned 5.60\% and $-4.90\%$ after costs in the first half of 2014. Their average equity exposures were 72.92\% and 38.91\%, respectively. A 40,000-share sell order links the signal-date information to the next trading day's simulated fill and cash balance. The execution is traceable, while the difference in exposure limits attribution of the return gap to stock selection.
+\par\vspace{\baselineskip}
+\noindent\textbf{Keywords:} multi-agent systems, factor search, backtest feedback, portfolio rebalancing, transaction costs
+\endgroup

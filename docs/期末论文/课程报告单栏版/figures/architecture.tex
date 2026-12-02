@@ -1,0 +1,25 @@
+\begin{tikzpicture}[
+  stage/.style={draw=black!75,rounded corners=1.2pt,fill=black!3,align=center,
+    text width=31mm,minimum height=12mm,inner sep=1.5mm,font=\small},
+  arrow/.style={-{Stealth[length=2.1mm]},semithick,draw=black!80},
+  info/.style={fill=white,inner sep=1pt,font=\footnotesize}
+]
+\node[stage] (research) at (0,0) {研究员\\提出并改写公式};
+\node[stage] (compiler) at (4,0) {表达式编译器\\校验语法树};
+\node[stage] (backtest) at (8,0) {Qlib 开发期回测\\计算策略指标};
+\node[stage] (review) at (12,0) {评审员\\选择诊断工具};
+\draw[arrow] (research) -- (compiler);
+\draw[arrow] (compiler) -- (backtest);
+\draw[arrow] (backtest) -- (review);
+\draw[arrow] (review.north) -- ++(0,.55) -| (research.north);
+\node[info] at (6,1.16) {返回工具观测，研究员据此改写下一版因子};
+\node[stage] (freeze) at (0,-2.45) {验证与冻结\\按费后夏普选型};
+\node[stage] (manager) at (4,-2.45) {模型或固定规则\\按冻结因子下单};
+\node[stage] (check) at (8,-2.45) {本地订单校验\\核对手数和预算};
+\node[stage] (fill) at (12,-2.45) {Qlib 模拟交易所\\次日成交与记账};
+\draw[arrow] (backtest.south) -- ++(0,-.59) -| (freeze.north);
+\node[info] at (4,-1.205) {全部版本完成开发期评估};
+\draw[arrow] (freeze) -- (manager);
+\draw[arrow] (manager) -- (check);
+\draw[arrow] (check) -- (fill);
+\end{tikzpicture}

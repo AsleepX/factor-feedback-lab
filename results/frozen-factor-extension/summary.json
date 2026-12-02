@@ -1,0 +1,49 @@
+{
+  "data_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+  "frozen_version": "v1",
+  "versions_digest": "f43e0db4e63ada7b6e0ce3c2cdc918a95dcb86977768154a10efce8bad9fb520",
+  "windows": {
+    "2015": {
+      "first_day": "2015-01-05",
+      "last_day": "2015-12-31",
+      "days": 230,
+      "metrics": {
+        "winner": {
+          "rank_ic": 0.05117952096042519,
+          "turnover": 0.2667385101400368,
+          "annual_return": 0.23141770361115355,
+          "sharpe": 0.7047272730620451,
+          "max_drawdown": -0.3896561680667405
+        },
+        "seed": {
+          "rank_ic": 0.05082982007379912,
+          "turnover": 0.238883445902143,
+          "annual_return": 0.12879774009225997,
+          "sharpe": 0.49530236514558423,
+          "max_drawdown": -0.3931025458470545
+        }
+      }
+    },
+    "2016": {
+      "first_day": "2016-01-04",
+      "last_day": "2016-12-30",
+      "days": 226,
+      "metrics": {
+        "winner": {
+          "rank_ic": 0.04310708768976069,
+          "turnover": 0.26740191838816674,
+          "annual_return": -0.08577494875771019,
+          "sharpe": -0.23744754058975076,
+          "max_drawdown": -0.18747606004939366
+        },
+        "seed": {
+          "rank_ic": 0.05417367027856314,
+          "turnover": 0.21575130296743314,
+          "annual_return": -0.08706202420890263,
+          "sharpe": -0.18656624104363742,
+          "max_drawdown": -0.216464386775561
+        }
+      }
+    }
+  }
+}

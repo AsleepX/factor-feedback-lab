@@ -1,0 +1,21 @@
+\section{从工具观测到因子代码的修订记录}\label{app:log}
+实验 B 的第二次修订可以沿五份文件从头核验。以下数值和程序节点均取自同一轮日志，文件名可直接打开仓库中冻结的记录。
+
+\textbf{评审员先选工具。}
+评审员阅读第二版程序及开发期回测，提交两个工具名 \texttt{cost} 与 \texttt{decay}。调度器分别计算交易成本和远期收益的排序相关性。此时两个工具均使用 2011--2012 年的开发期行情。\href{https://github.com/mummy7/factor-feedback-lab/blob/02f17657b532cef8cd85116a64910d1a2652a2e8/results/autoresearch-v2/journal/v3-review-1.json}{评审请求与响应}
+
+\textbf{研究员收到观测，再改一个算子。}
+工具返回第二版 1 日 RankIC 为 0.0189，10 日为 $-0.01488979$。研究员在结构化响应中明确引用 \texttt{decay.rank\_ic\_10d}，据此提出反向排序的假设。下列 JSON 节点是归档程序的五日收益部分，仅调整键序和缩进。父版本在该节点外包裹负号，子版本直接取五日收益；更外层的三日均值与波动率分母均沿用父版本。\href{https://github.com/mummy7/factor-feedback-lab/blob/02f17657b532cef8cd85116a64910d1a2652a2e8/results/autoresearch-v2/journal/v3-author-1.json}{研究员输入和原始提案}
+\begin{lstlisting}[title={第二版中被替换的节点}]
+{"op": "neg", "arg": {
+  "op": "return", "arg": {"field": "close"}, "window": 5}}
+\end{lstlisting}
+\begin{lstlisting}[title={第三版在同一位置的节点}]
+{"op": "return", "arg": {"field": "close"}, "window": 5}
+\end{lstlisting}
+
+\textbf{执行器检验修改，验证期决定取舍。}
+程序检查父子版本、工具键、算子和回看范围，将新树编译为 Qlib 表达式并回测。第二、三版的单日得分互为相反数，开发期一日 RankIC 从 0.0189 变为 $-0.0189$。改写确实反转了排序，但验证期费后夏普由 $-0.079$ 降至 $-0.791$。达到三版预算后，初版凭 0.251 的验证夏普入选。\href{https://github.com/mummy7/factor-feedback-lab/blob/02f17657b532cef8cd85116a64910d1a2652a2e8/results/autoresearch-v2/versions.json}{三版程序与差异记录}，\href{https://github.com/mummy7/factor-feedback-lab/blob/02f17657b532cef8cd85116a64910d1a2652a2e8/results/autoresearch-v2/frozen-program.json}{验证与冻结记录}
+
+\textbf{独立回放。}
+回放从归档读取每个角色当时的响应，用原数据重算工具观测、因子、账户和订单。11 次模型响应均被消费，三版开发净值、两条因子测试净值、冻结记录和交易账本均与归档吻合。该检查覆盖此次运行的执行路径。模型换一次采样后会提出怎样的假设，仍是另一个待检验的问题。\href{https://github.com/mummy7/factor-feedback-lab/blob/02f17657b532cef8cd85116a64910d1a2652a2e8/results/autoresearch-v2/verification.json}{回放核对记录}

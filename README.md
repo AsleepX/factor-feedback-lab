@@ -7,6 +7,20 @@
 | 自主研究与交易 | 研究员编写和改写表达式，评审员选择诊断工具，组合经理指定证券、买卖方向和整数手数。Qlib 执行通过校验的指令。 | [实验协议](docs/AUTORESEARCH.md) · [配置](configs/autoresearch.json) · [研究代码](src/factorlab/program_research.py) · [订单执行](src/factorlab/order_execution.py) |
 | 等预算反馈对照 | 在相同的候选机会下，比较真实反馈、错配反馈、无指标与随机搜索。由固定规则将选定的因子转换为订单。 | [实验协议](docs/PROTOCOL.md) · [首次模型实验](results/first-run/README.md) |
 
+## 期末论文与复现材料
+
+[中文论文 PDF](docs/期末论文/基于沪深300的多智能体因子研究与调仓决策（课程报告单栏版）.pdf) · [可下载的 LaTeX 源码包](docs/期末论文/期末论文_课程报告单栏版_LaTeX源码.zip) · [逐章源码与编译说明](docs/期末论文/课程报告单栏版/README.md)
+
+论文附录 B 逐步对照模型选择的诊断工具、收到的 RankIC 观测、实际改写的程序节点和验证期结果。正文另用一笔 400 手卖单核对决策时排名、成交与费用。补充实验固定原研究的入选因子和五日反转基线，在 2015、2016 两个年度分别回测。冻结因子在两年的费后夏普分别为 0.705、−0.237，基线分别为 0.495、−0.187。课程包两个年度收录 230、226 个日期。论文说明了日历缺口对结果的影响。[补充回测汇总与四条逐日净值](results/frozen-factor-extension)
+
+按下文配置与原归档一致的环境和课程行情后，从仓库根目录复算补充实验。命令核对数据指纹，输出汇总及逐日净值。
+
+```bash
+export PYTHONHASHSEED=0
+python scripts/check_frozen_factor.py --output runs/extra
+diff -qr results/frozen-factor-extension runs/extra
+```
+
 ## 自主研究结果与成交案例
 
 研究员给出了三个可执行程序。它先用 20 日波动率缩放五日反转，再对反转分子做三日平滑，最后根据 10 日 RankIC 衰减尝试翻转方向。三版在验证期的费后夏普依次为 0.251、−0.079、−0.791，系统冻结了第一版。在统一的日频组合下，冻结因子的样本外夏普为 −0.213，低于五日反转的 0.116。[因子修改与研究报告](results/autoresearch-v2/README.md)

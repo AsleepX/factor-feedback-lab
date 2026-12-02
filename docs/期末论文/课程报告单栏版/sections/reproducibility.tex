@@ -1,0 +1,33 @@
+\section{数据、代码与实验复现}\label{app:repro}
+本文使用课程中国股票日频数据包、Python 3.12.14、pyqlib 0.9.7、pandas 2.2.3 和 NumPy 2.5.3。将原始数据解压为含 \texttt{calendars}、\texttt{instruments} 与 \texttt{features} 的 \texttt{cn\_data} 目录。在固定的项目版本 \href{https://github.com/mummy7/factor-feedback-lab/tree/254754c1d307e9e2e1c0012985e5f87eb3f59b3f}{\texttt{254754c}} 根目录与独立 Python 3.12 环境中，将示例数据路径改为实际位置，然后执行下列命令。
+\begin{lstlisting}
+python -m pip install -e . pandas==2.2.3 numpy==2.5.3
+export PYTHONHASHSEED=0
+export QLIB_DATA_DIR="/path/to/cn_data"
+python -m factorlab.replay --evidence results/first-run \
+    --output runs/replay-A
+factorlab-auto replay --evidence results/autoresearch-v2 \
+    --output runs/replay-B
+python scripts/check_frozen_factor.py --output runs/extra
+\end{lstlisting}
+\begin{table}[htbp]
+\centering
+\caption{冻结归档中的主要证据文件}
+\label{tab:archive}
+\begin{tabularx}{.97\linewidth}{@{}lX@{}}
+\toprule
+归档文件或目录 & 可核查的内容\\
+\midrule
+\texttt{first-run/trials.json} & 搜索组的逐轮候选、开发期反馈与验证期指标。\\
+\texttt{first-run/nav/} & 六组各 179 个样本外交易日的费后净值。\\
+\texttt{autoresearch-v2/versions.json} & 三版因子的语法树、父版本与工具观测。\\
+\texttt{autoresearch-v2/frozen-program.json} & 验证选型结果和用于测试的冻结公式。\\
+\texttt{autoresearch-v2/portfolios.json} & 两个账户的指令、成交、仓位与逐日净值。\\
+\texttt{autoresearch-v2/trade-case.json} & 所选交易的行情快照、原始指令与现金核对。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表~\ref{tab:archive} 的路径相对于仓库中的 \texttt{results/} 目录。两项实验各自的 \texttt{verification.json} 保存回放校验结果。回放读取已归档的模型输出，重新计算指标、模拟成交并比对净值。实验 B 的正式运行含三次因子提案、两次评审和六次组合决策，共 11 次模型调用。补充检验的四条逐日净值与汇总指标见发布版的 \texttt{results/frozen-factor-extension/}，可与 \texttt{runs/extra/} 逐文件比较。项目说明给出课程 ZIP 的 SHA-256 指纹，精确复算需匹配原始数据快照。
+
+项目实现与论文写作使用了 AI 辅助工具。实验中的模型判断、确定性程序计算的指标和 Qlib 模拟交易结果分别保留在研究日志、指标文件与交易账本中。

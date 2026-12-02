@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\documentclass[zihao=5,a4paper]{ctexart}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Arial}{\newfontfamily\englishabstractfont{Arial}}{\newfontfamily\englishabstractfont{TeX Gyre Heros}}
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2cm,headheight=16pt,footskip=1cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,tikz,caption,enumitem,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr,xcolor,placeins,float,listings}
+\usepackage[unicode]{hyperref}
+\usepackage{xurl}
+\newcommand{\reporttitle}{基于沪深300的多智能体因子研究与调仓决策}
+\hypersetup{pdftitle={基于沪深300的多智能体因子研究与调仓决策},pdfauthor={},
+  pdfsubject={量化金融与深度学习期末项目报告},colorlinks=true,
+  linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\ctexset{
+  section/format={\centering\normalfont\heiti\zihao{3}},
+  section/afterskip=2\baselineskip,
+  subsection/format={\raggedright\normalfont\heiti\zihao{4}},
+  subsection/afterskip=\baselineskip,
+  subsubsection/format={\raggedright\normalfont\heiti\zihao{5}},
+  section/name={,、},section/number=\chinese{section},
+  subsection/name={（,）},subsection/number=\chinese{subsection},
+  subsubsection/name={,.},subsubsection/number=\arabic{subsubsection}
+}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\DeclareCaptionFont{reportcaption}{\normalfont\rmfamily\kaishu\zihao{5}}
+\captionsetup{font=reportcaption,labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 项目报告}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{.8em}
+\raggedbottom
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,numbers=left,
+        numberstyle=\tiny\color{gray},showstringspaces=false,columns=fullflexible,
+        xleftmargin=1em,xrightmargin=.4em,aboveskip=.7em,belowskip=.7em}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\heiti\zihao{2} 基于沪深300的多智能体因子研究\\[.2em]与调仓决策\par}
+  \vspace{2.5cm}
+  {\songti\zihao{4}
+    \begin{tabular}{@{}rl@{}}
+      课程名称： & 量化金融与深度学习\\
+      选题方向： & 多智能体协作与自主研究\\
+      完成日期： & 2026年12月2日
+    \end{tabular}\par}
+  \vfill
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\input{sections/abstracts}
+\clearpage
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/results}
+\clearpage
+\input{sections/conclusion}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\markboth{参考文献}{参考文献}
+\bibliographystyle{plain}
+\bibliography{refs}
+\clearpage
+\appendix
+\ctexset{section/name={附录\ ,\quad},section/number=\Alph{section}}
+\renewcommand{\thetable}{\Alph{section}-\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}-\arabic{figure}}
+\input{sections/reproducibility}
+\clearpage
+\input{sections/research-log}
+\end{document}
