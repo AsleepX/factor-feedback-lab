@@ -6,9 +6,9 @@ import unittest
 
 from factorlab.v3.diagnostics import TOOLS
 from factorlab.v3.dsl import ast_stats
-from factorlab.v3.evo_research import admit, evolve, _crossover_pairs
+from factorlab.v3.evo_research import admit, evolve, _crossover_pairs, _exploration_target
 from factorlab.v3.journal import Journal
-from factorlab.v3.meta_evolver import MetaEvolver, quality
+from factorlab.v3.meta_evolver import MetaEvolver, quality, telemetry
 from factorlab.v3.provider import create_provider
 
 
@@ -31,6 +31,29 @@ class EvolutionTests(unittest.TestCase):
         self.assertFalse(_crossover_pairs(archive, .45))
         b["correlations"]["a"] = .449
         self.assertEqual(_crossover_pairs(archive, .45), [(a, b)])
+
+    def test_exploration_rotates_unfilled_cells_and_telemetry_distinguishes_losses(self):
+        target = _exploration_target({}, [])
+        self.assertNotEqual(target, _exploration_target({}, [{"target_cell": target}]))
+        row = {"id": "one", "status": "ok", "operator": "explore", "delta_fitness": -.1,
+               "stats": {"signal_family": "price_mom_rev"}, "metrics": {"information_ratio": .5, "turnover": .1}}
+        self.assertEqual(telemetry([row])["most_improved"], [])
+        self.assertEqual(telemetry([row])["most_degraded"][0]["id"], "one")
+
+    def test_rollback_margin_and_parent_relative_prediction(self):
+        meta = MetaEvolver("test", self.out, rollback_margin=.05)
+        row = {"id": "a", "status": "ok", "operator": "explore", "delta_fitness": .1,
+               "stats": {"signal_family": "price_mom_rev"}, "metrics": {"information_ratio": .5, "turnover": .1}}
+        meta.close_cycle(2, (0, 0), (1, 0), [row])
+        journal = Journal(self.out, create_provider("demo"))
+        meta.propose(journal)
+        event = meta.close_cycle(4, (0, 0), (.97, 0), [row])
+        self.assertFalse(event["rollback_event"])
+        self.assertFalse(event["prediction_check"]["achieved"])
+        meta.propose(journal)
+        event = meta.close_cycle(6, (0, 0), (.84, 0), [row])
+        self.assertTrue(event["rollback_event"])
+        self.assertEqual(event["active_version"], "v0")
 
     def test_evolution_consumes_budget_and_stays_within_development(self):
         journal = Journal(self.out, create_provider("demo"))

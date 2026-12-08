@@ -41,6 +41,7 @@
     "selection_metric": "information_ratio",
     "enable_meta_evolution": true,
     "seed": 20261208,
+    "rollback_yield_margin": 0.05,
     "dsr_reference": "independent_gaussian_null"
   },
   "portfolio": {
@@ -60,6 +61,10 @@
     "shortlist_size": 12,
     "target_names": 5,
     "fixed_exposure": 0.95,
+    "drawdown_vol_multiple": 2.0,
+    "drawdown_horizon_sessions": 20,
+    "drawdown_limit_floor": 0.05,
+    "drawdown_limit_ceiling": 0.20,
     "signal_selection": "orthogonal_pool_ew",
     "run_team": true
   },

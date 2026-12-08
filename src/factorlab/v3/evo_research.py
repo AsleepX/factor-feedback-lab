@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import copy
-from itertools import combinations
+from itertools import combinations, product
 import math
 from pathlib import Path
 import random
@@ -63,6 +63,17 @@ def admit(archive, candidate):
         archive[cell] = candidate
         return True
     return False
+
+
+def _exploration_target(archive, rows):
+    cells = list(product(("low", "mid", "high"), ("price_mom_rev", "volatility_risk",
+                                                  "volume_price", "cross_sectional_composite")))
+    empty = [cell for cell in cells if cell not in archive]
+    if empty:
+        # Rotate across unfilled cells, also counting unsuccessful attempts.
+        previous = [r.get("target_cell") for r in rows]
+        return list(min(empty, key=lambda cell: previous.count(list(cell))))
+    return list(min(cells, key=lambda cell: archive[cell]["fitness"]))
 
 
 def _crossover_pairs(archive, threshold):
@@ -218,7 +229,7 @@ def evolve(arm, cfg, evaluate, journal, out):
     bounds = cfg["periods"]["development"]
     rng = random.Random(research["seed"])
     rows, archive, seen = [], {}, set()
-    meta = (MetaEvolver(arm, Path(out)) if arm == "Evo_SelfImproving"
+    meta = (MetaEvolver(arm, Path(out), research.get("rollback_yield_margin", 0.0)) if arm == "Evo_SelfImproving"
             and research["enable_meta_evolution"] else None)
     policy = meta.active if meta else initial_policy()
 
@@ -239,6 +250,8 @@ def evolve(arm, cfg, evaluate, journal, out):
                     raise ValueError("undefined development fitness")
                 row.update(result, status="ok")
                 row["cell"] = list(archive_cell(row))
+                if "target_cell" in row:
+                    row["hit_target_cell"] = row["cell"] == row["target_cell"]
                 row["admitted"] = admit(archive, row)
                 parent_fit = [r["fitness"] for r in rows if r["id"] in row["parents"]]
                 row["delta_fitness"] = row["fitness"] - max(parent_fit) if parent_fit else None
@@ -252,6 +265,9 @@ def evolve(arm, cfg, evaluate, journal, out):
         if op == "linear":
             payload["last_development_metrics"] = parents[0]["metrics"]
         else:
+            if op == "explore":
+                base["target_cell"] = _exploration_target(archive, rows)
+                payload["target_cell"] = base["target_cell"]
             payload["occupied_cells"] = [list(cell) for cell in sorted(archive)]
             report = run_react_diagnosis(journal, key + ".react", parents[0]["id"], bounds, parents[0], policy)
             base["react"] = report

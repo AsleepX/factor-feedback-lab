@@ -2,6 +2,7 @@
 
 from datetime import date
 import hashlib
+import math
 from importlib.metadata import version
 from pathlib import Path
 
@@ -36,7 +37,17 @@ def validate(config):
         raise ValueError("invalid orthogonal pool settings")
     if research["selection_metric"] != "information_ratio":
         raise ValueError("unsupported selection metric")
+    margin = research.get("rollback_yield_margin", 0.0)
+    if type(margin) not in (int, float) or not math.isfinite(margin) or margin < 0:
+        raise ValueError("rollback yield margin must be finite and nonnegative")
     t = config["trading"]
+    horizon = t.get("drawdown_horizon_sessions", 20)
+    multiple = t.get("drawdown_vol_multiple", 2.)
+    floor, ceiling = t.get("drawdown_limit_floor", .05), t.get("drawdown_limit_ceiling", .20)
+    if (type(horizon) is not int or horizon <= 0 or type(multiple) not in (float, int)
+            or not math.isfinite(multiple) or multiple <= 0
+            or any(type(v) not in (float, int) for v in (floor, ceiling)) or not 0 < floor <= ceiling <= 1):
+        raise ValueError("invalid drawdown risk parameters")
     if not (0 < t["max_position_weight"] <= 1 and 0 < t["max_turnover"] <= 2
             and t["initial_cash"] > 0 and 1 <= t["target_names"] <= t["shortlist_size"]
             and t["max_orders"] > 0):

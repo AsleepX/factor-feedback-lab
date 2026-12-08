@@ -49,7 +49,8 @@ def telemetry(rows):
             "critic_revisions": len(revised),
             "revision_win_rate": (sum((r.get("delta_fitness") or 0) > 0 for r in revised) / len(revised)
                                   if revised else None),
-            "most_improved": examples[::-1][:2], "most_degraded": examples[:2]}
+            "most_improved": [r for r in reversed(examples) if r["delta_fitness"] > 0][:2],
+            "most_degraded": [r for r in examples if r["delta_fitness"] < 0][:2]}
 
 
 def quality(archive):
@@ -64,7 +65,8 @@ def policy_yield(before, after, invalid_rate):
 
 
 class MetaEvolver:
-    def __init__(self, arm, out):
+    def __init__(self, arm, out, rollback_margin=0.0):
+        self.rollback_margin = rollback_margin
         self.arm, self.out = arm, out
         self.policies = [initial_policy()]
         self.active = self.policies[0]
@@ -81,37 +83,49 @@ class MetaEvolver:
         value = policy_yield(before, after, data["invalid_or_duplicate_rate"])
         version, parent = self.active["policy_version"], self.active["parent_version"]
         self.yields[version] = value
-        rollback = parent is not None and (value < 0 or value < self.yields[parent])
+        rollback = parent is not None and (value < 0 or self.yields[parent] - value > self.rollback_margin)
         if rollback:
-            # Select among tested ancestors only, excluding the rejected policy.
-            winner = parent
-            for candidate in reversed(self.policies):
-                if candidate["policy_version"] == winner:
-                    prior = candidate["parent_version"]
-                    if prior is not None and self.yields[prior] > self.yields[winner]:
-                        winner = prior
+            # Only previously evaluated and retained policies can be restored.
+            retained = [e["tested_version"] for e in self.history if not e["rollback_event"]]
+            winner = max(retained, key=self.yields.__getitem__)
             self.active = next(p for p in self.policies if p["policy_version"] == winner)
         event = {"generation": generation, "tested_version": version, "policy_yield": value,
-                 "parent_yield": self.yields.get(parent), "rollback_event": rollback,
-                 "active_version": self.active["policy_version"], "telemetry": data}
+                 "parent_yield": self.yields.get(parent), "rollback_margin": self.rollback_margin,
+                 "rollback_event": rollback, "active_version": self.active["policy_version"], "telemetry": data}
+        if parent is not None:
+            parent_cycle = next(e for e in reversed(self.history) if e["tested_version"] == parent)
+            trial = next(p for p in self.policies if p["policy_version"] == version)
+            expected = trial["expected_improvement_metric"]
+            if expected == "lower_invalid_or_duplicate_rate":
+                actual, baseline = data["invalid_or_duplicate_rate"], parent_cycle["telemetry"]["invalid_or_duplicate_rate"]
+                achieved = actual < baseline
+            else:
+                actual, baseline = value, self.yields[parent]
+                achieved = actual > baseline
+            event["prediction_check"] = {"metric": expected, "value": actual, "parent_value": baseline,
+                                         "achieved": achieved}
         self.history.append(event)
         dump(self.out / "policies" / f"{self.arm}-cycles.json", self.history)
         return event
 
     def propose(self, journal):
         current = self.active
+        latest = self.history[-1]
+        observed = {"policy_yield": latest["policy_yield"],
+                    **{k: latest["telemetry"][k] for k in ("attempts", "critic_revisions", "invalid_or_duplicate_rate")}}
         version = f"v{len(self.policies)}"
         payload = {"current_policy": current, "policy_cycles": self.history, "tools": list(TOOLS),
-                   "permitted_operators": sorted(UNARY | BINARY | WINDOW_OPS | PAIR)}
+                   "latest_measures": observed, "permitted_operators": sorted(UNARY | BINARY | WINDOW_OPS | PAIR)}
         schema = ("Return a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), "
                   "preferred_operators (list of permitted AST operators), avoided_antipatterns, "
                   "diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), "
                   "selection_weights (three finite positive weights exploit, crossover, explore summing to 1), "
                   "meta_rationale (explain an observed telemetry statistic), expected_improvement_metric "
-                  "(a nonempty measurable prediction). Change at least one workflow field.")
+                  "(exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence "
+                  "(an object {key,value} citing an exact number from latest_measures). Change a workflow field.")
 
         def validate(answer):
-            expected = set(POLICY_LISTS) | {"selection_weights", "meta_rationale", "expected_improvement_metric"}
+            expected = set(POLICY_LISTS) | {"selection_weights", "meta_rationale", "expected_improvement_metric", "evidence"}
             if answer.keys() != expected:
                 raise ValueError("return exactly the mutable policy fields")
             for field in POLICY_LISTS:
@@ -131,6 +145,13 @@ class MetaEvolver:
             for field in ("meta_rationale", "expected_improvement_metric"):
                 if not isinstance(answer[field], str) or not answer[field].strip():
                     raise ValueError(f"missing {field}")
+            if answer["expected_improvement_metric"] not in {"policy_yield_above_parent", "lower_invalid_or_duplicate_rate"}:
+                raise ValueError("prediction must name a measurable next-cycle comparison")
+            cite = answer["evidence"]
+            if (not isinstance(cite, dict) or cite.keys() != {"key", "value"} or not isinstance(cite["key"], str)
+                    or cite["key"] not in observed or type(cite["value"]) not in (int, float)
+                    or abs(cite["value"] - observed[cite["key"]]) >= 1e-6):
+                raise ValueError("meta policy must cite an observed development measure")
             if all(answer[f] == current[f] for f in (*POLICY_LISTS, "selection_weights")):
                 raise ValueError("proposal must change the research workflow")
 
@@ -141,7 +162,8 @@ class MetaEvolver:
             return {**{f: old[f] for f in POLICY_LISTS}, "diagnostic_playbook": playbook[1:] + playbook[:1],
                     "selection_weights": {"exploit": 0.3, "crossover": 0.2, "explore": 0.5},
                     "meta_rationale": f"Observed invalid/duplicate fraction {rate:.3f}; diagnose redundancy earlier.",
-                    "expected_improvement_metric": "Increase next-cycle policy_yield over the parent."}
+                    "expected_improvement_metric": "policy_yield_above_parent",
+                    "evidence": {"key": "invalid_or_duplicate_rate", "value": rate}}
 
         try:
             reply = journal.ask(f"{self.arm}.meta.after{self.history[-1]['generation']}.{version}",
