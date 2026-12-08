@@ -103,6 +103,8 @@ def verify_freeze(out):
         raise ValueError("freeze belongs to a different manifest")
     if frozen["archive_digest"] != digest(read(out / "archive.json")):
         raise ValueError("archive differs from freeze")
+    if "validation_digest" in frozen and digest(read(out / "validation.json")) != frozen["validation_digest"]:
+        raise ValueError("validation results differ from freeze")
     policies = {p.name: read(p) for p in sorted((out / "policies").glob("*.json"))}
     if frozen["policies_digest"] != digest(policies):
         raise ValueError("policies differ from freeze")

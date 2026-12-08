@@ -41,6 +41,10 @@ def _check_response(raw, validator):
     return obj, None, None
 
 
+class RejectedResponses(ValueError):
+    """The bounded parse/schema repair budget for one model request was exhausted."""
+
+
 class Journal:
     """Each call is committed before asking for its correction. Evidence mode has no model."""
 
@@ -132,7 +136,7 @@ class Journal:
             bad_responses += 1
             prompt = (base + "\nPrevious raw response:\n" + str(record["raw_response"])
                       + "\nValidation feedback:\n" + error + "\nReturn the corrected JSON object.")
-        raise ValueError(f"three rejected responses for {key}; see journal")
+        raise RejectedResponses(f"three rejected responses for {key}; see journal")
 
     def finish(self):
         files = {path.name for path in self.source.glob("*.json")}
