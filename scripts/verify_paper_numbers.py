@@ -14,6 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from factorlab.v3.config import unseal
 from factorlab.v3.metrics import paired_block_bootstrap
 
 PAPER = ROOT / "docs/期末论文/课程报告单栏版"
@@ -61,9 +62,12 @@ def legacy_checks(results, paper):
     session = next(s for s in books["agent"]["sessions"] if s["snapshot"]["signal_date"] == case_date)
     expected["case-order-batch"] = [(2, [o["quantity_lots"], o["filled_shares"], o["fill_price_cny"],
                                           o["trade_value_cny"], o["fee_cny"]]) for o in session["orders"]]
-    feedback = pd.read_csv(first / "nav/feedback.csv").net_return
-    pairs = [(feedback, pd.read_csv(first / f"nav/{key}.csv").net_return) for key in ("blind", "shuffled", "random")]
-    pairs.append(tuple(pd.DataFrame(b["daily_nav"]).net_return for b in accounts))
+    def daily(key):
+        return pd.read_csv(first / f"nav/{key}.csv", index_col="date").net_return
+
+    feedback = daily("feedback")
+    pairs = [(feedback, daily(key)) for key in ("blind", "shuffled", "random")]
+    pairs.append(tuple(pd.DataFrame(b["daily_nav"]).set_index("date").net_return for b in accounts))
     expected["paired-return-intervals"] = []
     for a, b in pairs:
         m = paired_block_bootstrap(a, b, seed=20261202)["mean_diff_bps"]
@@ -75,16 +79,53 @@ def legacy_checks(results, paper):
             row.insert(1, 100*(pd.read_csv(extra / f"{year}-{key}.csv").nav.iloc[-1] - 1))
             expected["extra"].append((2, row))
 
+    # Validate headings and row identities separately: swapping two labels must
+    # fail even when their numeric cells are left in the original positions.
+    columns = {
+        "feedback-ablation": "组别|验证夏普|测试 RankIC|费后年化|费后夏普|最大回撤|日均换手",
+        "program-selection": "版本|程序变动|开发 RankIC|开发费后年化|开发夏普|验证夏普",
+        "frozen-factor-control": "因子|测试 RankIC|费后年化|费后夏普|最大回撤|日均换手",
+        "monthly-accounts": "指标|组合经理|固定规则",
+        "case-order-batch": "股票代码|方向|指令（手）|成交（股）|价格（元）|成交额（元）|费用（元）",
+        "paired-return-intervals": r"比较（前者减后者）|交易日数|均值（基点/日）|95\% 区间（基点/日）",
+        "extra": "年度|因子|RankIC|区间收益|费后年化|费后夏普|最大回撤|日均换手",
+    }
+    names = {
+        "feedback-ablation": ["无指标反馈","真实反馈","错配反馈","随机搜索","五日反转","五日反转的五日均值"],
+        "program-selection": ["1|按波动率缩放反转","2|对反转分子取三日均值","3|翻转分子方向"],
+        "frozen-factor-control": ["冻结初版 $F^{(1)}$","原始五日反转"],
+        "monthly-accounts": [r"区间费后收益率（\%）",r"费后年化收益率（\%）","费后夏普比率",
+                             r"最大回撤（\%）",r"日均双边换手率（\%）",r"日均股票仓位（\%）",
+                             r"期末股票仓位（\%）","累计交易费用（元）","成交笔数"],
+        "case-order-batch": [o["instrument"] + "|" + ("买入" if o["side"]=="buy" else "卖出")
+                             for o in session["orders"]],
+        "paired-return-intervals": ["真实反馈与无指标反馈","真实反馈与错配反馈","真实反馈与随机搜索","组合经理与固定规则"],
+        "extra": ["2015|冻结初版","|五日反转","2016|冻结初版","|五日反转"],
+    }
+    percent_columns = {"feedback-ablation": {3, 5, 6}, "program-selection": {3},
+                       "frozen-factor-control": {2, 4, 5}, "extra": {3, 4, 6, 7}}
     count = 0
     for label, rows in expected.items():
-        body = text.split(r"\label{tab:" + label + "}", 1)[1].split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0]
+        table = text.split(r"\label{tab:" + label + "}", 1)[1].split(r"\end{table}", 1)[0]
+        header, body = table.split(r"\toprule", 1)[1].split(r"\midrule", 1)
+        printed_headers = [s.strip() for s in header.strip().removesuffix(r"\\").split("&")]
+        if printed_headers != columns[label].split("|"):
+            raise ValueError(f"Legacy table {label}: unexpected column labels")
+        body = body.split(r"\bottomrule", 1)[0]
         printed = [line.split("&") for line in body.splitlines() if "&" in line]
         if len(printed) != len(rows):
             raise ValueError(f"Legacy table {label}: row count mismatch")
-        for row, (ignore, values) in zip(printed, rows):
-            numbers = " ".join(row[ignore:]).replace(r"\,", " ")
-            numbers = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", numbers)
-            tokens = re.findall(r"[+-]?\d+(?:\.\d+)?", numbers)
+        for name, row, (ignore, values) in zip(names[label], printed, rows):
+            if len(row) != len(printed_headers) or name.split("|") != [s.strip() for s in row[:ignore]]:
+                raise ValueError(f"Legacy table {label}: unexpected row identity or width (expected {name})")
+            tokens = []
+            for i, cell in enumerate(row[ignore:], ignore):
+                numbers = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", cell.replace(r"\,", " "))
+                data = re.findall(r"[+-]?\d+(?:\.\d+)?", numbers)
+                size = 2 if label == "paired-return-intervals" and i == len(row)-1 else 1
+                if len(data) != size or (r"\%" in cell) != (i in percent_columns.get(label, set())):
+                    raise ValueError(f"Legacy table {label}: unexpected numeric field or units in {name}, column {i+1}")
+                tokens.extend(data)
             if len(tokens) != len(values):
                 raise ValueError(f"Legacy table {label}: numeric column count mismatch ({row[0]})")
             for token, value in zip(tokens, values):
@@ -107,6 +148,8 @@ def _fmt(n, digits=3, pct=False):
 def _table(key, caption, headers, rows):
     if not rows:
         raise ValueError(f"No rows for {key}")
+    if any(len(row) != len(headers) for row in rows):
+        raise ValueError(f"Column count differs from headers in {key}")
     start = [r"\begin{table}[htbp]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{" + caption + "}", r"\label{tab:v3-" + key + "}",
              r"\begin{tabular}{l" + "r"*(len(headers) - 1) + "}", r"\toprule"]
@@ -116,12 +159,16 @@ def _table(key, caption, headers, rows):
 
 
 def validate_real_archive(directory):
-    manifest = read(directory / "manifest.json")["data"]
+    manifest = unseal(directory / "manifest.json")
     if not manifest["provider"]["is_llm"] or manifest["provider"]["provider"] == "demo":
         raise ValueError(f"Real-provider evidence required: {directory.name}")
     verification = read(directory / "verification.json")
     if not verification["matched"] or verification["model_calls"] != 0 or not verification["files"]:
         raise ValueError(f"Expected independent zero-model verification for {directory.name}")
+    published = {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_file()
+                 and p.name not in {".lock", ".DS_Store", "verification.json"}}
+    if published != set(verification["files"]):
+        raise ValueError(f"Published files differ from the replay inventory: {directory.name}")
     for name, digest in verification["files"].items():
         if hashlib.sha256((directory / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Archive differs from replay verification: {directory.name}/{name}")
@@ -171,8 +218,10 @@ def _pair_rows(comparisons):
         for metric, unit in (("mean_diff_bps", "基点/日"), ("sharpe_diff", "年化夏普")):
             stats = entry[metric]
             bounds = stats["ci95"] or [None, None]
+            p = stats["p_value"]
+            printed_p = "$<0.001$" if p is not None and 0 < p < 0.001 else _fmt(p)
             rows.append((LABEL[left] + "相对" + LABEL[right], unit, _fmt(stats["estimate"], 2),
-                         _fmt(bounds[0], 2), _fmt(bounds[1], 2), _fmt(stats["p_value"])))
+                         _fmt(bounds[0], 2), _fmt(bounds[1], 2), printed_p))
     return rows
 
 
@@ -215,7 +264,8 @@ def _stress_tables(windows, trading):
         rows = []
         for name in names:
             vals = []
-            for scenario in data.values():
+            for label in ("1x", "2x", "3x"):
+                scenario = data[label]
                 m = scenario["factors"][name]
                 vals.extend([_fmt(m["period_return"], 2, True), _fmt(m["information_ratio"], 2)])
             rows.append((LABEL[name], *vals))
@@ -233,7 +283,8 @@ def _stress_tables(windows, trading):
         tables.append(_table("extreme", "等权池在预登记危机切片内的结果（收益、回撤以百分数计）",
                              ["窗口","冲击","交易日","区间","回撤","IR"], rows))
     data = read(trading / "stress.json")["scenarios"]
-    rows = [(LABEL[key], *[_fmt((s["accounts"][key]).get("period_return"), 2, True) for s in data.values()])
+    rows = [(LABEL[key], *[_fmt(data[label]["accounts"][key].get("period_return"), 2, True)
+                            for label in ("1x", "2x", "3x")])
             for key in LABEL if key in data["1x"]["accounts"]]
     tables.append(_table("trade-cost","W3 固定原始指令意图后的账户费后区间收益（百分数）",
                          ["账户","1 倍","2 倍","3 倍含滑点"],rows))
@@ -242,6 +293,26 @@ def _stress_tables(windows, trading):
 
 def _audit_tables(windows, trading):
     tables = []
+    coverage = []
+    for w, folder in windows.items():
+        audit = read(folder/"data-audit.json")["periods"]
+        inside = read(folder/"in-sample.json")
+        for split, entries in {**inside, "test": read(folder/"out-of-sample.json")["test"]}.items():
+            a = audit[split]
+            coverage.append((w, SPLITS[split], a["trading_days"], a["scheduled_member_days"],
+                             a["missing_close_days"], a["missing_file_member_days"], a["max_calendar_gap_days"]))
+            risk_rows = []
+            for arm in LABEL:
+                if arm not in entries:
+                    continue
+                m = entries[arm]
+                risk_rows.append((LABEL[arm],_fmt(m["annual_vol"],2,True),_fmt(m["sortino"],2),_fmt(m["calmar"],2),
+                                  _fmt(m["annual_fee_drag"],2,True),_fmt(m["rank_icir_ann"],2),_fmt(m["ic_t_stat_nw"],2),
+                                  _fmt(m["dsr"])))
+            tables.append(_table(w+"-"+split+"-risk", w+" "+SPLITS[split]+"期风险、交易费用与排序稳定性",
+                         ["方法",r"波动\%", "Sortino","Calmar",r"费拖累\%", "年化 ICIR","NW $t$","DSR"], risk_rows))
+    tables.append(_table("coverage","课程行情的历史成分覆盖与最大相邻交易日历间隔",
+                  ["窗口","阶段","交易日","应有成分股日","缺收盘","整档缺失","间隔（天）"], coverage))
     use = [(k, read(p / "usage.json")) for k,p in [*windows.items(), ("W3 交易",trading)]]
     tables.append(_table("usage","实际调用尝试、令牌用量与错误记录",
                          ["实验","尝试","输入 token","输出 token","解析错","校验错","传输出错"],
@@ -293,37 +364,70 @@ def _case_tables(research, trading):
     research_case = read(research/"cases.json")["research"]
     parts = []
     row = research_case["selected"]
-    if row:
+    if row and research_case.get("performance_key") is not None:
         tables = read(research/"in-sample.json")
         tables["test"] = read(research/"out-of-sample.json")["test"]
-        key = research_case.get("performance_key")
-        metrics = [tables[s].get(key, {}) for s in SPLITS]
+        key = research_case["performance_key"]
+        metrics = [tables[s][key] for s in SPLITS]
         parts.append(_table("research-case","预登记研究案例的评估结果",["阶段","净 IR","RankIC","换手（百分数）"],
-                     [(SPLITS[s],_fmt(m.get("information_ratio")),_fmt(m.get("rank_ic"),4),
-                       _fmt(m.get("turnover"),2,True)) for s,m in zip(SPLITS,metrics)]))
+                     [(SPLITS[s],_fmt(m["information_ratio"]),_fmt(m["rank_ic"],4),
+                       _fmt(m["turnover"],2,True)) for s,m in zip(SPLITS,metrics)]))
+    elif row:
+        if row["status"] == "ok":
+            raise ValueError("Evaluated research case is missing its performance key")
+        parts.append("所选研究案例触发了预登记条件，修订后的候选未入选三段评估。\n")
     else:
         parts.append("研究档案未触发预登记的研究案例条件。\n")
+    books = read(trading/"accounts.json")
+    sessions = books["Full_Agent_Team"]["sessions"]
+    opened = next((i for i,s in enumerate(sessions) if any(o["side"] == "buy" and o["filled_shares"] > 0
+                                                            for o in s["orders"])), None)
+    expected = next(((s,o) for s in sessions[opened+1:] for o in s["orders"]
+                     if o["side"]=="sell" and o["filled_shares"] > 0), (None,None)) if opened is not None else (None,None)
     batch, sale = cases["first_sale"]["session"], cases["first_sale"]["fill"]
+    if (batch, sale) != expected:
+        raise ValueError("First-sale case does not match the first post-build sell fill")
     if sale:
+        if not batch or sale not in batch["orders"] or sale["side"] != "sell" or sale["filled_shares"] <= 0:
+            raise ValueError("First-sale case does not identify a filled sell order in its batch")
         before, after = batch["account_before"]["cash_cny"], batch["account_after"]["cash_cny"]
         proceeds = sum(o["trade_value_cny"] for o in batch["orders"] if o["side"] == "sell")
         buys = sum(o["trade_value_cny"] for o in batch["orders"] if o["side"] == "buy")
         fees = sum(o["fee_cny"] for o in batch["orders"])
+        difference = before + proceeds - buys - fees - after
+        if abs(difference) >= 0.01:
+            raise ValueError("First-sale cash ledger differs by at least one cent")
         parts.append(_table("sale-case","建仓后首笔卖出所在批次的模拟账户现金核对（元）",
                      ["执行日","初始现金","卖出额","买入额","费用","期末现金","差额"],
-                     [(batch["execution_date"],*[_fmt(v,2) for v in (before,proceeds,buys,fees,after,
-                                                                     before+proceeds-buys-fees-after)])]))
+                     [(batch["execution_date"],*[_fmt(v,2) for v in (before,proceeds,buys,fees,after,difference)])]))
     else:
-        parts.append("样本内无符合预登记规则的建仓后卖出成交。\n")
+        parts.append("样本外交易期无符合预登记规则的建仓后卖出成交。\n")
     risk = cases["risk"]["selected"]
+    interventions = read(trading/"risk-interventions.json")
+    if risk != next((r for r in interventions if r["vol_label"] == "HIGH_VOL_STRESS"), None):
+        raise ValueError("Selected risk case differs from the first high-volatility intervention")
     if risk:
+        # Only cap-only events archive an index return. Order cuts archive the
+        # stock markout, with both dates available for an independent index mark.
+        index_return = risk.get("index_forward_20d_return")
+        end = risk["markout_end"]
+        index_rows = books["CSI300_BH"]["nav"]
+        if end is not None and index_rows:
+            index_nav = pd.DataFrame(index_rows).set_index("date").nav
+            entry = risk["execution_date"]
+            if index_nav.index.get_loc(end) - index_nav.index.get_loc(entry) != 20:
+                raise ValueError("Risk markout does not span 20 market sessions")
+            derived = index_nav.loc[end] / index_nav.loc[entry] - 1
+            if index_return is not None and not math.isclose(index_return, derived, abs_tol=1e-7):
+                raise ValueError("Risk case's index markout differs from the archived index NAV")
+            index_return = derived
         parts.append(_table("risk-case","高波动期首次风控干预及执行后 20 个交易日回报",
                      ["信号日","动作","标的","减量（手）","标的收益（百分数）","指数收益（百分数）"],
                      [(risk["decision_date"],risk["action"].replace("_",r"\_"),risk["instrument"] or "组合仓位",
                        risk["withheld_lots"],_fmt(risk["forward_20d_return"],2,True),
-                       _fmt(risk["index_forward_20d_return"],2,True))]))
+                       _fmt(index_return,2,True))]))
     else:
-        parts.append("样本内无符合预登记规则的高波动期风控干预。\n")
+        parts.append("样本外交易期无符合预登记规则的高波动期风控干预。\n")
     return "".join(parts)
 
 
@@ -343,6 +447,30 @@ def render_tables(windows, trading):
                 [(f"Q{i+1}",_fmt(r,2,True),_fmt(q["q_sharpe"][i])) for i,r in enumerate(q["q_annual_returns"])])
     return {f"v3-{key}.tex": "% 由 scripts/verify_paper_numbers.py 从已回放归档生成。\n" + text
             for key,text in outputs.items()}
+
+
+def _check_matrix(windows, trading):
+    for window, path in windows.items():
+        manifest = validate_real_archive(path)
+        cfg = manifest["config"]
+        config_file = {"W1": "v3_w1_crash.json", "W2": "v3_w2_shift.json", "W3": "v3_w3_main.json"}[window]
+        if cfg != read(ROOT/"configs"/config_file):
+            raise ValueError(f"Expected the registered {window} configuration in {path.name}")
+        needed = set(cfg["arms"]) | {"orthogonal_pool_ew", "orthogonal_pool_icir_ridge"}
+        inside = read(path/"in-sample.json")
+        test = read(path/"out-of-sample.json")["test"]
+        if any(needed - set(x) for x in (inside["development"], inside["validation"], test)):
+            raise ValueError(f"Missing frozen arm or split result: {path.name}")
+        archive = read(path/"archive.json")
+        slots = unseal(path/"run.json")["budget"]["candidate_slots"]
+        if set(archive) != set(cfg["arms"]) or any(len(archive[k]) != n for k,n in slots.items()):
+            raise ValueError(f"Candidate counts differ from pre-registration: {path.name}")
+    validate_real_archive(trading)
+    expected = {"CSI300_BH", "Fixed_Rank_Rule", "Exposure_Matched_Rule", "Full_Agent_Team", "Single_Agent_PM"}
+    if set(read(trading/"accounts.json")) != expected:
+        raise ValueError("Expected five W3 trading accounts")
+    if read(trading/"source-freeze/frozen_v3.json") != read(windows["W3"]/"frozen_v3.json"):
+        raise ValueError("W3 trading archive has a different freeze from the W3 research archive")
 
 
 def paper_inputs(root):
@@ -374,10 +502,7 @@ def main():
             return
         windows = {w: args.results / name for w,name in WINDOWS.items()}
         trading = args.results / "v3-w3-trading"
-        for path in (*windows.values(), trading):
-            validate_real_archive(path)
-        if read(trading/"source-freeze/frozen_v3.json") != read(windows["W3"]/"frozen_v3.json"):
-            raise ValueError("W3 trading archive has a different freeze from the W3 research archive")
+        _check_matrix(windows, trading)
         rendered = render_tables(windows,trading)
         for name, contents in rendered.items():
             target = args.paper/"sections"/name
