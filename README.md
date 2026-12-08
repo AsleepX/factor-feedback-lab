@@ -52,57 +52,35 @@ python scripts/verify_v3_project.py --output runs/phase7-project.json
 python scripts/verify_v3_project.py --check runs/phase7-project.json
 ```
 
-为每个模型使用独立的新矩阵目录。传入工程收据后，矩阵会在第一次采样前写入 `project.json`，续跑时检查源码。已有样本的目录无法事后绑定。W3 交易须等同一模型的 W3 研究归档通过独立回放，再读取其冻结因子。每个完成的窗口都有独立的 `verification.json`。论文在八份正式归档全部回放后生成，构建器还会比对每一份归档与工程验收收据中的研究源码。
+本分支交付 DeepSeek V4.1 Flash 的正式实验。W1、W2 覆盖两个独立行情窗口；W3 包含因子消融与五账户交易两个独立归档。每个窗口都保留逐次调用日志、冻结凭据、样本外结果和零模型回放记录。[实验归档](results/deepseek-v4.1-flash/) · [工程验收](docs/phase7-project.md) · [离线全矩阵回放](docs/phase7-demo-verification.json)
 
-归档身份以每份 `manifest.json` 的 `project_sha256` 为准。分支历史中工程验收前的 Astra 和 DeepSeek 试跑保留在原提交中，例如 [DeepSeek 的两次窗口试跑](https://github.com/AsleepX/factor-feedback-lab/tree/ac13733/results/deepseek-v4.1-flash)。两模型正式比较从工程验收完成后重新采样。
+### 复算 DeepSeek 实验
+
+下面的回放读取已发布的回答，使用本地行情重新计算结果，无需 API 凭据。W3 交易采用同一研究窗口已经冻结的因子和权重。
 
 ```bash
 python scripts/v3_matrix.py plan
-python scripts/v3_matrix.py run --provider demo --output runs/v3-matrix-demo --jobs 3
-python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort high --project-receipt runs/phase7-project.json --output runs/v3-matrix-real --jobs 3
-python scripts/v3_matrix.py replay --output results --replay-output runs/verify-v3-published --jobs 3
+python scripts/v3_matrix.py replay --output results/deepseek-v4.1-flash --replay-output runs/verify-deepseek --jobs 3
+python scripts/verify_v3_accounts.py --trading results/deepseek-v4.1-flash/v3-w3-trading --research results/deepseek-v4.1-flash/v3-w3-ablation --data "$QLIB_DATA_DIR"
 ```
 
-每个实验内的模型响应、输入提示和修复尝试按调用保存。同一源码、配置和环境中断后可以沿用原目录恢复。如果研究策略或提示已修改，请使用新的输出目录。历史实验的源码、配置和归档可从它们所在的 Git 提交取回。
+### 重新采样
 
-### 双模型实验
-
-Astra 通过本机已登录的 Codex CLI 运行。DeepSeek 使用同一套研究与撮合代码，通过官方 OpenAI 兼容接口提交 JSON 请求。双模型正式运行均指定 `high`。DeepSeek V4.1 Flash 使用官方模型标识 `deepseek-flash`，后端版本见[模型说明](https://api-docs.deepseek.com/quick_start/pricing/)。选择和冻结均在各模型自己的窗口内进行。分别给两个模型指定新的输出目录。预登记预算为每模型 573–759 次逻辑调用，重试另计。论文将按模型分别报告实际调用次数与用量。
+DeepSeek 的官方模型 ID 为 `deepseek-flash`，本次服务版本为 DeepSeek-V4.1-Flash-1017，推理设置为 `high`。每个窗口从各自的开发集出发，验证选型后冻结；完整矩阵预登记了 573–759 次逻辑请求，修复和重试另计。[DeepSeek 官方模型说明](https://api-docs.deepseek.com/quick_start/pricing/)
 
 ```bash
 export OPENAI_BASE_URL=https://api.deepseek.com
-# 通过本机的凭据管理工具向当前进程注入 DEEPSEEK_API_KEY。
-OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --project-receipt runs/phase7-project.json --output runs/v3-deepseek --jobs 3
+# 先通过本机凭据管理工具将 DEEPSEEK_API_KEY 注入当前 shell。
+OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --project-receipt docs/phase7-project-verification.json --output runs/v3-deepseek-new --jobs 3
 ```
 
-### 实验命令
-
-`research` 运行开发集进化与验证集冻结。`evaluate` 另行计算冻结策略的样本外结果与费用敏感性。`trade --frozen-from` 使用既有研究归档运行交易团队。`run` 按配置串联所有阶段。`stress` 重新撮合各档费率。每项运行使用独立输出目录，网络中断后以相同命令和目录重试，日志会复用已完成的请求。
-
-```bash
-factorlab-v3 evaluate --config configs/v3_w3_main.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w3-ablation
-factorlab-v3 trade --frozen-from runs/w3-ablation --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w3-trading
-factorlab-v3 run --config configs/v3_w1_crash.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w1
-factorlab-v3 run --config configs/v3_w2_shift.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w2
-```
+新采样使用空目录，第一次请求之前登记工程收据。每份正式 `manifest.json` 的 `project_sha256` 均可向上追溯至收据。工程验收前的试跑可在[当时的提交](https://github.com/AsleepX/factor-feedback-lab/tree/ac13733/results/deepseek-v4.1-flash)查阅。
 
 已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
 
-### 核对已归档的账户、图表与论文数值
+账户核对器按原始 Qlib 收盘价及复权因子重建股票数量、现金、交易费用和每日净值；它还检查三档交易成本、风险裁决与 20 个交易日的事后价格变化。仓库也保留了完整双模型矩阵的比较与排版工具。[五账户核对器](scripts/verify_v3_accounts.py) · [可选工具说明](docs/phase7-project.md)
 
-账户核对器直接读取原始 Qlib 价格和复权因子，逐笔复算费用、非现金零碎股调整和日终资产，并检查三档成本、收益归因及风控干预的 20 日估值。Astra 的四份归档位于 `results/`，DeepSeek V4.1 Flash 的四份归档位于 `results/deepseek-v4.1-flash/`。跨模型表和 PDF 编译会核验八份独立回放记录。编译使用包含中文字体的 TeX Live、XeLaTeX 和 latexmk。
-
-```bash
-python scripts/verify_v3_accounts.py --trading results/v3-w3-trading --research results/v3-w3-ablation --data "$QLIB_DATA_DIR"
-python scripts/v3_figures.py --research results/v3-w3-ablation --trading results/v3-w3-trading --cross-window results/v3-w1-crash --cross-window results/v3-w2-shift --output 'docs/期末论文/课程报告单栏版/figures' --format pdf
-python scripts/verify_paper_numbers.py --write
-python scripts/compare_v3_models.py --write
-python scripts/verify_paper_numbers.py --check
-python scripts/compare_v3_models.py --check
-python scripts/build_v3_paper.py
-```
-
-## 期末论文与复现材料
+## 早期版本的课程报告与复现材料
 
 [中文论文 PDF](docs/期末论文/基于沪深300的多智能体因子研究与调仓决策（课程报告单栏版）.pdf) · [可下载的 LaTeX 源码包](docs/期末论文/期末论文_课程报告单栏版_LaTeX源码.zip) · [逐章源码与编译说明](docs/期末论文/课程报告单栏版/README.md)
 

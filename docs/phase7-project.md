@@ -1,6 +1,6 @@
 # v3.0 工程验收
 
-项目先冻结实现、配置和测试。随后用两个真实模型分别采样，最后根据回放过的归档编译论文。每份正式研究、交易和回放记录绑定同一份[工程验收收据](phase7-project-verification.json)。W1、W2、W3 分别代表行情窗口。
+项目先冻结实现、配置和测试。本轮交付 DeepSeek Flash high 的代码、三窗口研究结果、W3 五账户交易及独立回放归档。每份正式研究、交易和回放记录绑定同一份[工程验收收据](phase7-project-verification.json)。W1、W2、W3 分别代表行情窗口。
 
 2026 年 12 月 8 日，提交 `62116f9` 的全部 121 项测试及两项旧版回放通过。收据覆盖 83 份工程文件，其中 26 份参与实验清单的源码校验。工程验收调用真实模型 0 次。正式实验清单须记录同一收据标识 `9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a`。
 
@@ -13,10 +13,10 @@
 | 4　交易团队与撮合 | [角色与引文](../tests/test_v3_agent_team.py)、[交易执行](../tests/test_v3_execution.py)和[独立账本核验](../scripts/verify_v3_accounts.py)覆盖部分辩论、约束性风控、目标仓位偏差、实际成交与费用。 |
 | 5　正式实验入口 | [矩阵执行器](../scripts/v3_matrix.py) 启动三个独立窗口；W3 研究回放通过后才启动同模型的交易。使用新目录及项目收据登记每一批正式采样。 |
 | 6　出版工具 | [图表](../scripts/v3_figures.py)、[论文数值核验](../scripts/verify_paper_numbers.py)和[双模型比较](../scripts/compare_v3_models.py)读取归档生成表图。[构建器](../scripts/build_v3_paper.py)使用同一份源码快照编译 PDF 并打包 ZIP。 |
-| 7　工程回归与最终核对 | 工程收据包含全部通过的用例数、旧版回放结果和文件哈希。[矩阵测试](../tests/test_v3_matrix.py)覆盖旧样本、错误收据和代码变更。正式验收另需两模型的八份回放、两份交易账本以及最终 PDF 的数值与版式核对。 |
+| 7　工程回归与最终核对 | 工程收据包含全部通过的用例数、旧版回放结果和文件哈希。[矩阵测试](../tests/test_v3_matrix.py)覆盖旧样本、错误收据和代码变更。本轮实验交付另核对 DeepSeek 的四份正式回放、五个账户和三档费用。 |
 
 ## 复核顺序
 
 1. 安装仓库依赖，设置 `QLIB_DATA_DIR`，运行 `python scripts/verify_v3_project.py --output runs/phase7-project.json`。完整回归使用合成行情和既有历史证据，工程验收无需模型凭据。
-2. 运行 `python scripts/verify_v3_project.py --check docs/phase7-project-verification.json`。在[项目首页](../README.md)的双模型命令中指定此收据。两个模型都使用 `high`，分别冻结自己的候选与交易信号。
-3. 按窗口独立回放、核对五个账户和三档费用。论文构建检查八份正式归档的模型身份、项目摘要、源码、冻结来源和数值，再核验 PDF 与源码包。
+2. 运行 `python scripts/verify_v3_project.py --check docs/phase7-project-verification.json`。在[项目首页](../README.md)的 DeepSeek 采样命令中指定该收据和 `high` 推理设置，每个窗口独立冻结其候选与交易信号。
+3. 从 [DeepSeek 结果目录](../results/deepseek-v4.1-flash/)按窗口独立回放，核对五个账户和三档费用。单模型交付以模型身份、工程摘要、冻结来源、逐日净值和成交账本为验收依据。
