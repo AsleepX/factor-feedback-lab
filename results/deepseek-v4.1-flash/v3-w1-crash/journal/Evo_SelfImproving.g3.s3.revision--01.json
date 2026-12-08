@@ -1,0 +1,83 @@
+{
+  "key": "Evo_SelfImproving.g3.s3.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":11,\"critique\":{\"critique\":\"AST matches the stated hypothesis: high rank of 5-day losers multiplied by high inverse 20-day volume rank targets low-volume losers, and rank-product units are dimensionless. No exact duplicate is evident and the tree appears within prior AST limits. However, the proposal provides no turnover or transaction-cost evidence in a net ranking, which is material because the low-volume tilt may select illiquid, costly names.\",\"risk_flags\":[\"Missing turnover and transaction-cost evidence in net ranking\",\"Low-volume/illiquidity exposure may be high-cost\",\"Potential near-duplicate with existing close-return rank reversal signals; verify before scoring\",\"Rank-product output should be checked for constant or near-constant behavior\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run a targeted alpha-strength experiment: add/orthogonalize short-horizon predictive features and re-evaluate rank IC and NW t-stat at 1-10 day horizons before considering cost or turnover adjustments.\"],\"economic_diagnosis\":\"Rank IC is essentially zero and the Newey-West t-stat is insignificant, so the dominant issue is lack of exploitable alpha; turnover and redundancy are secondary rather than primary bottlenecks.\",\"key_observations\":[{\"key\":\"ic_decay.rank_ic\",\"value\":0.0005514090507413794},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":0.06809876007130668},{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.11615346404102664},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":17.218599690609132},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.6285772505721446}],\"primary_bottleneck\":\"alpha_weak\"},\"generation\":3,\"initial_proposal\":{\"change\":\"Replace the parent's long-horizon return rank with a 5-day reversal rank multiplied by inverse 20-day volume rank, targeting the low-volume price niche.\",\"hypothesis\":\"Low-volume losers show stronger reversal because price moves unconfirmed by volume are more likely driven by liquidity or attention gaps than informed flow.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"explore\",\"parents\":[{\"error\":null,\"fitness\":0.08400660265500381,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11615346404102664}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check units and avoid unscaled price-volume addition.\",\"Verify constant or near-constant outputs.\",\"Include turnover and transaction costs in net ranking.\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.\",\"Simple momentum/reversal operators should remain more robust than price-volume composites.\",\"Crossover can help only when candidates are deduplicated and turnover-checked.\"],\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"selection_weights\":{\"crossover\":0.45,\"exploit\":0.35,\"explore\":0.2}},\"recent_development\":[{\"error\":null,\"fitness\":-0.23487144985720604,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.2818136338091022},{\"error\":\"AST exceeds 6 levels or 25 nodes\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"invalid\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"mean\",\"window\":10},\"op\":\"abs\"}},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":0.9647949626495358,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.14866270515819838},{\"error\":null,\"fitness\":0.08400660265500381,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11615346404102664},{\"error\":\"three rejected responses for Evo_SelfImproving.g2.s2.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":-0.11052057545192404,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18519577999429482},{\"error\":null,\"fitness\":0.469569858134232,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.2980428357216196},{\"error\":null,\"fitness\":-1.8813811001391822,\"id\":\"Evo_SelfImproving.g3.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.21701919150256962}],\"slot\":3,\"target_cell\":[\"low\",\"volume_price\"]}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"mul\",\"left\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":20}}},\"right\":{\"op\":\"mul\",\"left\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"field\":\"volume\"},\"window\":20}}},\"right\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"std\",\"arg\":{\"field\":\"volume\"},\"window\":20}}}}},\"hypothesis\":\"Low-volume names with stable volume show stronger 20-day reversal because their price moves reflect attention or liquidity gaps rather than episodic illiquidity.\",\"change\":\"Replace the 5-day loser rank with a 20-day reversal rank and add low volume-volatility confirmation to the inverse 20-day volume rank, targeting the low-volume stable-volume reversal niche.\"}",
+  "usage": {
+    "prompt_tokens": 2192,
+    "completion_tokens": 5332,
+    "total_tokens": 7524,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5147
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2192
+  },
+  "latency_ms": 25142.459,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "mul",
+      "left": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "mean",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 20
+            }
+          }
+        },
+        "right": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "std",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 20
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "Low-volume names with stable volume show stronger 20-day reversal because their price moves reflect attention or liquidity gaps rather than episodic illiquidity.",
+    "change": "Replace the 5-day loser rank with a 20-day reversal rank and add low volume-volatility confirmation to the inverse 20-day volume rank, targeting the low-volume stable-volume reversal niche."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

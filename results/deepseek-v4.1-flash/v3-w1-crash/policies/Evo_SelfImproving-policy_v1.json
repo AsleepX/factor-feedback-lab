@@ -1,0 +1,47 @@
+{
+  "hypothesis_priors": [
+    "Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.",
+    "Simple momentum/reversal operators should remain more robust than price-volume composites.",
+    "Crossover can help only when candidates are deduplicated and turnover-checked."
+  ],
+  "preferred_operators": [
+    "return",
+    "delta",
+    "lag",
+    "ts_rank",
+    "cs_rank",
+    "std"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price",
+    "duplicate or near-duplicate factor expressions",
+    "ignoring turnover when comparing momentum/reversal variants"
+  ],
+  "diagnostic_playbook": [
+    "pool_redundancy",
+    "turnover_and_microstructure",
+    "ic_decay",
+    "regime_stability",
+    "benchmark_attribution",
+    "quintile_analysis"
+  ],
+  "critic_checklist": [
+    "Reject duplicate or near-duplicate signals before scoring.",
+    "Check units and avoid unscaled price-volume addition.",
+    "Verify constant or near-constant outputs.",
+    "Include turnover and transaction costs in net ranking."
+  ],
+  "selection_weights": {
+    "exploit": 0.35,
+    "crossover": 0.45,
+    "explore": 0.2
+  },
+  "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.",
+  "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+  "evidence": {
+    "key": "invalid_or_duplicate_rate",
+    "value": 0.33333333333333337
+  },
+  "policy_version": "v1",
+  "parent_version": "v0"
+}

@@ -1,0 +1,79 @@
+{
+  "key": "Evo_SelfImproving.meta.after2.v1",
+  "role": "META_EVOLVER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":2,\"invalid_or_duplicate_rate\":0.33333333333333337,\"policy_yield\":0.08105711454160425},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.08105711454160425,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":2,\"delta_fitness_by_operator\":{\"crossover\":null,\"exploit\":-1.68580522715143,\"explore\":-0.7428414299542571},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.050442276857828455,\"turnover\":0.15067462201766074},\"price_mom_rev\":{\"information_ratio\":0.08017236001367462,\"turnover\":0.21523816948365027}},\"invalid_or_duplicate_rate\":0.33333333333333337,\"most_degraded\":[{\"delta_fitness\":-2.4908220943083283,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"},{\"delta_fitness\":-1.2911556818015864,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"hypothesis_priors\":[\"Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.\",\"Simple momentum/reversal operators should remain more robust than price-volume composites.\",\"Crossover can help only when candidates are deduplicated and turnover-checked.\"],\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check units and avoid unscaled price-volume addition.\",\"Verify constant or near-constant outputs.\",\"Include turnover and transaction costs in net ranking.\"],\"selection_weights\":{\"exploit\":0.35,\"crossover\":0.45,\"explore\":0.2},\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.\",\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337}}",
+  "usage": {
+    "prompt_tokens": 866,
+    "completion_tokens": 2439,
+    "total_tokens": 3305,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2109
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 610
+  },
+  "latency_ms": 9764.537,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "hypothesis_priors": [
+      "Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.",
+      "Simple momentum/reversal operators should remain more robust than price-volume composites.",
+      "Crossover can help only when candidates are deduplicated and turnover-checked."
+    ],
+    "preferred_operators": [
+      "return",
+      "delta",
+      "lag",
+      "ts_rank",
+      "cs_rank",
+      "std"
+    ],
+    "avoided_antipatterns": [
+      "unscaled addition of volume and price",
+      "duplicate or near-duplicate factor expressions",
+      "ignoring turnover when comparing momentum/reversal variants"
+    ],
+    "diagnostic_playbook": [
+      "pool_redundancy",
+      "turnover_and_microstructure",
+      "ic_decay",
+      "regime_stability",
+      "benchmark_attribution",
+      "quintile_analysis"
+    ],
+    "critic_checklist": [
+      "Reject duplicate or near-duplicate signals before scoring.",
+      "Check units and avoid unscaled price-volume addition.",
+      "Verify constant or near-constant outputs.",
+      "Include turnover and transaction costs in net ranking."
+    ],
+    "selection_weights": {
+      "exploit": 0.35,
+      "crossover": 0.45,
+      "explore": 0.2
+    },
+    "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.",
+    "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+    "evidence": {
+      "key": "invalid_or_duplicate_rate",
+      "value": 0.33333333333333337
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

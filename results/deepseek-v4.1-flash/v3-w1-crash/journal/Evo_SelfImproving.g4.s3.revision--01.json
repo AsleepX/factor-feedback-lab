@@ -1,0 +1,78 @@
+{
+  "key": "Evo_SelfImproving.g4.s3.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":14,\"critique\":{\"critique\":\"The hypothesis and AST do not match the cited history: s1 is mean(return(close,10),60), not mean(return(close,60),20), and no s3 contains corr with volume; volume appears only in g3.s3's product expression. The proposed corr is dimensionally acceptable because correlation is unitless, but near-constant volume can destabilize it. Lower turnover is asserted, not evidenced, and prior s2 was invalid due rejected responses.\",\"risk_flags\":[\"hypothesis_ast_mismatch\",\"misattributed_crossover_parents\",\"unverified_turnover_reduction\",\"volume_near_constant_corr_instability\",\"previous_invalid_s2_rejection\",\"turnover_cost_not_included_in_net_ranking\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run a cost-aware 20-day holding-horizon experiment using the stronger longer-horizon IC and compare net returns versus the 1-day signal.\",\"Test whether filtering/reweighting toward the longer-decay component improves net alpha without increasing turnover above the current 0.2975.\"],\"economic_diagnosis\":\"1-day rank IC is weak and not statistically significant (NW t=1.41), while 20-day IC is higher; low redundancy and moderate turnover suggest the main issue is weak short-horizon alpha rather than clone redundancy or extreme turnover.\",\"key_observations\":[{\"key\":\"ic_decay.rank_ic\",\"value\":0.0073386027990897775},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":1.4105125276477355},{\"key\":\"ic_decay.decay_curve.20.rank_ic\",\"value\":0.026860916093254136},{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.2974798735198867},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":6.7231439099906},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.32012847764334607}],\"primary_bottleneck\":\"alpha_weak\"},\"generation\":4,\"initial_proposal\":{\"change\":\"Crossover: use s1's mean(return(close,60),20) as the left leg of s3's corr with volume, then cs_rank and neg to preserve reversal sign.\",\"hypothesis\":\"Grafting s1's 20-day-smoothed 60-day return into s3's volume-price correlation should replace noisy 1-day alpha with the stronger 20-day horizon and lower turnover.\",\"tree\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"low\",\"cross_sectional_composite\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"crossover\",\"parents\":[{\"error\":null,\"fitness\":-0.5215477246000899,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.2974798735198867},{\"error\":null,\"fitness\":0.05807634187333649,\"id\":\"Evo_SelfImproving.g4.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09601691047852243}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check units and avoid unscaled price-volume addition.\",\"Verify constant or near-constant outputs.\",\"Include turnover and transaction costs in net ranking.\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.\",\"Simple momentum/reversal operators should remain more robust than price-volume composites.\",\"Crossover can help only when candidates are deduplicated and turnover-checked.\"],\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"selection_weights\":{\"crossover\":0.45,\"exploit\":0.35,\"explore\":0.2}},\"recent_development\":[{\"error\":null,\"fitness\":0.08400660265500381,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11615346404102664},{\"error\":\"three rejected responses for Evo_SelfImproving.g2.s2.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":-0.11052057545192404,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18519577999429482},{\"error\":null,\"fitness\":0.469569858134232,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.2980428357216196},{\"error\":null,\"fitness\":-1.8813811001391822,\"id\":\"Evo_SelfImproving.g3.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.21701919150256962},{\"error\":null,\"fitness\":0.13853656801095954,\"id\":\"Evo_SelfImproving.g3.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}}},\"turnover\":0.27365233429098523},{\"error\":null,\"fitness\":0.05807634187333649,\"id\":\"Evo_SelfImproving.g4.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09601691047852243},{\"error\":null,\"fitness\":0.10523911045597997,\"id\":\"Evo_SelfImproving.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"min2\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":0.2643575290566874}],\"slot\":3}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"min2\",\"left\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":60},\"window\":20}}},\"right\":{\"op\":\"neg\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":1},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"field\":\"volume\"}},\"window\":10}}},\"hypothesis\":\"Combining g4.s1's long-horizon reversal with a cross-sectionally ranked-volume version of g0.s3's short-horizon volume-price reversal via min2 should retain the stronger longer-decay component while reducing raw-volume correlation fragility.\",\"change\":\"Replace the mismatched raw-volume corr leg with min2(g4.s1 long-horizon reversal, g0.s3 short-horizon reversal using cs_rank(volume) inside corr(return(close,1),volume,10)); no unscaled price-volume addition.\"}",
+  "usage": {
+    "prompt_tokens": 2466,
+    "completion_tokens": 5388,
+    "total_tokens": 7854,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5167
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2466
+  },
+  "latency_ms": 24888.061,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "min2",
+      "left": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "mean",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 60
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "neg",
+        "arg": {
+          "op": "corr",
+          "left": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 1
+          },
+          "right": {
+            "op": "cs_rank",
+            "arg": {
+              "field": "volume"
+            }
+          },
+          "window": 10
+        }
+      }
+    },
+    "hypothesis": "Combining g4.s1's long-horizon reversal with a cross-sectionally ranked-volume version of g0.s3's short-horizon volume-price reversal via min2 should retain the stronger longer-decay component while reducing raw-volume correlation fragility.",
+    "change": "Replace the mismatched raw-volume corr leg with min2(g4.s1 long-horizon reversal, g0.s3 short-horizon reversal using cs_rank(volume) inside corr(return(close,1),volume,10)); no unscaled price-volume addition."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

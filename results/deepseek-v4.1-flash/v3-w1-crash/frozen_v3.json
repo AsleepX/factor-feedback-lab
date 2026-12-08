@@ -1,0 +1,120 @@
+{
+  "sha256": "6d46f66c436e561858ac9ba0f06272e49c78d3f70f2a4327bdebd4fb470afa5a",
+  "data": {
+    "manifest_sha256": "b2e7c73a3b9bdab912a63a50e7c07ce0804768beb215884af5d3cb7f11a58a43",
+    "archive_digest": "783efb81113f054f81a0cca22e6dae86a8460ec8fe45a3e8032b48891735017b",
+    "policies_digest": "bbe097436e2f44a1daa7d8b2bd466930a7bf72b020bdd401f9baba6bc2056406",
+    "validation_digest": "b1d66030576e3ded6ff3cf576bf85401f539ed0faeceff29d9892c125bcf00a2",
+    "research_case_id": "Evo_SelfImproving.g1.s2",
+    "selections": {
+      "Seed_Rev5": {
+        "ids": [
+          "Seed_Rev5.g0.s1"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Random_AST": {
+        "ids": [
+          "Random_AST.g1.s2"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Evo_SelfImproving": {
+        "ids": [
+          "Evo_SelfImproving.g5.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "orthogonal_pool_ew": {
+        "ids": [
+          "Evo_SelfImproving.g5.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "equal_weight_zscore",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g5.s3": {
+            "Evo_SelfImproving.g5.s3": 1.0
+          }
+        }
+      },
+      "orthogonal_pool_icir_ridge": {
+        "ids": [
+          "Evo_SelfImproving.g5.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "positive_pooled_icir",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g5.s3": {
+            "Evo_SelfImproving.g5.s3": 1.0
+          }
+        }
+      }
+    },
+    "trials": {
+      "Seed_Rev5": 1,
+      "Random_AST": 21,
+      "Evo_SelfImproving": 21,
+      "orthogonal_pool_ew": 21,
+      "orthogonal_pool_icir_ridge": 21
+    },
+    "trees": {
+      "Seed_Rev5.g0.s1": {
+        "op": "neg",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 5
+        }
+      },
+      "Random_AST.g1.s2": {
+        "op": "ema",
+        "window": 20,
+        "arg": {
+          "op": "log1p_abs",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "field": "high"
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g5.s3": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "mean",
+            "window": 20,
+            "arg": {
+              "op": "std",
+              "window": 20,
+              "arg": {
+                "op": "return",
+                "window": 1,
+                "arg": {
+                  "field": "close"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

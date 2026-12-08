@@ -1,0 +1,51 @@
+{
+  "hypothesis_priors": [
+    "Invalid/duplicate rate is already 0.0, so the next bottleneck is policy yield, not more deduplication.",
+    "Explore was the only positive operator in v1 telemetry, so increase exploration allocation.",
+    "Crossover and exploit degraded in v1, so reduce their selection weight until delta fitness recovers.",
+    "Momentum/reversal with turnover checks remains safer than cross-sectional composites given negative composite information ratio."
+  ],
+  "preferred_operators": [
+    "return",
+    "delta",
+    "lag",
+    "ts_rank",
+    "cs_rank",
+    "std"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price",
+    "duplicate or near-duplicate factor expressions",
+    "ignoring turnover when comparing momentum/reversal variants",
+    "over-allocating crossover/exploit after negative delta fitness",
+    "continuing deduplication optimization after invalid_or_duplicate_rate reaches 0.0"
+  ],
+  "diagnostic_playbook": [
+    "turnover_and_microstructure",
+    "ic_decay",
+    "regime_stability",
+    "benchmark_attribution",
+    "quintile_analysis",
+    "pool_redundancy"
+  ],
+  "critic_checklist": [
+    "Reject duplicate or near-duplicate signals before scoring.",
+    "Check turnover and transaction costs in net ranking.",
+    "Verify units and avoid unscaled price-volume addition.",
+    "Flag constant or near-constant outputs.",
+    "Downweight crossover/exploit unless delta fitness is positive."
+  ],
+  "selection_weights": {
+    "exploit": 0.3,
+    "crossover": 0.15,
+    "explore": 0.55
+  },
+  "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.0 and policy_yield 0.055014727978969336, while v1 telemetry has crossover delta_fitness -2.27754659874361 and exploit -1.9921275444473379 versus explore +0.05452996535595572; this indicates the binding issue shifted from redundancy to yield and operator allocation.",
+  "expected_improvement_metric": "policy_yield_above_parent",
+  "evidence": {
+    "key": "policy_yield",
+    "value": 0.055014727978969336
+  },
+  "policy_version": "v2",
+  "parent_version": "v1"
+}

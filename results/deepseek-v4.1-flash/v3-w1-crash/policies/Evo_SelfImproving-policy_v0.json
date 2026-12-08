@@ -1,0 +1,30 @@
+{
+  "policy_version": "v0",
+  "parent_version": null,
+  "hypothesis_priors": [
+    "Seek stable net ranking returns after turnover costs."
+  ],
+  "preferred_operators": [
+    "return",
+    "std",
+    "cs_rank"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price"
+  ],
+  "diagnostic_playbook": [
+    "benchmark_attribution",
+    "ic_decay",
+    "pool_redundancy"
+  ],
+  "critic_checklist": [
+    "Check units, constant signals, redundancy, and transaction costs."
+  ],
+  "selection_weights": {
+    "exploit": 0.3333333333333333,
+    "crossover": 0.3333333333333333,
+    "explore": 0.3333333333333333
+  },
+  "meta_rationale": "Registered initial policy",
+  "expected_improvement_metric": "policy_yield"
+}

@@ -1,0 +1,75 @@
+{
+  "key": "Evo_SelfImproving.g6.s1.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v2",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":18,\"critique\":{\"critique\":\"Units are consistent and the AST matches the stated mean-then-rank-then-negate smoothing, but the proposal is an exact subexpression of existing g5.s2's left branch, so duplicate/near-duplicate risk is material. The turnover/fee-drag claim is unsupported: no proposal turnover, net-cost, or ranking evidence is supplied, and if intended as a full-parent edit the AST silently drops g5.s2's volume branch. Validate novelty, net ranking, and constant-output risk before scoring.\",\"risk_flags\":[\"Exact duplicate of g5.s2 left subtree; near-duplicate signal risk\",\"Fee-drag/turnover reduction claim unsupported by supplied evidence; no net ranking or transaction-cost result for proposal\",\"Potential parent-AST mismatch: proposal drops g5.s2 volume branch if treated as full-tree edit\",\"Constant or near-constant output not verified after smoothing and cs_rank\",\"Prior negative composite variants (g3.s2, g5.s1) caution against unvalidated structural changes\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run cost-aware rebalance throttling and holding-period extension to reduce turnover below 0.298 and raise implied holding days above 6.71; compare net annual alpha and fee drag.\",\"Decompose gross-versus-net benchmark attribution to verify whether gross alpha survives costs, targeting annual fee drag below the alpha gap.\",\"Test the top-versus-mid spread and long-short net of costs, prioritizing q5 versus q3 if the gross spread remains robust after fees.\"],\"economic_diagnosis\":\"Net performance is primarily impaired by fee drag: annual fee drag of 7.50% exceeds the negative annual alpha of -2.18%, and the strategy is gross-better but net-worse than benchmark over the period. The long-short spread and monotonicity are present, but all quintiles lose in absolute terms and the 6.71-day implied holding period makes trading costs decisive.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.07497030995575961},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":-0.02184492027386161},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.2980428357216196},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":6.7104448095778295},{\"key\":\"quintile_analysis.long_short_annual\",\"value\":0.09238531342235756},{\"key\":\"quintile_analysis.monotonicity_spearman\",\"value\":0.7},{\"key\":\"quintile_analysis.q_annual_returns.0\",\"value\":-0.14720079682880005},{\"key\":\"quintile_analysis.q_annual_returns.4\",\"value\":-0.0606735057644735}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":6,\"initial_proposal\":{\"change\":\"Insert a mean window=5 between the parent's return(close,20) and cs_rank, then negate, so the ranked signal uses a smoothed reversal rather than the raw 20-day return; economic mechanism (cross-sectional short-horizon reversal) is preserved with lower signal churn.\",\"hypothesis\":\"Smoothing the parent's 20-day close-return reversal with a 5-day rolling mean keeps the cross-sectional reversal spread while lengthening the effective holding period, cutting turnover and fee drag below the 0.298 turnover / 7.5% annual fee drag that currently dominates the cost-drag bottleneck.\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":5},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"low\",\"cross_sectional_composite\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"exploit\",\"parents\":[{\"error\":null,\"fitness\":0.469569858134232,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.2980428357216196}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\",\"over-allocating crossover/exploit after negative delta fitness\",\"continuing deduplication optimization after invalid_or_duplicate_rate reaches 0.0\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check turnover and transaction costs in net ranking.\",\"Verify units and avoid unscaled price-volume addition.\",\"Flag constant or near-constant outputs.\",\"Downweight crossover/exploit unless delta fitness is positive.\"],\"diagnostic_playbook\":[\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\",\"pool_redundancy\"],\"evidence\":{\"key\":\"policy_yield\",\"value\":0.055014727978969336},\"expected_improvement_metric\":\"policy_yield_above_parent\",\"hypothesis_priors\":[\"Invalid/duplicate rate is already 0.0, so the next bottleneck is policy yield, not more deduplication.\",\"Explore was the only positive operator in v1 telemetry, so increase exploration allocation.\",\"Crossover and exploit degraded in v1, so reduce their selection weight until delta fitness recovers.\",\"Momentum/reversal with turnover checks remains safer than cross-sectional composites given negative composite information ratio.\"],\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.0 and policy_yield 0.055014727978969336, while v1 telemetry has crossover delta_fitness -2.27754659874361 and exploit -1.9921275444473379 versus explore +0.05452996535595572; this indicates the binding issue shifted from redundancy to yield and operator allocation.\",\"parent_version\":\"v1\",\"policy_version\":\"v2\",\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"selection_weights\":{\"crossover\":0.15,\"exploit\":0.3,\"explore\":0.55}},\"recent_development\":[{\"error\":null,\"fitness\":-1.8813811001391822,\"id\":\"Evo_SelfImproving.g3.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.21701919150256962},{\"error\":null,\"fitness\":0.13853656801095954,\"id\":\"Evo_SelfImproving.g3.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}}},\"turnover\":0.27365233429098523},{\"error\":null,\"fitness\":0.05807634187333649,\"id\":\"Evo_SelfImproving.g4.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09601691047852243},{\"error\":null,\"fitness\":0.10523911045597997,\"id\":\"Evo_SelfImproving.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"min2\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":0.2643575290566874},{\"error\":null,\"fitness\":-0.48652017577204604,\"id\":\"Evo_SelfImproving.g4.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"min2\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"cs_rank\"},\"window\":10},\"op\":\"neg\"}},\"turnover\":0.28951386094406695},{\"error\":null,\"fitness\":-2.7138256179477533,\"id\":\"Evo_SelfImproving.g5.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_zscore\"},\"op\":\"neg\"}},\"turnover\":0.24280008582671989},{\"error\":null,\"fitness\":0.43871800728292903,\"id\":\"Evo_SelfImproving.g5.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":5},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"mean\",\"window\":20},\"op\":\"ts_rank\",\"window\":60},\"op\":\"cs_rank\"}},\"turnover\":0.2869479717569024},{\"error\":null,\"fitness\":0.4445337888265089,\"id\":\"Evo_SelfImproving.g5.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.07226352890087032}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"min2\",\"left\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"window\":15,\"arg\":{\"op\":\"return\",\"window\":40,\"arg\":{\"field\":\"close\"}}}}},\"right\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"ts_rank\",\"window\":60,\"arg\":{\"op\":\"mean\",\"window\":30,\"arg\":{\"field\":\"volume\"}}}}}},\"hypothesis\":\"A low-volume long-horizon reversal composite should reduce signal churn and fee drag while keeping a cross-sectional reversal spread, avoiding the duplicate g5.s2 left-branch structure.\",\"change\":\"Explore a nonduplicate cost-aware composite: min2 of negated ranked 40-day return smoothed over 15 days and negated ranked 60-day ts_rank of 30-day mean volume, using bounded ranks to avoid unscaled price-volume addition.\"}",
+  "usage": {
+    "prompt_tokens": 2882,
+    "completion_tokens": 3363,
+    "total_tokens": 6245,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3170
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2882
+  },
+  "latency_ms": 15790.656,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "min2",
+      "left": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "mean",
+            "window": 15,
+            "arg": {
+              "op": "return",
+              "window": 40,
+              "arg": {
+                "field": "close"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "ts_rank",
+            "window": 60,
+            "arg": {
+              "op": "mean",
+              "window": 30,
+              "arg": {
+                "field": "volume"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "A low-volume long-horizon reversal composite should reduce signal churn and fee drag while keeping a cross-sectional reversal spread, avoiding the duplicate g5.s2 left-branch structure.",
+    "change": "Explore a nonduplicate cost-aware composite: min2 of negated ranked 40-day return smoothed over 15 days and negated ranked 60-day ts_rank of 30-day mean volume, using bounded ranks to avoid unscaled price-volume addition."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

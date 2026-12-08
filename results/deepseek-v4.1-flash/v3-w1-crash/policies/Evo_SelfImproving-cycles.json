@@ -1,0 +1,147 @@
+[
+  {
+    "generation": 2,
+    "tested_version": "v0",
+    "policy_yield": 0.08105711454160425,
+    "parent_yield": null,
+    "rollback_margin": 0.05,
+    "rollback_event": false,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.33333333333333337,
+      "delta_fitness_by_operator": {
+        "exploit": -1.68580522715143,
+        "crossover": null,
+        "explore": -0.7428414299542571
+      },
+      "family_metrics": {
+        "price_mom_rev": {
+          "information_ratio": 0.08017236001367462,
+          "turnover": 0.21523816948365027
+        },
+        "cross_sectional_composite": {
+          "information_ratio": -0.050442276857828455,
+          "turnover": 0.15067462201766074
+        }
+      },
+      "critic_revisions": 2,
+      "revision_win_rate": 0.0,
+      "most_improved": [],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g1.s1",
+          "operator": "exploit",
+          "delta_fitness": -2.4908220943083283
+        },
+        {
+          "id": "Evo_SelfImproving.g1.s3",
+          "operator": "explore",
+          "delta_fitness": -1.2911556818015864
+        }
+      ]
+    }
+  },
+  {
+    "generation": 4,
+    "tested_version": "v1",
+    "policy_yield": 0.055014727978969336,
+    "parent_yield": 0.08105711454160425,
+    "rollback_margin": 0.05,
+    "rollback_event": false,
+    "active_version": "v1",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": -1.9921275444473379,
+        "crossover": -2.27754659874361,
+        "explore": 0.05452996535595572
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": -0.30610820467518535,
+          "turnover": 0.23976711033240855
+        }
+      },
+      "critic_revisions": 5,
+      "revision_win_rate": 0.2,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g3.s3",
+          "operator": "explore",
+          "delta_fitness": 0.05452996535595572
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g3.s2",
+          "operator": "crossover",
+          "delta_fitness": -4.137331744590305
+        },
+        {
+          "id": "Evo_SelfImproving.g4.s1",
+          "operator": "exploit",
+          "delta_fitness": -2.1978743025777856
+        }
+      ]
+    },
+    "prediction_check": {
+      "metric": "lower_invalid_or_duplicate_rate",
+      "value": 0.0,
+      "parent_value": 0.33333333333333337,
+      "achieved": true
+    }
+  },
+  {
+    "generation": 6,
+    "tested_version": "v2",
+    "policy_yield": -0.07486346644808567,
+    "parent_yield": 0.055014727978969336,
+    "rollback_margin": 0.05,
+    "rollback_event": true,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.16666666666666663,
+      "delta_fitness_by_operator": {
+        "exploit": -1.841583523534101,
+        "crossover": null,
+        "explore": -1.0825806412025016
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": -0.4708907501597691,
+          "turnover": 0.22970021581257244
+        }
+      },
+      "critic_revisions": 6,
+      "revision_win_rate": 0.16666666666666666,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g5.s3",
+          "operator": "explore",
+          "delta_fitness": 0.3050522985660926
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g5.s1",
+          "operator": "exploit",
+          "delta_fitness": -3.1833954760819854
+        },
+        {
+          "id": "Evo_SelfImproving.g5.s2",
+          "operator": "explore",
+          "delta_fitness": -1.817232637168193
+        }
+      ]
+    },
+    "prediction_check": {
+      "metric": "policy_yield_above_parent",
+      "value": -0.07486346644808567,
+      "parent_value": 0.055014727978969336,
+      "achieved": false
+    }
+  }
+]

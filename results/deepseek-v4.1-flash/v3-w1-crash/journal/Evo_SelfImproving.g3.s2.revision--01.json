@@ -1,0 +1,75 @@
+{
+  "key": "Evo_SelfImproving.g3.s2.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":10,\"critique\":{\"critique\":\"AST is not the stated crossover: it is a smoothed 5-day reversal divided by 20-day daily-return volatility. The horizon mismatch and near-zero denominator can make the signal unstable. It also risks near-duplicate reversal exposure to the prior best g1.s3, and the claimed turnover/cost reduction is unverified.\",\"risk_flags\":[\"horizon_mismatch: 5-day return numerator divided by 20-day daily-return volatility; scale not normalized\",\"division_by_near_zero_volatility: std(return1,20) can be zero or tiny, causing instability\",\"near_duplicate_reversal_exposure: neg smoothed 5-day return overlaps with prior neg 20-day reversal g1.s3\",\"unverified_turnover_cost_claim: no proposed turnover or net-of-transaction-cost ranking evidence\",\"hypothesis_AST_mismatch: hypothesis says crossover/low-volatility condition, AST is only a ratio\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run a turnover-and-microstructure cost-sensitivity experiment that reduces turnover via a top30 Jaccard buffer/holding-period extension, then remeasure annual_fee_drag, annual_alpha, and excess_annual_return.\",\"Re-run benchmark_attribution after cost-aware rebalance frequency changes to verify annual_fee_drag falls below annual_alpha.\"],\"economic_diagnosis\":\"Gross alpha is positive but nearly all of it is consumed by fees: annual fee drag is 7.75% versus annual alpha of 2.35%, leaving excess annual return at only 0.27%. Short implied holding period and low top30 overlap indicate turnover-driven cost drag.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.07748389430856222},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.02345891275889181},{\"key\":\"benchmark_attribution.excess_annual_return\",\"value\":0.002712448527786293},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.12497710420192569},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.30801246629180373},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":6.4932436796413535},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.39804450687226106}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":3,\"initial_proposal\":{\"change\":\"Combine parent reversal and volatility mechanisms into a risk-adjusted, smoothed reversal signal to lower turnover and avoid duplicate raw momentum exposure.\",\"hypothesis\":\"Crossover of 5-day reversal and low-volatility: dividing a smoothed 5-day reversal by 20-day realized volatility isolates reversal when volatility is low, reducing turnover and cost drag versus raw reversal.\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20}},\"op\":\"neg\"}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"crossover\",\"parents\":[{\"error\":null,\"fitness\":2.255950644451122,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.30801246629180373},{\"error\":null,\"fitness\":0.13948149026041626,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.18519577999429482}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check units and avoid unscaled price-volume addition.\",\"Verify constant or near-constant outputs.\",\"Include turnover and transaction costs in net ranking.\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.\",\"Simple momentum/reversal operators should remain more robust than price-volume composites.\",\"Crossover can help only when candidates are deduplicated and turnover-checked.\"],\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"selection_weights\":{\"crossover\":0.45,\"exploit\":0.35,\"explore\":0.2}},\"recent_development\":[{\"error\":null,\"fitness\":-0.5215477246000899,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.2974798735198867},{\"error\":null,\"fitness\":-0.23487144985720604,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.2818136338091022},{\"error\":\"AST exceeds 6 levels or 25 nodes\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"invalid\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"mean\",\"window\":10},\"op\":\"abs\"}},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":0.9647949626495358,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.14866270515819838},{\"error\":null,\"fitness\":0.08400660265500381,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11615346404102664},{\"error\":\"three rejected responses for Evo_SelfImproving.g2.s2.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":-0.11052057545192404,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18519577999429482},{\"error\":null,\"fitness\":0.469569858134232,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.2980428357216196}],\"slot\":2}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"mul\",\"left\":{\"op\":\"cs_zscore\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"return\",\"window\":5,\"arg\":{\"field\":\"close\"}},\"window\":20}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"std\",\"arg\":{\"op\":\"return\",\"window\":1,\"arg\":{\"field\":\"close\"}},\"window\":20}}}},\"hypothesis\":\"Low-volatility-conditioned smoothed short-term reversal: a cross-sectional reversal z-score gated by low realized-volatility rank should preserve reversal alpha while reducing turnover and avoiding unstable volatility division.\",\"change\":\"Replace the 5-day reversal / 20-day volatility ratio with a multiplicative low-volatility rank gate on a 20-day smoothed 5-day reversal z-score; removes division-by-near-zero and horizon mismatch.\"}",
+  "usage": {
+    "prompt_tokens": 2349,
+    "completion_tokens": 2690,
+    "total_tokens": 5039,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2509
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2349
+  },
+  "latency_ms": 11628.051,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "mul",
+      "left": {
+        "op": "cs_zscore",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "mean",
+            "arg": {
+              "op": "return",
+              "window": 5,
+              "arg": {
+                "field": "close"
+              }
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "window": 1,
+              "arg": {
+                "field": "close"
+              }
+            },
+            "window": 20
+          }
+        }
+      }
+    },
+    "hypothesis": "Low-volatility-conditioned smoothed short-term reversal: a cross-sectional reversal z-score gated by low realized-volatility rank should preserve reversal alpha while reducing turnover and avoiding unstable volatility division.",
+    "change": "Replace the 5-day reversal / 20-day volatility ratio with a multiplicative low-volatility rank gate on a 20-day smoothed 5-day reversal z-score; removes division-by-near-zero and horizon mismatch."
+  },
+  "parse_error": null,
+  "validation_error": null
+}
