@@ -1,0 +1,294 @@
+{
+  "sha256": "0e4b1ba01a0b075f926418fc0bdcfac6030158bd3d2433b7c3b2a396438b2f50",
+  "data": {
+    "manifest_sha256": "f71607f6b744d69562b515addf8b72c92768942ea7a25fdb8f5fe84756d26b02",
+    "archive_digest": "79cb431fe60cb43684e0ca3fbdd9c9800f2f379f25ff05efe39a3103f3ed0687",
+    "policies_digest": "c5a41191bbef173bf64895f99047ca9fc6ad3d898d55095cc9057189b76ab425",
+    "validation_digest": "0b2a0ca6ff3fa25660b90cabca61a7b9b801629555c4fae79e242650719060b9",
+    "research_case_id": "Evo_SelfImproving.g3.s2",
+    "selections": {
+      "Seed_Rev5": {
+        "ids": [
+          "Seed_Rev5.g0.s1"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Random_AST": {
+        "ids": [
+          "Random_AST.g1.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Linear_AutoResearch": {
+        "ids": [
+          "Linear_AutoResearch.g4.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Evo_NoMeta": {
+        "ids": [
+          "Evo_NoMeta.g5.s3"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Evo_SelfImproving": {
+        "ids": [
+          "Evo_SelfImproving.g5.s1"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "orthogonal_pool_ew": {
+        "ids": [
+          "Evo_SelfImproving.g5.s1",
+          "Evo_SelfImproving.g1.s3",
+          "Evo_SelfImproving.g3.s2"
+        ],
+        "weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "method": "equal_weight_zscore",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g5.s1": {
+            "Evo_SelfImproving.g5.s1": 1.0,
+            "Evo_SelfImproving.g1.s3": 0.29180114317774136,
+            "Evo_SelfImproving.g3.s2": 0.5618002038923551
+          },
+          "Evo_SelfImproving.g1.s3": {
+            "Evo_SelfImproving.g5.s1": 0.29180114317774136,
+            "Evo_SelfImproving.g1.s3": 1.0,
+            "Evo_SelfImproving.g3.s2": 0.25406647216896944
+          },
+          "Evo_SelfImproving.g3.s2": {
+            "Evo_SelfImproving.g5.s1": 0.5618002038923551,
+            "Evo_SelfImproving.g1.s3": 0.25406647216896944,
+            "Evo_SelfImproving.g3.s2": 1.0
+          }
+        }
+      },
+      "orthogonal_pool_icir_ridge": {
+        "ids": [
+          "Evo_SelfImproving.g5.s1",
+          "Evo_SelfImproving.g1.s3",
+          "Evo_SelfImproving.g3.s2"
+        ],
+        "weights": [
+          0.29637530521244787,
+          0.23229419953202993,
+          0.4713304952555222
+        ],
+        "method": "positive_pooled_icir",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g5.s1": {
+            "Evo_SelfImproving.g5.s1": 1.0,
+            "Evo_SelfImproving.g1.s3": 0.29180114317774136,
+            "Evo_SelfImproving.g3.s2": 0.5618002038923551
+          },
+          "Evo_SelfImproving.g1.s3": {
+            "Evo_SelfImproving.g5.s1": 0.29180114317774136,
+            "Evo_SelfImproving.g1.s3": 1.0,
+            "Evo_SelfImproving.g3.s2": 0.25406647216896944
+          },
+          "Evo_SelfImproving.g3.s2": {
+            "Evo_SelfImproving.g5.s1": 0.5618002038923551,
+            "Evo_SelfImproving.g1.s3": 0.25406647216896944,
+            "Evo_SelfImproving.g3.s2": 1.0
+          }
+        }
+      },
+      "research_case": {
+        "method": "single",
+        "ids": [
+          "Evo_SelfImproving.g3.s2"
+        ],
+        "weights": [
+          1.0
+        ]
+      }
+    },
+    "trials": {
+      "Seed_Rev5": 1,
+      "Random_AST": 21,
+      "Linear_AutoResearch": 21,
+      "Evo_NoMeta": 21,
+      "Evo_SelfImproving": 21,
+      "orthogonal_pool_ew": 21,
+      "orthogonal_pool_icir_ridge": 21,
+      "research_case": 21
+    },
+    "trees": {
+      "Seed_Rev5.g0.s1": {
+        "op": "neg",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 5
+        }
+      },
+      "Random_AST.g1.s3": {
+        "op": "ts_max",
+        "window": 5,
+        "arg": {
+          "op": "ts_max",
+          "window": 20,
+          "arg": {
+            "op": "corr",
+            "window": 10,
+            "left": {
+              "field": "close"
+            },
+            "right": {
+              "field": "low"
+            }
+          }
+        }
+      },
+      "Linear_AutoResearch.g4.s3": {
+        "op": "mean",
+        "window": 20,
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "corr",
+              "window": 20,
+              "left": {
+                "op": "return",
+                "window": 1,
+                "arg": {
+                  "field": "close"
+                }
+              },
+              "right": {
+                "field": "volume"
+              }
+            }
+          }
+        }
+      },
+      "Evo_NoMeta.g5.s3": {
+        "op": "neg",
+        "arg": {
+          "op": "ts_rank",
+          "window": 20,
+          "arg": {
+            "op": "return",
+            "window": 1,
+            "arg": {
+              "field": "close"
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g5.s1": {
+        "op": "mean",
+        "window": 20,
+        "arg": {
+          "op": "sub",
+          "left": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "neg",
+              "arg": {
+                "op": "return",
+                "window": 5,
+                "arg": {
+                  "field": "close"
+                }
+              }
+            }
+          },
+          "right": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "std",
+              "window": 60,
+              "arg": {
+                "op": "return",
+                "window": 1,
+                "arg": {
+                  "field": "close"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g1.s3": {
+        "op": "mean",
+        "window": 40,
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "div",
+              "left": {
+                "field": "close"
+              },
+              "right": {
+                "field": "open"
+              }
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g3.s2": {
+        "op": "neg",
+        "arg": {
+          "op": "max2",
+          "left": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "corr",
+              "window": 40,
+              "left": {
+                "op": "return",
+                "window": 1,
+                "arg": {
+                  "field": "close"
+                }
+              },
+              "right": {
+                "field": "volume"
+              }
+            }
+          },
+          "right": {
+            "op": "cs_rank",
+            "arg": {
+              "op": "std",
+              "window": 60,
+              "arg": {
+                "op": "return",
+                "window": 1,
+                "arg": {
+                  "field": "close"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "hypothesis_priors": [
+    "Test low-turnover volatility ranks as crossover parents.",
+    "Test whether volatility ranks improve cross-sectional composites after transaction costs."
+  ],
+  "preferred_operators": [
+    "return",
+    "std",
+    "cs_rank",
+    "mean"
+  ],
+  "avoided_antipatterns": [
+    "Adding unscaled volume to price",
+    "Retesting duplicate signals",
+    "Selecting composites on gross returns alone"
+  ],
+  "diagnostic_playbook": [
+    "pool_redundancy",
+    "turnover_and_microstructure",
+    "benchmark_attribution",
+    "regime_stability",
+    "ic_decay"
+  ],
+  "critic_checklist": [
+    "Check units and reject constant signals.",
+    "Check each candidate for redundancy with its parents and the pool.",
+    "Compare each revision with its original on returns after costs."
+  ],
+  "selection_weights": {
+    "exploit": 0.15,
+    "crossover": 0.65,
+    "explore": 0.2
+  },
+  "meta_rationale": "Crossover gained fitness in both cycles (+0.223 and +0.231), while exploit and explore lost fitness in both. Exploration retains some weight because it produced the largest gain in the first cycle (+0.955). The invalid-or-duplicate rate rose from 0/6 to 1/6, motivating an early redundancy check.",
+  "expected_improvement_metric": "Predict next-cycle policy_yield above 0, up from -0.0833 in the rollback cycle.",
+  "policy_version": "v2",
+  "parent_version": "v0"
+}

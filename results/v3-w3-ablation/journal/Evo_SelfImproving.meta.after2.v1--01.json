@@ -1,0 +1,59 @@
+{
+  "key": "Evo_SelfImproving.meta.after2.v1",
+  "role": "META_EVOLVER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (a nonempty measurable prediction). Change at least one workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.6849696554290765,\"rollback_event\":false,\"telemetry\":{\"attempts\":6,\"critic_revisions\":0,\"delta_fitness_by_operator\":{\"crossover\":0.22312456549461335,\"exploit\":-0.3238596174539595,\"explore\":-0.1269435749188304},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.007625803205595571,\"turnover\":0.20971972458717994},\"volatility_risk\":{\"information_ratio\":0.6729024498094563,\"turnover\":0.04396736544709254}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-1.2084707606746719,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-0.3771403421748931,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"}],\"most_improved\":[{\"delta_fitness\":0.954583610837011,\"id\":\"Evo_SelfImproving.g2.s3\",\"operator\":\"explore\"},{\"delta_fitness\":0.7604811930540945,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"}],\"revision_win_rate\":null},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "is_llm": true,
+    "reasoning_effort": "low"
+  },
+  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Volatility-risk signals may retain their information ratio advantage after turnover costs.\",\n    \"Crossover may improve fitness when a second parent adds independent ranking information.\"\n  ],\n  \"preferred_operators\": [\"return\", \"std\", \"cs_rank\"],\n  \"avoided_antipatterns\": [\n    \"Adding volume and price without scaling\",\n    \"Selecting high-turnover composites on gross performance alone\"\n  ],\n  \"diagnostic_playbook\": [\"turnover_and_microstructure\", \"benchmark_attribution\", \"regime_stability\", \"pool_redundancy\"],\n  \"critic_checklist\": [\n    \"Check units and reject constant signals.\",\n    \"Compare net information ratios after turnover costs.\",\n    \"Check each crossover child's redundancy with both parents.\"\n  ],\n  \"selection_weights\": {\"exploit\": 0.2, \"crossover\": 0.55, \"explore\": 0.25},\n  \"meta_rationale\": \"Across six attempts, crossover had the only positive mean fitness change (+0.223). Exploration produced both the largest gain (+0.955) and loss (-1.208), supporting a smaller allocation. Volatility-risk signals had a higher information ratio (0.673 vs. 0.008) and lower turnover (0.044 vs. 0.210) than cross-sectional composites, motivating an early cost check.\",\n  \"expected_improvement_metric\": \"Next-cycle policy_yield exceeds the v0 baseline of 0.6849696554290765.\"\n}",
+  "usage": {
+    "input_tokens": 14382,
+    "cached_input_tokens": 12928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 321,
+    "reasoning_output_tokens": 0
+  },
+  "latency_ms": 14455.05,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "hypothesis_priors": [
+      "Volatility-risk signals may retain their information ratio advantage after turnover costs.",
+      "Crossover may improve fitness when a second parent adds independent ranking information."
+    ],
+    "preferred_operators": [
+      "return",
+      "std",
+      "cs_rank"
+    ],
+    "avoided_antipatterns": [
+      "Adding volume and price without scaling",
+      "Selecting high-turnover composites on gross performance alone"
+    ],
+    "diagnostic_playbook": [
+      "turnover_and_microstructure",
+      "benchmark_attribution",
+      "regime_stability",
+      "pool_redundancy"
+    ],
+    "critic_checklist": [
+      "Check units and reject constant signals.",
+      "Compare net information ratios after turnover costs.",
+      "Check each crossover child's redundancy with both parents."
+    ],
+    "selection_weights": {
+      "exploit": 0.2,
+      "crossover": 0.55,
+      "explore": 0.25
+    },
+    "meta_rationale": "Across six attempts, crossover had the only positive mean fitness change (+0.223). Exploration produced both the largest gain (+0.955) and loss (-1.208), supporting a smaller allocation. Volatility-risk signals had a higher information ratio (0.673 vs. 0.008) and lower turnover (0.044 vs. 0.210) than cross-sectional composites, motivating an early cost check.",
+    "expected_improvement_metric": "Next-cycle policy_yield exceeds the v0 baseline of 0.6849696554290765."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

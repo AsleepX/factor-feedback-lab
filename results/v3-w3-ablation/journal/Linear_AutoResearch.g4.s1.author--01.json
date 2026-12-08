@@ -1,0 +1,54 @@
+{
+  "key": "Linear_AutoResearch.g4.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":12,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":4,\"last_development_metrics\":{\"annual_fee_drag\":0.043079693943677666,\"annual_return\":0.05615755368235931,\"annual_vol\":0.28318826265016955,\"avg_exposure\":0.9909458496655027,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.49714285714285716,\"annual_alpha\":0.017802668506252034,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.8363773239952201,\"excess_annual_return\":0.014618293186487996,\"excess_max_drawdown\":-0.12017522782423562,\"excess_period_return\":0.041136008794605106,\"information_ratio\":0.02607403113207654,\"n_days\":700,\"tracking_error\":0.10230523886418143},\"SH000300\":{\"active_win_rate\":0.5028571428571429,\"annual_alpha\":0.025039259353097996,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.9666470581307091,\"excess_annual_return\":0.018236253877593978,\"excess_max_drawdown\":-0.24378400263084565,\"excess_period_return\":0.0514812772906057,\"information_ratio\":0.192647518762143,\"n_days\":700,\"tracking_error\":0.11741422617384577}},\"calmar\":0.1252554386567574,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.016233161640044187,\"rank_ic_std\":0.1398099707866271,\"rank_icir\":0.11610875496725945,\"rank_icir_ann\":1.8431693440842238},\"10\":{\"n_days\":689,\"rank_ic\":0.025858156665775785,\"rank_ic_std\":0.13229268567827204,\"rank_icir\":0.19546172589360902,\"rank_icir_ann\":3.102858705275782},\"20\":{\"n_days\":679,\"rank_ic\":0.02778165113993559,\"rank_ic_std\":0.12473225628987353,\"rank_icir\":0.22273028618493018,\"rank_icir_ann\":3.535733680125423},\"3\":{\"n_days\":696,\"rank_ic\":0.024512476287957843,\"rank_ic_std\":0.14065583523474395,\"rank_icir\":0.17427272922625908,\"rank_icir_ann\":2.7664938109990764},\"5\":{\"n_days\":694,\"rank_ic\":0.02526896478904584,\"rank_ic_std\":0.14181622053041185,\"rank_icir\":0.17818106204308995,\"rank_icir_ann\":2.8285366710443185}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":3.2126229364179566,\"ic_win_rate\":0.5544412607449857,\"information_ratio\":0.192647518762143,\"long_short_annual\":0.0969740836944546,\"long_short_sharpe\":0.8119251334020096,\"max_drawdown\":-0.4483442338679612,\"mid_vs_bot_spread\":0.07963696963529865,\"monotonicity_spearman\":0.7,\"n_days\":700,\"period_return\":0.16389306877055398,\"q_annual_returns\":[-0.03404739855704941,0.04518311955960974,0.045589571078249236,0.0075981048796804895,0.0693317345967761],\"q_mean_daily_returns\":[8.341440901273515e-05,0.0003934627152425412,0.00038629827575470616,0.0002438911163096704,0.000480861380887755],\"q_sharpe\":[0.06327494602622644,0.30049537100918006,0.3012742490786095,0.18840424263090438,0.37025599740459003],\"quintile_days\":698,\"rank_ic\":0.016233161640044187,\"rank_ic_std\":0.1398099707866271,\"rank_icir\":0.11610875496725945,\"rank_icir_ann\":1.8431693440842238,\"sharpe\":0.33605871181523184,\"sortino\":0.4429516924332348,\"top_vs_mid_spread\":0.02374216351852687,\"turnover\":0.17159406721748227,\"win_day_rate\":0.5285714285714286},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":0.9113468756822882,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"ema\",\"window\":20},\"turnover\":0.17159406721748227}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":0.3714150098317344,\"id\":\"Linear_AutoResearch.g1.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":10},\"turnover\":0.19691847719622696},{\"error\":null,\"fitness\":0.9814153077101122,\"id\":\"Linear_AutoResearch.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":20},\"turnover\":0.12468772842841624},{\"error\":null,\"fitness\":0.7739884649008366,\"id\":\"Linear_AutoResearch.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":30},\"turnover\":0.13234018103893855},{\"error\":null,\"fitness\":0.5964277838942089,\"id\":\"Linear_AutoResearch.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":25},\"turnover\":0.13632088978399926},{\"error\":null,\"fitness\":0.7404624401508348,\"id\":\"Linear_AutoResearch.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":22},\"turnover\":0.1468714462579695},{\"error\":null,\"fitness\":0.7572569086759318,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":21},\"turnover\":0.1341049107156442},{\"error\":null,\"fitness\":0.701343816972376,\"id\":\"Linear_AutoResearch.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mean\",\"window\":19},\"turnover\":0.15681963405836963},{\"error\":null,\"fitness\":0.9113468756822882,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"ema\",\"window\":20},\"turnover\":0.17159406721748227}],\"slot\":1}",
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "is_llm": true,
+    "reasoning_effort": "low"
+  },
+  "raw_response": "{\n  \"tree\": {\n    \"op\": \"ema\",\n    \"window\": 30,\n    \"arg\": {\n      \"op\": \"cs_rank\",\n      \"arg\": {\n        \"op\": \"neg\",\n        \"arg\": {\n          \"op\": \"corr\",\n          \"window\": 10,\n          \"left\": {\"op\": \"return\", \"window\": 1, \"arg\": {\"field\": \"close\"}},\n          \"right\": {\"field\": \"volume\"}\n        }\n      }\n    }\n  },\n  \"hypothesis\": \"The parent’s rank IC rose from 0.016 at one day to 0.028 at 20 days, suggesting slower smoothing may retain predictive power while reducing turnover.\",\n  \"change\": \"Extend the EMA from 20 to 30 days to test whether lower turnover reduces the parent’s 4.31% annual fee drag.\"\n}",
+  "usage": {
+    "input_tokens": 16087,
+    "cached_input_tokens": 9088,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186,
+    "reasoning_output_tokens": 0
+  },
+  "latency_ms": 11408.342,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "ema",
+      "window": 30,
+      "arg": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "corr",
+            "window": 10,
+            "left": {
+              "op": "return",
+              "window": 1,
+              "arg": {
+                "field": "close"
+              }
+            },
+            "right": {
+              "field": "volume"
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "The parent’s rank IC rose from 0.016 at one day to 0.028 at 20 days, suggesting slower smoothing may retain predictive power while reducing turnover.",
+    "change": "Extend the EMA from 20 to 30 days to test whether lower turnover reduces the parent’s 4.31% annual fee drag."
+  },
+  "parse_error": null,
+  "validation_error": null
+}
