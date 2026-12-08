@@ -62,6 +62,7 @@ python scripts/verify_v3_project.py --check runs/phase7-project.json
 python scripts/v3_matrix.py plan
 python scripts/v3_matrix.py replay --output results/deepseek-v4.1-flash --replay-output runs/verify-deepseek --jobs 3
 python scripts/verify_v3_accounts.py --trading results/deepseek-v4.1-flash/v3-w3-trading --research results/deepseek-v4.1-flash/v3-w3-ablation --data "$QLIB_DATA_DIR"
+python results/deepseek-v4.1-flash/tools/summarize.py --data "$QLIB_DATA_DIR"
 ```
 
 ### 重新采样
