@@ -9,7 +9,12 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from factorlab.v3.cli import estimates
-from factorlab.v3.config import unseal
+from factorlab.experiment import digest
+from factorlab.v3.config import seal, unseal
+if __package__:
+    from . import verify_v3_project
+else:
+    import verify_v3_project
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = (
@@ -33,15 +38,45 @@ def plan():
     return rows
 
 
+def bind_project(root, receipt):
+    """A pre-existing study cannot be retroactively attached to a new project receipt."""
+    binding = root / "project.json"
+    if receipt is None and not binding.exists():
+        return None
+    record = verify_v3_project.check_receipt(receipt or binding)
+    if binding.exists():
+        if verify_v3_project.check_receipt(binding) != record:
+            raise ValueError("The matrix is bound to a different Phase 7 project receipt")
+        return digest(record)
+    if any((root / name).exists() for name, _, _ in STUDIES):
+        raise ValueError("Use a fresh output directory for the first run after project verification")
+    root.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile("w", dir=root, prefix=".project-", delete=False, encoding="utf-8") as tmp:
+        json.dump(seal(record), tmp, ensure_ascii=False, indent=2)
+        tmp.write("\n")
+    try:
+        os.link(tmp.name, binding)
+    except FileExistsError:
+        if verify_v3_project.check_receipt(binding) != record:
+            raise ValueError("Another run registered a different Phase 7 project receipt")
+    finally:
+        Path(tmp.name).unlink()
+    return digest(record)
+
+
 def invoke(*args):
+    pythonpath = os.pathsep.join(filter(None, (str(ROOT / "src"), os.getenv("PYTHONPATH"))))
     subprocess.run([sys.executable, "-m", "factorlab.v3.cli", *map(str, args)],
-                   cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": "0"}, check=True)
+                   cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": "0", "PYTHONPATH": pythonpath}, check=True)
 
 
 def verify_study(root, replay, name, command, filename, data):
     study = root / name
     config = json.loads((ROOT / "configs" / filename).read_text())
-    if unseal(study / "manifest.json")["config"] != config:
+    archived = unseal(study / "manifest.json")
+    if (root / "project.json").is_file() and archived.get("project_sha256") != digest(unseal(root / "project.json")):
+        raise ValueError(f"{name}: study does not belong to this matrix's accepted project")
+    if archived["config"] != config:
         raise ValueError(f"{name}: evidence differs from its registered configuration")
     recorded = unseal(study / "run.json")
     if recorded["command"] != command or recorded["external_freeze"] != (command == "trade"):
@@ -67,6 +102,7 @@ def main():
     p.add_argument("--data", type=Path, default=os.getenv("QLIB_DATA_DIR"))
     p.add_argument("--provider", choices=["demo", "codex", "openai"], default="demo")
     p.add_argument("--model")
+    p.add_argument("--project-receipt", type=Path, help="bind a new matrix to verified project sources before sampling")
     p.add_argument("--jobs", type=int, choices=[1, 2, 3], default=1, help="independent windows in parallel")
     p.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="high")
     args = p.parse_args()
@@ -84,6 +120,16 @@ def main():
     if root.is_relative_to(replay) or replay.is_relative_to(root):
         p.error("evidence and independent replay roots must be separate")
     data = args.data.resolve()
+    project_sha = None
+    if args.action == "run":
+        receipt = args.project_receipt
+        if args.provider != "demo" and receipt is None and not (root / "project.json").exists():
+            receipt = ROOT / "docs/phase7-project-verification.json"
+            if not receipt.is_file():
+                p.error("verify the project first and supply --project-receipt to collect real model samples")
+        project_sha = bind_project(root, receipt)
+    elif args.project_receipt:
+        p.error("--project-receipt belongs to the initial run, before sampling")
     def execute(study_spec):
         name, command, filename = study_spec
         study = root / name
@@ -92,7 +138,8 @@ def main():
                       else ["--config", ROOT / "configs" / filename])
             model = ["--model", args.model] if args.model else []
             invoke(command, *source, "--data", data, "--output", study, "--provider", args.provider,
-                   "--reasoning-effort", args.reasoning_effort, *model)
+                   "--reasoning-effort", args.reasoning_effort, *model,
+                   *(["--project-sha256", project_sha] if project_sha else []))
         proof = verify_study(root, replay, name, command, filename, data)
         if args.action == "run":
             with NamedTemporaryFile(dir=root, prefix=".proof-", delete=False) as tmp:

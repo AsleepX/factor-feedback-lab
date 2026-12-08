@@ -45,12 +45,21 @@ factorlab-auto replay --evidence results/autoresearch-v2 --output runs/verify-v2
 
 ### 第三至第七阶段的代码入口
 
-从仓库根目录运行下列命令。预算预览只读取四份预登记配置。每个窗口在独立进程中运行，W3 交易使用本次 W3 因子消融的冻结文件。矩阵运行成功会将独立零模型回放的校验文件写入各自的证据目录。
+W1、W2、W3 是行情窗口。Phase 0–7 是工程与交付阶段。先对整个项目执行工程验收，再开始正式采样。验收使用合成行情测试、全部回归用例与 v1/v2 的既有归档，不需要模型账户。它核对既有归档锁定的八个源文件，重新执行两次历史回放，并为研究代码、配置、测试和发布工具记录 SHA-256。
+
+```bash
+python scripts/verify_v3_project.py --output runs/phase7-project.json
+python scripts/verify_v3_project.py --check runs/phase7-project.json
+```
+
+为每个模型使用独立的新矩阵目录。传入工程收据后，矩阵会在第一次采样前写入 `project.json`，续跑时检查源码。已有样本的目录无法事后绑定。W3 交易须等同一模型的 W3 研究归档通过独立回放，再读取其冻结因子。每个完成的窗口都有独立的 `verification.json`。论文在八份正式归档全部回放后生成，构建器还会比对每一份归档与工程验收收据中的研究源码。
+
+归档身份以每份 `manifest.json` 的 `project_sha256` 为准。分支历史中工程验收前的 Astra 和 DeepSeek 试跑保留在原提交中，例如 [DeepSeek 的两次窗口试跑](https://github.com/AsleepX/factor-feedback-lab/tree/ac13733/results/deepseek-v4.1-flash)。两模型正式比较从工程验收完成后重新采样。
 
 ```bash
 python scripts/v3_matrix.py plan
 python scripts/v3_matrix.py run --provider demo --output runs/v3-matrix-demo --jobs 3
-python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/v3-matrix-real --jobs 3
+python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort high --project-receipt runs/phase7-project.json --output runs/v3-matrix-real --jobs 3
 python scripts/v3_matrix.py replay --output results --replay-output runs/verify-v3-published --jobs 3
 ```
 
@@ -63,7 +72,7 @@ Astra 通过本机已登录的 Codex CLI 运行。DeepSeek 使用同一套研究
 ```bash
 export OPENAI_BASE_URL=https://api.deepseek.com
 # 通过本机的凭据管理工具向当前进程注入 DEEPSEEK_API_KEY。
-OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --output runs/v3-deepseek --jobs 3
+OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --project-receipt runs/phase7-project.json --output runs/v3-deepseek --jobs 3
 ```
 
 ### 实验命令
