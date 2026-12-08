@@ -2,12 +2,13 @@ from pathlib import Path
 import math
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from factorlab.v3.agent_team import _risk_context, audit_citations, bind_risk, risk_interventions, run_trading
-from factorlab.v3.journal import Journal
+from factorlab.v3.agent_team import _risk_context, _team_decision, audit_citations, bind_risk, risk_interventions, run_trading
+from factorlab.v3.journal import Journal, RejectedResponses
 from factorlab.v3.market_v3 import MarketV3
 from factorlab.v3.provider import create_provider
-from factorlab.v3.report import select_risk_case
+from factorlab.v3.report import _trading_quality, select_risk_case
 from test_v3_execution import quotes
 
 
@@ -19,6 +20,33 @@ class TeamTests(unittest.TestCase):
         audit = audit_citations(evidence, facts)
         self.assertEqual(audit["hallucination_rate"], .75)
         self.assertIsNone(audit_citations(evidence, [])["grounding_score"])
+
+    def test_failed_fourth_debate_turn_keeps_three_accepted_citations(self):
+        class FailsLastTurn:
+            def ask(self, key, role, payload, schema, validate, *, demo):
+                if key.endswith(".BEAR.2"):
+                    raise RejectedResponses("fourth turn exhausted validation attempts")
+                reply = demo(payload)
+                if key.endswith(".BEAR.1"):
+                    reply["cited_facts"][0]["claimed_value"] = 99
+                validate(reply)
+                return reply
+
+        snapshot = {"signal_date": "2020-01-02", "candidates": [{"instrument": "A", "rank": 1}],
+                    "equity_cny": 1000, "cash_cny": 200, "fees": {}}
+        with patch("factorlab.v3.agent_team._signal_memo", return_value={"memo": {"preferred": ["A"]}}), \
+             patch("factorlab.v3.agent_team._regime_memo", return_value={}):
+            result = _team_decision(FailsLastTurn(), snapshot, {}, {}, True)
+        self.assertEqual(result["orders"], [])
+        self.assertAlmostEqual(result["target_exposure"], .8)
+        self.assertIn("decision_error", result["trace"])
+        self.assertEqual([(r["role"], r["round"]) for r in result["trace"]["debate"]["rounds"]],
+                         [("BULL", 1), ("BEAR", 1), ("BULL", 2)])
+        stats = _trading_quality({"team": {"sessions": [{"decision": result, "orders": []}]}})["team"]
+        self.assertEqual((stats["claims"], stats["incorrect_claims"]), (3, 1))
+        self.assertAlmostEqual(stats["hallucination_rate"], 1 / 3)
+        self.assertEqual(stats["fail_closed_sessions"], 1)
+        self.assertIsNone(stats["order_flow"]["exchange_zero_fill_rate"])
 
     def test_binding_veto_scale_and_exposure_cap(self):
         candidates = [{"instrument": c, "rank": i + 1, "close_cny": 10,

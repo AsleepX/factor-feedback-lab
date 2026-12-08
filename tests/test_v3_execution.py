@@ -11,6 +11,7 @@ from factorlab.v3.execution_v3 import (
     _inventory_audit, _reconcile, clip_orders, exposure_gaps, projected_exposure, rank_rule, run_account,
 )
 from factorlab.v3.market_v3 import MarketV3
+from factorlab.v3.report import _trading_quality
 
 
 def quotes(root):
@@ -96,6 +97,7 @@ class ExecutionTests(unittest.TestCase):
             blocked = account["sessions"][1]
             self.assertEqual(blocked["decision"]["risk_binding"]["signal_status"], "within_cap")
             self.assertEqual(blocked["orders"][0]["status"], "rejected")
+            self.assertEqual(blocked["orders"][0]["rejection_reason"], "limit_down_sell")
             self.assertEqual(blocked["risk_execution"]["execution_status"], "above_cap")
             self.assertIn("partial_or_rejected_orders", blocked["risk_execution"]["reasons"])
             self.assertLess(account["reconciliation"]["max_cash_error_cny"], .01)
@@ -108,6 +110,37 @@ class ExecutionTests(unittest.TestCase):
                                    * market._prices(code, "close", market.calendar.get_loc("2018-02-02"), 1)[0] / 2, places=3)
             self.assertEqual(tail["missing_reason"], "window_ends_after_test")
             self.assertIsNone(tail["hypothetical_gross_risk_effect_cny"])
+
+    def test_market_shortfalls_and_pre_exchange_rejections_have_distinct_denominators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scores = quotes(root)
+            codes = scores.columns[:4].tolist()
+            loc = 1 + scores.index.get_loc("2018-01-03")
+            for code, field, value in [(codes[0], "change", .1), (codes[1], "close", np.nan),
+                                       (codes[2], "factor", np.nan), (codes[3], "close", 40.)]:
+                path = root / "features" / code.lower() / (field + ".day.bin")
+                quotes_bin = np.fromfile(path, dtype="<f4")
+                quotes_bin[loc] = value
+                quotes_bin.tofile(path)
+            cfg = {"periods": {"test": ["2018-01-02", "2018-01-04"]},
+                   "trading": {"frequency": "first_session_each_month", "max_orders": 4, "shortlist_size": 8,
+                               "max_position_weight": 1., "max_turnover": 1., "initial_cash": 100000.}}
+            def decide(_snapshot):
+                return {"orders": [{"instrument": code, "side": "buy", "quantity_lots": lots}
+                                   for code, lots in zip(codes, [1, 1, 1, 85])]}
+            account = run_account(MarketV3(root), scores, cfg, decide)
+            receipt = account["sessions"][0]["orders"]
+            self.assertEqual([r["rejection_reason"] for r in receipt],
+                             ["limit_up_buy", "qlib_suspended_missing_close", "missing_execution_adjustment",
+                              "insufficient_execution_cash"])
+            self.assertEqual([r["exchange_submitted"] for r in receipt], [True, True, False, True])
+            flow = _trading_quality({"rule": account})["rule"]["order_flow"]
+            self.assertEqual((flow["decision_order_lines"], flow["exchange_submitted"], flow["pre_exchange_rejected"]),
+                             (4, 3, 1))
+            self.assertEqual(flow["exchange_zero_fill_rate"], 2 / 3)
+            self.assertEqual(flow["exchange_partial_fill_rate"], 1 / 3)
+            self.assertEqual(flow["exchange_partial_fills_by_reason"], {"insufficient_execution_cash": 1})
 
     def test_qlib_near_full_sale_records_noncash_fraction_and_checks_it_on_replay(self):
         with tempfile.TemporaryDirectory() as tmp:

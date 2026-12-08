@@ -117,8 +117,7 @@ def _regime_memo(journal, key, snapshot, regime):
                        validate, demo=demo)
 
 
-def _debate(journal, key, snapshot, signal, macro):
-    rounds = []
+def _debate(journal, key, snapshot, signal, macro, rounds):
     codes = {c["instrument"] for c in snapshot["candidates"]}
     schema = ("Return {argument:concise thesis, high_conviction:[instrument], contested:[instrument], "
               "recommended_exits:[instrument], cited_facts:[{instrument,field,claimed_value}]}. Cite observed "
@@ -145,7 +144,7 @@ def _debate(journal, key, snapshot, signal, macro):
 
             reply = journal.ask(f"{key}.{role}.{idx}", role, payload, schema, validate, demo=demo)
             rounds.append({"round": idx, "role": role, **reply, "audit": audit_citations(snapshot, reply["cited_facts"])})
-    return {"rounds": rounds, "high_conviction": rounds[-2]["high_conviction"],
+    return {"high_conviction": rounds[-2]["high_conviction"],
             "contested": rounds[-1]["contested"], "recommended_exits": rounds[-1]["recommended_exits"]}
 
 
@@ -399,7 +398,8 @@ def _team_decision(journal, snapshot, regime, config, full_team):
             trace["regime_snapshot"] = regime
             signal = trace["signal"] = _signal_memo(journal, key, snapshot)
             macro = trace["regime_memo"] = _regime_memo(journal, key, snapshot, regime)
-            debate = trace["debate"] = _debate(journal, key, snapshot, signal, macro)
+            debate = trace["debate"] = {"rounds": []}
+            debate.update(_debate(journal, key, snapshot, signal, macro, debate["rounds"]))
         draft = _draft(journal, key, snapshot, trace, config)
         trace["draft"] = draft
         if full_team:

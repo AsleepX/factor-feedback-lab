@@ -184,6 +184,30 @@ def _inventory_audit(before, after, orders):
     return adjustments, max_share_error
 
 
+def _exchange_shortfall(exchange, order, side, price, cash, held):
+    """Attribute a short fill to the exchange condition observed before processing this line."""
+    args = order.stock_id, order.start_time, order.end_time
+    if exchange.check_stock_suspended(*args):
+        # Qlib treats an absent close as suspended. The data contain no separate suspension flag.
+        return "qlib_suspended_missing_close"
+    if exchange.check_stock_limit(*args, order.direction):
+        return "limit_up_buy" if side == "buy" else "limit_down_sell"
+    if not _number(price) or price <= 0:
+        return "missing_execution_price"
+    value = order.amount * price
+    if side == "buy":
+        if cash < value + max(exchange.min_cost, value * exchange.open_cost):
+            return "insufficient_execution_cash"
+    else:
+        if order.amount > held and not np.isclose(order.amount, held):
+            return "insufficient_execution_holdings"
+        if cash + value < max(exchange.min_cost, value * exchange.close_cost):
+            return "insufficient_execution_cash"
+    if exchange.round_amount_by_trade_unit(order.amount, order.factor) < order.amount - 1e-8:
+        return "execution_lot_rounding"
+    return "unclassified_exchange_constraint"
+
+
 class _TeamOrders(_ExplicitOrders):
     """Keep v2's adjustment-factor rounding and broker-to-ledger checks on every executed batch."""
 
@@ -199,6 +223,9 @@ class _TeamOrders(_ExplicitOrders):
     def generate_trade_decision(self, execute_result=None):
         orders = super().generate_trade_decision(execute_result)
         if self.active is not None:
+            submitted = set(self._submitted)
+            for i, row in enumerate(self.active["orders"]):
+                row["exchange_submitted"] = i in submitted
             # Selected tool outputs are in the journal. The remaining source windows can
             # be regenerated from frozen scores and input quotes during offline replay.
             self.active["snapshot"].pop("history")
@@ -254,8 +281,12 @@ class _TeamOrders(_ExplicitOrders):
             if filled > requested + 1e-4:
                 raise RuntimeError("A Qlib fill exceeds the requested real shares")
             full = math.isclose(filled, requested, rel_tol=1e-7, abs_tol=1e-5)
+            reason = None
+            if not full:
+                held = s["account_before"]["holdings"].get(order.stock_id, {}).get("adjusted_amount", 0.)
+                reason = _exchange_shortfall(self.trade_exchange, order, row["side"], adjusted_price, cash, held)
             row.update(status="filled" if full else ("partial" if filled > 0 else "rejected"),
-                       rejection_reason=None if full else "exchange_cash_holdings_or_tradability_constraint",
+                       rejection_reason=reason,
                        filled_shares=filled, execution_factor=factor, filled_adjusted_amount=float(order.deal_amount),
                        fill_price_cny=float(adjusted_price / factor) if filled else None,
                        trade_value_cny=float(value), fee_cny=float(fee))

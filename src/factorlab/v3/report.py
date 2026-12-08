@@ -1,4 +1,5 @@
 """Build evidence-linked experiment reports from the locally recomputed accounts."""
+from collections import Counter
 from pathlib import Path
 
 from factorlab.experiment import dump, read
@@ -37,6 +38,26 @@ def _trading_quality(accounts):
                         "grounding_score": 1-errors/claims if claims else None,
                         "fail_closed_sessions": sum("decision_error" in s["decision"].get("trace", {})
                                                     for s in sessions)}
+        # Older ledgers have only the number of intended lines. Do not infer submissions from fills.
+        flow = {"decision_order_lines": len(orders), "exchange_submitted": None,
+                "pre_exchange_rejected": None, "exchange_zero_fills": None, "exchange_partial_fills": None,
+                "exchange_zero_fill_rate": None, "exchange_partial_fill_rate": None,
+                "exchange_zero_fills_by_reason": None, "exchange_partial_fills_by_reason": None,
+                "pre_exchange_rejections_by_reason": None}
+        if all("exchange_submitted" in o for o in orders):
+            exchange_orders = [o for o in orders if o["exchange_submitted"]]
+            pre = [o for o in orders if not o["exchange_submitted"]]
+            unfilled = [o for o in exchange_orders if o["status"] == "rejected"]
+            partial = [o for o in exchange_orders if o["status"] == "partial"]
+            n = len(exchange_orders)
+            flow.update(exchange_submitted=n, pre_exchange_rejected=len(pre),
+                        exchange_zero_fills=len(unfilled), exchange_partial_fills=len(partial),
+                        exchange_zero_fill_rate=len(unfilled) / n if n else None,
+                        exchange_partial_fill_rate=len(partial) / n if n else None,
+                        exchange_zero_fills_by_reason=dict(Counter(o["rejection_reason"] for o in unfilled)),
+                        exchange_partial_fills_by_reason=dict(Counter(o["rejection_reason"] for o in partial)),
+                        pre_exchange_rejections_by_reason=dict(Counter(o["rejection_reason"] for o in pre)))
+        result[name]["order_flow"] = flow
         reviewed = [s for s in sessions if "risk_binding" in s["decision"]]
         if reviewed:
             result[name]["cap_feasibility"] = {
