@@ -1,4 +1,5 @@
 """Independent accounting must distinguish a Qlib inventory write-off from a trade."""
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
@@ -56,15 +57,18 @@ class VerifyRiskMarkout(unittest.TestCase):
             quotes = Quotes(root, (days[0], days[-1]))
             sales = [{"instrument": code, "side": "sell", "quantity_lots": 2} for code in ("RISE", "FALL")]
             draft = [{"instrument": "RISE", "side": "buy", "quantity_lots": 3}]
+            risk = {"portfolio_equity_cap": .5, "order_verdicts": [
+                {"instrument": "RISE", "action": "APPROVE", "approved_lots": 3}]}
             session = {"snapshot": {"signal_date": days[0]}, "execution_date": days[1],
                        "orders": [{**order, "filled_shares": 100.} for order in sales],
                        "decision": {"orders": sales, "risk_binding": {"additional_sales": sales},
-                                    "trace": {"risk": {"portfolio_equity_cap": .5}, "draft": {"orders": draft}}}}
+                                    "trace": {"risk": risk, "draft": {"orders": draft}}}}
             dates = {"decision_date": days[0], "execution_date": days[1], "markout_end": days[-1]}
             # A 6 CNY raw entry price and ±25% forward return give ∓300 CNY on each 200-share instruction.
             # The independent PM buy that was blocked on RISE adds another -450 CNY in its own record.
             records = [{**dates, "kind": "order", "instrument": "RISE", "side": "buy", "draft_lots": 3,
-                        "final_lots": 0, "withheld_lots": 3, "forward_20d_return": .25,
+                        "final_lots": 0, "withheld_lots": 3, "action": "APPROVE", "risk_approved_lots": 3,
+                        "forward_20d_return": .25,
                         "hypothetical_gross_risk_effect_cny": -450.}]
             for code, ret, pnl in (("RISE", .25, -300.), ("FALL", -.25, 300.)):
                 records.append({**dates, "kind": "cap_liquidation", "action": "CAP_LIQUIDATION",
@@ -76,3 +80,11 @@ class VerifyRiskMarkout(unittest.TestCase):
                 altered = [*records[:-1], {**records[-1], field: wrong}]
                 with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
                     verify_markouts([session], altered, quotes)
+
+            veto_bypass = deepcopy(session)
+            decision = veto_bypass["decision"]
+            decision["orders"] = draft
+            decision["risk_binding"]["additional_sales"] = []
+            decision["trace"]["risk"]["order_verdicts"][0].update(action="VETO", approved_lots=0)
+            with self.assertRaisesRegex(ValueError, "exceeds risk approval 0"):
+                verify_markouts([veto_bypass], [], quotes)

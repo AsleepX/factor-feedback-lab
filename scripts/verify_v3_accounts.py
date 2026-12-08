@@ -158,6 +158,10 @@ def check_curve(label, account, nav, sessions, cfg, quotes, multiple, slippage):
     for day, session in zip(signals, sessions):
         execution = quotes.executions[day]
         equal(session.get("execution_date", execution), execution, f"{label}/{day}/execution date")
+        decision = session["decision"]["orders"] if "decision" in session else session["decision_orders"]
+        for key in ("instrument", "side", "quantity_lots"):
+            equal([r[key] for r in session["orders"]], [r[key] for r in decision],
+                  f"{label}/{day}/decision vs executed ledger/{key}")
         by_day[execution] = session
     for row in nav:
         day = row["date"]
@@ -228,16 +232,30 @@ def verify_markouts(sessions, events, quotes):
         date_fields = {"decision_date": session["snapshot"]["signal_date"], "execution_date": day, "markout_end": end}
         draft = trace["draft"]["orders"]
         final = {(o["instrument"], o["side"]): o["quantity_lots"] for o in decision["orders"]}
+        verdicts = trace["risk"]["order_verdicts"]
+        approvals = {v["instrument"]: v for v in verdicts}
+        equal(len(approvals), len(verdicts), f"{day}/duplicate risk verdict")
+        equal(set(approvals), {o["instrument"] for o in draft}, f"{day}/reviewed instruments")
+        drafted_buys = {o["instrument"] for o in draft if o["side"] == "buy"}
+        extra_buys = {code for code, side in final if side == "buy"} - drafted_buys
+        equal(extra_buys, set(), f"{day}/unreviewed final buys")
         session_events = []
         for order in draft:
             code, side, proposed = order["instrument"], order["side"], order["quantity_lots"]
+            verdict = approvals[code]
+            approved_limit = verdict["approved_lots"]
+            if type(approved_limit) is not int or not 0 <= approved_limit <= proposed:
+                raise ValueError(f"{day}/{code}: invalid risk-approved lots {approved_limit}")
+            action = "APPROVE" if approved_limit == proposed else "VETO" if approved_limit == 0 else "SCALE_DOWN"
+            equal(verdict["action"], action, f"{day}/{code}/risk verdict action")
             approved = final.get((code, side), 0)
+            if not 0 <= approved <= approved_limit:
+                raise ValueError(f"{day}/{code}: final {side} of {approved} lots exceeds risk approval {approved_limit}")
             cut = proposed - approved
-            if cut < 0:
-                raise ValueError(f"{day}/{code}: risk enlarged the reviewed {side} order")
             if cut > 0:
                 session_events.append({"kind": "order", "instrument": code, "side": side,
                                        "draft_lots": proposed, "final_lots": approved, "withheld_lots": cut,
+                                       "action": action, "risk_approved_lots": approved_limit,
                                        **stock_markout(quotes, code, day, end, -cut if side == "buy" else cut)})
 
         # Risk cannot enlarge a reviewed PM sale. A new sale can coexist with a blocked PM buy.
