@@ -105,8 +105,13 @@ class PointInTimeExchange(unittest.TestCase):
 
                 def decide(snapshot):
                     day = pd.Timestamp(snapshot["signal_date"])
-                    codes = [CODES[0]] if day == signals[0] else [CODES[0], CODES[1]] if day == signals[1] else []
-                    return {"orders": [{"instrument": c, "side": "buy", "quantity_lots": 2} for c in codes]}
+                    orders = []
+                    if day == signals[0]:
+                        orders = [{"instrument": CODES[1], "side": "buy", "quantity_lots": 2}]
+                    elif day == signals[1]:
+                        orders = [{"instrument": CODES[0], "side": "buy", "quantity_lots": 2},
+                                  {"instrument": CODES[1], "side": "sell", "quantity_lots": 1}]
+                    return {"orders": orders}
 
                 scores = ranked(dates)
                 market = MarketV3(root)
@@ -124,12 +129,19 @@ class PointInTimeExchange(unittest.TestCase):
             for name, reference in (("base", native), ("stress", native_stress)):
                 clean, gap = results[False, name], results[True, name]
                 self.assertEqual(clean, reference)
-                self.assertEqual(clean["nav"][:gap_idx-100], gap["nav"][:gap_idx-100])
+                prefix = dates.get_loc(calendar[gap_idx])
+                self.assertEqual(clean["nav"][:prefix], gap["nav"][:prefix])
                 self.assertEqual(clean["sessions"][0], gap["sessions"][0])
                 self.assertEqual(clean["sessions"][1]["decision"], gap["sessions"][1]["decision"])
-                clean_orders, gap_orders = [v["sessions"][1]["orders"] for v in (clean, gap)]
-                self.assertEqual([o["status"] for o in clean_orders], ["filled", "filled"])
-                self.assertEqual(gap_orders[0], clean_orders[0])
-                self.assertEqual(gap_orders[1]["status"], "rejected")
-                self.assertEqual(gap_orders[1]["rejection_reason"], "missing_execution_adjustment")
+                clean_orders, gap_orders = [{o["instrument"]: o for o in v["sessions"][1]["orders"]}
+                                            for v in (clean, gap)]
+                self.assertEqual(set(clean_orders), set(CODES[:2]))
+                self.assertTrue(all(o["status"] == "filled" for o in clean_orders.values()))
+                self.assertEqual(gap_orders[CODES[0]], clean_orders[CODES[0]])
+                self.assertEqual(gap_orders[CODES[1]]["status"], "rejected")
+                self.assertEqual(gap_orders[CODES[1]]["rejection_reason"], "missing_execution_adjustment")
+                holding = gap["sessions"][1]["account_after"]["holdings"][CODES[1]]
+                self.assertIsNone(holding["shares"])
+                self.assertEqual(holding["adjusted_amount"], 200.)
+                self.assertGreater(holding["value_cny"], 0.)
                 self.assertEqual(gap["reconciliation"]["max_share_error"], 0.)
