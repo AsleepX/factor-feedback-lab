@@ -1,0 +1,51 @@
+{
+  "provider": "deterministic-offline",
+  "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+  "replays": {
+    "v3-w1-crash": {
+      "matched": true,
+      "model_calls": 0,
+      "replayed_attempts": 94,
+      "files": 167,
+      "verification_file_sha256": "f29e199f707fa44ba97d00924ba2457c495124e576ceb5f344b936a4243d0953"
+    },
+    "v3-w2-shift": {
+      "matched": true,
+      "model_calls": 0,
+      "replayed_attempts": 94,
+      "files": 167,
+      "verification_file_sha256": "9c6e05a1d1b86279139f67509f9d35fd6596134fac7d35d13f1da67d3cd2f3db"
+    },
+    "v3-w3-ablation": {
+      "matched": true,
+      "model_calls": 0,
+      "replayed_attempts": 207,
+      "files": 298,
+      "verification_file_sha256": "ead228536cce8abf730804bd6ea2564fe65c91d80f49e55d81bf488bf2c2df50"
+    },
+    "v3-w3-trading": {
+      "matched": true,
+      "model_calls": 0,
+      "replayed_attempts": 210,
+      "files": 283,
+      "verification_file_sha256": "94ae89c900303490d1662675a33af110ea8fa8a39c3515bec4fb62ffaaeabaa3"
+    }
+  },
+  "raw_market_account_check": {
+    "matched": true,
+    "trading_days": 423,
+    "accounts": [
+      "CSI300_BH",
+      "Exposure_Matched_Rule",
+      "Fixed_Rank_Rule",
+      "Full_Agent_Team",
+      "Single_Agent_PM"
+    ],
+    "cost_scenarios": [
+      "1x",
+      "2x",
+      "3x"
+    ],
+    "risk_interventions": 76
+  }
+}
