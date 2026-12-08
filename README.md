@@ -74,6 +74,12 @@ export OPENAI_BASE_URL=https://api.deepseek.com
 OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --project-receipt docs/phase7-project-verification.json --output runs/v3-deepseek-new --jobs 3
 ```
 
+W1、W2、W3 的因子研究由 `--jobs 3` 并行运行。W3 交易生成 `source-freeze` 后，可在第二个终端提前启动独立的单经理账户，与五角色团队同时采样。两者各自按月成交。单经理完成后，主进程逐条校验并复用其响应，仓位匹配基线则使用团队完成的目标仓位序列。
+
+```bash
+python results/deepseek-v4.1-flash/tools/parallel_pm.py --study runs/v3-deepseek-new/v3-w3-trading --scratch runs/v3-deepseek-new-pm
+```
+
 新采样使用空目录，第一次请求之前登记工程收据。每份正式 `manifest.json` 的 `project_sha256` 均可向上追溯至收据。工程验收前的试跑可在[当时的提交](https://github.com/AsleepX/factor-feedback-lab/tree/ac13733/results/deepseek-v4.1-flash)查阅。
 
 已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
