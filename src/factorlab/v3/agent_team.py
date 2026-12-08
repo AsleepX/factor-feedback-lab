@@ -8,7 +8,7 @@ import pandas as pd
 
 from factorlab.experiment import dump
 from factorlab.order_execution import validate_orders
-from .execution_v3 import projected_exposure, rank_rule, run_account
+from .execution_v3 import projected_exposure, rank_rule, run_account, validate_decision
 from .journal import RejectedResponses
 from .metrics import compute_portfolio_metrics
 from .regime import MarketRegimeAnalyzer
@@ -194,21 +194,85 @@ def _draft(journal, key, snapshot, context, config):
         "audit": audit_citations(snapshot, reply["cited_facts"])}
 
 
-def _risk(journal, key, snapshot, draft, macro, debate):
+def _portfolio_risk(snapshot, orders):
+    """Estimate next-close intended weights at today's prices, keeping cash at zero volatility."""
+    stocks = {c["instrument"]: c for c in snapshot["candidates"]}
+    equity = snapshot["equity_cny"]
+    values = {c: row["holding_weight"] * equity for c, row in stocks.items()}
+    for order in orders:
+        c = order["instrument"]
+        value = order["quantity_lots"] * snapshot["lot_size"] * stocks[c]["close_cny"]
+        buy = order["side"] == "buy"
+        values[c] += value if buy else -value
+        fees = snapshot["fees"]
+        equity -= max(fees["min_cost"], value * fees["open_cost" if buy else "close_cost"])
+    weights = {c: v / equity for c, v in values.items() if v > 1e-8}
+    gross = sum(weights.values())
+    missing_vol = [c for c in weights if stocks[c]["vol_20d_ann"] is None]
+    variance = sum((w * stocks[c]["vol_20d_ann"]) ** 2 for c, w in weights.items() if c not in missing_vol)
+    correlations = snapshot["holdings_correlation"]
+    pair_mass, pair_abs, missing_pairs = 0., 0., []
+    codes = list(weights)
+    for i, c in enumerate(codes):
+        for other in codes[:i]:
+            rho = correlations[c][other]
+            if rho is None:
+                missing_pairs.append([c, other])
+                continue
+            mass = weights[c] * weights[other]
+            pair_abs += mass * abs(rho)
+            pair_mass += mass
+            if c not in missing_vol and other not in missing_vol:
+                variance += 2 * mass * rho * stocks[c]["vol_20d_ann"] * stocks[other]["vol_20d_ann"]
+    volatility = None
+    if not missing_vol and not missing_pairs and variance >= -1e-14:
+        volatility = math.sqrt(max(0., variance))
+    return {"equity_exposure": gross, "weights": weights,
+            "annualized_portfolio_vol": volatility, "missing_vol": missing_vol, "missing_pairs": missing_pairs,
+            "volatility_status": "estimated" if volatility is not None else
+                                 ("incomplete_data" if missing_vol or missing_pairs else "invalid_covariance"),
+            "largest_name_weight": max(weights.values(), default=0.),
+            "equity_sleeve_hhi": sum((w / gross) ** 2 for w in weights.values()) if gross else None,
+            "weighted_mean_abs_correlation": pair_abs / pair_mass if pair_mass and not missing_pairs else None}
+
+
+def _risk_context(snapshot, draft, config):
+    current = _portfolio_risk(snapshot, [])
+    proposed = _portfolio_risk(snapshot, draft["orders"])
+    multiple = config.get("drawdown_vol_multiple", 2.)
+    horizon = config.get("drawdown_horizon_sessions", 20)
+    floor = config.get("drawdown_limit_floor", .05)
+    ceiling = config.get("drawdown_limit_ceiling", .20)
+    vol = current["annualized_portfolio_vol"]
+    threshold = min(ceiling, max(floor, multiple * vol * math.sqrt(horizon / 252))) if vol is not None else None
+    return {"as_of": snapshot["signal_date"], "current": current, "proposed": proposed,
+            "volatility_model": "20-session annualized volatilities and 60-session return correlations, each with at least 10 observations",
+            "industry_concentration": {"status": "unavailable", "reason": "no point-in-time industry classifications"},
+            "drawdown": snapshot["drawdown"], "drawdown_limit": threshold,
+            "drawdown_limit_breached": -snapshot["drawdown"] > threshold if threshold is not None else None,
+            "drawdown_rule": {"horizon_sessions": horizon, "vol_multiple": multiple, "floor": floor, "ceiling": ceiling}}
+
+
+def _risk(journal, key, snapshot, draft, macro, debate, risk_context):
     payload = {"snapshot": _short(snapshot), "draft": draft, "regime_memo": macro,
                "debate_summary": {k: v for k, v in debate.items() if k != "rounds"},
-               "return_correlations_60d": snapshot["holdings_correlation"]}
+               "return_correlations_60d": snapshot["holdings_correlation"], "portfolio_risk": risk_context}
     schema = ("Return {portfolio_equity_cap: number in [0,1], drawdown_regime_action: NORMAL|TRIM_RISK|DEFENSIVE, "
               "order_verdicts:[{instrument,action: APPROVE|SCALE_DOWN|VETO,approved_lots:integer,risk_reason:string}],"
-              "overall_risk_note:string}. Assess each drafted order exactly once. Approve its drafted lot count, "
-              "strictly decrease it under SCALE_DOWN, or set it to zero under VETO.")
+              "risk_assessment:{volatility:string, concentration:string, drawdown:string}, overall_risk_note:string}. "
+              "Assess current and proposed portfolio risk, missing measures and the observed drawdown threshold. "
+              "Assess every drafted order once. Approve its drafted lots, strictly reduce under SCALE_DOWN, or "
+              "set to zero under VETO. A cap below the exposure left after approved sales authorizes additional "
+              "whole-lot sales of other holdings; explicit sale verdicts remain binding for each reviewed name.")
     original = {o["instrument"]: o["quantity_lots"] for o in draft["orders"]}
 
     def validate(r):
         cap = r.get("portfolio_equity_cap")
         if (type(cap) not in (float, int) or not 0 <= cap <= 1
                 or r.get("drawdown_regime_action") not in ("NORMAL", "TRIM_RISK", "DEFENSIVE")
-                or not isinstance(r.get("order_verdicts"), list) or not _text(r.get("overall_risk_note"))):
+                or not isinstance(r.get("order_verdicts"), list) or not _text(r.get("overall_risk_note"))
+                or not isinstance(r.get("risk_assessment"), dict)
+                or not all(_text(r["risk_assessment"].get(k)) for k in ("volatility", "concentration", "drawdown"))):
             raise ValueError("invalid portfolio-level risk verdict")
         seen = set()
         for verdict in r["order_verdicts"]:
@@ -224,7 +288,8 @@ def _risk(journal, key, snapshot, draft, macro, debate):
             raise ValueError("risk review must cover every draft order")
 
     def demo(p):
-        stress = p["regime_memo"]["defensive_bias"]
+        risk = p["portfolio_risk"]
+        stress = p["regime_memo"]["defensive_bias"] or risk["drawdown_limit_breached"] is True
         verdicts = []
         for order in p["draft"]["orders"]:
             size = order["quantity_lots"]
@@ -234,25 +299,76 @@ def _risk(journal, key, snapshot, draft, macro, debate):
                              "risk_reason": "Apply the observed regime equity band and per-order limits."})
         return {"order_verdicts": verdicts, "portfolio_equity_cap": p["regime_memo"]["recommended_equity_band"][1],
                 "drawdown_regime_action": "TRIM_RISK" if stress else "NORMAL",
+                "risk_assessment": {"volatility": str(risk["proposed"]["annualized_portfolio_vol"]),
+                                    "concentration": str(risk["proposed"]["largest_name_weight"]),
+                                    "drawdown": str(risk["drawdown_limit_breached"])},
                 "overall_risk_note": "Respect the upper exposure bound."}
 
     return journal.ask(key + ".risk", "RISK_MANAGER", payload, schema, validate, demo=demo)
 
 
 def bind_risk(snapshot, draft, review):
-    """Only reduce approved orders. After reduced sales, recheck funding and the aggregate equity cap."""
+    """Bind the per-order verdicts and, when necessary, liquidate other holdings under the cap."""
     verdicts = {v["instrument"]: v["approved_lots"] for v in review["order_verdicts"]}
-    orders = []
+    cap = review["portfolio_equity_cap"]
+    sells = [o for o in draft["orders"] if o["side"] == "sell"]
+    orders = [dict(o, quantity_lots=verdicts[o["instrument"]]) for o in sells if verdicts[o["instrument"]]]
+    reviewed_sales = {o["instrument"] for o in sells}
+    additional, constraints = [], []
+    over_cap = projected_exposure(snapshot, {"orders": orders}) > cap + 1e-9
+    if over_cap:
+        candidates = {c["instrument"]: c for c in snapshot["candidates"]}
+        lot_size = snapshot["lot_size"]
+        turnover_left = snapshot["equity_cny"] * snapshot["max_turnover"] - sum(
+            o["quantity_lots"] * lot_size * candidates[o["instrument"]]["close_cny"] for o in orders)
+        held = [c for c in candidates.values() if c["holding_weight"] > 0]
+        # With limited order slots, take the largest available liquidation first.
+        # Preserve every explicit veto/size limit on a PM sale in the same name.
+        held.sort(key=lambda c: (-c["max_sell_lots"] * (c["close_cny"] or 0), -(c["rank"] or 1e9), c["instrument"]))
+        for c in held:
+            if projected_exposure(snapshot, {"orders": orders}) <= cap + 1e-9:
+                break
+            code, price = c["instrument"], c["close_cny"]
+            if code in reviewed_sales:
+                constraints.append("already_reviewed_sale")
+                continue
+            if len(orders) >= snapshot["max_orders"]:
+                constraints.append("order_count_limit")
+                break
+            if not price or not c["max_sell_lots"]:
+                constraints.append("unpriced_or_no_whole_lot")
+                continue
+            unit = lot_size * price
+            available = min(c["max_sell_lots"], math.floor(turnover_left / unit))
+            if available < c["max_sell_lots"]:
+                constraints.append("turnover_budget")
+            if available <= 0:
+                continue
+            sell = {"instrument": code, "side": "sell", "quantity_lots": available}
+            lo, hi = 1, available
+            while lo < hi:
+                mid = (lo + hi) // 2
+                test = {"orders": [*orders, dict(sell, quantity_lots=mid)]}
+                if projected_exposure(snapshot, test) <= cap + 1e-9:
+                    hi = mid
+                else:
+                    lo = mid + 1
+            sell["quantity_lots"] = lo
+            orders.append(sell)
+            additional.append(sell)
+            turnover_left -= lo * unit
     for order in draft["orders"]:
+        if order["side"] != "buy" or over_cap:
+            continue
         lots = verdicts[order["instrument"]]
-        if order["side"] == "buy":
+        if lots:
             lo, hi = 0, lots
             while lo < hi:
                 mid = (lo + hi + 1) // 2
                 possible = {"orders": [*orders, dict(order, quantity_lots=mid)]}
                 try:
                     validate_orders(snapshot, possible)
-                    feasible = projected_exposure(snapshot, possible) <= review["portfolio_equity_cap"] + 1e-9
+                    feasible = projected_exposure(snapshot, possible) <= cap + 1e-9
                 except ValueError:
                     feasible = False
                 if feasible:
@@ -263,7 +379,14 @@ def bind_risk(snapshot, draft, review):
         if lots:
             orders.append(dict(order, quantity_lots=lots))
     final = {"signal_date": snapshot["signal_date"], "orders": orders, "rationale": review["overall_risk_note"]}
-    validate_orders(snapshot, final)
+    validate_decision(snapshot, final)
+    projected = projected_exposure(snapshot, final)
+    shortfall = max(0., projected - cap)
+    final["risk_binding"] = {"cap": cap, "projected_exposure": projected, "projected_excess": shortfall,
+                             "signal_status": "within_cap" if shortfall <= 1e-9 else "constrained",
+                             "limiting_constraints": sorted(set(constraints or ["available_whole_lots_exhausted"]))
+                                                     if shortfall > 1e-9 else [],
+                             "additional_sales": additional}
     return final
 
 
@@ -280,7 +403,8 @@ def _team_decision(journal, snapshot, regime, config, full_team):
         draft = _draft(journal, key, snapshot, trace, config)
         trace["draft"] = draft
         if full_team:
-            review = trace["risk"] = _risk(journal, key, snapshot, draft, macro, debate)
+            risk_context = trace["portfolio_risk"] = _risk_context(snapshot, draft, config)
+            review = trace["risk"] = _risk(journal, key, snapshot, draft, macro, debate, risk_context)
             final = bind_risk(snapshot, draft, review)
         else:
             final = dict(draft)
@@ -347,7 +471,7 @@ def risk_interventions(market, sessions, test_bounds):
         if review is None:
             continue
         draft = trace["draft"]
-        final_lots = {o["instrument"]: o["quantity_lots"] for o in decision["orders"]}
+        final_lots = {(o["instrument"], o["side"]): o["quantity_lots"] for o in decision["orders"]}
         verdicts = {v["instrument"]: v for v in review["order_verdicts"]}
         entry = pd.Timestamp(session["execution_date"])
         pos = days.get_indexer([entry])[0]
@@ -359,13 +483,7 @@ def risk_interventions(market, sessions, test_bounds):
                   "markout_end": str(end.date()) if end is not None else None,
                   "vol_label": trace["regime_snapshot"]["vol_label"], "portfolio_equity_cap": cap,
                   "previous_cap": last_cap}
-        has_order_cut = False
-        for order in draft["orders"]:
-            code, side, lots = order["instrument"], order["side"], order["quantity_lots"]
-            approved = final_lots.get(code, 0)
-            if lots <= approved:
-                continue
-            has_order_cut = True
+        def markout(code, lots, direction):
             reason = "window_ends_after_test" if end is None else "missing_price"
             ret = None
             if end is not None and code in close:
@@ -379,22 +497,42 @@ def risk_interventions(market, sessions, test_bounds):
                 i = market.calendar.get_loc(entry)
                 factor = market._prices(code, "factor", i, 1)[0]
                 if pd.notna(factor) and factor > 0:
-                    raw_value = float(close.at[entry, code] / factor) * session["snapshot"]["lot_size"] * (lots - approved)
-                    pnl = (-1 if side == "buy" else 1) * raw_value * ret
+                    raw_value = float(close.at[entry, code] / factor) * session["snapshot"]["lot_size"] * lots
+                    pnl = direction * raw_value * ret
+                else:
+                    reason = "missing_execution_factor"
+            return {"forward_20d_return": ret, "missing_reason": reason, "hypothetical_gross_risk_effect_cny": pnl}
+
+        has_order_cut = False
+        for order in draft["orders"]:
+            code, side, lots = order["instrument"], order["side"], order["quantity_lots"]
+            approved = final_lots.get((code, side), 0)
+            if lots <= approved:
+                continue
+            has_order_cut = True
             verdict = verdicts[code]
             events.append({**shared, "kind": "order", "instrument": code, "side": side,
                            "draft_lots": lots, "risk_approved_lots": verdict["approved_lots"],
                            "final_lots": approved, "withheld_lots": lots - approved,
                            "action": verdict["action"], "risk_reason": verdict["risk_reason"],
-                           "forward_20d_return": ret, "missing_reason": reason,
-                           "hypothetical_gross_risk_effect_cny": pnl})
-        if cap < last_cap and not has_order_cut:
+                           **markout(code, lots - approved, -1 if side == "buy" else 1)})
+        added = decision.get("risk_binding", {}).get("additional_sales", [])
+        for order in added:
+            code, lots = order["instrument"], order["quantity_lots"]
+            fill = next(r for r in session["orders"] if r["instrument"] == code and r["side"] == "sell")
+            events.append({**shared, "kind": "cap_liquidation", "instrument": code, "side": "sell",
+                           "draft_lots": 0, "final_lots": lots, "additional_lots": lots, "withheld_lots": 0,
+                           "observed_filled_shares": fill["filled_shares"], "action": "CAP_LIQUIDATION",
+                           "risk_reason": review["overall_risk_note"], **markout(code, lots, -1)})
+        if cap < last_cap and not (has_order_cut or added):
             idx_return = None
             if end is not None and pd.notna(index.at[entry]) and index.at[entry] > 0 and pd.notna(index.at[end]):
                 idx_return = float(index.at[end] / index.at[entry] - 1)
             events.append({**shared, "kind": "cap_only", "instrument": None, "side": None,
                            "withheld_lots": 0, "action": "LOWER_CAP", "risk_reason": review["overall_risk_note"],
                            "forward_20d_return": None, "index_forward_20d_return": idx_return,
+                           "missing_reason": ("window_ends_after_test" if end is None else
+                                              "missing_index_price" if idx_return is None else None),
                            "hypothetical_gross_risk_effect_cny": None})
         last_cap = cap
     return events

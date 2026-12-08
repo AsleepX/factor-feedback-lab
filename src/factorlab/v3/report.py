@@ -11,6 +11,13 @@ def _fmt(v, percent=False):
     return f"{v:.2%}" if percent else f"{v:.3f}"
 
 
+def select_risk_case(events):
+    """First registered high-volatility veto, scale-down or newly lowered equity cap."""
+    return next((r for r in events if r["vol_label"] == "HIGH_VOL_STRESS" and (
+        r["action"] in {"VETO", "SCALE_DOWN", "LOWER_CAP"}
+        or r["portfolio_equity_cap"] < r["previous_cap"])), None)
+
+
 def _trading_quality(accounts):
     result = {}
     for name, book in accounts.items():
@@ -30,6 +37,18 @@ def _trading_quality(accounts):
                         "grounding_score": 1-errors/claims if claims else None,
                         "fail_closed_sessions": sum("decision_error" in s["decision"].get("trace", {})
                                                     for s in sessions)}
+        reviewed = [s for s in sessions if "risk_binding" in s["decision"]]
+        if reviewed:
+            result[name]["cap_feasibility"] = {
+                "reviewed_sessions": len(reviewed),
+                "constrained_at_signal": [s["snapshot"]["signal_date"] for s in reviewed
+                                          if s["decision"]["risk_binding"]["signal_status"] == "constrained"],
+                "above_at_execution": [s["execution_date"] for s in reviewed
+                                       if s["risk_execution"]["execution_status"] == "above_cap"],
+                "max_projected_excess": max(s["decision"]["risk_binding"]["projected_excess"] for s in reviewed),
+                "max_execution_excess": max(s["risk_execution"]["actual_excess"] for s in reviewed),
+                "cap_liquidation_orders": sum(len(s["decision"]["risk_binding"]["additional_sales"]) for s in reviewed),
+            }
     return result
 
 
@@ -69,7 +88,8 @@ def write_report(out: Path, study: Path, market, cfg, identity):
         cases["research"] = {"rule": cfg["cases"][0], "selected": None}
     if (out / "accounts.json").is_file():
         accounts = read(out / "accounts.json")
-        dump(out / "trading-quality.json", _trading_quality(accounts))
+        quality = _trading_quality(accounts)
+        dump(out / "trading-quality.json", quality)
         lines += ["", "## 交易对照", "", "| 账户 | 费后收益 | 平均仓位 | 最大回撤 |", "|---|---:|---:|---:|"]
         for name, account in accounts.items():
             m = account["metrics"]
@@ -87,6 +107,13 @@ def write_report(out: Path, study: Path, market, cfg, identity):
         lines += ["", f"{n} 次调仓中有 {n-missed} 次的成交后股票仓位相差小于 3 个百分点，"
                       f"最大差距为 {_fmt(matching['actual']['max_abs_gap'],True)}。"
                       "仓位差会影响选股与执行部分的解释。[逐次仓位对照](attribution.json)"]
+        cap = quality["Full_Agent_Team"].get("cap_feasibility")
+        if cap:
+            lines += ["", f"风控审查 {cap['reviewed_sessions']} 次。按信号日价格和可卖手数测算，"
+                      f"{len(cap['constrained_at_signal'])} 次受约束未能达到仓位上限。"
+                      f"系统为执行上限新增 {cap['cap_liquidation_orders']} 笔卖单。按成交日收盘价计算，"
+                      f"{len(cap['above_at_execution'])} 次仓位高于上限，最大超出 "
+                      f"{_fmt(cap['max_execution_excess'], True)}。[风控上限核对](trading-quality.json)"]
         lines += ["", f"团队相对固定规则的收益差为 {_fmt(total,True)}。以匹配目标仓位的机械账户拆解，"
                       f"仓位部分为 {_fmt(timing,True)}，选股与执行部分为 {_fmt(selection,True)}。"]
         sessions = accounts["Full_Agent_Team"]["sessions"]
@@ -99,8 +126,7 @@ def write_report(out: Path, study: Path, market, cfg, identity):
         from .agent_team import risk_interventions
         interventions = risk_interventions(market, sessions, cfg["periods"]["test"])
         dump(out / "risk-interventions.json", interventions)
-        cases["risk"] = {"rule":cfg["cases"][2], "selected":next(
-            (r for r in interventions if r["vol_label"] == "HIGH_VOL_STRESS"), None)}
+        cases["risk"] = {"rule":cfg["cases"][2], "selected":select_risk_case(interventions)}
     dump(out / "cases.json", cases)
     lines += ["", f"日志记录 {usage['attempts']} 次请求尝试，输入 {usage['input_tokens']} token，"
                   f"输出 {usage['output_tokens']} token。"]

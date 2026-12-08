@@ -218,7 +218,8 @@ class _TeamOrders(_ExplicitOrders):
         rank = self.rank_panel.reindex(index=prices.index, columns=codes)
         scores = self.score_panel.reindex(index=prices.index, columns=codes)
         ret = prices.pct_change(fill_method=None)
-        vol = ret.tail(20).std() * math.sqrt(252)
+        observations = ret.tail(20).count()
+        vol = (ret.tail(20).std() * math.sqrt(252)).where(observations >= 10)
         correlation = ret.tail(60).corr(min_periods=10)
         snapshot["holdings_correlation"] = {c: {k: _number(v) for k, v in correlation[c].items()} for c in codes}
         snapshot["history"] = {}
@@ -226,7 +227,8 @@ class _TeamOrders(_ExplicitOrders):
             code = c["instrument"]
             basis = self.adjusted_entry.get(code)
             c.update(rank_5d_ago=_number(rank[code].iloc[-6]) if len(rank) >= 6 else None,
-                     vol_20d_ann=_number(vol[code]), ret_5d=_number(prices[code].pct_change(5, fill_method=None).iloc[-1]),
+                     vol_20d_ann=_number(vol[code]), vol_20d_n=int(observations[code]),
+                     ret_5d=_number(prices[code].pct_change(5, fill_method=None).iloc[-1]),
                      holding_pnl_return=_number(prices[code].iloc[-1] / basis - 1) if basis else None)
             snapshot["history"][code] = [
                 {"date": str(d.date()), "rank": _number(rank.at[d, code]), "score": _number(scores.at[d, code]),
@@ -262,6 +264,21 @@ class _TeamOrders(_ExplicitOrders):
         if not math.isclose(cash, after["cash_cny"], rel_tol=0., abs_tol=.01):
             raise RuntimeError("Broker fills and cash fees do not reconcile")
         s["account_after"] = after
+        binding = s["decision"].get("risk_binding")
+        if binding:
+            actual = 1 - after["cash_cny"] / after["equity_cny"]
+            excess = max(0., actual - binding["cap"])
+            reasons = []
+            if excess > 1e-9:
+                if binding["signal_status"] == "constrained":
+                    reasons.append("signal_date_constraints")
+                if any(r["status"] != "filled" for r in s["orders"]):
+                    reasons.append("partial_or_rejected_orders")
+                if actual > binding["projected_exposure"]:
+                    reasons.append("fill_day_valuation_or_execution")
+            s["risk_execution"] = {"cap": binding["cap"], "actual_exposure": actual, "actual_excess": excess,
+                                   "execution_status": "above_cap" if excess > 1e-9 else "within_cap",
+                                   "reasons": reasons}
         adjustments, _ = _inventory_audit(s["account_before"]["holdings"], after["holdings"], s["orders"])
         if adjustments:
             s["inventory_adjustments"] = adjustments
@@ -387,8 +404,10 @@ def exposure_gaps(accounts):
             row[name + "_projected"] = projected_exposure(account["snapshot"], account["decision"])
             after = account["account_after"]
             row[name + "_actual"] = 1 - after["cash_cny"] / after["equity_cny"]
+            row[name + "_unfilled_orders"] = sum(r["status"] != "filled" for r in account["orders"])
         row["projected_gap"] = row["matched_projected"] - row["team_projected"]
         row["actual_gap"] = row["matched_actual"] - row["team_actual"]
+        row["fill_day_change_in_gap"] = row["actual_gap"] - row["projected_gap"]
         days.append(row)
     result = {"unit": "weight_fraction", "threshold": .03, "decision_count": len(days), "decisions": days}
     for basis in ("projected", "actual"):

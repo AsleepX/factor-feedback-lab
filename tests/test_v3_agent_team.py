@@ -1,11 +1,13 @@
 from pathlib import Path
+import math
 import tempfile
 import unittest
 
-from factorlab.v3.agent_team import audit_citations, bind_risk, risk_interventions, run_trading
+from factorlab.v3.agent_team import _risk_context, audit_citations, bind_risk, risk_interventions, run_trading
 from factorlab.v3.journal import Journal
 from factorlab.v3.market_v3 import MarketV3
 from factorlab.v3.provider import create_provider
+from factorlab.v3.report import select_risk_case
 from test_v3_execution import quotes
 
 
@@ -22,7 +24,8 @@ class TeamTests(unittest.TestCase):
         candidates = [{"instrument": c, "rank": i + 1, "close_cny": 10,
                        "max_buy_lots": 9, "max_sell_lots": 0} for i, c in enumerate("ABC")]
         snap = {"candidates": candidates, "cash_cny": 10000, "equity_cny": 10000, "max_orders": 3,
-                "signal_date": "2018-01-02", "fees": {"open_cost": .0005, "close_cost": .0015, "min_cost": 5}}
+                "signal_date": "2018-01-02", "shortlist_size": 3, "max_turnover": 1.8,
+                "fees": {"open_cost": .0005, "close_cost": .0015, "min_cost": 5}}
         draft = {"orders": [{"instrument": c, "side": "buy", "quantity_lots": 3} for c in "ABC"]}
         risk = {"portfolio_equity_cap": .31, "overall_risk_note": "retain cash", "order_verdicts": [
             {"instrument": "A", "approved_lots": 0, "action": "VETO"},
@@ -31,6 +34,62 @@ class TeamTests(unittest.TestCase):
         decision = bind_risk(snap, draft, risk)
         self.assertEqual([(o["instrument"], o["quantity_lots"]) for o in decision["orders"]],
                          [("B", 2), ("C", 1)])
+
+    def test_binding_existing_exposure_without_draft_sales_and_infeasible_caps(self):
+        s = {"candidates": [{"instrument": "A", "rank": 2, "close_cny": 10., "holding_weight": .8,
+                             "max_sell_lots": 80, "max_buy_lots": 0}],
+             "equity_cny": 100000., "cash_cny": 20000., "fees": {"open_cost": .0005, "close_cost": .0015, "min_cost": 5.},
+             "signal_date": "2020-01-02", "max_orders": 1, "max_turnover": .9, "shortlist_size": 5, "lot_size": 100}
+        review = {"portfolio_equity_cap": .55, "overall_risk_note": "reduce equity", "order_verdicts": []}
+        final = bind_risk(s, {"orders": []}, review)
+        self.assertEqual(final["orders"], [{"instrument": "A", "side": "sell", "quantity_lots": 26}])
+        self.assertEqual(final["risk_binding"]["additional_sales"], final["orders"])
+        self.assertEqual(final["risk_binding"]["signal_status"], "within_cap")
+        limited = bind_risk(dict(s, max_turnover=.05), {"orders": []}, review)
+        self.assertEqual(limited["orders"][0]["quantity_lots"], 5)
+        self.assertIn("turnover_budget", limited["risk_binding"]["limiting_constraints"])
+        self.assertGreater(limited["risk_binding"]["projected_excess"], .19)
+        sale = [{"instrument": "A", "side": "sell", "quantity_lots": 50}]
+        veto = dict(review, order_verdicts=[{"instrument": "A", "action": "VETO", "approved_lots": 0}])
+        held = bind_risk(s, {"orders": sale}, veto)
+        self.assertFalse(held["orders"])
+        self.assertIn("already_reviewed_sale", held["risk_binding"]["limiting_constraints"])
+        buy = [{"instrument": "A", "side": "buy", "quantity_lots": 1}]
+        blocked_buy = dict(s, candidates=[dict(s["candidates"][0], max_buy_lots=1)])
+        reversed_plan = bind_risk(blocked_buy, {"orders": buy}, veto)
+        self.assertEqual(reversed_plan["orders"], final["orders"])
+
+    def test_risk_estimate_uses_cash_weights_pair_correlations_and_observed_drawdown(self):
+        s = {"equity_cny": 100000., "lot_size": 100, "drawdown": -.12, "signal_date": "2020-01-02",
+             "fees": {"open_cost": .0005, "close_cost": .0015, "min_cost": 5.},
+             "candidates": [{"instrument": c, "holding_weight": w, "close_cny": 10, "vol_20d_ann": vol}
+                            for c, w, vol in [("A", .5, .2), ("B", .25, .4)]],
+             "holdings_correlation": {"A": {"B": .5}, "B": {"A": .5}}}
+        draft = {"orders": [{"instrument": "B", "side": "sell", "quantity_lots": 25}]}
+        risk = _risk_context(s, draft, {})
+        expected = math.sqrt(.03)
+        self.assertAlmostEqual(risk["current"]["annualized_portfolio_vol"], expected)
+        self.assertAlmostEqual(risk["drawdown_limit"], 2 * expected * math.sqrt(20/252))
+        self.assertTrue(risk["drawdown_limit_breached"])
+        self.assertAlmostEqual(risk["current"]["equity_sleeve_hhi"], 5 / 9)
+        self.assertAlmostEqual(risk["proposed"]["annualized_portfolio_vol"], .2 * 50000 / (100000 - 37.5))
+        self.assertEqual(risk["industry_concentration"]["status"], "unavailable")
+        s["holdings_correlation"]["B"]["A"] = None
+        missing = _risk_context(s, draft, {})
+        self.assertIsNone(missing["current"]["annualized_portfolio_vol"])
+        self.assertIsNone(missing["drawdown_limit_breached"])
+        self.assertEqual(missing["current"]["missing_pairs"], [["B", "A"]])
+        s["candidates"][1]["vol_20d_ann"] = None
+        self.assertEqual(_risk_context(s, draft, {})["current"]["missing_vol"], ["B"])
+
+    def test_high_vol_case_requires_registered_intervention(self):
+        prior = {"vol_label": "HIGH_VOL_STRESS", "portfolio_equity_cap": .7, "previous_cap": .7}
+        continued = dict(prior, action="APPROVE")
+        veto = dict(prior, action="VETO")
+        self.assertEqual(select_risk_case([continued, veto]), veto)
+        self.assertIsNone(select_risk_case([continued, dict(prior, action="CAP_LIQUIDATION")]))
+        lower = dict(prior, portfolio_equity_cap=.5, action="CAP_LIQUIDATION")
+        self.assertEqual(select_risk_case([continued, lower, veto]), lower)
 
     def test_complete_team_debate_and_all_account_reconciliation(self):
         with tempfile.TemporaryDirectory() as root:
@@ -58,6 +117,9 @@ class TeamTests(unittest.TestCase):
                 self.assertIn("risk", dec["trace"])
                 self.assertIn("regime_memo", dec["trace"])
                 self.assertIn("signal", dec["trace"])
+                self.assertEqual(dec["trace"]["portfolio_risk"]["as_of"], actual["snapshot"]["signal_date"])
+                self.assertIn("risk_assessment", dec["trace"]["risk"])
+                self.assertIn("execution_status", actual["risk_execution"])
                 self.assertEqual(dec["target_exposure"], control["decision"]["team_target_exposure"])
                 after, matched = actual["account_after"], control["account_after"]
                 self.assertLess(abs(after["cash_cny"]/after["equity_cny"] - matched["cash_cny"]/matched["equity_cny"]), .03)

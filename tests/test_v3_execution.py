@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from factorlab.v3.agent_team import bind_risk, risk_interventions
 from factorlab.v3.execution_v3 import (
     _inventory_audit, _reconcile, clip_orders, exposure_gaps, projected_exposure, rank_rule, run_account,
 )
@@ -37,6 +38,77 @@ def quotes(root):
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_independent_orders_generate_feasible_and_unreachable_matching_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scores = quotes(root)
+            market = MarketV3(root)
+            cfg = {"periods": {"test": ["2018-01-02", "2018-03-02"]},
+                   "trading": {"frequency": "first_session_each_month", "max_orders": 10, "shortlist_size": 8,
+                               "max_position_weight": .25, "max_turnover": 1.8, "initial_cash": 1_000_000.}}
+            target = {}
+            def team_decide(snapshot):
+                month = pd.Timestamp(snapshot["signal_date"]).month
+                # Deliberately use a different set of instruments and no mechanical rank allocator.
+                if month == 1:
+                    orders = [{"instrument": scores.columns[6], "side": "buy", "quantity_lots": 150}]
+                elif month == 2:
+                    orders = [{"instrument": scores.columns[6], "side": "sell", "quantity_lots": 100}]
+                else:
+                    orders = [{"instrument": c, "side": "buy", "quantity_lots": 150} for c in scores.columns[:4]]
+                answer = {"orders": orders}
+                target[snapshot["signal_date"]] = projected_exposure(snapshot, answer)
+                return answer
+            team = run_account(market, scores, cfg, team_decide)
+            # A one-name control can match the first two targets; the last exceeds its .25 single-name cap.
+            control = run_account(market, scores, cfg, lambda s: rank_rule(s, target[s["signal_date"]], 1))
+            gaps = exposure_gaps({"Full_Agent_Team": team, "Exposure_Matched_Rule": control})
+            self.assertNotEqual(team["sessions"][0]["orders"][0]["instrument"], control["sessions"][0]["orders"][0]["instrument"])
+            self.assertEqual(gaps["actual"]["at_or_above_threshold"], ["2018-03-01"])
+            self.assertGreater(abs(gaps["decisions"][-1]["projected_gap"]), .30)
+            for account in (team, control):
+                self.assertLess(account["reconciliation"]["max_cash_error_cny"], .01)
+                self.assertLess(account["reconciliation"]["max_share_error"], .005)
+
+    def test_limit_down_prevents_cap_liquidation_and_markout_records_the_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scores = quotes(root)
+            code = scores.columns[0]
+            # Qlib's exchange consumes $change when computing its daily price-limit mask.
+            path = root / "features" / code.lower() / "change.day.bin"
+            quote = np.fromfile(path, dtype="<f4")
+            quote[1 + scores.index.get_loc("2018-02-02")] = -.10
+            quote.tofile(path)
+            market = MarketV3(root)
+            cfg = {"periods": {"test": ["2018-01-02", "2018-03-05"]},
+                   "trading": {"frequency": "first_session_each_month", "max_orders": 2, "shortlist_size": 8,
+                               "max_position_weight": .4, "max_turnover": .95, "initial_cash": 1_000_000.}}
+            def decide(s):
+                if s["signal_date"] == "2018-01-02":
+                    return {"orders": [{"instrument": code, "side": "buy", "quantity_lots": 300}]}
+                draft = {"orders": []}
+                review = {"portfolio_equity_cap": 0., "order_verdicts": [], "overall_risk_note": "Move to cash"}
+                result = bind_risk(s, draft, review)
+                result["trace"] = {"draft": draft, "risk": review, "regime_snapshot": {"vol_label": "HIGH_VOL_STRESS"}}
+                return result
+            account = run_account(market, scores, cfg, decide)
+            blocked = account["sessions"][1]
+            self.assertEqual(blocked["decision"]["risk_binding"]["signal_status"], "within_cap")
+            self.assertEqual(blocked["orders"][0]["status"], "rejected")
+            self.assertEqual(blocked["risk_execution"]["execution_status"], "above_cap")
+            self.assertIn("partial_or_rejected_orders", blocked["risk_execution"]["reasons"])
+            self.assertLess(account["reconciliation"]["max_cash_error_cny"], .01)
+            first, tail = risk_interventions(market, account["sessions"], cfg["periods"]["test"])
+            self.assertEqual(first["action"], "CAP_LIQUIDATION")
+            self.assertEqual(first["observed_filled_shares"], 0.)
+            self.assertEqual(first["additional_lots"], 300)
+            self.assertAlmostEqual(first["hypothetical_gross_risk_effect_cny"],
+                                   -first["forward_20d_return"] * blocked["snapshot"]["lot_size"] * 300
+                                   * market._prices(code, "close", market.calendar.get_loc("2018-02-02"), 1)[0] / 2, places=3)
+            self.assertEqual(tail["missing_reason"], "window_ends_after_test")
+            self.assertIsNone(tail["hypothetical_gross_risk_effect_cny"])
+
     def test_qlib_near_full_sale_records_noncash_fraction_and_checks_it_on_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
