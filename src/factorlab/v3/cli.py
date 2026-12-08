@@ -21,9 +21,10 @@ from .factor_pool import combine_scores
 
 def _copy_freeze(source, destination, source_manifest):
     """Standalone trading evidence retains the exact inputs of the parent study's freeze."""
-    verify_freeze(source)
+    frozen = verify_freeze(source)
     lock_record(destination / "manifest.json", seal(source_manifest))
     for rel in ["frozen_v3.json", "archive.json", "validation.json",
+                *(f"{stage}-input.json" for stage in frozen.get("stage_input_sha256", {})),
                 *(str(p.relative_to(source)) for p in sorted((source / "policies").glob("*.json")))]:
         lock_record(destination / rel, read(source / rel))
     verify_freeze(destination)

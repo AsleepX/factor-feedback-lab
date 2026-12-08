@@ -134,6 +134,16 @@ def verify_freeze(out):
     recorded = unseal(out / "manifest.json")
     if frozen["manifest_sha256"] != digest(recorded):
         raise ValueError("freeze belongs to a different manifest")
+    if "stage_input_sha256" in frozen:
+        inputs = frozen["stage_input_sha256"]
+        if not isinstance(inputs, dict) or set(inputs) != {"development", "validation"}:
+            raise ValueError("freeze requires both development and validation input digests")
+        for stage, expected in inputs.items():
+            path = out / f"{stage}-input.json"
+            if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+                raise ValueError(f"invalid {stage} input SHA-256 in freeze")
+            if not path.is_file() or read(path) != expected:
+                raise ValueError(f"{path.name} missing or differs from freeze")
     if frozen["archive_digest"] != digest(read(out / "archive.json")):
         raise ValueError("archive differs from freeze")
     if "validation_digest" in frozen and digest(read(out / "validation.json")) != frozen["validation_digest"]:

@@ -149,6 +149,14 @@ class SplitGateTests(unittest.TestCase):
             self.assertEqual(unseal(research_dir / "frozen_v3.json")["manifest_sha256"],
                              read(research_dir / "manifest.json")["sha256"])
             proof = read(replay / "verification.json")
+            stages = unseal(research_dir / "frozen_v3.json")["stage_input_sha256"]
+            self.assertEqual(set(stages), {"development", "validation"})
+            for stage, expected in stages.items():
+                filename = f"{stage}-input.json"
+                self.assertEqual(read(research_dir / filename), expected)
+                for bundle in (trade, replay):
+                    self.assertEqual((bundle / "source-freeze" / filename).read_bytes(),
+                                     (research_dir / filename).read_bytes())
             self.assertTrue(proof["matched"])
             self.assertEqual(proof["model_calls"], 0)
 

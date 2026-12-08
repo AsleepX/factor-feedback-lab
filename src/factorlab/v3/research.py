@@ -1,6 +1,5 @@
 """Run all agents on development, select on validation, then seal a shared freeze."""
 from pathlib import Path
-import hashlib
 
 from factorlab.experiment import digest, dump, read
 
@@ -17,24 +16,12 @@ def _evaluate_selection(evaluator, selection, trees):
     return evaluator.evaluate_scores(combine_scores(selection, scores))
 
 
-def _input_digest(market, bounds):
-    """Fingerprint just the price history and membership visible inside this stage."""
-    fields, membership, index_close = market.load_panel(*bounds)
-    h = hashlib.sha256()
-    for name, frame in [("membership", membership), ("index", index_close), *sorted(fields.items())]:
-        h.update(name.encode())
-        h.update(frame.index.to_numpy(dtype="datetime64[ns]").tobytes())
-        if hasattr(frame, "columns"):
-            h.update(digest(list(map(str, frame.columns))).encode())
-        h.update(frame.to_numpy().tobytes())
-    return h.hexdigest()
-
-
 def research(out: Path, market, config, journal):
     from .evo_research import evolve
     from .factor_pool import select_factors
 
-    lock_record(out / "development-input.json", _input_digest(market, config["periods"]["development"]))
+    development_digest = market.input_digest(*config["periods"]["development"])
+    lock_record(out / "development-input.json", development_digest)
     dev = SplitEvaluator(market, config["periods"]["development"])
     archive = {}
     for arm in config["arms"]:
@@ -42,7 +29,8 @@ def research(out: Path, market, config, journal):
     lock_record(out / "archive.json", archive)
 
     # No provider or journal is passed into the selection or evaluation functions below.
-    lock_record(out / "validation-input.json", _input_digest(market, config["periods"]["validation"]))
+    validation_digest = market.input_digest(*config["periods"]["validation"])
+    lock_record(out / "validation-input.json", validation_digest)
     valid = SplitEvaluator(market, config["periods"]["validation"])
     trials, trees, selections, validation, reports = {}, {}, {}, {}, {}
     for arm, records in archive.items():
@@ -75,6 +63,7 @@ def research(out: Path, market, config, journal):
     policies = {p.name: read(p) for p in sorted((out / "policies").glob("*.json"))}
     frozen = {"manifest_sha256": digest(unseal(out / "manifest.json")), "archive_digest": digest(archive),
               "policies_digest": digest(policies), "validation_digest": digest(validation),
+              "stage_input_sha256": {"development": development_digest, "validation": validation_digest},
               "research_case_id": case["id"] if case else None, "selections": selections, "trials": trials,
               "trees": {key: trees[key] for sel in selections.values() for key in sel["ids"]}}
     lock_record(out / "frozen_v3.json", seal(frozen))

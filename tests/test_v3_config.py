@@ -50,6 +50,34 @@ class ExperimentProtocolTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, self.assertRaises(FileNotFoundError):
             study_source_hashes(tmp)
 
+    def test_freeze_rejects_missing_or_tampered_stage_inputs_and_reads_legacy_format(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            locked = manifest(self.config, {"provider": "demo"})
+            dump(root / "manifest.json", locked)
+            dump(root / "archive.json", [])
+            legacy = {"manifest_sha256": locked["sha256"], "archive_digest": digest([]), "policies_digest": digest({})}
+            dump(root / "frozen_v3.json", seal(legacy))
+            self.assertEqual(verify_freeze(root), legacy)
+            stages = {"development": "a" * 64, "validation": "b" * 64}
+            frozen = {**legacy, "stage_input_sha256": stages}
+            for stage, sha in stages.items():
+                dump(root / f"{stage}-input.json", sha)
+            dump(root / "frozen_v3.json", seal(frozen))
+            self.assertEqual(verify_freeze(root), frozen)
+            for stage, sha in stages.items():
+                path = root / f"{stage}-input.json"
+                path.unlink()
+                with self.subTest(stage=stage, case="missing"), self.assertRaisesRegex(ValueError, path.name):
+                    verify_freeze(root)
+                dump(path, "c" * 64)
+                with self.subTest(stage=stage, case="tampered"), self.assertRaisesRegex(ValueError, path.name):
+                    verify_freeze(root)
+                dump(path, sha)
+            dump(root / "frozen_v3.json", seal({**legacy, "stage_input_sha256": {"development": stages["development"]}}))
+            with self.assertRaisesRegex(ValueError, "both development and validation"):
+                verify_freeze(root)
+
     def test_resume_and_test_gate_check_frozen_inputs(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)

@@ -302,7 +302,8 @@ class MarketV3(Market):
                             for code, begin, finish in spans.itertuples(index=False, name=None))
         # These are Qlib Exchange's base quote fields, including lot-size adjustment and limit checks.
         fields = sorted(set(self.allowed_fields) | {"close", "change", "factor", "volume"})
-        header = {"format": "v3-stage-market-history-1", "stage": [str(start), str(end)],
+        header = {"format": "v3-stage-market-history-1",
+                  "stage": [pd.Timestamp(start).date().isoformat(), pd.Timestamp(end).date().isoformat()],
                   "sessions": len(dates), "membership": membership, "fields": fields,
                   "benchmark": ["SH000300", "close"]}
         h = hashlib.sha256(digest(header).encode("ascii"))
