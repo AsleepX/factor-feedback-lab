@@ -8,17 +8,17 @@
     "provider": "codex",
     "model": "gpt-6.2-astra",
     "is_llm": true,
-    "reasoning_effort": "low"
+    "reasoning_effort": "high"
   },
   "raw_response": "{\"action\":\"call_tool\",\"tool_name\":\"benchmark_attribution\",\"target_version_id\":\"Evo_SelfImproving.g0.s3\"}",
   "usage": {
-    "input_tokens": 13947,
+    "input_tokens": 13943,
     "cached_input_tokens": 12928,
     "cache_write_input_tokens": 0,
     "output_tokens": 32,
     "reasoning_output_tokens": 0
   },
-  "latency_ms": 10393.909,
+  "latency_ms": 10884.751,
   "transport_error": null,
   "transient": false,
   "response": {

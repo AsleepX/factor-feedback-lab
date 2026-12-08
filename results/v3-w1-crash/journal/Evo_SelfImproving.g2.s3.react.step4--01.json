@@ -8,17 +8,17 @@
     "provider": "codex",
     "model": "gpt-6.2-astra",
     "is_llm": true,
-    "reasoning_effort": "low"
+    "reasoning_effort": "high"
   },
-  "raw_response": "{\n  \"action\": \"finish\",\n  \"final_diagnosis\": {\n    \"primary_bottleneck\": \"redundant\",\n    \"key_observations\": [\n      {\"key\": \"pool_redundancy.max_abs_correlation\", \"value\": 0.9518895562152606},\n      {\"key\": \"ic_decay.decay_curve.10.rank_ic\", \"value\": 0.03324020215891115},\n      {\"key\": \"ic_decay.decay_curve.20.rank_ic\", \"value\": 0.033435200419087346},\n      {\"key\": \"benchmark_attribution.annual_fee_drag\", \"value\": 0.022516792000720254}\n    ],\n    \"economic_diagnosis\": \"The signal correlates 0.952 with Evo_SelfImproving.g0.s2. Its positive 10- and 20-day rank IC may reflect predictive information the pool already captures.\",\n    \"actionable_directions\": [\n      \"Residualize the signal against Evo_SelfImproving.g0.s2 each day, then measure residual 10- and 20-day rank IC and the change in pool returns after fees.\"\n    ]\n  }\n}",
+  "raw_response": "{\n  \"action\": \"finish\",\n  \"final_diagnosis\": {\n    \"primary_bottleneck\": \"redundant\",\n    \"key_observations\": [\n      {\"key\": \"pool_redundancy.max_abs_correlation\", \"value\": 0.9518895562152606},\n      {\"key\": \"ic_decay.decay_curve.1.rank_ic\", \"value\": 0.01149447463964467},\n      {\"key\": \"ic_decay.decay_curve.20.rank_ic\", \"value\": 0.033435200419087346}\n    ],\n    \"economic_diagnosis\": \"The factor closely tracks Evo_SelfImproving.g0.s2. Its stronger 20-day rank IC may reflect a signal the pool already captures.\",\n    \"actionable_directions\": [\n      \"Remove the component explained by Evo_SelfImproving.g0.s2 from each day's factor scores, then test whether the residual improves 20-day rank IC and net pool returns on held-out dates.\"\n    ]\n  }\n}",
   "usage": {
-    "input_tokens": 14593,
+    "input_tokens": 14595,
     "cached_input_tokens": 12928,
     "cache_write_input_tokens": 0,
-    "output_tokens": 252,
+    "output_tokens": 219,
     "reasoning_output_tokens": 0
   },
-  "latency_ms": 14209.488,
+  "latency_ms": 13726.191,
   "transport_error": null,
   "transient": false,
   "response": {
@@ -31,21 +31,17 @@
           "value": 0.9518895562152606
         },
         {
-          "key": "ic_decay.decay_curve.10.rank_ic",
-          "value": 0.03324020215891115
+          "key": "ic_decay.decay_curve.1.rank_ic",
+          "value": 0.01149447463964467
         },
         {
           "key": "ic_decay.decay_curve.20.rank_ic",
           "value": 0.033435200419087346
-        },
-        {
-          "key": "benchmark_attribution.annual_fee_drag",
-          "value": 0.022516792000720254
         }
       ],
-      "economic_diagnosis": "The signal correlates 0.952 with Evo_SelfImproving.g0.s2. Its positive 10- and 20-day rank IC may reflect predictive information the pool already captures.",
+      "economic_diagnosis": "The factor closely tracks Evo_SelfImproving.g0.s2. Its stronger 20-day rank IC may reflect a signal the pool already captures.",
       "actionable_directions": [
-        "Residualize the signal against Evo_SelfImproving.g0.s2 each day, then measure residual 10- and 20-day rank IC and the change in pool returns after fees."
+        "Remove the component explained by Evo_SelfImproving.g0.s2 from each day's factor scores, then test whether the residual improves 20-day rank IC and net pool returns on held-out dates."
       ]
     }
   },

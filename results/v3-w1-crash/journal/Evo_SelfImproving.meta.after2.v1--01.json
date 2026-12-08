@@ -3,28 +3,28 @@
   "role": "META_EVOLVER",
   "policy_version": "v0",
   "attempt": 1,
-  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (a nonempty measurable prediction). Change at least one workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.15596807118584127,\"rollback_event\":false,\"telemetry\":{\"attempts\":6,\"critic_revisions\":1,\"delta_fitness_by_operator\":{\"crossover\":-1.8737917887572468,\"exploit\":-0.21074010836921286,\"explore\":-1.3944076627432467},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.7129864670626472,\"turnover\":0.30120696243172157},\"price_mom_rev\":{\"information_ratio\":-0.2347487231166865,\"turnover\":0.2687304100887159},\"volatility_risk\":{\"information_ratio\":0.20671011601668315,\"turnover\":0.08999308403069176}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-2.661426996489911,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.896906707732114,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[{\"delta_fitness\":0.2747792122545414,\"id\":\"Evo_SelfImproving.g2.s1\",\"operator\":\"exploit\"},{\"delta_fitness\":-0.6962594289929671,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"}],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":0,\"invalid_or_duplicate_rate\":0.0,\"policy_yield\":0.15596807118584127},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.15596807118584127,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":0,\"delta_fitness_by_operator\":{\"crossover\":-1.7270642822028037,\"exploit\":-0.21074010836921286,\"explore\":-1.5032621216140893},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.6659858435660195,\"turnover\":0.27574763086660325},\"price_mom_rev\":{\"information_ratio\":0.05353936549382432,\"turnover\":0.288810083670065},\"volatility_risk\":{\"information_ratio\":0.20671011601668315,\"turnover\":0.08999308403069176},\"volume_price\":{\"information_ratio\":-0.17608516328840354,\"turnover\":0.21855780868115512}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-2.661426996489911,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.7589451022838651,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[{\"delta_fitness\":0.2747792122545414,\"id\":\"Evo_SelfImproving.g2.s1\",\"operator\":\"exploit\"}],\"revision_win_rate\":null},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
   "provider": {
     "provider": "codex",
     "model": "gpt-6.2-astra",
     "is_llm": true,
-    "reasoning_effort": "low"
+    "reasoning_effort": "high"
   },
-  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Low-turnover volatility rankings are the strongest candidate for positive net returns.\",\n    \"Test whether smoothing preserves the volatility signal while reducing trading costs.\"\n  ],\n  \"preferred_operators\": [\"return\", \"std\", \"cs_rank\", \"ema\"],\n  \"avoided_antipatterns\": [\n    \"Unscaled addition of volume and price\",\n    \"Selecting on gross returns without checking turnover costs\"\n  ],\n  \"diagnostic_playbook\": [\"turnover_and_microstructure\", \"benchmark_attribution\", \"regime_stability\", \"ic_decay\", \"pool_redundancy\"],\n  \"critic_checklist\": [\n    \"Check units and reject constant signals.\",\n    \"Compare net returns and turnover with the parent.\",\n    \"Check whether gains persist across regimes.\",\n    \"Check redundancy against the existing pool.\"\n  ],\n  \"selection_weights\": {\"exploit\": 0.6, \"crossover\": 0.15, \"explore\": 0.25},\n  \"meta_rationale\": \"Across six attempts, exploit had the smallest fitness loss (−0.211), ahead of explore (−1.394) and crossover (−1.874). Volatility risk merits priority because it paired the only positive family information ratio (0.207) with the lowest turnover (0.090).\",\n  \"expected_improvement_metric\": \"Next-cycle policy_yield will exceed the v0 baseline of 0.15596807118584127.\"\n}",
+  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Test whether volatility rankings retain their information ratio after turnover costs.\",\n    \"Test whether smoothing volatility estimates preserves ranking power across regimes.\"\n  ],\n  \"preferred_operators\": [\"return\", \"std\", \"cs_rank\", \"ema\"],\n  \"avoided_antipatterns\": [\n    \"Adding unscaled volume to price\",\n    \"Combining parent signals without checking redundancy\"\n  ],\n  \"diagnostic_playbook\": [\n    \"turnover_and_microstructure\",\n    \"benchmark_attribution\",\n    \"regime_stability\",\n    \"pool_redundancy\"\n  ],\n  \"critic_checklist\": [\n    \"Check units and flag constant signals.\",\n    \"Compare net performance and turnover with the parent.\",\n    \"Check redundancy before crossover.\"\n  ],\n  \"selection_weights\": {\n    \"exploit\": 0.55,\n    \"crossover\": 0.2,\n    \"explore\": 0.25\n  },\n  \"meta_rationale\": \"Across six attempts, exploit had the smallest mean fitness decline (−0.211) and produced the strongest gain (+0.275). Volatility risk had the highest family information ratio (0.207) and lowest turnover (0.090), supporting a turnover check early in the next cycle.\",\n  \"expected_improvement_metric\": \"policy_yield_above_parent\",\n  \"evidence\": {\n    \"key\": \"attempts\",\n    \"value\": 6\n  }\n}",
   "usage": {
-    "input_tokens": 14416,
+    "input_tokens": 14485,
     "cached_input_tokens": 12928,
     "cache_write_input_tokens": 0,
-    "output_tokens": 312,
+    "output_tokens": 310,
     "reasoning_output_tokens": 0
   },
-  "latency_ms": 13709.344,
+  "latency_ms": 14389.133,
   "transport_error": null,
   "transient": false,
   "response": {
     "hypothesis_priors": [
-      "Low-turnover volatility rankings are the strongest candidate for positive net returns.",
-      "Test whether smoothing preserves the volatility signal while reducing trading costs."
+      "Test whether volatility rankings retain their information ratio after turnover costs.",
+      "Test whether smoothing volatility estimates preserves ranking power across regimes."
     ],
     "preferred_operators": [
       "return",
@@ -33,29 +33,31 @@
       "ema"
     ],
     "avoided_antipatterns": [
-      "Unscaled addition of volume and price",
-      "Selecting on gross returns without checking turnover costs"
+      "Adding unscaled volume to price",
+      "Combining parent signals without checking redundancy"
     ],
     "diagnostic_playbook": [
       "turnover_and_microstructure",
       "benchmark_attribution",
       "regime_stability",
-      "ic_decay",
       "pool_redundancy"
     ],
     "critic_checklist": [
-      "Check units and reject constant signals.",
-      "Compare net returns and turnover with the parent.",
-      "Check whether gains persist across regimes.",
-      "Check redundancy against the existing pool."
+      "Check units and flag constant signals.",
+      "Compare net performance and turnover with the parent.",
+      "Check redundancy before crossover."
     ],
     "selection_weights": {
-      "exploit": 0.6,
-      "crossover": 0.15,
+      "exploit": 0.55,
+      "crossover": 0.2,
       "explore": 0.25
     },
-    "meta_rationale": "Across six attempts, exploit had the smallest fitness loss (−0.211), ahead of explore (−1.394) and crossover (−1.874). Volatility risk merits priority because it paired the only positive family information ratio (0.207) with the lowest turnover (0.090).",
-    "expected_improvement_metric": "Next-cycle policy_yield will exceed the v0 baseline of 0.15596807118584127."
+    "meta_rationale": "Across six attempts, exploit had the smallest mean fitness decline (−0.211) and produced the strongest gain (+0.275). Volatility risk had the highest family information ratio (0.207) and lowest turnover (0.090), supporting a turnover check early in the next cycle.",
+    "expected_improvement_metric": "policy_yield_above_parent",
+    "evidence": {
+      "key": "attempts",
+      "value": 6
+    }
   },
   "parse_error": null,
   "validation_error": null

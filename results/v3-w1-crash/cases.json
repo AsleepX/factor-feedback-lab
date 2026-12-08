@@ -2,17 +2,16 @@
   "research": {
     "rule": "first_critic_revision_or_positive_policy_update",
     "selected": {
-      "id": "Evo_SelfImproving.g2.s2",
-      "generation": 2,
-      "slot": 2,
-      "policy_version": "v0",
-      "operator": "crossover",
+      "id": "Evo_SelfImproving.g3.s1",
+      "generation": 3,
+      "slot": 1,
+      "policy_version": "v1",
+      "operator": "exploit",
       "parents": [
-        "Evo_SelfImproving.g0.s3",
-        "Evo_SelfImproving.g2.s1"
+        "Evo_SelfImproving.g0.s1"
       ],
       "react": {
-        "version_id": "Evo_SelfImproving.g0.s3",
+        "version_id": "Evo_SelfImproving.g0.s1",
         "bounds": [
           "2011-01-04",
           "2013-12-31"
@@ -20,86 +19,108 @@
         "trajectory": [
           {
             "action": "call_tool",
-            "tool_name": "benchmark_attribution",
-            "target_version_id": "Evo_SelfImproving.g0.s3",
+            "tool_name": "turnover_and_microstructure",
+            "target_version_id": "Evo_SelfImproving.g0.s1",
             "observation": {
-              "gross_period_return": -0.2934393250711935,
-              "net_period_return": -0.43001906982286997,
+              "turnover": 0.30801246629180373,
+              "implied_holding_days": 6.4932436796413535,
+              "mean_top30_jaccard": 0.39804450687226106,
+              "suspension_limit_rejection_rate": 0.04595902105862265,
+              "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+              "order_restrictions": {
+                "status": "measured",
+                "ranked_candidates": 7028,
+                "buy_candidates": 3423,
+                "sell_candidates": 3605,
+                "filtered_before_submission": {
+                  "missing_close": 268,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 35,
+                  "limit_down": 20,
+                  "other": 0
+                },
+                "submitted": 6705,
+                "zero_size": 0,
+                "submitted_positive": 6705,
+                "full_fills": 6705,
+                "partial_fills": 0,
+                "zero_fills_after_submission": {
+                  "missing_close": 0,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 0,
+                  "limit_down": 0,
+                  "other": 0
+                },
+                "restricted_candidates": 323,
+                "positive_order_zero_fill_rate": 0.0,
+                "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+              }
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "benchmark_attribution",
+            "target_version_id": "Evo_SelfImproving.g0.s1",
+            "observation": {
+              "gross_period_return": -0.08047182721697888,
+              "net_period_return": -0.26381059622098113,
               "n_days": 723,
               "benchmark_period_return": -0.26950979753338844,
-              "excess_period_return": -0.21972816575430787,
-              "excess_annual_return": -0.08284536555462252,
-              "tracking_error": 0.08823857806925847,
-              "information_ratio": -0.9500701774885687,
-              "excess_max_drawdown": -0.29603413602364204,
-              "beta": 0.9693164810303151,
-              "annual_alpha": -0.0865116456632134,
-              "active_win_rate": 0.47994467496542187,
-              "annual_fee_drag": 0.07482877608297665,
-              "turnover": 0.2974798735198867
+              "excess_period_return": 0.007801886039214612,
+              "excess_annual_return": 0.002712448527786293,
+              "tracking_error": 0.11021915306498664,
+              "information_ratio": 0.12497710420192569,
+              "excess_max_drawdown": -0.234559730185401,
+              "beta": 1.1109228136618579,
+              "annual_alpha": 0.02345891275889181,
+              "active_win_rate": 0.49100968188105115,
+              "annual_fee_drag": 0.07748389430856222,
+              "turnover": 0.30801246629180373
             }
           },
           {
             "action": "call_tool",
-            "tool_name": "ic_decay",
-            "target_version_id": "Evo_SelfImproving.g0.s3",
+            "tool_name": "regime_stability",
+            "target_version_id": "Evo_SelfImproving.g0.s1",
             "observation": {
-              "rank_ic": 0.0073386027990897775,
-              "ic_t_stat_nw": 1.4105125276477355,
-              "decay_curve": {
-                "1": {
-                  "n_days": 721,
-                  "rank_ic": 0.0073386027990897775,
-                  "rank_ic_std": 0.1359283592693825,
-                  "rank_icir": 0.05398875435953841,
-                  "rank_icir_ann": 0.8570449057769575
+              "quarter_rank_ic": {
+                "2011Q1": 0.07447986655854154,
+                "2011Q2": 0.05109263747350616,
+                "2011Q3": 0.033104864218235115,
+                "2011Q4": -0.006735456323047384,
+                "2012Q1": 0.030109972239710955,
+                "2012Q2": 0.03311415026221108,
+                "2012Q3": 0.053139364547316915,
+                "2012Q4": 0.061690440829323685,
+                "2013Q1": 0.06434492656594716,
+                "2013Q2": 0.03516046514227017,
+                "2013Q3": 0.08889256491358447,
+                "2013Q4": 0.05152575352044491
+              },
+              "month_regimes": {
+                "bull": {
+                  "n_days": 272,
+                  "mean_rank_ic": 0.05846806945601666,
+                  "mean_active_return": 0.0006970401940742091
                 },
-                "3": {
-                  "n_days": 719,
-                  "rank_ic": 0.008710461881830275,
-                  "rank_ic_std": 0.1430011894192402,
-                  "rank_icir": 0.060911814210814666,
-                  "rank_icir_ann": 0.966945073845514
+                "bear_or_flat": {
+                  "n_days": 451,
+                  "mean_rank_ic": 0.04109252809760714,
+                  "mean_active_return": -0.00033275869879087955
                 },
-                "5": {
-                  "n_days": 717,
-                  "rank_ic": 0.009242209900235956,
-                  "rank_ic_std": 0.14022313614242254,
-                  "rank_icir": 0.0659107345227879,
-                  "rank_icir_ann": 1.0463004736613777
+                "high_vol": {
+                  "n_days": 350,
+                  "mean_rank_ic": 0.03855555307767194,
+                  "mean_active_return": -0.00017089030090733668
                 },
-                "10": {
-                  "n_days": 712,
-                  "rank_ic": 0.01889839333816492,
-                  "rank_ic_std": 0.1445763344080162,
-                  "rank_icir": 0.13071567636256987,
-                  "rank_icir_ann": 2.0750470326777837
-                },
-                "20": {
-                  "n_days": 702,
-                  "rank_ic": 0.026860916093254136,
-                  "rank_ic_std": 0.14175414763941468,
-                  "rank_icir": 0.18948945438676865,
-                  "rank_icir_ann": 3.0080518342602423
+                "low_vol": {
+                  "n_days": 373,
+                  "mean_rank_ic": 0.05622484213120474,
+                  "mean_active_return": 0.00026630660844789814
                 }
-              },
-              "first_half_decay_horizon": null
-            }
-          },
-          {
-            "action": "call_tool",
-            "tool_name": "pool_redundancy",
-            "target_version_id": "Evo_SelfImproving.g0.s3",
-            "observation": {
-              "peer_count": 2,
-              "mean_abs_correlation": 0.1937784733548758,
-              "max_abs_correlation": 0.32012847764334607,
-              "nearest_version_id": "Evo_SelfImproving.g0.s1",
-              "correlations": {
-                "Evo_SelfImproving.g0.s1": 0.32012847764334607,
-                "Evo_SelfImproving.g0.s2": 0.06742846906640555
-              },
-              "max_ast_similarity": 0.2857142857142857
+              }
             }
           },
           {
@@ -108,33 +129,29 @@
               "primary_bottleneck": "cost_drag",
               "key_observations": [
                 {
-                  "key": "benchmark_attribution.annual_fee_drag",
-                  "value": 0.07482877608297665
-                },
-                {
-                  "key": "benchmark_attribution.excess_annual_return",
-                  "value": -0.08284536555462252
-                },
-                {
                   "key": "benchmark_attribution.gross_period_return",
-                  "value": -0.2934393250711935
+                  "value": -0.08047182721697888
                 },
                 {
                   "key": "benchmark_attribution.benchmark_period_return",
                   "value": -0.26950979753338844
                 },
                 {
-                  "key": "ic_decay.decay_curve.1.rank_ic",
-                  "value": 0.0073386027990897775
+                  "key": "benchmark_attribution.net_period_return",
+                  "value": -0.26381059622098113
                 },
                 {
-                  "key": "ic_decay.decay_curve.20.rank_ic",
-                  "value": 0.026860916093254136
+                  "key": "benchmark_attribution.annual_fee_drag",
+                  "value": 0.07748389430856222
+                },
+                {
+                  "key": "turnover_and_microstructure.turnover",
+                  "value": 0.30801246629180373
                 }
               ],
-              "economic_diagnosis": "Annual fee drag of 7.48 percentage points accounts for most of the 8.28-point annual shortfall. Gross returns also trailed the benchmark. Rank IC was strongest at 20 days, suggesting a slower rebalance may better match the signal.",
+              "economic_diagnosis": "The strategy beat the benchmark by 18.90 percentage points before fees and only 0.57 points after fees. Trading costs consumed nearly all of the gross advantage.",
               "actionable_directions": [
-                "Compare the current schedule with 10- and 20-trading-day rebalancing under identical fee assumptions. Measure gross excess return, turnover, fee drag, and net excess return for each."
+                "Keep the signal and portfolio size fixed. Test a wider sell-rank threshold for existing holdings, then compare turnover, fee drag, and net excess return with the baseline."
               ]
             }
           }
@@ -143,433 +160,405 @@
           "primary_bottleneck": "cost_drag",
           "key_observations": [
             {
-              "key": "benchmark_attribution.annual_fee_drag",
-              "value": 0.07482877608297665
-            },
-            {
-              "key": "benchmark_attribution.excess_annual_return",
-              "value": -0.08284536555462252
-            },
-            {
               "key": "benchmark_attribution.gross_period_return",
-              "value": -0.2934393250711935
+              "value": -0.08047182721697888
             },
             {
               "key": "benchmark_attribution.benchmark_period_return",
               "value": -0.26950979753338844
             },
             {
-              "key": "ic_decay.decay_curve.1.rank_ic",
-              "value": 0.0073386027990897775
+              "key": "benchmark_attribution.net_period_return",
+              "value": -0.26381059622098113
             },
             {
-              "key": "ic_decay.decay_curve.20.rank_ic",
-              "value": 0.026860916093254136
+              "key": "benchmark_attribution.annual_fee_drag",
+              "value": 0.07748389430856222
+            },
+            {
+              "key": "turnover_and_microstructure.turnover",
+              "value": 0.30801246629180373
             }
           ],
-          "economic_diagnosis": "Annual fee drag of 7.48 percentage points accounts for most of the 8.28-point annual shortfall. Gross returns also trailed the benchmark. Rank IC was strongest at 20 days, suggesting a slower rebalance may better match the signal.",
+          "economic_diagnosis": "The strategy beat the benchmark by 18.90 percentage points before fees and only 0.57 points after fees. Trading costs consumed nearly all of the gross advantage.",
           "actionable_directions": [
-            "Compare the current schedule with 10- and 20-trading-day rebalancing under identical fee assumptions. Measure gross excess return, turnover, fee drag, and net excess return for each."
+            "Keep the signal and portfolio size fixed. Test a wider sell-rank threshold for existing holdings, then compare turnover, fee drag, and net excess return with the baseline."
           ]
         }
       },
       "critic": {
         "verdict": "REVISE",
-        "critique": "The AST exceeds the six-level limit. It correctly favors low volatility and negative return–volume correlation by adding two equally weighted, dimensionless ranks. No exact duplicate or structural constant is apparent. The EMA smooths the combined score, so one trait can offset weakness in the other.",
+        "critique": "The AST ranks negative five-day returns. The signal is dimensionless and can vary, but ranking preserves the parent’s ordering. The wider sell threshold appears only in prose. Specify it and compare turnover, fee drag, and net excess return with the parent at fixed portfolio size.",
         "risk_flags": [
-          "The prior 10-day correlation signal had fitness −0.522, and a related ranked interaction had fitness −0.405.",
-          "A stronger 20-day rank IC would not by itself justify a 20-day correlation window. No comparative IC values are supplied.",
-          "EMA smoothing reduced turnover for volatility alone. Turnover and after-cost performance remain unverified for the proposed sum."
+          "The ranked signal already appears in g1.s2. Its negative fitness applies to the full product, so it does not establish that this component failed.",
+          "No candidate turnover or net excess return is supplied to test the proposed fee savings."
         ]
       },
       "initial_proposal": {
         "tree": {
-          "op": "ema",
-          "window": 10,
+          "op": "cs_rank",
           "arg": {
-            "op": "add",
-            "left": {
-              "op": "cs_rank",
+            "op": "neg",
+            "arg": {
+              "op": "return",
               "arg": {
-                "op": "neg",
-                "arg": {
-                  "op": "std",
-                  "window": 20,
-                  "arg": {
-                    "op": "return",
-                    "window": 1,
-                    "arg": {
-                      "field": "close"
-                    }
-                  }
-                }
-              }
-            },
-            "right": {
-              "op": "cs_rank",
-              "arg": {
-                "op": "neg",
-                "arg": {
-                  "op": "corr",
-                  "window": 20,
-                  "left": {
-                    "op": "return",
-                    "window": 1,
-                    "arg": {
-                      "field": "close"
-                    }
-                  },
-                  "right": {
-                    "field": "volume"
-                  }
-                }
-              }
+                "field": "close"
+              },
+              "window": 5
             }
           }
         },
-        "hypothesis": "Stocks with low volatility and more negative return–volume correlation may outperform after costs when both traits persist. Rank IC was stronger at 20 days than at one day.",
-        "change": "Extend the correlation window from 10 to 20 days, give both signals equal weight by cross-sectional rank, and smooth their sum with a 10-day EMA to target lower turnover."
+        "hypothesis": "Fees reduced the parent’s gross excess return from 18.90 to 0.57 percentage points. A wider sell-rank threshold may improve net excess return by reducing turnover.",
+        "change": "Express the parent signal as a cross-sectional rank to preserve its ordering. At fixed portfolio size, widen the sell threshold for existing holdings and compare turnover, fee drag, and net excess return with the parent."
       },
       "tree": {
         "op": "neg",
         "arg": {
-          "op": "max2",
+          "op": "div",
           "left": {
-            "op": "cs_rank",
-            "arg": {
-              "op": "std",
-              "window": 20,
-              "arg": {
-                "op": "return",
-                "window": 1,
-                "arg": {
-                  "field": "close"
-                }
-              }
-            }
+            "field": "close"
           },
           "right": {
-            "op": "cs_rank",
+            "op": "lag",
             "arg": {
-              "op": "corr",
-              "window": 10,
-              "left": {
-                "op": "return",
-                "window": 1,
-                "arg": {
-                  "field": "close"
-                }
-              },
-              "right": {
-                "field": "volume"
-              }
-            }
+              "field": "close"
+            },
+            "window": 5
           }
         }
       },
-      "hypothesis": "Among low-volatility stocks, those with more negative return–volume correlation may earn higher net returns, despite the correlation signal’s weak standalone fitness.",
-      "change": "Restore the parent’s 10-day correlation window and replace the EMA-smoothed rank sum with the negative of the higher rank. Both ranks must be low for a high score. Turnover and net returns remain untested.",
+      "hypothesis": "Fees cut the parent’s excess return from 18.90 to 0.57 percentage points. Retaining holdings through small rank declines may reduce turnover enough to improve net excess return.",
+      "change": "The negative five-day close ratio preserves the parent’s ordering. For K positions, retain holdings ranked within the top ceil(1.2 × K) and fill vacancies with the best-ranked unheld names. Compare turnover, fee drag and net excess return with the parent at the same K.",
       "bounds": [
         "2011-01-04",
         "2013-12-31"
       ],
       "stats": {
-        "node_count": 11,
-        "depth": 6,
+        "node_count": 5,
+        "depth": 4,
         "fields_used": [
-          "close",
-          "volume"
+          "close"
         ],
         "ops_used": [
-          "corr",
-          "cs_rank",
-          "max2",
-          "neg",
-          "return",
-          "std"
+          "div",
+          "lag",
+          "neg"
         ],
-        "signal_family": "cross_sectional_composite"
+        "signal_family": "price_mom_rev"
       },
       "metrics": {
         "n_days": 723,
-        "period_return": -0.4117495237083437,
-        "annual_return": -0.1688460729193677,
-        "annual_vol": 0.18381099879516657,
-        "sharpe": -0.913782654949644,
-        "sortino": -1.2164487755718931,
-        "calmar": -0.32409230951004975,
-        "max_drawdown": -0.5209814240104083,
-        "turnover": 0.31360707853614195,
-        "annual_fee_drag": 0.0788944831981604,
-        "avg_exposure": 0.9884123597436473,
-        "win_day_rate": 0.47994467496542187,
+        "period_return": -0.26381059622098113,
+        "annual_return": -0.10124873335604168,
+        "annual_vol": 0.25754327859389087,
+        "sharpe": -0.28550332240335874,
+        "sortino": -0.39193334248633027,
+        "calmar": -0.203668587963708,
+        "max_drawdown": -0.49712493403294644,
+        "turnover": 0.30801246629180373,
+        "annual_fee_drag": 0.07748389430856222,
+        "avg_exposure": 0.9874280684562272,
+        "win_day_rate": 0.5048409405255878,
         "benchmarks": {
           "SH000300": {
             "n_days": 723,
             "benchmark_period_return": -0.26950979753338844,
-            "excess_period_return": -0.19471818471303404,
-            "excess_annual_return": -0.07270407257555267,
-            "tracking_error": 0.07728744089711648,
-            "information_ratio": -1.0436232494294162,
-            "excess_max_drawdown": -0.29098735015715005,
-            "beta": 0.81361371641801,
-            "annual_alpha": -0.0969313002431966,
-            "active_win_rate": 0.45643153526970953
+            "excess_period_return": 0.007801886039214612,
+            "excess_annual_return": 0.002712448527786293,
+            "tracking_error": 0.11021915306498664,
+            "information_ratio": 0.12497710420192569,
+            "excess_max_drawdown": -0.234559730185401,
+            "beta": 1.1109228136618579,
+            "annual_alpha": 0.02345891275889181,
+            "active_win_rate": 0.49100968188105115
           },
           "CSI300_EW": {
             "n_days": 723,
             "benchmark_period_return": -0.2911444718109679,
-            "excess_period_return": -0.17014052525695167,
-            "excess_annual_return": -0.06293606560963427,
-            "tracking_error": 0.07824849244681059,
-            "information_ratio": -0.9396890768041285,
-            "excess_max_drawdown": -0.2277374364288074,
-            "beta": 0.7712992155105314,
-            "annual_alpha": -0.09512639468530495,
-            "active_win_rate": 0.4702627939142462
+            "excess_period_return": 0.03856057335098839,
+            "excess_annual_return": 0.013274882689701117,
+            "tracking_error": 0.08844191456821508,
+            "information_ratio": 0.23636515853579235,
+            "excess_max_drawdown": -0.1619383947337797,
+            "beta": 1.0737775809749046,
+            "annual_alpha": 0.02787170284463288,
+            "active_win_rate": 0.5048409405255878
           }
         },
-        "information_ratio": -1.0436232494294162,
+        "information_ratio": 0.12497710420192569,
         "ic_days": 721,
         "quintile_days": 721,
-        "rank_ic": 0.008104558948629676,
-        "rank_ic_std": 0.14576593032159227,
-        "rank_icir": 0.05559981629966073,
-        "rank_icir_ann": 0.8826197212186667,
-        "ic_win_rate": 0.5423023578363384,
-        "ic_t_stat_nw": 1.6640306881291398,
+        "rank_ic": 0.04764726934851361,
+        "rank_ic_std": 0.17747314894471936,
+        "rank_icir": 0.26847593358111393,
+        "rank_icir_ann": 4.261923319569132,
+        "ic_win_rate": 0.59500693481276,
+        "ic_t_stat_nw": 7.624183850825134,
         "decay_curve": {
           "1": {
             "n_days": 721,
-            "rank_ic": 0.008104558948629676,
-            "rank_ic_std": 0.14576593032159227,
-            "rank_icir": 0.05559981629966073,
-            "rank_icir_ann": 0.8826197212186667
+            "rank_ic": 0.04764726934851361,
+            "rank_ic_std": 0.17747314894471936,
+            "rank_icir": 0.26847593358111393,
+            "rank_icir_ann": 4.261923319569132
           },
           "3": {
             "n_days": 719,
-            "rank_ic": 0.0094885998377368,
-            "rank_ic_std": 0.14373271538586302,
-            "rank_icir": 0.06601558881194046,
-            "rank_icir_ann": 1.0479649838993543
+            "rank_ic": 0.04725549530691015,
+            "rank_ic_std": 0.1764790390814807,
+            "rank_icir": 0.2677683171489403,
+            "rank_icir_ann": 4.250690256950207
           },
           "5": {
             "n_days": 717,
-            "rank_ic": 0.012557153950428702,
-            "rank_ic_std": 0.14127682498355262,
-            "rank_icir": 0.08888332500316737,
-            "rank_icir_ann": 1.410979041953461
+            "rank_ic": 0.03269766478761164,
+            "rank_ic_std": 0.17757832036085652,
+            "rank_icir": 0.18413094977566397,
+            "rank_icir_ann": 2.9229882106591876
           },
           "10": {
             "n_days": 712,
-            "rank_ic": 0.020969888034892827,
-            "rank_ic_std": 0.1338377365888254,
-            "rank_icir": 0.1566814305842324,
-            "rank_icir_ann": 2.487240602326251
+            "rank_ic": 0.005702999889379939,
+            "rank_ic_std": 0.17551546348363475,
+            "rank_icir": 0.03249286288619061,
+            "rank_icir_ann": 0.5158082074882847
           },
           "20": {
             "n_days": 702,
-            "rank_ic": 0.02371450884851852,
-            "rank_ic_std": 0.14247247156552115,
-            "rank_icir": 0.1664497610516467,
-            "rank_icir_ann": 2.6423080411726927
+            "rank_ic": 0.010429632245784012,
+            "rank_ic_std": 0.16219230874641302,
+            "rank_icir": 0.06430411112829461,
+            "rank_icir_ann": 1.0207961179471716
           }
         },
         "dropped_days": 2,
         "q_mean_daily_returns": [
-          -0.00029763832395097127,
-          -0.00032342481410570115,
-          -0.00021918606826995028,
-          -0.00048639442886847927,
-          -0.000461270933245443
+          -0.0008295035127520662,
+          -0.0006604052315175547,
+          -0.0005504991297060548,
+          -0.00015813582999042494,
+          0.00045562133868062
         ],
         "q_annual_returns": [
-          -0.10112870278836228,
-          -0.10531632686793235,
-          -0.07932460718600409,
-          -0.13754355683795794,
-          -0.12728466685390916
+          -0.21073071694869705,
+          -0.17412123047990358,
+          -0.15147669397758012,
+          -0.06482607879999547,
+          0.08680603246349028
         ],
         "q_sharpe": [
-          -0.2981750037143785,
-          -0.33383859347976247,
-          -0.23584118515337765,
-          -0.544376854967356,
-          -0.583262876643698
+          -0.8897538682922498,
+          -0.746938230248527,
+          -0.6144360527430848,
+          -0.17096498834188611,
+          0.4568417189824679
         ],
-        "long_short_annual": -0.046633505781986884,
-        "long_short_sharpe": -0.36107293195511153,
-        "monotonicity_spearman": -0.6,
-        "top_vs_mid_spread": -0.047960059667905064,
-        "mid_vs_bot_spread": 0.021804095602358187
+        "long_short_annual": 0.3680361342559102,
+        "long_short_sharpe": 2.2569853068130477,
+        "monotonicity_spearman": 0.9999999999999999,
+        "top_vs_mid_spread": 0.2382827264410704,
+        "mid_vs_bot_spread": 0.059254022971116926
       },
       "correlations": {
-        "Evo_SelfImproving.g0.s1": 0.19068237772346525,
-        "Evo_SelfImproving.g0.s2": 0.6391649793790843,
-        "Evo_SelfImproving.g0.s3": 0.6187375674986354,
-        "Evo_SelfImproving.g1.s1": 0.22256186290995075,
-        "Evo_SelfImproving.g1.s2": -0.10543347116083511,
-        "Evo_SelfImproving.g1.s3": 0.2979188567926652,
-        "Evo_SelfImproving.g2.s1": 0.582265041180058
+        "Evo_SelfImproving.g0.s1": 0.9999999734270713,
+        "Evo_SelfImproving.g0.s2": 0.02560021762795258,
+        "Evo_SelfImproving.g0.s3": 0.3201281539779847,
+        "Evo_SelfImproving.g1.s1": 0.848829278462634,
+        "Evo_SelfImproving.g1.s2": -0.04507908375329426,
+        "Evo_SelfImproving.g1.s3": 0.4782088051572862,
+        "Evo_SelfImproving.g2.s1": 0.00039595259385356206,
+        "Evo_SelfImproving.g2.s2": 0.14870455842886146,
+        "Evo_SelfImproving.g2.s3": -0.15478733550170337
       },
-      "fitness": -0.6718958785096251,
+      "fitness": 2.005938777272956,
       "tools": {
         "benchmark_attribution": {
-          "gross_period_return": -0.26222953864237886,
-          "net_period_return": -0.4117495237083437,
+          "gross_period_return": -0.08047182721697888,
+          "net_period_return": -0.26381059622098113,
           "n_days": 723,
           "benchmark_period_return": -0.26950979753338844,
-          "excess_period_return": -0.19471818471303404,
-          "excess_annual_return": -0.07270407257555267,
-          "tracking_error": 0.07728744089711648,
-          "information_ratio": -1.0436232494294162,
-          "excess_max_drawdown": -0.29098735015715005,
-          "beta": 0.81361371641801,
-          "annual_alpha": -0.0969313002431966,
-          "active_win_rate": 0.45643153526970953,
-          "annual_fee_drag": 0.0788944831981604,
-          "turnover": 0.31360707853614195
+          "excess_period_return": 0.007801886039214612,
+          "excess_annual_return": 0.002712448527786293,
+          "tracking_error": 0.11021915306498664,
+          "information_ratio": 0.12497710420192569,
+          "excess_max_drawdown": -0.234559730185401,
+          "beta": 1.1109228136618579,
+          "annual_alpha": 0.02345891275889181,
+          "active_win_rate": 0.49100968188105115,
+          "annual_fee_drag": 0.07748389430856222,
+          "turnover": 0.30801246629180373
         },
         "ic_decay": {
-          "rank_ic": 0.008104558948629676,
-          "ic_t_stat_nw": 1.6640306881291398,
+          "rank_ic": 0.04764726934851361,
+          "ic_t_stat_nw": 7.624183850825134,
           "decay_curve": {
             "1": {
               "n_days": 721,
-              "rank_ic": 0.008104558948629676,
-              "rank_ic_std": 0.14576593032159227,
-              "rank_icir": 0.05559981629966073,
-              "rank_icir_ann": 0.8826197212186667
+              "rank_ic": 0.04764726934851361,
+              "rank_ic_std": 0.17747314894471936,
+              "rank_icir": 0.26847593358111393,
+              "rank_icir_ann": 4.261923319569132
             },
             "3": {
               "n_days": 719,
-              "rank_ic": 0.0094885998377368,
-              "rank_ic_std": 0.14373271538586302,
-              "rank_icir": 0.06601558881194046,
-              "rank_icir_ann": 1.0479649838993543
+              "rank_ic": 0.04725549530691015,
+              "rank_ic_std": 0.1764790390814807,
+              "rank_icir": 0.2677683171489403,
+              "rank_icir_ann": 4.250690256950207
             },
             "5": {
               "n_days": 717,
-              "rank_ic": 0.012557153950428702,
-              "rank_ic_std": 0.14127682498355262,
-              "rank_icir": 0.08888332500316737,
-              "rank_icir_ann": 1.410979041953461
+              "rank_ic": 0.03269766478761164,
+              "rank_ic_std": 0.17757832036085652,
+              "rank_icir": 0.18413094977566397,
+              "rank_icir_ann": 2.9229882106591876
             },
             "10": {
               "n_days": 712,
-              "rank_ic": 0.020969888034892827,
-              "rank_ic_std": 0.1338377365888254,
-              "rank_icir": 0.1566814305842324,
-              "rank_icir_ann": 2.487240602326251
+              "rank_ic": 0.005702999889379939,
+              "rank_ic_std": 0.17551546348363475,
+              "rank_icir": 0.03249286288619061,
+              "rank_icir_ann": 0.5158082074882847
             },
             "20": {
               "n_days": 702,
-              "rank_ic": 0.02371450884851852,
-              "rank_ic_std": 0.14247247156552115,
-              "rank_icir": 0.1664497610516467,
-              "rank_icir_ann": 2.6423080411726927
+              "rank_ic": 0.010429632245784012,
+              "rank_ic_std": 0.16219230874641302,
+              "rank_icir": 0.06430411112829461,
+              "rank_icir_ann": 1.0207961179471716
             }
           },
-          "first_half_decay_horizon": null
+          "first_half_decay_horizon": 10
         },
         "quintile_analysis": {
           "n_days": 721,
           "dropped_days": 2,
           "q_mean_daily_returns": [
-            -0.00029763832395097127,
-            -0.00032342481410570115,
-            -0.00021918606826995028,
-            -0.00048639442886847927,
-            -0.000461270933245443
+            -0.0008295035127520662,
+            -0.0006604052315175547,
+            -0.0005504991297060548,
+            -0.00015813582999042494,
+            0.00045562133868062
           ],
           "q_annual_returns": [
-            -0.10112870278836228,
-            -0.10531632686793235,
-            -0.07932460718600409,
-            -0.13754355683795794,
-            -0.12728466685390916
+            -0.21073071694869705,
+            -0.17412123047990358,
+            -0.15147669397758012,
+            -0.06482607879999547,
+            0.08680603246349028
           ],
           "q_sharpe": [
-            -0.2981750037143785,
-            -0.33383859347976247,
-            -0.23584118515337765,
-            -0.544376854967356,
-            -0.583262876643698
+            -0.8897538682922498,
+            -0.746938230248527,
+            -0.6144360527430848,
+            -0.17096498834188611,
+            0.4568417189824679
           ],
-          "long_short_annual": -0.046633505781986884,
-          "long_short_sharpe": -0.36107293195511153,
-          "monotonicity_spearman": -0.6,
-          "top_vs_mid_spread": -0.047960059667905064,
-          "mid_vs_bot_spread": 0.021804095602358187
+          "long_short_annual": 0.3680361342559102,
+          "long_short_sharpe": 2.2569853068130477,
+          "monotonicity_spearman": 0.9999999999999999,
+          "top_vs_mid_spread": 0.2382827264410704,
+          "mid_vs_bot_spread": 0.059254022971116926
         },
         "regime_stability": {
           "quarter_rank_ic": {
-            "2011Q1": 0.028626411554775227,
-            "2011Q2": 0.010461437134909582,
-            "2011Q3": 0.007946775548845542,
-            "2011Q4": -0.0013861985264689717,
-            "2012Q1": -0.003994500299662961,
-            "2012Q2": 0.011621318504320006,
-            "2012Q3": -0.01578299418095328,
-            "2012Q4": -0.01149852997169784,
-            "2013Q1": 0.03726386841948269,
-            "2013Q2": -0.021165962975045517,
-            "2013Q3": 0.028178271303801752,
-            "2013Q4": 0.029207182939191726
+            "2011Q1": 0.07447988805905209,
+            "2011Q2": 0.051092296389616654,
+            "2011Q3": 0.033103471630700154,
+            "2011Q4": -0.006735444265180494,
+            "2012Q1": 0.0301048478991331,
+            "2012Q2": 0.033114367977121584,
+            "2012Q3": 0.05314037505994614,
+            "2012Q4": 0.06169073405108676,
+            "2013Q1": 0.0643475252432679,
+            "2013Q2": 0.03516175665941039,
+            "2013Q3": 0.08889290029969392,
+            "2013Q4": 0.051523899494343155
           },
           "month_regimes": {
             "bull": {
               "n_days": 272,
-              "mean_rank_ic": 0.0045893558542662045,
-              "mean_active_return": -0.00070283621979073
+              "mean_rank_ic": 0.05846770975794678,
+              "mean_active_return": 0.0006970401940742091
             },
             "bear_or_flat": {
               "n_days": 451,
-              "mean_rank_ic": 0.010234036101562562,
-              "mean_active_return": -8.92305424617876e-05
+              "mean_rank_ic": 0.041092347764179936,
+              "mean_active_return": -0.00033275869879087955
             },
             "high_vol": {
               "n_days": 350,
-              "mean_rank_ic": 0.005112318484620106,
-              "mean_active_return": -0.00040829355794381
+              "mean_rank_ic": 0.03855517008167869,
+              "mean_active_return": -0.00017089030090733668
             },
             "low_vol": {
               "n_days": 373,
-              "mean_rank_ic": 0.010927427310902854,
-              "mean_active_return": -0.0002372967323137032
+              "mean_rank_ic": 0.056224721487037124,
+              "mean_active_return": 0.00026630660844789814
             }
           }
         },
         "turnover_and_microstructure": {
-          "turnover": 0.31360707853614195,
-          "implied_holding_days": 6.377407070451403,
-          "mean_top30_jaccard": 0.5942833304114709,
-          "suspension_limit_rejection_rate": null,
-          "rejection_denominator": "Unavailable: Qlib Topk filters nontradable candidates before order submission."
+          "turnover": 0.30801246629180373,
+          "implied_holding_days": 6.4932436796413535,
+          "mean_top30_jaccard": 0.39804450687226106,
+          "suspension_limit_rejection_rate": 0.04595902105862265,
+          "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+          "order_restrictions": {
+            "status": "measured",
+            "ranked_candidates": 7028,
+            "buy_candidates": 3423,
+            "sell_candidates": 3605,
+            "filtered_before_submission": {
+              "missing_close": 268,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 35,
+              "limit_down": 20,
+              "other": 0
+            },
+            "submitted": 6705,
+            "zero_size": 0,
+            "submitted_positive": 6705,
+            "full_fills": 6705,
+            "partial_fills": 0,
+            "zero_fills_after_submission": {
+              "missing_close": 0,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 0,
+              "limit_down": 0,
+              "other": 0
+            },
+            "restricted_candidates": 323,
+            "positive_order_zero_fill_rate": 0.0,
+            "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+          }
         },
         "pool_redundancy": {
-          "peer_count": 5,
-          "mean_abs_correlation": 0.42725668738841555,
-          "max_abs_correlation": 0.6391649793790843,
-          "nearest_version_id": "Evo_SelfImproving.g0.s2",
+          "peer_count": 6,
+          "mean_abs_correlation": 0.27493603192623783,
+          "max_abs_correlation": 0.9999999734270713,
+          "nearest_version_id": "Evo_SelfImproving.g0.s1",
           "correlations": {
-            "Evo_SelfImproving.g0.s1": 0.19068237772346525,
-            "Evo_SelfImproving.g0.s2": 0.6391649793790843,
-            "Evo_SelfImproving.g0.s3": 0.6187375674986354,
-            "Evo_SelfImproving.g1.s2": -0.10543347116083511,
-            "Evo_SelfImproving.g2.s1": 0.582265041180058
+            "Evo_SelfImproving.g0.s1": 0.9999999734270713,
+            "Evo_SelfImproving.g0.s2": 0.02560021762795258,
+            "Evo_SelfImproving.g0.s3": 0.3201281539779847,
+            "Evo_SelfImproving.g2.s1": 0.00039595259385356206,
+            "Evo_SelfImproving.g2.s2": 0.14870455842886146,
+            "Evo_SelfImproving.g2.s3": -0.15478733550170337
           },
-          "max_ast_similarity": 0.3333333333333333
+          "max_ast_similarity": 0.14285714285714285
         }
       },
       "status": "ok",
       "cell": [
         "high",
-        "cross_sectional_composite"
+        "price_mom_rev"
       ],
       "admitted": false,
-      "delta_fitness": -1.0861565810245828,
-      "archive_coverage": 0.4166666666666667,
+      "delta_fitness": -0.2500118671781659,
+      "archive_coverage": 0.5,
       "archive_best": 2.255950644451122
     },
     "performance_key": "research_case"

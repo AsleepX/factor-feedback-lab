@@ -1,11 +1,15 @@
 {
-  "sha256": "74632ca0f7e2896627c4327462407b64e264c5553ae8024c7b97ce4c943ad036",
+  "sha256": "519f80bbb918128a564609322ae89da1521594db99928d6241b6f05639ec5f33",
   "data": {
-    "manifest_sha256": "56d2dbce7cd0ee6b0422a67c575c380429870e338d041c1a94db74c3a7fdb65d",
-    "archive_digest": "797e6ac4a0bfc5be2cf349257b3dd4d98f9a72516e49a720b511ff8987e38a59",
-    "policies_digest": "442811fce1ff9ebeb9a39735ba95f445077811c8ae1ad03ddcc05acc66679404",
-    "validation_digest": "c32e2b68f68d686909e4477c091810e34d596ee6661bce92ed7f445b6d16bb4e",
-    "research_case_id": "Evo_SelfImproving.g2.s2",
+    "manifest_sha256": "d3670eff8648e730b58e79762d8b8210c0246ef426d2a65edbf5c33788786fb9",
+    "archive_digest": "d73422ba2aeb45a3c70665515a3a8015391b392b17177513efc3ee65ff6d95d3",
+    "policies_digest": "7f3afd6a076a8720c076d3b66deb036934dc5ee20264c093b708ffcef0676171",
+    "validation_digest": "dbe25c275f331246d1b7b63a0c92275d33560a23648cd9a9c812263c1bd203c5",
+    "stage_input_sha256": {
+      "development": "c3b320d6b3235d4e2b381bc9452ded25cc3aadc81cee40bd349e8fb55ca4a13d",
+      "validation": "8e33dbed789f7be4c9ea4b9f3a1180d78edec8fc030b93b662a58fb9ccdb34ad"
+    },
+    "research_case_id": "Evo_SelfImproving.g3.s1",
     "selections": {
       "Seed_Rev5": {
         "ids": [
@@ -55,7 +59,7 @@
         "weights": [
           1.0
         ],
-        "method": "positive_pooled_icir",
+        "method": "equal_weight_no_positive_icir",
         "dev_rank_correlations": {
           "Evo_SelfImproving.g2.s3": {
             "Evo_SelfImproving.g2.s3": 1.0
@@ -65,7 +69,7 @@
       "research_case": {
         "method": "single",
         "ids": [
-          "Evo_SelfImproving.g2.s2"
+          "Evo_SelfImproving.g3.s1"
         ],
         "weights": [
           1.0
@@ -105,59 +109,44 @@
         }
       },
       "Evo_SelfImproving.g2.s3": {
-        "op": "neg",
+        "op": "mean",
+        "window": 60,
         "arg": {
-          "op": "mean",
-          "window": 40,
-          "arg": {
-            "op": "div",
-            "left": {
-              "field": "open"
-            },
-            "right": {
-              "op": "lag",
-              "window": 1,
-              "arg": {
-                "field": "close"
-              }
-            }
-          }
-        }
-      },
-      "Evo_SelfImproving.g2.s2": {
-        "op": "neg",
-        "arg": {
-          "op": "max2",
+          "op": "mul",
           "left": {
-            "op": "cs_rank",
+            "op": "sign",
             "arg": {
-              "op": "std",
-              "window": 20,
-              "arg": {
-                "op": "return",
-                "window": 1,
-                "arg": {
-                  "field": "close"
-                }
+              "op": "sub",
+              "left": {
+                "field": "close"
+              },
+              "right": {
+                "field": "open"
               }
             }
           },
           "right": {
-            "op": "cs_rank",
+            "op": "ts_rank",
+            "window": 20,
             "arg": {
-              "op": "corr",
-              "window": 10,
-              "left": {
-                "op": "return",
-                "window": 1,
-                "arg": {
-                  "field": "close"
-                }
-              },
-              "right": {
-                "field": "volume"
-              }
+              "field": "volume"
             }
+          }
+        }
+      },
+      "Evo_SelfImproving.g3.s1": {
+        "op": "neg",
+        "arg": {
+          "op": "div",
+          "left": {
+            "field": "close"
+          },
+          "right": {
+            "op": "lag",
+            "arg": {
+              "field": "close"
+            },
+            "window": 5
           }
         }
       }
