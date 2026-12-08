@@ -126,7 +126,7 @@ def research_stage(folders, window, config, budget, calendar):
         require([r["generation"] for r in cycles] == sorted(set(range(interval, generations + 1, interval)) | {generations}),
                 f"{window}: meta-policy checkpoint schedule differs")
         policy.append((len(cycles), sum(bool(r["rollback_event"]) for r in cycles)))
-    rows, gaps, pairs = [], {}, []
+    rows, split_ir, pairs = [], {}, []
     for split in paper.SPLITS:
         reference_index = None
         for name in arms:
@@ -138,7 +138,7 @@ def research_stage(folders, window, config, budget, calendar):
                 reference_index = navs[0].index
             require(reference_index.equals(navs[0].index), f"{window}/{split}: factor calendars differ")
             if name == EVO:
-                gaps[split] = [paper._fmt(m["information_ratio"]) for m in metrics]
+                split_ir[split] = [paper._fmt(m["information_ratio"]) for m in metrics]
             if split == "test":
                 rows.append(performance_row(name, metrics))
                 if name in {EVO, POOL}:
@@ -149,7 +149,7 @@ def research_stage(folders, window, config, budget, calendar):
         n == (1 if name == "Seed_Rev5" else expected) for name, n in slots.items()),
         f"{window}: level-one slots differ from the registered generation budget")
     decisions = (window, expected, policy[0][0], policy[0][1], policy[1][1],
-                 *gaps["development"], *gaps["validation"], *gaps["test"])
+                 *split_ir["development"], *split_ir["validation"], *split_ir["test"])
     return rows, decisions, pairs
 
 
@@ -207,6 +207,26 @@ def trading_stage(folders, cfg, calendar):
     return rows, diagnostics, pairs
 
 
+def usage_row(stage, tag, folder):
+    reported = paper.read(folder/"usage.json")
+    journal = [paper.read(p) for p in sorted((folder/"journal").glob("*.json"))]
+    tokens, counted = Counter(), 0
+    for record in journal:
+        usage = record["usage"]
+        observed = [usage.get(k, usage.get(alias)) for k, alias in
+                    (("input_tokens","prompt_tokens"), ("output_tokens","completion_tokens"))]
+        counted += all(value is not None for value in observed)
+        for key, value in zip(("input_tokens","output_tokens"), observed):
+            require(value is None or type(value) is int and value >= 0, "Invalid journal token count")
+            tokens[key] += value or 0
+    errors = sum(r[field] is not None for r in journal for field in ("transport_error","parse_error","validation_error"))
+    require(reported["attempts"] == len(journal)
+            and all(reported[k] == tokens[k] for k in ("input_tokens","output_tokens"))
+            and errors == sum(reported[k] for k in ("transport_errors","parse_errors","validation_errors")),
+            f"{stage}: token or error totals differ from the journal")
+    return (stage,tag,len(journal),counted,tokens["input_tokens"],tokens["output_tokens"],errors)
+
+
 def comparison_tex(astra, deepseek):
     roots = [stages(astra), stages(deepseek)]
     require(len({p.resolve() for r in roots for p in r.values()}) == 8, "Expected eight distinct stage archives")
@@ -225,21 +245,21 @@ def comparison_tex(astra, deepseek):
     for tag, paths in zip(("A","B"), roots):
         for stage,p in paths.items():
             text.append(f"% {tag} {stage} artifacts sha256 {sha256_file(p/'artifacts.json')}\n")
+            freeze = p/"source-freeze/frozen_v3.json" if stage == TRADING else p/"frozen_v3.json"
+            text.append(f"% {tag} {stage} frozen sha256 {sha256_file(freeze)}\n")
     text.append(paper._table("model-identity","各实验组记录的模型与请求参数",
                 ["组别","模型","调用后端","推理强度参数","JSON 模式"],
                 [(tag,m["model"].replace("_",r"\_"),m["provider"],m["reasoning_effort"],
                   {True:"启用",False:"关闭",None:"未记录"}[m.get("json_mode")]) for tag,m in zip(("A","B"),providers)]))
     text.append("两组各自按验证期结果冻结因子与权重，交易阶段采用本组冻结的等权池。"
                 "同一费用方案下，所有差值按 B 减 A 计算。两种服务对推理强度和 token 的定义可能不同。\n")
-    decisions, usage, all_pairs = [], [], []
+    decisions, usage, all_pairs, bootstrap_specs = [], [], [], {}
     output_headers = ["策略","A 净收益","B 净收益","差（百分点）","A 净 IR","B 净 IR"]
     for stage in (*paper.WINDOWS,TRADING):
         folders = [r[stage] for r in roots]
         cfg, budget, coverage = check_design(*folders, stage)
-        for tag, p in zip(("A","B"),folders):
-            u = paper.read(p/"usage.json")
-            errors = u["transport_errors"]+u["parse_errors"]+u["validation_errors"]
-            usage.append((stage, tag,u["attempts"],u["input_tokens"],u["output_tokens"],errors))
+        bootstrap_specs[stage] = cfg["bootstrap"]
+        usage.extend(usage_row(stage, tag, p) for tag,p in zip(("A","B"),folders))
         if stage != TRADING:
             rows, decision, pairs = research_stage(folders, stage, cfg, budget, coverage)
             decisions.append(decision)
@@ -254,16 +274,25 @@ def comparison_tex(astra, deepseek):
                  ["窗口","开发 A","开发 B","验证 A","验证 B","测试 A","测试 B"],
                  [(d[0],*d[5:]) for d in decisions]))
     text.append(paper._table("models-attribution","W3 各组内部的仓位匹配归因（差值为百分点）",
-                 ["组别","团队减固定","匹配减固定","团队减匹配","最大仓位差","超阈次数","决策日数"],
+                 ["组别","团队减固定","匹配减固定","团队减匹配","最大仓位差","达阈次数","决策日数"],
                  [(s,*d[:6]) for s,d in zip(("A","B"),diagnostic)]))
+    text.append("实际仓位差按两种策略成交后的股票仓位计算，达阈指差距绝对值至少达到 3 个百分点。\n")
     text.append(paper._table("models-audit","W3 事实引用及独立风控审计",
                  ["组别","单经理错引/总引","团队错引/总引","否决单","减量单","降上限日"],
                  [(s,*d[6:]) for s,d in zip(("A","B"),diagnostic)]))
     text.append(paper._table("models-usage","原始日志的请求尝试、令牌和错误事件数",
-                 ["实验","组别","请求尝试","输入 token","输出 token","错误事件"],usage))
+                 ["实验","组别","尝试","有双向计数","输入 token","输出 token","错误事件"],usage))
     text.append(paper._table("models-paired","两组日均净收益差的同日配对区块自助检验（基点/日）",
                  ["窗口及策略","交易日","B 减 A","95\\% 下限","95\\% 上限","双侧 $p$"],all_pairs))
-    text.append("区间采用各窗口预登记的循环移动区块抽样，反映本次两条已冻结路径的时间序列不确定性。"
+    specs = {(spec["block_size"],spec["n_resamples"],spec["seed"]) for spec in bootstrap_specs.values()}
+    if len(specs) == 1:
+        block, reps, seed = specs.pop()
+        text.append(f"各窗口使用 {block} 个交易日的循环区块、{reps} 次重抽样和随机种子 {seed}。")
+    else:
+        text.append(paper._table("models-bootstrap-settings","预登记配对自助参数",
+                    ["实验","区块长度","重抽样数","种子"],
+                    [(s,b["block_size"],b["n_resamples"],b["seed"]) for s,b in bootstrap_specs.items()]))
+    text.append("区间反映本次两条已冻结路径的时间序列不确定性。"
                 "每个模型在每个窗口各进行了单次研究，未估计重新采样模型回答造成的差异。\n")
     return "".join(text)
 
@@ -279,6 +308,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         target = args.output.resolve()
+        require(target.suffix == ".tex", "Choose a .tex comparison output")
         for root in (args.astra, args.deepseek):
             for path in stages(root).values():
                 require(not target.is_relative_to(path.resolve()), "Output may not overwrite research evidence")

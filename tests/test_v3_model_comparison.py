@@ -39,14 +39,14 @@ def receipt(folder):
                                       "journal_attempts_replayed": 1, "rtol": 1e-8, "atol": 1e-10})
 
 
-def synthetic_matrix(root, challenger):
+def synthetic_matrix(root, challenger, effort="high"):
     """Simulated fixture manifests use unmistakably fictional model names."""
     archives = comp.stages(root)
     for stage, p in archives.items():
         w = "W3" if stage == comp.TRADING else stage
         cfg = read(comp.paper.ROOT/"configs"/comp.paper.CONFIGS[w])
         provider = {"provider": "openai" if challenger else "codex", "model": "fixture_b" if challenger else "fixture_a",
-                    "is_llm": True, "reasoning_effort": "high"}
+                    "is_llm": True, "reasoning_effort": effort}
         if challenger:
             provider["json_mode"] = True
         manifest = {"config": cfg, "provider": provider, "runtime": {"fixture": "1"},
@@ -59,7 +59,8 @@ def synthetic_matrix(root, challenger):
         dump(p/"data-audit.json",audit)
         dump(p/"usage.json",{"attempts":1,"input_tokens":31,"output_tokens":20,
                              "transport_errors":0,"parse_errors":0,"validation_errors":0})
-        dump(p/"journal/fixture--01.json",{"provider":provider})
+        dump(p/"journal/fixture--01.json",{"provider":provider,"usage":{"prompt_tokens":31,"completion_tokens":20},
+                                           "transport_error":None,"parse_error":None,"validation_error":None})
         n = 3 + cfg["research"]["generations"]*cfg["research"]["slots"]
         slots = {a:(1 if a=="Seed_Rev5" else n) for a in cfg["arms"]}
         cmd = "trade" if stage==comp.TRADING else ("evaluate" if w=="W3" else "run")
@@ -153,6 +154,22 @@ class ModelComparisonTests(TestCase):
             with self.assertRaisesRegex(ValueError,"differs from replay"):
                 comp.comparison_tex(first,second)
 
+    def test_reject_lower_effort_and_swapped_trading_freeze(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            first,second=root/"codex",root/"openai"
+            synthetic_matrix(first,False)
+            synthetic_matrix(second,True,effort="low")
+            with self.assertRaisesRegex(ValueError,"high reasoning effort"):
+                comp.comparison_tex(first,second)
+            book=comp.stages(second)[comp.TRADING]
+            frozen=read(book/"source-freeze/frozen_v3.json")["data"]
+            frozen["selections"][comp.POOL]={"different_fixture":True}
+            dump(book/"source-freeze/frozen_v3.json",seal(frozen))
+            receipt(book)
+            with self.assertRaisesRegex(ValueError,"different freeze"):
+                comp.comparison_tex(first,second)
+
     def test_reject_source_cost_changes_even_when_stage_receipt_is_valid(self):
         with TemporaryDirectory() as temp:
             root=Path(temp); a,b=root/"a",root/"b"
@@ -174,6 +191,13 @@ class ModelComparisonTests(TestCase):
         altered.iloc[1,0]="2020-01-01"
         with self.assertRaisesRegex(ValueError,"calendar"):
             comp.aligned_pair([nav,altered],[m,m],calendar,"W3")
+        business_days=pd.bdate_range("2020-01-01",periods=16)
+        business_nav,business_metrics=curves(business_days,comp.EVO,False)
+        shifted=business_nav.copy()
+        shifted.iloc[2,0]="2020-01-04"  # Friday changed to Saturday, same endpoints and row count.
+        business_cal={**calendar,"end":str(business_days[-1].date())}
+        with self.assertRaisesRegex(ValueError,"paired NAV dates differ"):
+            comp.aligned_pair([business_nav,shifted],[business_metrics]*2,business_cal,"W3")
         altered,m2=curves(dates,comp.EVO,True)
         with self.assertRaisesRegex(ValueError,"model-independent"):
             comp.aligned_pair([nav,altered],[m,m2],calendar,"fixed",control=True)
