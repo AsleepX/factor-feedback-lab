@@ -12,26 +12,26 @@
     "json_mode": true,
     "temperature": null
   },
-  "raw_response": "{\"action\":\"call_tool\",\"tool_name\":\"ic_decay\",\"target_version_id\":\"Evo_SelfImproving.g0.s1\"}",
+  "raw_response": "{\"action\":\"call_tool\",\"tool_name\":\"turnover_and_microstructure\",\"target_version_id\":\"Evo_SelfImproving.g0.s1\"}",
   "usage": {
     "prompt_tokens": 558,
-    "completion_tokens": 318,
-    "total_tokens": 876,
+    "completion_tokens": 256,
+    "total_tokens": 814,
     "prompt_tokens_details": {
       "cached_tokens": 384
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 288
+      "reasoning_tokens": 223
     },
     "prompt_cache_hit_tokens": 384,
     "prompt_cache_miss_tokens": 174
   },
-  "latency_ms": 1940.076,
+  "latency_ms": 1744.927,
   "transport_error": null,
   "transient": false,
   "response": {
     "action": "call_tool",
-    "tool_name": "ic_decay",
+    "tool_name": "turnover_and_microstructure",
     "target_version_id": "Evo_SelfImproving.g0.s1"
   },
   "parse_error": null,

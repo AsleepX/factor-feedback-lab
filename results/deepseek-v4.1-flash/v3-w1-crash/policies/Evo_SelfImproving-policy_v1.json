@@ -1,46 +1,44 @@
 {
   "hypothesis_priors": [
-    "Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.",
-    "Simple momentum/reversal operators should remain more robust than price-volume composites.",
-    "Crossover can help only when candidates are deduplicated and turnover-checked."
+    "Prioritize normalized cross-sectional signals with turnover controls.",
+    "Prefer robust time-series transforms over raw unscaled composites.",
+    "Reduce duplicate or invalid factor variants before yield optimization."
   ],
   "preferred_operators": [
-    "return",
+    "cs_rank",
+    "cs_zscore",
     "delta",
     "lag",
-    "ts_rank",
-    "cs_rank",
-    "std"
+    "return"
   ],
   "avoided_antipatterns": [
     "unscaled addition of volume and price",
-    "duplicate or near-duplicate factor expressions",
-    "ignoring turnover when comparing momentum/reversal variants"
+    "unbounded raw momentum without turnover control",
+    "duplicate near-identical factors in the pool"
   ],
   "diagnostic_playbook": [
-    "pool_redundancy",
-    "turnover_and_microstructure",
-    "ic_decay",
-    "regime_stability",
     "benchmark_attribution",
-    "quintile_analysis"
+    "ic_decay",
+    "turnover_and_microstructure",
+    "pool_redundancy",
+    "regime_stability"
   ],
   "critic_checklist": [
-    "Reject duplicate or near-duplicate signals before scoring.",
-    "Check units and avoid unscaled price-volume addition.",
-    "Verify constant or near-constant outputs.",
-    "Include turnover and transaction costs in net ranking."
+    "Check units and scaling before add/sub.",
+    "Flag constant, redundant, or duplicate signals.",
+    "Include turnover and transaction costs.",
+    "Require finite valid values and avoid duplicate attempts."
   ],
   "selection_weights": {
-    "exploit": 0.35,
-    "crossover": 0.45,
-    "explore": 0.2
+    "exploit": 0.25,
+    "crossover": 0.35,
+    "explore": 0.4
   },
-  "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.",
+  "meta_rationale": "Observed invalid_or_duplicate_rate 0.16666666666666663 equals 1 of 6 attempts, with revision_win_rate 0.0 and no most_improved entries, so the immediate target should be lowering invalid or duplicate outputs before optimizing policy yield.",
   "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
   "evidence": {
     "key": "invalid_or_duplicate_rate",
-    "value": 0.33333333333333337
+    "value": 0.16666666666666663
   },
   "policy_version": "v1",
   "parent_version": "v0"

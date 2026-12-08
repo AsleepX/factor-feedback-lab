@@ -1,9 +1,9 @@
 {
   "key": "Evo_SelfImproving.meta.after4.v2",
   "role": "META_EVOLVER",
-  "policy_version": "v1",
+  "policy_version": "v0",
   "attempt": 1,
-  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check units and avoid unscaled price-volume addition.\",\"Verify constant or near-constant outputs.\",\"Include turnover and transaction costs in net ranking.\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Reducing invalid/duplicate expressions should lower wasted attempts before improving yield.\",\"Simple momentum/reversal operators should remain more robust than price-volume composites.\",\"Crossover can help only when candidates are deduplicated and turnover-checked.\"],\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 after 6 attempts and 2 critic revisions, with revision_win_rate 0.0; this indicates validation/redundancy is the binding bottleneck.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\"],\"selection_weights\":{\"crossover\":0.45,\"exploit\":0.35,\"explore\":0.2}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":5,\"invalid_or_duplicate_rate\":0.0,\"policy_yield\":0.055014727978969336},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.08105711454160425,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":2,\"delta_fitness_by_operator\":{\"crossover\":null,\"exploit\":-1.68580522715143,\"explore\":-0.7428414299542571},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.050442276857828455,\"turnover\":0.15067462201766074},\"price_mom_rev\":{\"information_ratio\":0.08017236001367462,\"turnover\":0.21523816948365027}},\"invalid_or_duplicate_rate\":0.33333333333333337,\"most_degraded\":[{\"delta_fitness\":-2.4908220943083283,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"},{\"delta_fitness\":-1.2911556818015864,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"},{\"active_version\":\"v1\",\"generation\":4,\"parent_yield\":0.08105711454160425,\"policy_yield\":0.055014727978969336,\"prediction_check\":{\"achieved\":true,\"metric\":\"lower_invalid_or_duplicate_rate\",\"parent_value\":0.33333333333333337,\"value\":0.0},\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":5,\"delta_fitness_by_operator\":{\"crossover\":-2.27754659874361,\"exploit\":-1.9921275444473379,\"explore\":0.05452996535595572},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.30610820467518535,\"turnover\":0.23976711033240855}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-4.137331744590305,\"id\":\"Evo_SelfImproving.g3.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-2.1978743025777856,\"id\":\"Evo_SelfImproving.g4.s1\",\"operator\":\"exploit\"}],\"most_improved\":[{\"delta_fitness\":0.05452996535595572,\"id\":\"Evo_SelfImproving.g3.s3\",\"operator\":\"explore\"}],\"revision_win_rate\":0.2},\"tested_version\":\"v1\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":4,\"invalid_or_duplicate_rate\":0.33333333333333337,\"policy_yield\":-0.16277537140685433},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.3107838318470679,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":1,\"delta_fitness_by_operator\":{\"crossover\":-0.542342410115181,\"exploit\":-1.2529555421012981,\"explore\":-1.3943741440188484},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.05601354797583191,\"turnover\":0.18754887562957415},\"price_mom_rev\":{\"information_ratio\":-0.2822771685693737,\"turnover\":0.2980428357216196}},\"invalid_or_duplicate_rate\":0.16666666666666663,\"most_degraded\":[{\"delta_fitness\":-1.9869221220443296,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-1.7366752116483095,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"},{\"active_version\":\"v0\",\"generation\":4,\"parent_yield\":0.3107838318470679,\"policy_yield\":-0.16277537140685433,\"prediction_check\":{\"achieved\":false,\"metric\":\"lower_invalid_or_duplicate_rate\",\"parent_value\":0.16666666666666663,\"value\":0.33333333333333337},\"rollback_event\":true,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":4,\"delta_fitness_by_operator\":{\"crossover\":-0.53002677275879,\"exploit\":-0.43765598328284083,\"explore\":-0.13183901263948156},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.21466528935855198,\"turnover\":0.20696649072946327}},\"invalid_or_duplicate_rate\":0.33333333333333337,\"most_degraded\":[{\"delta_fitness\":-1.0776020438447198,\"id\":\"Evo_SelfImproving.g3.s2\",\"operator\":\"explore\"},{\"delta_fitness\":-0.53002677275879,\"id\":\"Evo_SelfImproving.g4.s2\",\"operator\":\"crossover\"}],\"most_improved\":[{\"delta_fitness\":0.8139240185657567,\"id\":\"Evo_SelfImproving.g4.s3\",\"operator\":\"explore\"}],\"revision_win_rate\":0.0},\"tested_version\":\"v1\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
   "provider": {
     "provider": "openai",
     "model": "deepseek-flash",
@@ -12,75 +12,66 @@
     "json_mode": true,
     "temperature": null
   },
-  "raw_response": "{\"hypothesis_priors\":[\"Invalid/duplicate rate is already 0.0, so the next bottleneck is policy yield, not more deduplication.\",\"Explore was the only positive operator in v1 telemetry, so increase exploration allocation.\",\"Crossover and exploit degraded in v1, so reduce their selection weight until delta fitness recovers.\",\"Momentum/reversal with turnover checks remains safer than cross-sectional composites given negative composite information ratio.\"],\"preferred_operators\":[\"return\",\"delta\",\"lag\",\"ts_rank\",\"cs_rank\",\"std\",\"ema\",\"corr\",\"skew\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-duplicate factor expressions\",\"ignoring turnover when comparing momentum/reversal variants\",\"over-allocating crossover/exploit after negative delta fitness\",\"continuing deduplication optimization after invalid_or_duplicate_rate reaches 0.0\"],\"diagnostic_playbook\":[\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"quintile_analysis\",\"pool_redundancy\"],\"critic_checklist\":[\"Reject duplicate or near-duplicate signals before scoring.\",\"Check turnover and transaction costs in net ranking.\",\"Verify units and avoid unscaled price-volume addition.\",\"Flag constant or near-constant outputs.\",\"Downweight crossover/exploit unless delta fitness is positive.\"],\"selection_weights\":{\"exploit\":0.3,\"crossover\":0.15,\"explore\":0.55},\"meta_rationale\":\"latest_measures shows invalid_or_duplicate_rate 0.0 and policy_yield 0.055014727978969336, while v1 telemetry has crossover delta_fitness -2.27754659874361 and exploit -1.9921275444473379 versus explore +0.05452996535595572; this indicates the binding issue shifted from redundancy to yield and operator allocation.\",\"expected_improvement_metric\":\"policy_yield_above_parent\",\"evidence\":{\"key\":\"policy_yield\",\"value\":0.055014727978969336}}",
+  "raw_response": "{\"hypothesis_priors\":[\"Reducing duplicate/near-identical candidates will improve policy yield after rollback.\",\"Normalized cross-sectional and time-series operators are more robust than raw composites.\",\"Cost-aware diagnostics should precede further exploration of high-turnover families.\"],\"preferred_operators\":[\"cs_rank\",\"cs_zscore\",\"ts_rank\",\"ema\",\"return\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"duplicate or near-identical candidate expressions\",\"raw high-turnover momentum without cost control\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\"],\"critic_checklist\":[\"Check duplicate and near-duplicate expressions before acceptance.\",\"Check units, constant signals, syntax, and finite outputs.\",\"Enforce turnover and transaction-cost budget.\",\"Check redundancy against the existing pool.\"],\"selection_weights\":{\"exploit\":0.3,\"crossover\":0.2,\"explore\":0.5},\"meta_rationale\":\"Latest invalid_or_duplicate_rate is 0.33333333333333337 (up from 0.16666666666666663) while policy_yield is -0.16277537140685433; explore had the least-negative delta (-0.13183901263948156) and the only positive improvement (+0.8139240185657567), so shift weight toward explore and diagnose redundancy first.\",\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.33333333333333337}}",
   "usage": {
-    "prompt_tokens": 1362,
-    "completion_tokens": 1957,
-    "total_tokens": 3319,
+    "prompt_tokens": 1215,
+    "completion_tokens": 2741,
+    "total_tokens": 3956,
     "prompt_tokens_details": {
-      "cached_tokens": 128
+      "cached_tokens": 256
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 1508
+      "reasoning_tokens": 2385
     },
-    "prompt_cache_hit_tokens": 128,
-    "prompt_cache_miss_tokens": 1234
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 959
   },
-  "latency_ms": 7395.21,
+  "latency_ms": 11820.237,
   "transport_error": null,
   "transient": false,
   "response": {
     "hypothesis_priors": [
-      "Invalid/duplicate rate is already 0.0, so the next bottleneck is policy yield, not more deduplication.",
-      "Explore was the only positive operator in v1 telemetry, so increase exploration allocation.",
-      "Crossover and exploit degraded in v1, so reduce their selection weight until delta fitness recovers.",
-      "Momentum/reversal with turnover checks remains safer than cross-sectional composites given negative composite information ratio."
+      "Reducing duplicate/near-identical candidates will improve policy yield after rollback.",
+      "Normalized cross-sectional and time-series operators are more robust than raw composites.",
+      "Cost-aware diagnostics should precede further exploration of high-turnover families."
     ],
     "preferred_operators": [
-      "return",
-      "delta",
-      "lag",
-      "ts_rank",
       "cs_rank",
-      "std",
+      "cs_zscore",
+      "ts_rank",
       "ema",
-      "corr",
-      "skew"
+      "return"
     ],
     "avoided_antipatterns": [
       "unscaled addition of volume and price",
-      "duplicate or near-duplicate factor expressions",
-      "ignoring turnover when comparing momentum/reversal variants",
-      "over-allocating crossover/exploit after negative delta fitness",
-      "continuing deduplication optimization after invalid_or_duplicate_rate reaches 0.0"
+      "duplicate or near-identical candidate expressions",
+      "raw high-turnover momentum without cost control"
     ],
     "diagnostic_playbook": [
+      "pool_redundancy",
       "turnover_and_microstructure",
       "ic_decay",
       "regime_stability",
-      "benchmark_attribution",
-      "quintile_analysis",
-      "pool_redundancy"
+      "benchmark_attribution"
     ],
     "critic_checklist": [
-      "Reject duplicate or near-duplicate signals before scoring.",
-      "Check turnover and transaction costs in net ranking.",
-      "Verify units and avoid unscaled price-volume addition.",
-      "Flag constant or near-constant outputs.",
-      "Downweight crossover/exploit unless delta fitness is positive."
+      "Check duplicate and near-duplicate expressions before acceptance.",
+      "Check units, constant signals, syntax, and finite outputs.",
+      "Enforce turnover and transaction-cost budget.",
+      "Check redundancy against the existing pool."
     ],
     "selection_weights": {
       "exploit": 0.3,
-      "crossover": 0.15,
-      "explore": 0.55
+      "crossover": 0.2,
+      "explore": 0.5
     },
-    "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.0 and policy_yield 0.055014727978969336, while v1 telemetry has crossover delta_fitness -2.27754659874361 and exploit -1.9921275444473379 versus explore +0.05452996535595572; this indicates the binding issue shifted from redundancy to yield and operator allocation.",
-    "expected_improvement_metric": "policy_yield_above_parent",
+    "meta_rationale": "Latest invalid_or_duplicate_rate is 0.33333333333333337 (up from 0.16666666666666663) while policy_yield is -0.16277537140685433; explore had the least-negative delta (-0.13183901263948156) and the only positive improvement (+0.8139240185657567), so shift weight toward explore and diagnose redundancy first.",
+    "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
     "evidence": {
-      "key": "policy_yield",
-      "value": 0.055014727978969336
+      "key": "invalid_or_duplicate_rate",
+      "value": 0.33333333333333337
     }
   },
   "parse_error": null,
-  "validation_error": "invalid policy list: preferred_operators"
+  "validation_error": null
 }

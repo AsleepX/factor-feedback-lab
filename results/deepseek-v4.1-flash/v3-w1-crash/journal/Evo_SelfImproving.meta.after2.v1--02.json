@@ -1,0 +1,77 @@
+{
+  "key": "Evo_SelfImproving.meta.after2.v1",
+  "role": "META_EVOLVER",
+  "policy_version": "v0",
+  "attempt": 2,
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":1,\"invalid_or_duplicate_rate\":0.16666666666666663,\"policy_yield\":0.3107838318470679},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.3107838318470679,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":1,\"delta_fitness_by_operator\":{\"crossover\":-0.542342410115181,\"exploit\":-1.2529555421012981,\"explore\":-1.3943741440188484},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.05601354797583191,\"turnover\":0.18754887562957415},\"price_mom_rev\":{\"information_ratio\":-0.2822771685693737,\"turnover\":0.2980428357216196}},\"invalid_or_duplicate_rate\":0.16666666666666663,\"most_degraded\":[{\"delta_fitness\":-1.9869221220443296,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-1.7366752116483095,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}\nPrevious raw response:\n{\"hypothesis_priors\":[\"Prioritize normalized cross-sectional signals with turnover controls.\",\"Prefer robust time-series transforms over raw unscaled composites.\",\"Reduce duplicate or invalid factor variants before yield optimization.\"],\"preferred_operators\":[\"cs_rank\",\"cs_zscore\",\"delta\",\"lag\",\"return\",\"mean\",\"std\",\"corr\",\"cov\",\"skew\",\"log1p_abs\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"unbounded raw momentum without turnover control\",\"duplicate near-identical factors in the pool\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"turnover_and_microstructure\",\"pool_redundancy\",\"regime_stability\",\"quintile_analysis\"],\"critic_checklist\":[\"Check units and scaling before add/sub.\",\"Flag constant, redundant, or duplicate signals.\",\"Include turnover and transaction costs.\",\"Require finite valid values and avoid duplicate attempts.\"],\"selection_weights\":{\"exploit\":0.25,\"crossover\":0.35,\"explore\":0.4},\"meta_rationale\":\"Observed invalid_or_duplicate_rate 0.16666666666666663 equals 1 of 6 attempts, with revision_win_rate 0.0 and no most_improved entries, so the immediate target should be lowering invalid or duplicate outputs before optimizing policy yield.\",\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663}}\nValidation feedback:\ninvalid policy list: preferred_operators\nReturn the corrected JSON object.",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"hypothesis_priors\":[\"Prioritize normalized cross-sectional signals with turnover controls.\",\"Prefer robust time-series transforms over raw unscaled composites.\",\"Reduce duplicate or invalid factor variants before yield optimization.\"],\"preferred_operators\":[\"cs_rank\",\"cs_zscore\",\"delta\",\"lag\",\"return\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"unbounded raw momentum without turnover control\",\"duplicate near-identical factors in the pool\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"turnover_and_microstructure\",\"pool_redundancy\",\"regime_stability\"],\"critic_checklist\":[\"Check units and scaling before add/sub.\",\"Flag constant, redundant, or duplicate signals.\",\"Include turnover and transaction costs.\",\"Require finite valid values and avoid duplicate attempts.\"],\"selection_weights\":{\"exploit\":0.25,\"crossover\":0.35,\"explore\":0.4},\"meta_rationale\":\"Observed invalid_or_duplicate_rate 0.16666666666666663 equals 1 of 6 attempts, with revision_win_rate 0.0 and no most_improved entries, so the immediate target should be lowering invalid or duplicate outputs before optimizing policy yield.\",\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663}}",
+  "usage": {
+    "prompt_tokens": 1231,
+    "completion_tokens": 1493,
+    "total_tokens": 2724,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1181
+    },
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 463
+  },
+  "latency_ms": 7669.914,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "hypothesis_priors": [
+      "Prioritize normalized cross-sectional signals with turnover controls.",
+      "Prefer robust time-series transforms over raw unscaled composites.",
+      "Reduce duplicate or invalid factor variants before yield optimization."
+    ],
+    "preferred_operators": [
+      "cs_rank",
+      "cs_zscore",
+      "delta",
+      "lag",
+      "return"
+    ],
+    "avoided_antipatterns": [
+      "unscaled addition of volume and price",
+      "unbounded raw momentum without turnover control",
+      "duplicate near-identical factors in the pool"
+    ],
+    "diagnostic_playbook": [
+      "benchmark_attribution",
+      "ic_decay",
+      "turnover_and_microstructure",
+      "pool_redundancy",
+      "regime_stability"
+    ],
+    "critic_checklist": [
+      "Check units and scaling before add/sub.",
+      "Flag constant, redundant, or duplicate signals.",
+      "Include turnover and transaction costs.",
+      "Require finite valid values and avoid duplicate attempts."
+    ],
+    "selection_weights": {
+      "exploit": 0.25,
+      "crossover": 0.35,
+      "explore": 0.4
+    },
+    "meta_rationale": "Observed invalid_or_duplicate_rate 0.16666666666666663 equals 1 of 6 attempts, with revision_win_rate 0.0 and no most_improved entries, so the immediate target should be lowering invalid or duplicate outputs before optimizing policy yield.",
+    "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+    "evidence": {
+      "key": "invalid_or_duplicate_rate",
+      "value": 0.16666666666666663
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

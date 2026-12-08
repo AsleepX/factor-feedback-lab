@@ -1,51 +1,45 @@
 {
   "hypothesis_priors": [
-    "Invalid/duplicate rate is already 0.0, so the next bottleneck is policy yield, not more deduplication.",
-    "Explore was the only positive operator in v1 telemetry, so increase exploration allocation.",
-    "Crossover and exploit degraded in v1, so reduce their selection weight until delta fitness recovers.",
-    "Momentum/reversal with turnover checks remains safer than cross-sectional composites given negative composite information ratio."
+    "Reducing duplicate/near-identical candidates will improve policy yield after rollback.",
+    "Normalized cross-sectional and time-series operators are more robust than raw composites.",
+    "Cost-aware diagnostics should precede further exploration of high-turnover families."
   ],
   "preferred_operators": [
-    "return",
-    "delta",
-    "lag",
-    "ts_rank",
     "cs_rank",
-    "std"
+    "cs_zscore",
+    "ts_rank",
+    "ema",
+    "return"
   ],
   "avoided_antipatterns": [
     "unscaled addition of volume and price",
-    "duplicate or near-duplicate factor expressions",
-    "ignoring turnover when comparing momentum/reversal variants",
-    "over-allocating crossover/exploit after negative delta fitness",
-    "continuing deduplication optimization after invalid_or_duplicate_rate reaches 0.0"
+    "duplicate or near-identical candidate expressions",
+    "raw high-turnover momentum without cost control"
   ],
   "diagnostic_playbook": [
+    "pool_redundancy",
     "turnover_and_microstructure",
     "ic_decay",
     "regime_stability",
-    "benchmark_attribution",
-    "quintile_analysis",
-    "pool_redundancy"
+    "benchmark_attribution"
   ],
   "critic_checklist": [
-    "Reject duplicate or near-duplicate signals before scoring.",
-    "Check turnover and transaction costs in net ranking.",
-    "Verify units and avoid unscaled price-volume addition.",
-    "Flag constant or near-constant outputs.",
-    "Downweight crossover/exploit unless delta fitness is positive."
+    "Check duplicate and near-duplicate expressions before acceptance.",
+    "Check units, constant signals, syntax, and finite outputs.",
+    "Enforce turnover and transaction-cost budget.",
+    "Check redundancy against the existing pool."
   ],
   "selection_weights": {
     "exploit": 0.3,
-    "crossover": 0.15,
-    "explore": 0.55
+    "crossover": 0.2,
+    "explore": 0.5
   },
-  "meta_rationale": "latest_measures shows invalid_or_duplicate_rate 0.0 and policy_yield 0.055014727978969336, while v1 telemetry has crossover delta_fitness -2.27754659874361 and exploit -1.9921275444473379 versus explore +0.05452996535595572; this indicates the binding issue shifted from redundancy to yield and operator allocation.",
-  "expected_improvement_metric": "policy_yield_above_parent",
+  "meta_rationale": "Latest invalid_or_duplicate_rate is 0.33333333333333337 (up from 0.16666666666666663) while policy_yield is -0.16277537140685433; explore had the least-negative delta (-0.13183901263948156) and the only positive improvement (+0.8139240185657567), so shift weight toward explore and diagnose redundancy first.",
+  "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
   "evidence": {
-    "key": "policy_yield",
-    "value": 0.055014727978969336
+    "key": "invalid_or_duplicate_rate",
+    "value": 0.33333333333333337
   },
   "policy_version": "v2",
-  "parent_version": "v1"
+  "parent_version": "v0"
 }

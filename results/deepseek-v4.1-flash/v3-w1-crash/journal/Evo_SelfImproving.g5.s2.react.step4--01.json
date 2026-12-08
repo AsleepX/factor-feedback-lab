@@ -1,0 +1,76 @@
+{
+  "key": "Evo_SelfImproving.g5.s2.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v2",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"benchmark_attribution\",\"quintile_analysis\",\"regime_stability\"],\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"ic_decay\":{\"decay_curve\":{\"1\":{\"n_days\":721,\"rank_ic\":-0.002496529851986331,\"rank_ic_std\":0.20147299493569762,\"rank_icir\":-0.012391387008383563,\"rank_icir_ann\":-0.1967071705400373},\"10\":{\"n_days\":712,\"rank_ic\":-0.0005880368250200538,\"rank_ic_std\":0.22112533938398107,\"rank_icir\":-0.0026592919050264794,\"rank_icir_ann\":-0.042214950265363566},\"20\":{\"n_days\":702,\"rank_ic\":-0.01594440441279459,\"rank_ic_std\":0.23307824106139255,\"rank_icir\":-0.06840794893674718,\"rank_icir_ann\":-1.0859425235198306},\"3\":{\"n_days\":719,\"rank_ic\":-0.0025406815293530375,\"rank_ic_std\":0.2192660167329732,\"rank_icir\":-0.01158721067317574,\"rank_icir_ann\":-0.183941266980818},\"5\":{\"n_days\":717,\"rank_ic\":0.0007553779542894791,\"rank_ic_std\":0.22231588570241922,\"rank_icir\":0.003397768683523542,\"rank_icir_ann\":0.053937905694759716}},\"first_half_decay_horizon\":5,\"ic_t_stat_nw\":-0.30106024744790355,\"rank_ic\":-0.002496529851986331},\"pool_redundancy\":{\"correlations\":{\"Evo_SelfImproving.g0.s1\":0.06130174830530381,\"Evo_SelfImproving.g0.s2\":0.11681529547172279,\"Evo_SelfImproving.g0.s3\":0.02342867649578904,\"Evo_SelfImproving.g1.s2\":0.052152831302557295},\"max_abs_correlation\":0.11681529547172279,\"max_ast_similarity\":0.14285714285714285,\"mean_abs_correlation\":0.06342463789384323,\"nearest_version_id\":\"Evo_SelfImproving.g0.s2\",\"peer_count\":4},\"turnover_and_microstructure\":{\"implied_holding_days\":21.005744828439195,\"mean_top30_jaccard\":0.9104016808793364,\"order_restrictions\":{\"buy_candidates\":1058,\"definition\":\"Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits.\",\"filtered_before_submission\":{\"invalid_factor\":0,\"limit_down\":5,\"limit_up\":17,\"missing_close\":443,\"missing_quote\":0,\"other\":0},\"full_fills\":2049,\"partial_fills\":0,\"positive_order_zero_fill_rate\":0.0,\"ranked_candidates\":2514,\"restricted_candidates\":465,\"sell_candidates\":1456,\"status\":\"measured\",\"submitted\":2049,\"submitted_positive\":2049,\"zero_fills_after_submission\":{\"invalid_factor\":0,\"limit_down\":0,\"limit_up\":0,\"missing_close\":0,\"missing_quote\":0,\"other\":0},\"zero_size\":0},\"rejection_denominator\":\"Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.\",\"suspension_limit_rejection_rate\":0.18496420047732698,\"turnover\":0.09521204871975052}},\"step\":4,\"version_id\":\"Evo_SelfImproving.g1.s3\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"alpha_weak\",\"key_observations\":[{\"key\":\"ic_decay.rank_ic\",\"value\":-0.002496529851986331},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":-0.30106024744790355},{\"key\":\"ic_decay.decay_curve.20.rank_ic\",\"value\":-0.01594440441279459},{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.09521204871975052},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":21.005744828439195},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.11681529547172279},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.18496420047732698}],\"economic_diagnosis\":\"Predictive power is near zero and slightly negative, including at the 20-day horizon, while pool redundancy is low and turnover is moderate. Execution rejection is notable but post-submission zero fills are zero, so the primary economic bottleneck is weak alpha rather than redundancy or turnover drag.\",\"actionable_directions\":[\"Run a fresh signal search with stricter out-of-sample IC thresholds and require stable positive 20-day rank IC before portfolio construction.\",\"Test feature orthogonalization or horizon-specific refinements aimed at improving 20-day IC without raising turnover.\",\"Track suspension/limit rejection in paper trading, but prioritize alpha repair before microstructure tuning.\"]}}",
+  "usage": {
+    "prompt_tokens": 1251,
+    "completion_tokens": 938,
+    "total_tokens": 2189,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 601
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 995
+  },
+  "latency_ms": 4840.61,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "alpha_weak",
+      "key_observations": [
+        {
+          "key": "ic_decay.rank_ic",
+          "value": -0.002496529851986331
+        },
+        {
+          "key": "ic_decay.ic_t_stat_nw",
+          "value": -0.30106024744790355
+        },
+        {
+          "key": "ic_decay.decay_curve.20.rank_ic",
+          "value": -0.01594440441279459
+        },
+        {
+          "key": "turnover_and_microstructure.turnover",
+          "value": 0.09521204871975052
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 21.005744828439195
+        },
+        {
+          "key": "pool_redundancy.max_abs_correlation",
+          "value": 0.11681529547172279
+        },
+        {
+          "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+          "value": 0.18496420047732698
+        }
+      ],
+      "economic_diagnosis": "Predictive power is near zero and slightly negative, including at the 20-day horizon, while pool redundancy is low and turnover is moderate. Execution rejection is notable but post-submission zero fills are zero, so the primary economic bottleneck is weak alpha rather than redundancy or turnover drag.",
+      "actionable_directions": [
+        "Run a fresh signal search with stricter out-of-sample IC thresholds and require stable positive 20-day rank IC before portfolio construction.",
+        "Test feature orthogonalization or horizon-specific refinements aimed at improving 20-day IC without raising turnover.",
+        "Track suspension/limit rejection in paper trading, but prioritize alpha repair before microstructure tuning."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

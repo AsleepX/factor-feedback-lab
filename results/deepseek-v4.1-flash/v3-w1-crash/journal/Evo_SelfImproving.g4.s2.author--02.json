@@ -1,0 +1,72 @@
+{
+  "key": "Evo_SelfImproving.g4.s2.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v1",
+  "attempt": 2,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":13,\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run quintile_analysis across 5- and 20-day horizons to test whether the weak rank IC is horizon-specific and whether any monotonic return spread exists.\",\"Run pool_redundancy to check whether the high top-30 Jaccard overlap reflects redundant stale holdings rather than stable signal.\",\"Test stricter entry thresholds or reweighting to improve IC and information ratio, then separately quantify fee drag reduction as a secondary experiment.\"],\"economic_diagnosis\":\"The signal is statistically weak: rank IC is essentially zero and negative, with a negative Newey-West t-stat and low information ratio. Annual alpha is positive but modest, and fee drag consumes a meaningful portion of it. Turnover is low, so high turnover is not the primary problem; the evidence points to weak predictive content rather than excessive trading.\",\"key_observations\":[{\"key\":\"ic_decay.rank_ic\",\"value\":-0.002496529851986331},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":-0.30106024744790355},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.3673821076768111},{\"key\":\"benchmark_attribution.active_win_rate\",\"value\":0.49100968188105115},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.05537908545715724},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.023831125669582915},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":21.005744828439195},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.9104016808793364},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.18496420047732698}],\"primary_bottleneck\":\"alpha_weak\"},\"generation\":4,\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"low\",\"cross_sectional_composite\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"crossover\",\"parents\":[{\"error\":null,\"fitness\":0.2690285224067925,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"ema\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.09521204871975052},{\"error\":null,\"fitness\":-0.5327976435865744,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"ema\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11284265405892775}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"unbounded raw momentum without turnover control\",\"duplicate near-identical factors in the pool\"],\"critic_checklist\":[\"Check units and scaling before add/sub.\",\"Flag constant, redundant, or duplicate signals.\",\"Include turnover and transaction costs.\",\"Require finite valid values and avoid duplicate attempts.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"turnover_and_microstructure\",\"pool_redundancy\",\"regime_stability\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Prioritize normalized cross-sectional signals with turnover controls.\",\"Prefer robust time-series transforms over raw unscaled composites.\",\"Reduce duplicate or invalid factor variants before yield optimization.\"],\"meta_rationale\":\"Observed invalid_or_duplicate_rate 0.16666666666666663 equals 1 of 6 attempts, with revision_win_rate 0.0 and no most_improved entries, so the immediate target should be lowering invalid or duplicate outputs before optimizing policy yield.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"cs_rank\",\"cs_zscore\",\"delta\",\"lag\",\"return\"],\"selection_weights\":{\"crossover\":0.35,\"exploit\":0.25,\"explore\":0.4}},\"recent_development\":[{\"error\":null,\"fitness\":0.2690285224067925,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"ema\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.09521204871975052},{\"error\":null,\"fitness\":0.9443723617816546,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.24625234706494908},{\"error\":\"three rejected responses for Evo_SelfImproving.g2.s2.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":-0.5327976435865744,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"ema\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.11284265405892775},{\"error\":\"three rejected responses for Evo_SelfImproving.g3.s1.revision; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":-1.5991497684448097,\"id\":\"Evo_SelfImproving.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"neg\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"op\":\"cs_zscore\"},\"turnover\":0.28055858494526426},{\"error\":\"three rejected responses for Evo_SelfImproving.g3.s3.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g3.s3\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":1.2759522510531003,\"id\":\"Evo_SelfImproving.g4.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.27992703659582}],\"slot\":2}\nPrevious raw response:\n{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"ema\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":60},\"window\":20}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"std\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":20}}}}},\"hypothesis\":\"Combining smoothed 60-day return rank with 5-day realized-volatility rank under an outer negative should target a low-volatility/reversal premium and reduce weak standalone signal noise.\",\"change\":\"Crossover merges parent 1 medium-term reversal with parent 2 short-term volatility regime, using shared outer neg and cs_rank normalization for bounded scaling and turnover control.\"}\nValidation feedback:\nExtra data: line 1 column 267 (char 266)\nReturn the corrected JSON object.",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"ema\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":60},\"window\":20}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"std\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":20}}}},\"hypothesis\":\"Combining smoothed 60-day reversal rank with 5-day volatility rank under an outer negative should diversify weak standalone signals while cs_rank scaling controls turnover and duplication.\",\"change\":\"Crossover merges parent 1 medium-term reversal with parent 2 short-term volatility regime, using shared cs_rank normalization and outer neg to reduce weak-alpha and duplicate risk.\"}",
+  "usage": {
+    "prompt_tokens": 2352,
+    "completion_tokens": 3745,
+    "total_tokens": 6097,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3581
+    },
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 304
+  },
+  "latency_ms": 15691.83,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "add",
+        "left": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "ema",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 60
+            },
+            "window": 20
+          }
+        },
+        "right": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "window": 20
+          }
+        }
+      }
+    },
+    "hypothesis": "Combining smoothed 60-day reversal rank with 5-day volatility rank under an outer negative should diversify weak standalone signals while cs_rank scaling controls turnover and duplication.",
+    "change": "Crossover merges parent 1 medium-term reversal with parent 2 short-term volatility regime, using shared cs_rank normalization and outer neg to reduce weak-alpha and duplicate risk."
+  },
+  "parse_error": null,
+  "validation_error": null
+}
