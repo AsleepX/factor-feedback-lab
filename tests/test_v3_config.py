@@ -4,12 +4,25 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from factorlab.experiment import digest, dump, read
-from factorlab.v3.config import lock_record, manifest, seal, unseal, validate, verify_freeze
+from factorlab.v3.config import lock_record, manifest, seal, study_source_hashes, unseal, validate, verify_freeze
 
 
 class ExperimentProtocolTests(unittest.TestCase):
     def setUp(self):
         self.config = read(Path(__file__).resolve().parents[1] / "configs/v3_w3_main.json")
+
+    def test_meta_policy_requires_an_explicit_boolean_switch(self):
+        settings = self.config["research"]
+        for flag in [True, False]:
+            settings["enable_meta_evolution"] = flag
+            validate(self.config)
+        for flag in [None, 0, 1, "false", "true"]:
+            settings["enable_meta_evolution"] = flag
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "enable_meta_evolution"):
+                validate(self.config)
+        del settings["enable_meta_evolution"]
+        with self.assertRaisesRegex(ValueError, "enable_meta_evolution"):
+            validate(self.config)
 
     def test_overlapping_splits_and_duplicate_groups_rejected(self):
         for path, value in [(("periods", "test"), ["2018-12-28", "2019-01-15"]),
@@ -21,6 +34,21 @@ class ExperimentProtocolTests(unittest.TestCase):
         self.config["arms"] *= 2
         with self.assertRaises(ValueError):
             validate(self.config)
+
+    def test_project_digest_is_optional_validated_and_bound_to_freeze(self):
+        plain = manifest(self.config, {})
+        self.assertNotIn("project_sha256", plain["data"])
+        project = "a9" * 32
+        bound = manifest(self.config, {}, project_sha256=project)
+        self.assertEqual(bound["data"], {**plain["data"], "project_sha256": project})
+        self.assertNotEqual(plain["sha256"], bound["sha256"])
+        for invalid in ["", project.upper(), project[:-1], "g" * 64, project + "\n", 1]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "SHA-256"):
+                manifest(self.config, {}, project_sha256=invalid)
+        package = Path(__file__).resolve().parents[1] / "src/factorlab"
+        self.assertEqual(study_source_hashes(package), bound["data"]["source_sha256"])
+        with TemporaryDirectory() as tmp, self.assertRaises(FileNotFoundError):
+            study_source_hashes(tmp)
 
     def test_resume_and_test_gate_check_frozen_inputs(self):
         with TemporaryDirectory() as tmp:

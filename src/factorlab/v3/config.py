@@ -2,6 +2,7 @@
 
 from datetime import date
 import hashlib
+import re
 import math
 from importlib.metadata import version
 from pathlib import Path
@@ -30,6 +31,8 @@ def validate(config):
     if not arms or len(set(arms)) != len(arms) or set(arms) - set(ARMS):
         raise ValueError("unknown or duplicate ablation group")
     research = config["research"]
+    if type(research.get("enable_meta_evolution")) is not bool:
+        raise ValueError("enable_meta_evolution must be a boolean")
     for key in ("generations", "slots", "pool_size", "meta_interval"):
         if type(research[key]) is not int or research[key] < 1:
             raise ValueError(f"expected positive integer for {key}")
@@ -79,18 +82,37 @@ def unseal(path):
     return record["data"]
 
 
-def manifest(config, identity, macro_hash=None):
+def validate_project_sha256(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+        raise ValueError("project_sha256 must be a lowercase 64-character SHA-256 hex digest")
+    return value
+
+
+def study_source_hashes(package_dir=None):
+    """Hash the manifest's v3 and shared Python sources relative to src/factorlab."""
+    root = Path(package_dir) if package_dir is not None else Path(__file__).resolve().parents[1]
+    # Keep the minimum module set explicit so a partial installation cannot seal a smaller study.
+    v3_modules = ("__init__", "agent_team", "cli", "config", "diagnostics", "dsl", "evaluation", "evo_research",
+                  "execution_v3", "factor_pool", "journal", "market_v3", "meta_evolver", "metrics", "provider",
+                  "regime", "replay", "report", "research", "stress_test")
+    sources = set((root / "v3").glob("*.py"))
+    sources.update(root / "v3" / f"{name}.py" for name in v3_modules)
+    sources.update(root / name for name in ("market.py", "cli.py", "order_execution.py", "experiment.py",
+                                             "provider.py", "autoresearch_provider.py"))
+    return {path.relative_to(root).as_posix(): sha256_file(path) for path in sorted(sources)}
+
+
+def manifest(config, identity, macro_hash=None, *, project_sha256=None):
     validate(config)
-    root = Path(__file__).parent
-    sources = [*root.glob("*.py"), *(root.parent / s for s in (
-        "market.py", "cli.py", "order_execution.py", "experiment.py", "provider.py",
-        "autoresearch_provider.py"))]
-    return seal({
+    record = {
         "config": config, "provider": identity,
         "runtime": {p: version(p) for p in ("pyqlib", "numpy", "pandas", "scipy")},
         "macro_sha256": macro_hash,
-        "source_sha256": {str(p.relative_to(root.parent)): sha256_file(p) for p in sorted(sources)},
-    })
+        "source_sha256": study_source_hashes(),
+    }
+    if project_sha256 is not None:
+        record["project_sha256"] = validate_project_sha256(project_sha256)
+    return seal(record)
 
 
 def verify_data(config, market):

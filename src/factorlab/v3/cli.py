@@ -9,7 +9,8 @@ import shutil
 import sys
 
 from factorlab.experiment import dump, read
-from .config import lock_record, manifest, seal, sha256_file, unseal, validate, verify_data, verify_freeze
+from .config import (lock_record, manifest, seal, sha256_file, unseal, validate, validate_project_sha256,
+                     verify_data, verify_freeze)
 from .journal import Journal
 from .market_v3 import MarketV3
 from .provider import create_provider
@@ -18,10 +19,11 @@ from .research import research, test_selections
 from .factor_pool import combine_scores
 
 
-def _copy_freeze(source, destination):
+def _copy_freeze(source, destination, source_manifest):
     """Standalone trading evidence retains the exact inputs of the parent study's freeze."""
     verify_freeze(source)
-    for rel in ["manifest.json", "frozen_v3.json", "archive.json", "validation.json",
+    lock_record(destination / "manifest.json", seal(source_manifest))
+    for rel in ["frozen_v3.json", "archive.json", "validation.json",
                 *(str(p.relative_to(source)) for p in sorted((source / "policies").glob("*.json")))]:
         lock_record(destination / rel, read(source / rel))
     verify_freeze(destination)
@@ -46,6 +48,7 @@ def estimates(cfg):
 
 def _execute(args, out, evidence):
     source = args.frozen_from
+    project_hash = args.project_sha256
     if evidence:
         expected_files = unseal(evidence / "artifacts.json")
         actual_files = inventory(evidence)
@@ -55,13 +58,26 @@ def _execute(args, out, evidence):
         plan = unseal(evidence / "run.json")
         command = plan["command"]
         recorded = unseal(evidence / "manifest.json")
+        if project_hash is not None and project_hash != recorded.get("project_sha256"):
+            raise ValueError("project_sha256 differs from the replay evidence")
+        project_hash = recorded.get("project_sha256")
         cfg, identity, provider = recorded["config"], recorded["provider"], None
         source = evidence / "source-freeze" if plan["external_freeze"] else None
     else:
         command = args.command
         if source and command not in {"trade", "stress"}:
             raise ValueError("--frozen-from is available for trade or stress")
-        cfg = unseal(source / "manifest.json")["config"] if source else read(args.config)
+    source_manifest = unseal(source / "manifest.json") if source else None
+    if source:
+        source_hash = (validate_project_sha256(source_manifest["project_sha256"])
+                       if "project_sha256" in source_manifest else None)
+        if source_hash != project_hash:
+            raise ValueError("project_sha256 differs from the frozen research manifest")
+    saved_manifest = out / "manifest.json"
+    if saved_manifest.is_file() and unseal(saved_manifest).get("project_sha256") != project_hash:
+        raise ValueError("project_sha256 differs from the existing study manifest")
+    if not evidence:
+        cfg = source_manifest["config"] if source else read(args.config)
         validate(cfg)
         provider = create_provider(args.provider, args.model, args.reasoning_effort)
         identity = provider.metadata
@@ -70,7 +86,7 @@ def _execute(args, out, evidence):
     if evidence and (evidence / "macro.csv").is_file():
         macro = evidence / "macro.csv"
     macro_hash = sha256_file(macro) if macro else None
-    provenance = manifest(cfg, identity, macro_hash)
+    provenance = manifest(cfg, identity, macro_hash, project_sha256=project_hash)
     if evidence and provenance != read(evidence / "manifest.json"):
         raise ValueError("recorded configuration, source code, runtime or macro file differs")
     lock_record(out / "manifest.json", provenance)
@@ -87,7 +103,7 @@ def _execute(args, out, evidence):
         if source.resolve().is_relative_to(out.resolve()) and not evidence:
             raise ValueError("supply a separate completed source research archive")
         frozen_out = out / "source-freeze"
-        _copy_freeze(source, frozen_out)
+        _copy_freeze(source, frozen_out, source_manifest)
     else:
         frozen_out = out
         research(out, market, cfg, journal)
@@ -130,6 +146,8 @@ def main(argv=None):
     parser.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="low")
     parser.add_argument("--macro", type=Path, help="optional numeric CSV with publication dates")
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--project-sha256", type=validate_project_sha256, metavar="HEX64",
+                        help="lowercase SHA-256 digest of the verified project receipt")
     parser.add_argument("--frozen-from", type=Path, help="independently frozen research archive for trading")
     args = parser.parse_args(argv)
     if not args.data or (args.command == "replay") != bool(args.evidence):
