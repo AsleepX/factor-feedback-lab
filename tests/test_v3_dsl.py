@@ -1,16 +1,72 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 from factorlab.v3.dsl import ast_similarity, ast_stats, canonical_expr, evaluate_frame, to_qlib_expr
+from factorlab.v3.diagnostics import _order_restrictions
 from factorlab.v3.market_v3 import MarketV3
+from qlib.backtest import backtest
+from qlib.contrib.strategy.signal_strategy import TopkDropoutStrategy
 from test_market import _write_market
 
 
 class DslTests(unittest.TestCase):
+    def test_topk_intentions_limits_and_missing_close_preserve_original_qlib_fills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            days, stocks = _write_market(root)
+            a, b, c = stocks
+            for code, field, idx, value in [(a, "change", 2, .10), (a, "close", 3, np.nan),
+                                            (b, "change", 5, -.10)]:
+                path = root / "features" / code.lower() / f"{field}.day.bin"
+                series = np.fromfile(path, dtype="<f4")
+                series[idx + 1] = value
+                series.tofile(path)
+            market = MarketV3(root, topk=1, n_drop=1)
+            dates = days[1:6]
+            scores = pd.DataFrame({a: 3., b: 2., c: 1.}, index=dates)
+            parent_generate = TopkDropoutStrategy.generate_trade_decision
+            def collect_orders(ledger):
+                def record(strategy, execute_result=None):
+                    decision = parent_generate(strategy, execute_result)
+                    ledger.append(decision.get_decision())
+                    return decision
+                return record
+            audited_orders, plain_orders = [], []
+            with patch.object(TopkDropoutStrategy, "generate_trade_decision", collect_orders(audited_orders)):
+                nav = market.backtest_scores(scores, dates[0], dates[-1])
+            # A's first buy meets a limit, the next encounters a missing close.
+            # B is then bought and its next requested sale meets a lower limit.
+            self.assertEqual(nav.at[days[2], "topk_filtered_limit_up"], 1)
+            self.assertEqual(nav.at[days[3], "topk_filtered_missing_close"], 1)
+            self.assertEqual(nav.at[days[4], "topk_filled_orders"], 1)
+            self.assertEqual(nav.at[days[5], "topk_filtered_limit_down"], 1)
+            audit = _order_restrictions(nav)
+            self.assertEqual(audit["suspension_limit_rejection_rate"], 3 / 5)
+            self.assertEqual(audit["order_restrictions"]["positive_order_zero_fill_rate"], 0.)
+            self.assertEqual(audit["order_restrictions"]["submitted_positive"], 2)
+            self.assertEqual(audit["order_restrictions"]["full_fills"], 2)
+            # Direct uninstrumented Qlib must execute the same account on every date.
+            fields, members, _ = market.load_panel(dates[0], dates[-1], warmup=0)
+            signal = scores.where(members & fields["close"].notna()).rename_axis(index="datetime", columns="instrument").stack()
+            with patch.object(TopkDropoutStrategy, "generate_trade_decision", collect_orders(plain_orders)):
+                portfolio, _ = backtest(start_time=dates[1], end_time=dates[-1], account=market.account,
+                    benchmark=pd.Series(0., index=dates), strategy=TopkDropoutStrategy(signal=signal, topk=1, n_drop=1),
+                    executor={"class": "SimulatorExecutor", "module_path": "qlib.backtest.executor",
+                              "kwargs": {"time_per_step": "day", "generate_portfolio_metrics": True}},
+                    exchange_kwargs={"exchange": market.exchange(dates[0], dates[-1])})
+            def values(ledger):
+                return [[(o.stock_id, o.direction, o.amount, o.deal_amount) for o in orders] for orders in ledger]
+            self.assertEqual(values(audited_orders), values(plain_orders))
+            original = portfolio["1day"][0]
+            for audited, reference in [("equity_cny","account"), ("cash_cny","cash"), ("gross_return","return"),
+                                       ("cost","cost"), ("turnover","turnover")]:
+                np.testing.assert_array_equal(nav[audited].iloc[1:], original[reference])
+
     def test_schema_and_subtree_deduplication(self):
         close, vol = {"field": "close"}, {"field": "volume"}
         a = {"op": "corr", "left": close, "right": vol, "window": 5}

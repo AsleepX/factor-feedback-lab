@@ -14,6 +14,88 @@ from factorlab.market import Market
 from .dsl import FIELDS, evaluate_frame, to_qlib_expr
 
 
+class _AuditedTopk(TopkDropoutStrategy):
+    """Observe Qlib's top/bottom rank candidates, submitted orders and actual fills.
+
+    Qlib 0.9.7 screens tradability before creating orders, including checking every
+    held name before testing whether it was selected for sale. Reconstruct the
+    *selected* names from the original signal and opening book to exclude those
+    unselected holdings. Only the unmodified parent generates trading instructions.
+    """
+
+    reasons = ("missing_close", "missing_quote", "limit_up", "limit_down", "other")
+    counts = ("buy_candidates", "sell_candidates", "submitted_orders", "zero_size_orders",
+              "filled_orders", "partial_orders",
+              *(f"filtered_{r}" for r in reasons), *(f"unfilled_{r}" for r in reasons))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if (self.method_buy, self.method_sell, self.only_tradable, self.forbid_all_trade_at_limit) != (
+                "top", "bottom", False, True):
+            raise ValueError("Topk candidate audit requires the registered deterministic top/bottom strategy")
+        self.daily = {}
+
+    def _candidates(self):
+        signal = self.signal.get_signal(*self.trade_calendar.get_step_time(shift=1))
+        if signal is None:
+            return set()
+        if isinstance(signal, pd.DataFrame):
+            signal = signal.iloc[:, 0]
+        held = signal.reindex(self.trade_position.get_stock_list()).sort_values(ascending=False).index
+        entrants = signal[~signal.index.isin(held)].sort_values(ascending=False).index
+        today = entrants[:self.n_drop + self.topk - len(held)]
+        ranked = signal.reindex(held.union(today)).sort_values(ascending=False).index
+        sells = held[held.isin(ranked[-self.n_drop:])]
+        buys = today[:len(sells) + self.topk - len(held)]
+        return {(c, 0) for c in sells} | {(c, 1) for c in buys}
+
+    def _restriction(self, code, day):
+        quotes = self.trade_exchange.quote_df
+        key = (code, day)
+        if key not in quotes.index:
+            return "missing_quote"
+        if pd.isna(quotes.at[key, "$close"]):
+            return "missing_close"
+        if quotes.at[key, "limit_buy"]:
+            return "limit_up"
+        if quotes.at[key, "limit_sell"]:
+            return "limit_down"
+        return "other"
+
+    def generate_trade_decision(self, execute_result=None):
+        candidates = self._candidates()
+        decision = super().generate_trade_decision(execute_result)
+        day = self.trade_calendar.get_step_time()[0].normalize()
+        orders = decision.get_decision()
+        submitted = {(o.stock_id, int(o.direction)) for o in orders}
+        if len(submitted) != len(orders) or not submitted <= candidates:
+            raise RuntimeError("Observed Qlib orders diverged from the registered Topk candidate rule")
+        counts = dict.fromkeys(self.counts, 0)
+        counts["buy_candidates"] = sum(side == 1 for _, side in candidates)
+        counts["sell_candidates"] = len(candidates) - counts["buy_candidates"]
+        counts["submitted_orders"] = len(orders)
+        for code, _ in candidates - submitted:
+            counts["filtered_" + self._restriction(code, day)] += 1
+        self.daily[day] = counts
+        self._execution_day = day
+        return decision
+
+    def post_exe_step(self, execute_result):
+        day = self._execution_day
+        counts = self.daily[day]
+        if len(execute_result) != counts["submitted_orders"]:
+            raise RuntimeError("Qlib execution results do not cover submitted Topk orders")
+        for order, _, _, _ in execute_result:
+            if order.amount <= 0:
+                counts["zero_size_orders"] += 1
+            elif order.deal_amount <= 0:
+                counts["unfilled_" + self._restriction(order.stock_id, day)] += 1
+            elif math.isclose(order.deal_amount, order.amount, rel_tol=1e-8, abs_tol=1e-8):
+                counts["filled_orders"] += 1
+            else:
+                counts["partial_orders"] += 1
+
+
 class MarketV3(Market):
     """Scores use the signal date's historical members; all frames have date rows and stock columns."""
 
@@ -170,7 +252,7 @@ class MarketV3(Market):
         signal = signal.replace([np.inf, -np.inf], np.nan).rename_axis(index="datetime", columns="instrument").stack()
         if signal.empty:
             raise ValueError("no finite eligible signals for Qlib")
-        strategy = TopkDropoutStrategy(signal=signal, topk=self.topk, n_drop=self.n_drop)
+        strategy = _AuditedTopk(signal=signal, topk=self.topk, n_drop=self.n_drop)
         executor = {"class": "SimulatorExecutor", "module_path": "qlib.backtest.executor",
                     "kwargs": {"time_per_step": "day", "generate_portfolio_metrics": True}}
         portfolio, _ = backtest(start_time=dates[1], end_time=dates[-1], strategy=strategy, executor=executor,
@@ -187,4 +269,7 @@ class MarketV3(Market):
         nav["nav"] = (1 + nav.net_return).cumprod()
         if not np.allclose(nav.nav, nav.equity_cny / self.account, rtol=1e-8, atol=1e-12):
             raise RuntimeError("Qlib account reconciliation failed")
-        return nav
+        audit = pd.DataFrame.from_dict(strategy.daily, orient="index")
+        if not audit.index.equals(dates[1:]):
+            raise RuntimeError("incomplete Topk order audit calendar")
+        return nav.join(audit.reindex(dates, fill_value=0).add_prefix("topk_"))

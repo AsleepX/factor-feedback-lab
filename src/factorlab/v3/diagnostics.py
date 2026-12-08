@@ -23,6 +23,38 @@ def rank_correlation(left, right):
     return _number(_daily_ic(left, right).mean())
 
 
+def _order_restrictions(nav):
+    columns = [k for k in nav if k.startswith("topk_")]
+    if not columns:
+        return {"suspension_limit_rejection_rate": None, "order_restrictions": {"status": "not_measured"}}
+    observations = {k.removeprefix("topk_"): int(nav[k].sum()) for k in columns}
+    candidates = observations["buy_candidates"] + observations["sell_candidates"]
+    submitted = observations["submitted_orders"]
+    positive = submitted - observations["zero_size_orders"]
+    filtered = {k.removeprefix("filtered_"): v for k, v in observations.items() if k.startswith("filtered_")}
+    unfilled = {k.removeprefix("unfilled_"): v for k, v in observations.items() if k.startswith("unfilled_")}
+    if (candidates != submitted + sum(filtered.values())
+            or positive != observations["filled_orders"] + observations["partial_orders"] + sum(unfilled.values())):
+        raise ValueError("Topk candidate and submitted order counts do not reconcile")
+    restricted = ("limit_up", "limit_down", "missing_close", "missing_quote")
+    blocked = sum(filtered[k] + unfilled[k] for k in restricted)
+    return {
+        "suspension_limit_rejection_rate": blocked / candidates if candidates else None,
+        "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+        "order_restrictions": {
+            "status": "measured", "ranked_candidates": candidates, "buy_candidates": observations["buy_candidates"],
+            "sell_candidates": observations["sell_candidates"], "filtered_before_submission": filtered,
+            "submitted": submitted, "zero_size": observations["zero_size_orders"], "submitted_positive": positive,
+            "full_fills": observations["filled_orders"], "partial_fills": observations["partial_orders"],
+            "zero_fills_after_submission": unfilled, "restricted_candidates": blocked,
+            "positive_order_zero_fill_rate": sum(unfilled.values()) / positive if positive else None,
+            "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. "
+                          "The registered Topk blocks both directions at either 9.5% limit. Other omitted or unfilled "
+                          "orders have no observed price restriction; they are not attributed to suspension or limits.",
+        },
+    }
+
+
 def _stability(nav, signal, index_ret):
     ic = pd.Series(signal["daily_rank_ic"], dtype=float)
     ic.index = pd.to_datetime(ic.index)
@@ -81,8 +113,7 @@ def build_tools(scores, nav, signal, quintile, portfolio, index_ret, peer_scores
         "regime_stability": _stability(nav, signal, index_ret),
         "turnover_and_microstructure": {
             "turnover": turnover, "implied_holding_days": 2 / turnover if turnover and turnover > 0 else None,
-            "mean_top30_jaccard": _number(overlap.mean()), "suspension_limit_rejection_rate": None,
-            "rejection_denominator": "Unavailable: Qlib Topk filters nontradable candidates before order submission."},
+            "mean_top30_jaccard": _number(overlap.mean()), **_order_restrictions(nav)},
         "pool_redundancy": {"peer_count": len(corr), "mean_abs_correlation": _number(np.mean(list(valid_corr.values())))
                             if valid_corr else None, "max_abs_correlation": valid_corr.get(neighbor),
                             "nearest_version_id": neighbor, "correlations": corr,

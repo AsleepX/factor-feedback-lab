@@ -7,13 +7,29 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from factorlab.v3.diagnostics import TOOLS, build_tools, rank_correlation, run_react_diagnosis
+from factorlab.v3.diagnostics import TOOLS, _order_restrictions, build_tools, rank_correlation, run_react_diagnosis
 from factorlab.v3.metrics import compute_portfolio_metrics, compute_quintile_metrics, compute_signal_metrics
 from factorlab.v3.journal import Journal
 from factorlab.v3.provider import DemoJsonProvider
 
 
 class DiagnosticsTests(unittest.TestCase):
+    def test_market_screen_and_order_rejection_have_separate_denominators(self):
+        counts = {"buy_candidates": 5, "sell_candidates": 2, "submitted_orders": 5, "zero_size_orders": 1,
+                  "filled_orders": 1, "partial_orders": 1}
+        counts.update({phase + reason: 0 for phase in ("filtered_", "unfilled_")
+                       for reason in ("missing_close", "missing_quote", "limit_up", "limit_down", "other")})
+        counts.update(filtered_limit_down=1, filtered_other=1, unfilled_missing_quote=1, unfilled_other=1)
+        nav = pd.DataFrame([{f"topk_{k}": v for k,v in counts.items()}])
+        tool = _order_restrictions(nav)
+        self.assertEqual(tool["suspension_limit_rejection_rate"], 2 / 7)
+        self.assertEqual(tool["order_restrictions"]["positive_order_zero_fill_rate"], 2 / 4)
+        empty = _order_restrictions(nav * 0)
+        self.assertIsNone(empty["suspension_limit_rejection_rate"])
+        self.assertIsNone(empty["order_restrictions"]["positive_order_zero_fill_rate"])
+        with self.assertRaisesRegex(ValueError, "do not reconcile"):
+            _order_restrictions(nav.assign(topk_submitted_orders=4))
+
     def fixture(self):
         dates = pd.bdate_range("2016-01-04", periods=30)
         rng = np.random.default_rng(21)
