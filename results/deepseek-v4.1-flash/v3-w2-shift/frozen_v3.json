@@ -1,0 +1,298 @@
+{
+  "sha256": "168e97f8f4a230047904dd0b12a36931b4c9c449ecd06174dbc7331296205ba1",
+  "data": {
+    "manifest_sha256": "eda8bec2102f6fff7d6f329dfe32c92b8b7b9c125600da4edc1627412c7c6e48",
+    "archive_digest": "2cd14d406e23189b3e64057a7d558c9139a9335866bc4cca4187c0238c0785ff",
+    "policies_digest": "8461e9b8dd32dd6d16584d172f43f76f3ec390a37b0fc21bb64c2bcdd3ecdf29",
+    "validation_digest": "9601f63ace70ef70e0643d062af282006d41f816406fa235ee96cec50eccc90c",
+    "research_case_id": "Evo_SelfImproving.g3.s1",
+    "selections": {
+      "Seed_Rev5": {
+        "ids": [
+          "Seed_Rev5.g0.s1"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Random_AST": {
+        "ids": [
+          "Random_AST.g3.s1"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "Evo_SelfImproving": {
+        "ids": [
+          "Evo_SelfImproving.g0.s2"
+        ],
+        "weights": [
+          1.0
+        ],
+        "method": "single"
+      },
+      "orthogonal_pool_ew": {
+        "ids": [
+          "Evo_SelfImproving.g0.s2",
+          "Evo_SelfImproving.g5.s2",
+          "Evo_SelfImproving.g5.s3",
+          "Evo_SelfImproving.g1.s3"
+        ],
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "method": "equal_weight_zscore",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g0.s2": {
+            "Evo_SelfImproving.g0.s2": 1.0,
+            "Evo_SelfImproving.g5.s2": 0.31256214454823045,
+            "Evo_SelfImproving.g5.s3": 0.08071598799189453,
+            "Evo_SelfImproving.g1.s3": 0.34160973734629524
+          },
+          "Evo_SelfImproving.g5.s2": {
+            "Evo_SelfImproving.g0.s2": 0.31256214454823045,
+            "Evo_SelfImproving.g5.s2": 1.0,
+            "Evo_SelfImproving.g5.s3": 0.4038583041667525,
+            "Evo_SelfImproving.g1.s3": 0.5103861915644201
+          },
+          "Evo_SelfImproving.g5.s3": {
+            "Evo_SelfImproving.g0.s2": 0.08071598799189453,
+            "Evo_SelfImproving.g5.s2": 0.4038583041667525,
+            "Evo_SelfImproving.g5.s3": 1.0,
+            "Evo_SelfImproving.g1.s3": 0.2223215584025122
+          },
+          "Evo_SelfImproving.g1.s3": {
+            "Evo_SelfImproving.g0.s2": 0.34160973734629524,
+            "Evo_SelfImproving.g5.s2": 0.5103861915644201,
+            "Evo_SelfImproving.g5.s3": 0.2223215584025122,
+            "Evo_SelfImproving.g1.s3": 1.0
+          }
+        }
+      },
+      "orthogonal_pool_icir_ridge": {
+        "ids": [
+          "Evo_SelfImproving.g0.s2",
+          "Evo_SelfImproving.g5.s2",
+          "Evo_SelfImproving.g5.s3",
+          "Evo_SelfImproving.g1.s3"
+        ],
+        "weights": [
+          0.14670613528378437,
+          0.27096671664786137,
+          0.3800288759914787,
+          0.2022982720768756
+        ],
+        "method": "positive_pooled_icir",
+        "dev_rank_correlations": {
+          "Evo_SelfImproving.g0.s2": {
+            "Evo_SelfImproving.g0.s2": 1.0,
+            "Evo_SelfImproving.g5.s2": 0.31256214454823045,
+            "Evo_SelfImproving.g5.s3": 0.08071598799189453,
+            "Evo_SelfImproving.g1.s3": 0.34160973734629524
+          },
+          "Evo_SelfImproving.g5.s2": {
+            "Evo_SelfImproving.g0.s2": 0.31256214454823045,
+            "Evo_SelfImproving.g5.s2": 1.0,
+            "Evo_SelfImproving.g5.s3": 0.4038583041667525,
+            "Evo_SelfImproving.g1.s3": 0.5103861915644201
+          },
+          "Evo_SelfImproving.g5.s3": {
+            "Evo_SelfImproving.g0.s2": 0.08071598799189453,
+            "Evo_SelfImproving.g5.s2": 0.4038583041667525,
+            "Evo_SelfImproving.g5.s3": 1.0,
+            "Evo_SelfImproving.g1.s3": 0.2223215584025122
+          },
+          "Evo_SelfImproving.g1.s3": {
+            "Evo_SelfImproving.g0.s2": 0.34160973734629524,
+            "Evo_SelfImproving.g5.s2": 0.5103861915644201,
+            "Evo_SelfImproving.g5.s3": 0.2223215584025122,
+            "Evo_SelfImproving.g1.s3": 1.0
+          }
+        }
+      },
+      "research_case": {
+        "method": "single",
+        "ids": [
+          "Evo_SelfImproving.g3.s1"
+        ],
+        "weights": [
+          1.0
+        ]
+      }
+    },
+    "trials": {
+      "Seed_Rev5": 1,
+      "Random_AST": 21,
+      "Evo_SelfImproving": 21,
+      "orthogonal_pool_ew": 21,
+      "orthogonal_pool_icir_ridge": 21,
+      "research_case": 21
+    },
+    "trees": {
+      "Seed_Rev5.g0.s1": {
+        "op": "neg",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 5
+        }
+      },
+      "Random_AST.g3.s1": {
+        "op": "abs",
+        "arg": {
+          "op": "div",
+          "left": {
+            "field": "open"
+          },
+          "right": {
+            "field": "volume"
+          }
+        }
+      },
+      "Evo_SelfImproving.g0.s2": {
+        "op": "neg",
+        "arg": {
+          "op": "std",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 1
+          },
+          "window": 20
+        }
+      },
+      "Evo_SelfImproving.g5.s2": {
+        "op": "add",
+        "left": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "corr",
+              "left": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 5
+              },
+              "right": {
+                "field": "volume"
+              },
+              "window": 40
+            }
+          }
+        },
+        "right": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "ema",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 5
+              },
+              "window": 20
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g5.s3": {
+        "op": "add",
+        "left": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            }
+          }
+        },
+        "right": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "corr",
+              "left": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 1
+              },
+              "right": {
+                "field": "volume"
+              },
+              "window": 10
+            }
+          }
+        }
+      },
+      "Evo_SelfImproving.g1.s3": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 60
+          }
+        }
+      },
+      "Evo_SelfImproving.g3.s1": {
+        "op": "add",
+        "left": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_zscore",
+            "arg": {
+              "op": "std",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 1
+              },
+              "window": 20
+            }
+          }
+        },
+        "right": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_zscore",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 60
+            }
+          }
+        }
+      }
+    }
+  }
+}

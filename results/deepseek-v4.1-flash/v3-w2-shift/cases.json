@@ -1,0 +1,507 @@
+{
+  "research": {
+    "rule": "first_critic_revision_or_positive_policy_update",
+    "selected": {
+      "id": "Evo_SelfImproving.g3.s1",
+      "generation": 3,
+      "slot": 1,
+      "policy_version": "v1",
+      "operator": "exploit",
+      "parents": [
+        "Evo_SelfImproving.g0.s1"
+      ],
+      "react": {
+        "version_id": "Evo_SelfImproving.g0.s1",
+        "bounds": [
+          "2013-01-04",
+          "2015-12-31"
+        ],
+        "trajectory": [
+          {
+            "action": "call_tool",
+            "tool_name": "benchmark_attribution",
+            "target_version_id": "Evo_SelfImproving.g0.s1",
+            "observation": {
+              "gross_period_return": 1.0535580361345183,
+              "net_period_return": 0.7153603298244777,
+              "n_days": 712,
+              "benchmark_period_return": 0.47796911251957663,
+              "excess_period_return": 0.1606198771638787,
+              "excess_annual_return": 0.054134191930859776,
+              "tracking_error": 0.14338032204872797,
+              "information_ratio": 0.42145265851386543,
+              "excess_max_drawdown": -0.21912769943572463,
+              "beta": 0.9684388399515182,
+              "annual_alpha": 0.0660963235407696,
+              "active_win_rate": 0.526685393258427,
+              "annual_fee_drag": 0.06377517568587808,
+              "turnover": 0.25365613389520447
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "turnover_and_microstructure",
+            "target_version_id": "Evo_SelfImproving.g0.s1",
+            "observation": {
+              "turnover": 0.25365613389520447,
+              "implied_holding_days": 7.884690069534373,
+              "mean_top30_jaccard": 0.3735968116284337,
+              "suspension_limit_rejection_rate": null,
+              "rejection_denominator": "Unavailable: Qlib Topk filters nontradable candidates before order submission."
+            }
+          },
+          {
+            "action": "finish",
+            "final_diagnosis": {
+              "primary_bottleneck": "cost_drag",
+              "key_observations": [
+                {
+                  "key": "benchmark_attribution.annual_alpha",
+                  "value": 0.0660963235407696
+                },
+                {
+                  "key": "benchmark_attribution.annual_fee_drag",
+                  "value": 0.06377517568587808
+                },
+                {
+                  "key": "benchmark_attribution.excess_annual_return",
+                  "value": 0.054134191930859776
+                },
+                {
+                  "key": "benchmark_attribution.turnover",
+                  "value": 0.25365613389520447
+                },
+                {
+                  "key": "turnover_and_microstructure.implied_holding_days",
+                  "value": 7.884690069534373
+                },
+                {
+                  "key": "turnover_and_microstructure.mean_top30_jaccard",
+                  "value": 0.3735968116284337
+                }
+              ],
+              "economic_diagnosis": "Annual fee drag of 6.38% consumes nearly all annual alpha of 6.61%, leaving modest excess return; turnover is 25.4% with an implied holding period of only 7.88 days, so cost-aware turnover reduction is the primary lever.",
+              "actionable_directions": [
+                "Run a cost-sensitivity experiment that reduces turnover by 20-30% via slower rebalancing or stricter top-30 persistence, then compare net excess annual return and information ratio against the current Evo_SelfImproving.g0.s1 baseline."
+              ]
+            }
+          }
+        ],
+        "final_diagnosis": {
+          "primary_bottleneck": "cost_drag",
+          "key_observations": [
+            {
+              "key": "benchmark_attribution.annual_alpha",
+              "value": 0.0660963235407696
+            },
+            {
+              "key": "benchmark_attribution.annual_fee_drag",
+              "value": 0.06377517568587808
+            },
+            {
+              "key": "benchmark_attribution.excess_annual_return",
+              "value": 0.054134191930859776
+            },
+            {
+              "key": "benchmark_attribution.turnover",
+              "value": 0.25365613389520447
+            },
+            {
+              "key": "turnover_and_microstructure.implied_holding_days",
+              "value": 7.884690069534373
+            },
+            {
+              "key": "turnover_and_microstructure.mean_top30_jaccard",
+              "value": 0.3735968116284337
+            }
+          ],
+          "economic_diagnosis": "Annual fee drag of 6.38% consumes nearly all annual alpha of 6.61%, leaving modest excess return; turnover is 25.4% with an implied holding period of only 7.88 days, so cost-aware turnover reduction is the primary lever.",
+          "actionable_directions": [
+            "Run a cost-sensitivity experiment that reduces turnover by 20-30% via slower rebalancing or stricter top-30 persistence, then compare net excess annual return and information ratio against the current Evo_SelfImproving.g0.s1 baseline."
+          ]
+        }
+      },
+      "critic": {
+        "verdict": "REVISE",
+        "critique": "AST is dimensionally consistent and matches the stated 20-day/60-day rank-reversal composite, and no constant or exact-duplicate expression is evident. However, the cited 5-day parent is absent from the supplied history, and no turnover/net-of-cost evidence is provided for the proposed composite; the 20-day and 60-day reversal terms are also likely correlated/redundant and overlap existing signal components.",
+        "risk_flags": [
+          "claimed_5d_parent_absent_from_history",
+          "turnover_reduction_not_evidenced",
+          "net_ranking_turnover_inclusion_unverified",
+          "20d_60d_reversal_redundancy_risk",
+          "component_overlap_with_existing_signals"
+        ]
+      },
+      "initial_proposal": {
+        "tree": {
+          "op": "add",
+          "left": {
+            "op": "neg",
+            "arg": {
+              "op": "cs_rank",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 20
+              }
+            }
+          },
+          "right": {
+            "op": "neg",
+            "arg": {
+              "op": "cs_rank",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 60
+              }
+            }
+          }
+        },
+        "hypothesis": "Blending rank-normalized 20-day and 60-day reversal signals should slow rebalancing versus the 5-day parent while retaining reversal exposure, helping reduce turnover and fee drag without sacrificing cross-sectional comparability.",
+        "change": "Replaced the raw 5-day return reversal with a composite of negated cs_rank 20-day and 60-day close returns; longer horizons and rank normalization target lower turnover and more robust duplicate/invalid screening."
+      },
+      "tree": {
+        "op": "add",
+        "left": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_zscore",
+            "arg": {
+              "op": "std",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 1
+              },
+              "window": 20
+            }
+          }
+        },
+        "right": {
+          "op": "neg",
+          "arg": {
+            "op": "cs_zscore",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 60
+            }
+          }
+        }
+      },
+      "hypothesis": "Replacing the redundant 20-day reversal leg with a 20-day low-volatility rank should lower turnover and cost drag while 60-day reversal preserves reversal exposure.",
+      "change": "Swapped the 20-day reversal term for a cross-sectional low-volatility term and normalized both legs with cs_zscore to reduce redundancy and turnover.",
+      "bounds": [
+        "2013-01-04",
+        "2015-12-31"
+      ],
+      "stats": {
+        "node_count": 10,
+        "depth": 6,
+        "fields_used": [
+          "close"
+        ],
+        "ops_used": [
+          "add",
+          "cs_zscore",
+          "neg",
+          "return",
+          "std"
+        ],
+        "signal_family": "cross_sectional_composite"
+      },
+      "metrics": {
+        "n_days": 712,
+        "period_return": 0.471827550875491,
+        "annual_return": 0.14659498090649525,
+        "annual_vol": 0.2698412580055967,
+        "sharpe": 0.6426469919262683,
+        "sortino": 0.9034863235272931,
+        "calmar": 0.4007717161583103,
+        "max_drawdown": -0.365781753043142,
+        "turnover": 0.2282233854491879,
+        "annual_fee_drag": 0.057363558815998285,
+        "avg_exposure": 0.9894330155526363,
+        "win_day_rate": 0.5182584269662921,
+        "benchmarks": {
+          "SH000300": {
+            "n_days": 712,
+            "benchmark_period_return": 0.47796911251957663,
+            "excess_period_return": -0.004155405950003743,
+            "excess_annual_return": -0.0014727122991508024,
+            "tracking_error": 0.13453591902614195,
+            "information_ratio": -0.04597161414927694,
+            "excess_max_drawdown": -0.26027833615138174,
+            "beta": 0.8334202341274413,
+            "annual_alpha": 0.02373247716100825,
+            "active_win_rate": 0.4803370786516854
+          },
+          "CSI300_EW": {
+            "n_days": 712,
+            "benchmark_period_return": 0.7894007660928954,
+            "excess_period_return": -0.1774746167739809,
+            "excess_annual_return": -0.06681322429335412,
+            "tracking_error": 0.1411349107442046,
+            "information_ratio": -0.6086218267070009,
+            "excess_max_drawdown": -0.27554770114618865,
+            "beta": 0.7499117758100171,
+            "annual_alpha": -0.02104729474794367,
+            "active_win_rate": 0.4452247191011236
+          }
+        },
+        "information_ratio": -0.04597161414927694,
+        "ic_days": 710,
+        "quintile_days": 710,
+        "rank_ic": 0.029051677394464657,
+        "rank_ic_std": 0.21243851490292529,
+        "rank_icir": 0.13675334440998116,
+        "rank_icir_ann": 2.170892041591051,
+        "ic_win_rate": 0.5647887323943662,
+        "ic_t_stat_nw": 3.814665243422157,
+        "decay_curve": {
+          "1": {
+            "n_days": 710,
+            "rank_ic": 0.029051677394464657,
+            "rank_ic_std": 0.21243851490292529,
+            "rank_icir": 0.13675334440998116,
+            "rank_icir_ann": 2.170892041591051
+          },
+          "3": {
+            "n_days": 708,
+            "rank_ic": 0.04104482223275724,
+            "rank_ic_std": 0.20667508847040564,
+            "rank_icir": 0.19859588563154074,
+            "rank_icir_ann": 3.1526119486900943
+          },
+          "5": {
+            "n_days": 706,
+            "rank_ic": 0.0513891097390448,
+            "rank_ic_std": 0.20376470794583487,
+            "rank_icir": 0.2521982842716078,
+            "rank_icir_ann": 4.00352364755908
+          },
+          "10": {
+            "n_days": 701,
+            "rank_ic": 0.06351341066388029,
+            "rank_ic_std": 0.20396189481320573,
+            "rank_icir": 0.31139841450309985,
+            "rank_icir_ann": 4.943296580610068
+          },
+          "20": {
+            "n_days": 691,
+            "rank_ic": 0.07135971469610757,
+            "rank_ic_std": 0.21641640321224156,
+            "rank_icir": 0.32973339190987494,
+            "rank_icir_ann": 5.234355323683957
+          }
+        },
+        "dropped_days": 2,
+        "q_mean_daily_returns": [
+          0.00043330247473927344,
+          0.000987435353553291,
+          0.0009490608675186007,
+          0.001287945885781611,
+          0.0011503168820407225
+        ],
+        "q_annual_returns": [
+          0.03342229819680198,
+          0.2079349517134188,
+          0.19993340639378165,
+          0.31350457657692443,
+          0.2780467784051128
+        ],
+        "q_sharpe": [
+          0.28055299228403296,
+          0.7221908036847089,
+          0.7124421039868881,
+          1.012626257007883,
+          0.9735097033853702
+        ],
+        "long_short_annual": 0.16505752445897603,
+        "long_short_sharpe": 0.7633206011744477,
+        "monotonicity_spearman": 0.7999999999999999,
+        "top_vs_mid_spread": 0.07811337201133117,
+        "mid_vs_bot_spread": 0.16651110819697967
+      },
+      "correlations": {
+        "Evo_SelfImproving.g0.s1": 0.17032924489004425,
+        "Evo_SelfImproving.g0.s2": 0.8083394553849957,
+        "Evo_SelfImproving.g0.s3": 0.11721060377063308,
+        "Evo_SelfImproving.g1.s1": 0.2807772309411321,
+        "Evo_SelfImproving.g1.s2": 0.2930974971489139,
+        "Evo_SelfImproving.g1.s3": 0.790120687223235,
+        "Evo_SelfImproving.g2.s1": 0.5098260166063936,
+        "Evo_SelfImproving.g2.s3": 0.9079035732697143
+      },
+      "fitness": 0.8355226200113913,
+      "tools": {
+        "benchmark_attribution": {
+          "gross_period_return": 0.7305557542461167,
+          "net_period_return": 0.471827550875491,
+          "n_days": 712,
+          "benchmark_period_return": 0.47796911251957663,
+          "excess_period_return": -0.004155405950003743,
+          "excess_annual_return": -0.0014727122991508024,
+          "tracking_error": 0.13453591902614195,
+          "information_ratio": -0.04597161414927694,
+          "excess_max_drawdown": -0.26027833615138174,
+          "beta": 0.8334202341274413,
+          "annual_alpha": 0.02373247716100825,
+          "active_win_rate": 0.4803370786516854,
+          "annual_fee_drag": 0.057363558815998285,
+          "turnover": 0.2282233854491879
+        },
+        "ic_decay": {
+          "rank_ic": 0.029051677394464657,
+          "ic_t_stat_nw": 3.814665243422157,
+          "decay_curve": {
+            "1": {
+              "n_days": 710,
+              "rank_ic": 0.029051677394464657,
+              "rank_ic_std": 0.21243851490292529,
+              "rank_icir": 0.13675334440998116,
+              "rank_icir_ann": 2.170892041591051
+            },
+            "3": {
+              "n_days": 708,
+              "rank_ic": 0.04104482223275724,
+              "rank_ic_std": 0.20667508847040564,
+              "rank_icir": 0.19859588563154074,
+              "rank_icir_ann": 3.1526119486900943
+            },
+            "5": {
+              "n_days": 706,
+              "rank_ic": 0.0513891097390448,
+              "rank_ic_std": 0.20376470794583487,
+              "rank_icir": 0.2521982842716078,
+              "rank_icir_ann": 4.00352364755908
+            },
+            "10": {
+              "n_days": 701,
+              "rank_ic": 0.06351341066388029,
+              "rank_ic_std": 0.20396189481320573,
+              "rank_icir": 0.31139841450309985,
+              "rank_icir_ann": 4.943296580610068
+            },
+            "20": {
+              "n_days": 691,
+              "rank_ic": 0.07135971469610757,
+              "rank_ic_std": 0.21641640321224156,
+              "rank_icir": 0.32973339190987494,
+              "rank_icir_ann": 5.234355323683957
+            }
+          },
+          "first_half_decay_horizon": null
+        },
+        "quintile_analysis": {
+          "n_days": 710,
+          "dropped_days": 2,
+          "q_mean_daily_returns": [
+            0.00043330247473927344,
+            0.000987435353553291,
+            0.0009490608675186007,
+            0.001287945885781611,
+            0.0011503168820407225
+          ],
+          "q_annual_returns": [
+            0.03342229819680198,
+            0.2079349517134188,
+            0.19993340639378165,
+            0.31350457657692443,
+            0.2780467784051128
+          ],
+          "q_sharpe": [
+            0.28055299228403296,
+            0.7221908036847089,
+            0.7124421039868881,
+            1.012626257007883,
+            0.9735097033853702
+          ],
+          "long_short_annual": 0.16505752445897603,
+          "long_short_sharpe": 0.7633206011744477,
+          "monotonicity_spearman": 0.7999999999999999,
+          "top_vs_mid_spread": 0.07811337201133117,
+          "mid_vs_bot_spread": 0.16651110819697967
+        },
+        "regime_stability": {
+          "quarter_rank_ic": {
+            "2013Q1": 0.029070870156571314,
+            "2013Q2": -0.05070975151361376,
+            "2013Q3": 0.034850662546499316,
+            "2013Q4": 0.014889323792242769,
+            "2014Q1": 0.04654575117976333,
+            "2014Q2": 0.04184962304218158,
+            "2014Q3": 0.05781088092305932,
+            "2014Q4": -0.022636170595902762,
+            "2015Q1": 0.07997468072349796,
+            "2015Q2": 0.07481522559854634,
+            "2015Q3": 0.009461970244062031,
+            "2015Q4": 0.036320979269756894
+          },
+          "month_regimes": {
+            "bull": {
+              "n_days": 382,
+              "mean_rank_ic": 0.02878503888437411,
+              "mean_active_return": -0.0005776746066000967
+            },
+            "bear_or_flat": {
+              "n_days": 330,
+              "mean_rank_ic": 0.029358715678811344,
+              "mean_active_return": 0.0006157487611636094
+            },
+            "high_vol": {
+              "n_days": 349,
+              "mean_rank_ic": 0.02923854268965772,
+              "mean_active_return": 4.6758007536381975e-05
+            },
+            "low_vol": {
+              "n_days": 363,
+              "mean_rank_ic": 0.02887304858611206,
+              "mean_active_return": -9.309408586072504e-05
+            }
+          }
+        },
+        "turnover_and_microstructure": {
+          "turnover": 0.2282233854491879,
+          "implied_holding_days": 8.76334384429366,
+          "mean_top30_jaccard": 0.7555457685805258,
+          "suspension_limit_rejection_rate": null,
+          "rejection_denominator": "Unavailable: Qlib Topk filters nontradable candidates before order submission."
+        },
+        "pool_redundancy": {
+          "peer_count": 5,
+          "mean_abs_correlation": 0.45937607489286025,
+          "max_abs_correlation": 0.9079035732697143,
+          "nearest_version_id": "Evo_SelfImproving.g2.s3",
+          "correlations": {
+            "Evo_SelfImproving.g0.s1": 0.17032924489004425,
+            "Evo_SelfImproving.g0.s2": 0.8083394553849957,
+            "Evo_SelfImproving.g0.s3": 0.11721060377063308,
+            "Evo_SelfImproving.g1.s2": 0.2930974971489139,
+            "Evo_SelfImproving.g2.s3": 0.9079035732697143
+          },
+          "max_ast_similarity": 0.2727272727272727
+        }
+      },
+      "status": "ok",
+      "cell": [
+        "high",
+        "cross_sectional_composite"
+      ],
+      "admitted": false,
+      "delta_fitness": -1.8881417718571925,
+      "archive_coverage": 0.4166666666666667,
+      "archive_best": 2.7236643918685837
+    },
+    "performance_key": "research_case"
+  }
+}

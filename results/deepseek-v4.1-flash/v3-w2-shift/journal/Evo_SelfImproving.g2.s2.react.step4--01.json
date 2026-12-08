@@ -1,0 +1,78 @@
+{
+  "key": "Evo_SelfImproving.g2.s2.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"ic_decay\",\"quintile_analysis\",\"regime_stability\"],\"dev_bounds\":[\"2013-01-04\",\"2015-12-31\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"benchmark_attribution\":{\"active_win_rate\":0.5112359550561798,\"annual_alpha\":0.10096140293619499,\"annual_fee_drag\":0.0441982976085616,\"benchmark_period_return\":0.47796911251957663,\"beta\":0.708945572792301,\"excess_annual_return\":0.06511026363991368,\"excess_max_drawdown\":-0.2134015195593958,\"excess_period_return\":0.19508977362900515,\"gross_period_return\":1.0009093323977374,\"information_ratio\":0.3512045171960525,\"n_days\":712,\"net_period_return\":0.7663057721116826,\"tracking_error\":0.1386336202480984,\"turnover\":0.17600211990549613},\"pool_redundancy\":{\"correlations\":{\"Evo_SelfImproving.g0.s1\":0.05382058311080732},\"max_abs_correlation\":0.05382058311080732,\"max_ast_similarity\":0.16666666666666666,\"mean_abs_correlation\":0.05382058311080732,\"nearest_version_id\":\"Evo_SelfImproving.g0.s1\",\"peer_count\":1},\"turnover_and_microstructure\":{\"implied_holding_days\":11.36349949122144,\"mean_top30_jaccard\":0.8154431998907435,\"rejection_denominator\":\"Unavailable: Qlib Topk filters nontradable candidates before order submission.\",\"suspension_limit_rejection_rate\":null,\"turnover\":0.17600211990549613}},\"step\":4,\"version_id\":\"Evo_SelfImproving.g0.s2\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"cost_drag\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.10096140293619499},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.0441982976085616},{\"key\":\"benchmark_attribution.excess_annual_return\",\"value\":0.06511026363991368},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.3512045171960525},{\"key\":\"benchmark_attribution.excess_max_drawdown\",\"value\":-0.2134015195593958},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.17600211990549613},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":11.36349949122144},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.05382058311080732}],\"economic_diagnosis\":\"Net alpha is positive, but annual fee drag of 4.42% consumes roughly 44% of 10.10% annual alpha; turnover and 21.3% excess drawdown are secondary risks, while peer redundancy is negligible.\",\"actionable_directions\":[\"Test a lower-turnover variant with stricter trade thresholds or longer holding-period constraints, then verify alpha persistence via ic_decay and quintile_analysis.\"]}}",
+  "usage": {
+    "prompt_tokens": 725,
+    "completion_tokens": 1552,
+    "total_tokens": 2277,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1238
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 597
+  },
+  "latency_ms": 6371.882,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "cost_drag",
+      "key_observations": [
+        {
+          "key": "benchmark_attribution.annual_alpha",
+          "value": 0.10096140293619499
+        },
+        {
+          "key": "benchmark_attribution.annual_fee_drag",
+          "value": 0.0441982976085616
+        },
+        {
+          "key": "benchmark_attribution.excess_annual_return",
+          "value": 0.06511026363991368
+        },
+        {
+          "key": "benchmark_attribution.information_ratio",
+          "value": 0.3512045171960525
+        },
+        {
+          "key": "benchmark_attribution.excess_max_drawdown",
+          "value": -0.2134015195593958
+        },
+        {
+          "key": "benchmark_attribution.turnover",
+          "value": 0.17600211990549613
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 11.36349949122144
+        },
+        {
+          "key": "pool_redundancy.max_abs_correlation",
+          "value": 0.05382058311080732
+        }
+      ],
+      "economic_diagnosis": "Net alpha is positive, but annual fee drag of 4.42% consumes roughly 44% of 10.10% annual alpha; turnover and 21.3% excess drawdown are secondary risks, while peer redundancy is negligible.",
+      "actionable_directions": [
+        "Test a lower-turnover variant with stricter trade thresholds or longer holding-period constraints, then verify alpha persistence via ic_decay and quintile_analysis."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

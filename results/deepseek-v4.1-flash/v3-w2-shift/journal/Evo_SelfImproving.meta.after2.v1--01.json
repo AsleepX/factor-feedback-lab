@@ -1,0 +1,76 @@
+{
+  "key": "Evo_SelfImproving.meta.after2.v1",
+  "role": "META_EVOLVER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":0,\"invalid_or_duplicate_rate\":0.16666666666666663,\"policy_yield\":0.18041191605511914},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.18041191605511914,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":0,\"delta_fitness_by_operator\":{\"crossover\":-0.39882565749717225,\"exploit\":-0.6511782473159962,\"explore\":-1.1594158608944207},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.4998512506116046,\"turnover\":0.2323821460880993},\"price_mom_rev\":{\"information_ratio\":0.1873769029585564,\"turnover\":0.24990393916531753}},\"invalid_or_duplicate_rate\":0.16666666666666663,\"most_degraded\":[{\"delta_fitness\":-1.1748881142698544,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-1.143943607518987,\"id\":\"Evo_SelfImproving.g2.s3\",\"operator\":\"explore\"}],\"most_improved\":[],\"revision_win_rate\":null},\"tested_version\":\"v0\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"hypothesis_priors\":[\"Prioritize lowering invalid_or_duplicate_rate before seeking higher yield.\",\"Favor normalized cross-sectional and time-series ranks over raw additions.\",\"Keep turnover-aware net ranking as the primary quality check.\"],\"preferred_operators\":[\"cs_zscore\",\"ts_rank\",\"corr\",\"std\",\"return\"],\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"near-duplicate candidate expressions\",\"unscaled raw operator combinations\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"quintile_analysis\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, duplicates, and transaction costs.\",\"Reject near-duplicate expressions before benchmarking.\",\"Verify turnover is included in net ranking.\"],\"selection_weights\":{\"exploit\":0.35,\"crossover\":0.45,\"explore\":0.2},\"meta_rationale\":\"Latest invalid_or_duplicate_rate=0.16666666666666663 with critic_revisions=0 indicates duplicate/invalid candidates are a near-term bottleneck; the workflow is changed to redundancy and turnover screening and the metric targets lower_invalid_or_duplicate_rate.\",\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663}}",
+  "usage": {
+    "prompt_tokens": 871,
+    "completion_tokens": 2186,
+    "total_tokens": 3057,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1878
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 871
+  },
+  "latency_ms": 9072.121,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "hypothesis_priors": [
+      "Prioritize lowering invalid_or_duplicate_rate before seeking higher yield.",
+      "Favor normalized cross-sectional and time-series ranks over raw additions.",
+      "Keep turnover-aware net ranking as the primary quality check."
+    ],
+    "preferred_operators": [
+      "cs_zscore",
+      "ts_rank",
+      "corr",
+      "std",
+      "return"
+    ],
+    "avoided_antipatterns": [
+      "unscaled addition of volume and price",
+      "near-duplicate candidate expressions",
+      "unscaled raw operator combinations"
+    ],
+    "diagnostic_playbook": [
+      "benchmark_attribution",
+      "pool_redundancy",
+      "turnover_and_microstructure",
+      "ic_decay",
+      "quintile_analysis"
+    ],
+    "critic_checklist": [
+      "Check units, constant signals, redundancy, duplicates, and transaction costs.",
+      "Reject near-duplicate expressions before benchmarking.",
+      "Verify turnover is included in net ranking."
+    ],
+    "selection_weights": {
+      "exploit": 0.35,
+      "crossover": 0.45,
+      "explore": 0.2
+    },
+    "meta_rationale": "Latest invalid_or_duplicate_rate=0.16666666666666663 with critic_revisions=0 indicates duplicate/invalid candidates are a near-term bottleneck; the workflow is changed to redundancy and turnover screening and the metric targets lower_invalid_or_duplicate_rate.",
+    "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+    "evidence": {
+      "key": "invalid_or_duplicate_rate",
+      "value": 0.16666666666666663
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

@@ -1,0 +1,74 @@
+{
+  "key": "Evo_SelfImproving.g2.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":6,\"dev_bounds\":[\"2013-01-04\",\"2015-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run turnover_and_microstructure to decompose turnover and transaction costs.\",\"Test a turnover-reduction overlay, such as holding-period extension or trade throttling, and re-estimate net alpha and information ratio.\"],\"economic_diagnosis\":\"Signal quality is positive and statistically supported, but fee drag of about 6.19% annually consumes a large share of the 10.67% annual alpha; turnover at 0.2462 is a likely driver, so cost control is the primary bottleneck.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.10674379085448744},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.0618961904296956},{\"key\":\"benchmark_attribution.excess_annual_return\",\"value\":0.09514288087343625},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.2462003934985658},{\"key\":\"ic_decay.rank_ic\",\"value\":0.03783148243428407},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":5.725285621174928}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":2,\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"exploit\",\"parents\":[{\"error\":null,\"fitness\":2.3248387343714114,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.2462003934985658}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":2.7236643918685837,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.25365613389520447},{\"error\":null,\"fitness\":1.0375471309972042,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.17600211990549613},{\"error\":null,\"fitness\":0.8857152338959161,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.26745068367824004},{\"error\":null,\"fitness\":1.6549470250507254,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.24990393916531753},{\"error\":null,\"fitness\":2.3248387343714114,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.2462003934985658},{\"error\":null,\"fitness\":1.5487762775987293,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"turnover\":0.231150442540109}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":20}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"right\":{\"field\":\"volume\"},\"window\":60}}}},\"hypothesis\":\"Longer reversal and volume-price windows reduce turnover while preserving the parent’s positive ranking signal, improving net alpha under fee drag.\",\"change\":\"Extend parent horizons: return 10→20 and volume-corr 20→60, with a 5-day return in the correlation to cut churn.\"}",
+  "usage": {
+    "prompt_tokens": 1547,
+    "completion_tokens": 1385,
+    "total_tokens": 2932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1228
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1547
+  },
+  "latency_ms": 6994.16,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "add",
+      "left": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "return",
+            "arg": {
+              "field": "close"
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "right": {
+              "field": "volume"
+            },
+            "window": 60
+          }
+        }
+      }
+    },
+    "hypothesis": "Longer reversal and volume-price windows reduce turnover while preserving the parent’s positive ranking signal, improving net alpha under fee drag.",
+    "change": "Extend parent horizons: return 10→20 and volume-corr 20→60, with a 5-day return in the correlation to cut churn."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

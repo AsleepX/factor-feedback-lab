@@ -1,0 +1,78 @@
+{
+  "key": "Evo_SelfImproving.g6.s2.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v2",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":19,\"critique\":{\"critique\":\"AST matches the stated volume-price reversal plus smoothed return reversal, and both legs are dimensionless after cs_zscore; history has no failures. However, the tree is a near-duplicate of g6.s1 with only ema window 30→60, and the claimed lower turnover/fee drag is not evidenced by proposed turnover or cost data.\",\"risk_flags\":[\"near_duplicate_of_g6_s1: only ema window changes from 30 to 60\",\"proposed_turnover_missing\",\"cost_reduction_claim_unverified\",\"overlapping_return5_terms_may_be_correlated\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2013-01-04\",\"2015-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Test a lower-turnover variant with longer holding periods and cost-aware rebalancing, targeting turnover below 0.26745, then evaluate net excess annual return after fee drag.\"],\"economic_diagnosis\":\"Gross period return exceeds the benchmark, but annual fee drag of 0.06725 overwhelms a small positive annual alpha of 0.00473, turning net excess annual return negative at -0.01325. The mechanism is short holding periods and elevated turnover, not pool redundancy.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.06725401125091876},{\"key\":\"benchmark_attribution.excess_annual_return\",\"value\":-0.013249686551094153},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.004732706344523852},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.26745068367824004},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":7.478014161317776},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.532787342365033},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.27733680124803783}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":6,\"initial_proposal\":{\"change\":\"Combined parent1 volume-price correlation reversal with parent2 smoothed return reversal, extending windows to 40 and 60 for cost-aware holding.\",\"hypothesis\":\"Crossover of volume-price reversal and smoothed price reversal should retain alpha while longer 40/60 windows lower turnover and fee drag.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_zscore\"}}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"crossover\",\"parents\":[{\"error\":null,\"fitness\":0.8857152338959161,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.26745068367824004},{\"error\":null,\"fitness\":1.6008565756179025,\"id\":\"Evo_SelfImproving.g6.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":30},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.1712112869272408}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"unscaled raw-score composites without cross-sectional normalization\",\"high-turnover momentum/reversal without cost control\",\"duplicate or invalid expression generation\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\",\"Reject unscaled composites; require cross-sectional normalization.\",\"Check turnover against cost assumptions and family turnover metrics.\",\"Check duplicate/invalid expressions and parent yield before promotion.\"],\"diagnostic_playbook\":[\"pool_redundancy\",\"benchmark_attribution\",\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"quintile_analysis\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Cross-sectional normalized composites can retain modest IR but need post-evolution validation.\",\"Turnover control matters; observed family turnover is about 0.22-0.25.\",\"Explore-heavy mutations degraded fitness; favor validated crossover/exploit.\",\"Reduce the 16.7% invalid/duplicate rate before seeking yield gains.\"],\"meta_rationale\":\"latest_measures reports attempts=6 and critic_revisions=5, so most attempts are revisions; with invalid_or_duplicate_rate=0.16666666666666663 and policy_yield=-0.03254494463026064, prioritize lowering invalid/duplicate generation before yield.\",\"parent_version\":\"v0\",\"policy_version\":\"v2\",\"preferred_operators\":[\"cs_rank\",\"cs_zscore\",\"return\",\"std\",\"ts_rank\"],\"selection_weights\":{\"crossover\":0.45,\"exploit\":0.35,\"explore\":0.2}},\"recent_development\":[{\"error\":null,\"fitness\":1.3959818431954156,\"id\":\"Evo_SelfImproving.g3.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.1727333242174355},{\"error\":null,\"fitness\":1.419273402213089,\"id\":\"Evo_SelfImproving.g4.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"ema\",\"window\":60},\"op\":\"neg\"},\"op\":\"ts_rank\",\"window\":60},\"op\":\"cs_rank\"},\"turnover\":0.1790131217564677},{\"error\":null,\"fitness\":1.4108790040429255,\"id\":\"Evo_SelfImproving.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"ts_rank\",\"window\":20},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":40},\"op\":\"ema\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.28382609294233974},{\"error\":null,\"fitness\":1.4856254590708593,\"id\":\"Evo_SelfImproving.g4.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.21233691808586283},{\"error\":null,\"fitness\":1.3397773280575127,\"id\":\"Evo_SelfImproving.g5.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"turnover\":0.20749296131723508},{\"error\":null,\"fitness\":1.5346948395304363,\"id\":\"Evo_SelfImproving.g5.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.1914741171003563},{\"error\":null,\"fitness\":2.592209453524707,\"id\":\"Evo_SelfImproving.g5.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.2800998978505869},{\"error\":null,\"fitness\":1.6008565756179025,\"id\":\"Evo_SelfImproving.g6.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":40},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":30},\"op\":\"neg\"},\"op\":\"cs_zscore\"}},\"turnover\":0.1712112869272408}],\"slot\":2}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"add\",\"left\":{\"op\":\"cs_zscore\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":1},\"right\":{\"field\":\"volume\"},\"window\":10}}},\"right\":{\"op\":\"cs_zscore\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"ema\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":60}}}},\"hypothesis\":\"Crossover parent1's short volume-price reversal with parent2's smoothed price reversal; distinct return horizons and EMA60 on the right leg should reduce overlap and aim for lower turnover while retaining reversal alpha.\",\"change\":\"Replaced the near-duplicate 40-window volume-price leg with parent1's return1/volume10 leg and extended parent2's smoothing to EMA60, differentiating the combination from g6.s1.\"}",
+  "usage": {
+    "prompt_tokens": 2756,
+    "completion_tokens": 2405,
+    "total_tokens": 5161,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2214
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2756
+  },
+  "latency_ms": 11276.781,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "add",
+      "left": {
+        "op": "cs_zscore",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 1
+            },
+            "right": {
+              "field": "volume"
+            },
+            "window": 10
+          }
+        }
+      },
+      "right": {
+        "op": "cs_zscore",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "ema",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "window": 60
+          }
+        }
+      }
+    },
+    "hypothesis": "Crossover parent1's short volume-price reversal with parent2's smoothed price reversal; distinct return horizons and EMA60 on the right leg should reduce overlap and aim for lower turnover while retaining reversal alpha.",
+    "change": "Replaced the near-duplicate 40-window volume-price leg with parent1's return1/volume10 leg and extended parent2's smoothing to EMA60, differentiating the combination from g6.s1."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

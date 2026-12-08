@@ -1,0 +1,48 @@
+{
+  "hypothesis_priors": [
+    "Cross-sectional normalized composites can retain modest IR but need post-evolution validation.",
+    "Turnover control matters; observed family turnover is about 0.22-0.25.",
+    "Explore-heavy mutations degraded fitness; favor validated crossover/exploit.",
+    "Reduce the 16.7% invalid/duplicate rate before seeking yield gains."
+  ],
+  "preferred_operators": [
+    "cs_rank",
+    "cs_zscore",
+    "return",
+    "std",
+    "ts_rank"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price",
+    "unscaled raw-score composites without cross-sectional normalization",
+    "high-turnover momentum/reversal without cost control",
+    "duplicate or invalid expression generation"
+  ],
+  "diagnostic_playbook": [
+    "pool_redundancy",
+    "benchmark_attribution",
+    "turnover_and_microstructure",
+    "ic_decay",
+    "regime_stability",
+    "quintile_analysis"
+  ],
+  "critic_checklist": [
+    "Check units, constant signals, redundancy, and transaction costs.",
+    "Reject unscaled composites; require cross-sectional normalization.",
+    "Check turnover against cost assumptions and family turnover metrics.",
+    "Check duplicate/invalid expressions and parent yield before promotion."
+  ],
+  "selection_weights": {
+    "exploit": 0.35,
+    "crossover": 0.45,
+    "explore": 0.2
+  },
+  "meta_rationale": "latest_measures reports attempts=6 and critic_revisions=5, so most attempts are revisions; with invalid_or_duplicate_rate=0.16666666666666663 and policy_yield=-0.03254494463026064, prioritize lowering invalid/duplicate generation before yield.",
+  "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+  "evidence": {
+    "key": "invalid_or_duplicate_rate",
+    "value": 0.16666666666666663
+  },
+  "policy_version": "v2",
+  "parent_version": "v0"
+}
