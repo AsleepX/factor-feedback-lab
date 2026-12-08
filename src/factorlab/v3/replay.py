@@ -17,7 +17,17 @@ def verify_replay(source: Path, output: Path):
     expected, actual = inventory(source), inventory(output)
     if expected.keys() != actual.keys():
         raise ValueError(f"replay file set differs: {sorted(expected.keys() ^ actual.keys())}")
+    # Both receipts must match their own files. Their CSV hashes may legitimately
+    # differ within the declared numeric tolerance on another supported CPU.
+    from .config import unseal
+    for root, files in ((source, expected), (output, actual)):
+        if "artifacts.json" in files:
+            receipt = unseal(root / "artifacts.json")
+            if receipt != {p: v for p, v in files.items() if p != "artifacts.json"}:
+                raise ValueError(f"{root.name} artifact receipt mismatch")
     for name, checksum in expected.items():
+        if name == "artifacts.json":
+            continue
         if checksum == actual[name]:
             continue
         if not name.endswith(".csv"):

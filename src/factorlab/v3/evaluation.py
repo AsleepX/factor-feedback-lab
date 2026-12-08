@@ -21,8 +21,9 @@ class Evaluation:
 
     def metrics(self):
         """Short summary suitable for candidate logs and validation tables."""
-        return {**self.portfolio, **{k: v for k, v in self.signal.items() if k != "daily_rank_ic"},
-                **{k: v for k, v in self.quintile.items() if k != "q_nav"}}
+        return {**self.portfolio, "ic_days": self.signal["n_days"], "quintile_days": self.quintile["n_days"],
+                **{k: v for k, v in self.signal.items() if k not in {"daily_rank_ic", "n_days"}},
+                **{k: v for k, v in self.quintile.items() if k not in {"q_nav", "n_days"}}}
 
 
 class SplitEvaluator:

@@ -59,5 +59,5 @@ class OfflineWorkflow(unittest.TestCase):
             altered = deepcopy(accounts)
             altered["Full_Agent_Team"]["nav"][1]["nav"] += .01
             dump(replay/"accounts.json", altered)
-            with self.assertRaisesRegex(ValueError, "accounts.json"):
+            with self.assertRaisesRegex(ValueError, "receipt mismatch|accounts.json"):
                 verify_replay(out,replay)
