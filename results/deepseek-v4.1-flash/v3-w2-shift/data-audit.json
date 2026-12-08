@@ -327,7 +327,13 @@
       "max_calendar_gap_days": 12,
       "max_gap_before": "2015-06-17",
       "csi300_index_available": true,
-      "index_missing_days": 0
+      "index_missing_days": 0,
+      "execution_adjustment_coverage": {
+        "exchange_observed_closes": 269116,
+        "member_observed_closes": 204309,
+        "exchange_invalid_factor_on_observed_close": 0,
+        "member_invalid_factor_on_observed_close": 0
+      }
     },
     "validation": {
       "start": "2016-01-04",
@@ -456,7 +462,13 @@
       "max_calendar_gap_days": 25,
       "max_gap_before": "2016-03-11",
       "csi300_index_available": true,
-      "index_missing_days": 0
+      "index_missing_days": 0,
+      "execution_adjustment_coverage": {
+        "exchange_observed_closes": 75905,
+        "member_observed_closes": 64856,
+        "exchange_invalid_factor_on_observed_close": 0,
+        "member_invalid_factor_on_observed_close": 0
+      }
     },
     "test": {
       "start": "2017-01-03",
@@ -712,7 +724,13 @@
       "max_calendar_gap_days": 10,
       "max_gap_before": "2017-10-09",
       "csi300_index_available": true,
-      "index_missing_days": 0
+      "index_missing_days": 0,
+      "execution_adjustment_coverage": {
+        "exchange_observed_closes": 183100,
+        "member_observed_closes": 139428,
+        "exchange_invalid_factor_on_observed_close": 0,
+        "member_invalid_factor_on_observed_close": 0
+      }
     }
   }
 }

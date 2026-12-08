@@ -1,47 +1,47 @@
 {
   "hypothesis_priors": [
-    "Cross-sectional normalized composites can retain modest IR but need post-evolution validation.",
-    "Turnover control matters; observed family turnover is about 0.22-0.25.",
-    "Explore-heavy mutations degraded fitness; favor validated crossover/exploit.",
-    "Reduce the 16.7% invalid/duplicate rate before seeking yield gains."
+    "Favor cross-sectional composites with positive IR and lower turnover.",
+    "Avoid price momentum/reversal variants with negative IR.",
+    "Require net ranking stability after turnover costs.",
+    "Reduce explore-heavy mutations after negative delta fitness.",
+    "Gate yield recovery on lower invalid/duplicate rate."
   ],
   "preferred_operators": [
-    "cs_rank",
-    "cs_zscore",
     "return",
     "std",
-    "ts_rank"
+    "cs_rank"
   ],
   "avoided_antipatterns": [
+    "price_mom_rev with negative IR and higher turnover",
     "unscaled addition of volume and price",
-    "unscaled raw-score composites without cross-sectional normalization",
-    "high-turnover momentum/reversal without cost control",
-    "duplicate or invalid expression generation"
+    "explore-dominated mutations with large negative delta fitness",
+    "duplicate or invalid expressions that keep invalid rate at 0.16666666666666663"
   ],
   "diagnostic_playbook": [
-    "pool_redundancy",
     "benchmark_attribution",
     "turnover_and_microstructure",
     "ic_decay",
+    "quintile_analysis",
     "regime_stability",
-    "quintile_analysis"
+    "pool_redundancy"
   ],
   "critic_checklist": [
-    "Check units, constant signals, redundancy, and transaction costs.",
-    "Reject unscaled composites; require cross-sectional normalization.",
-    "Check turnover against cost assumptions and family turnover metrics.",
-    "Check duplicate/invalid expressions and parent yield before promotion."
+    "Check units, constants, and unscaled volume-price additions.",
+    "Check redundancy and duplicate/invalid rate before yield.",
+    "Check turnover and transaction costs; prefer lower-turnover families.",
+    "Check family IR sign; reject negative-IR momentum/reversal variations.",
+    "Check operator weight drift away from explore when delta fitness is negative."
   ],
   "selection_weights": {
-    "exploit": 0.35,
-    "crossover": 0.45,
-    "explore": 0.2
+    "exploit": 0.45,
+    "crossover": 0.4,
+    "explore": 0.15
   },
-  "meta_rationale": "latest_measures reports attempts=6 and critic_revisions=5, so most attempts are revisions; with invalid_or_duplicate_rate=0.16666666666666663 and policy_yield=-0.03254494463026064, prioritize lowering invalid/duplicate generation before yield.",
-  "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+  "meta_rationale": "policy_yield fell to 0.09524887835176482 from parent 0.21925858838146522 with rollback_event=true; explore had worst delta_fitness -3.244671258285345 and revision_win_rate=0.0, so reduce explore weight and gate yield recovery on invalid/duplicate reduction.",
+  "expected_improvement_metric": "policy_yield_above_parent",
   "evidence": {
-    "key": "invalid_or_duplicate_rate",
-    "value": 0.16666666666666663
+    "key": "policy_yield",
+    "value": 0.09524887835176482
   },
   "policy_version": "v2",
   "parent_version": "v0"

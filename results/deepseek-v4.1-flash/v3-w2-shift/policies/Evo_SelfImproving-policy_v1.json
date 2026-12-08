@@ -1,39 +1,42 @@
 {
   "hypothesis_priors": [
-    "Prioritize lowering invalid_or_duplicate_rate before seeking higher yield.",
-    "Favor normalized cross-sectional and time-series ranks over raw additions.",
-    "Keep turnover-aware net ranking as the primary quality check."
+    "Normalize cross-sectional signals before blending.",
+    "Prefer stable cross-sectional composites over degraded price momentum/reversal.",
+    "Deduplicate pool features to lower invalid or duplicate attempts.",
+    "Check turnover and regime stability before scaling."
   ],
   "preferred_operators": [
-    "cs_zscore",
-    "ts_rank",
-    "corr",
+    "return",
     "std",
-    "return"
+    "cs_rank"
   ],
   "avoided_antipatterns": [
     "unscaled addition of volume and price",
-    "near-duplicate candidate expressions",
-    "unscaled raw operator combinations"
+    "blending degraded price_mom_rev without regime checks",
+    "duplicate or redundant pool features",
+    "ignoring turnover and transaction costs"
   ],
   "diagnostic_playbook": [
     "benchmark_attribution",
     "pool_redundancy",
     "turnover_and_microstructure",
     "ic_decay",
-    "quintile_analysis"
+    "quintile_analysis",
+    "regime_stability"
   ],
   "critic_checklist": [
-    "Check units, constant signals, redundancy, duplicates, and transaction costs.",
-    "Reject near-duplicate expressions before benchmarking.",
-    "Verify turnover is included in net ranking."
+    "Check units and scaling before addition.",
+    "Reject constant or stale features.",
+    "Check redundancy and duplicate pool entries.",
+    "Include turnover and transaction costs.",
+    "Verify regime robustness and IC decay."
   ],
   "selection_weights": {
-    "exploit": 0.35,
-    "crossover": 0.45,
-    "explore": 0.2
+    "exploit": 0.2,
+    "crossover": 0.5,
+    "explore": 0.3
   },
-  "meta_rationale": "Latest invalid_or_duplicate_rate=0.16666666666666663 with critic_revisions=0 indicates duplicate/invalid candidates are a near-term bottleneck; the workflow is changed to redundancy and turnover screening and the metric targets lower_invalid_or_duplicate_rate.",
+  "meta_rationale": "Telemetry shows exploit has the worst delta_fitness at -1.9509198876829323, versus crossover -0.5930566991958311 and explore -1.056985572657333, so exploit weight is reduced and crossover increased while duplicate reduction is prioritized.",
   "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
   "evidence": {
     "key": "invalid_or_duplicate_rate",

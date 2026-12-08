@@ -15,18 +15,18 @@
   "raw_response": "{\"action\":\"call_tool\",\"tool_name\":\"benchmark_attribution\",\"target_version_id\":\"Evo_SelfImproving.g1.s2\"}",
   "usage": {
     "prompt_tokens": 369,
-    "completion_tokens": 139,
-    "total_tokens": 508,
+    "completion_tokens": 288,
+    "total_tokens": 657,
     "prompt_tokens_details": {
       "cached_tokens": 128
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 107
+      "reasoning_tokens": 256
     },
     "prompt_cache_hit_tokens": 128,
     "prompt_cache_miss_tokens": 241
   },
-  "latency_ms": 1380.766,
+  "latency_ms": 2116.912,
   "transport_error": null,
   "transient": false,
   "response": {

@@ -2,7 +2,7 @@
   {
     "generation": 2,
     "tested_version": "v0",
-    "policy_yield": 0.18041191605511914,
+    "policy_yield": 0.21925858838146522,
     "parent_yield": null,
     "rollback_margin": 0.05,
     "rollback_event": false,
@@ -11,33 +11,33 @@
       "attempts": 6,
       "invalid_or_duplicate_rate": 0.16666666666666663,
       "delta_fitness_by_operator": {
-        "exploit": -0.6511782473159962,
-        "crossover": -0.39882565749717225,
-        "explore": -1.1594158608944207
+        "exploit": -1.9509198876829323,
+        "crossover": -0.5930566991958311,
+        "explore": -1.056985572657333
       },
       "family_metrics": {
         "price_mom_rev": {
-          "information_ratio": 0.1873769029585564,
-          "turnover": 0.24990393916531753
+          "information_ratio": -0.2464148638546631,
+          "turnover": 0.24981820980779462
         },
         "cross_sectional_composite": {
-          "information_ratio": 0.4998512506116046,
-          "turnover": 0.2323821460880993
+          "information_ratio": 0.5295525655376245,
+          "turnover": 0.19969921583713018
         }
       },
-      "critic_revisions": 0,
-      "revision_win_rate": null,
+      "critic_revisions": 1,
+      "revision_win_rate": 0.0,
       "most_improved": [],
       "most_degraded": [
         {
-          "id": "Evo_SelfImproving.g1.s3",
-          "operator": "explore",
-          "delta_fitness": -1.1748881142698544
+          "id": "Evo_SelfImproving.g1.s1",
+          "operator": "exploit",
+          "delta_fitness": -1.9509198876829323
         },
         {
-          "id": "Evo_SelfImproving.g2.s3",
+          "id": "Evo_SelfImproving.g1.s3",
           "operator": "explore",
-          "delta_fitness": -1.143943607518987
+          "delta_fitness": -1.5890103907805855
         }
       ]
     }
@@ -45,8 +45,8 @@
   {
     "generation": 4,
     "tested_version": "v1",
-    "policy_yield": -0.03254494463026064,
-    "parent_yield": 0.18041191605511914,
+    "policy_yield": 0.09524887835176482,
+    "parent_yield": 0.21925858838146522,
     "rollback_margin": 0.05,
     "rollback_event": true,
     "active_version": "v0",
@@ -54,35 +54,29 @@
       "attempts": 6,
       "invalid_or_duplicate_rate": 0.16666666666666663,
       "delta_fitness_by_operator": {
-        "exploit": -1.5962663807563435,
-        "crossover": -0.778579201426797,
-        "explore": null
+        "exploit": -0.4992511593090829,
+        "crossover": -0.6278609254887956,
+        "explore": -3.244671258285345
       },
       "family_metrics": {
         "cross_sectional_composite": {
-          "information_ratio": 0.27396612933109576,
-          "turnover": 0.21522656849025873
+          "information_ratio": 0.5512695408103722,
+          "turnover": 0.17580872331671524
         }
       },
       "critic_revisions": 5,
-      "revision_win_rate": 0.2,
-      "most_improved": [
-        {
-          "id": "Evo_SelfImproving.g3.s3",
-          "operator": "crossover",
-          "delta_fitness": 0.21508671634299126
-        }
-      ],
+      "revision_win_rate": 0.0,
+      "most_improved": [],
       "most_degraded": [
         {
-          "id": "Evo_SelfImproving.g3.s1",
-          "operator": "exploit",
-          "delta_fitness": -1.8881417718571925
+          "id": "Evo_SelfImproving.g3.s3",
+          "operator": "explore",
+          "delta_fitness": -3.244671258285345
         },
         {
-          "id": "Evo_SelfImproving.g4.s2",
+          "id": "Evo_SelfImproving.g3.s1",
           "operator": "crossover",
-          "delta_fitness": -1.3127853878256581
+          "delta_fitness": -1.0298509227574137
         }
       ]
     },
@@ -96,56 +90,51 @@
   {
     "generation": 6,
     "tested_version": "v2",
-    "policy_yield": -0.019566360716610165,
-    "parent_yield": 0.18041191605511914,
+    "policy_yield": -0.1662243778096703,
+    "parent_yield": 0.21925858838146522,
     "rollback_margin": 0.05,
     "rollback_event": true,
     "active_version": "v0",
     "telemetry": {
       "attempts": 6,
-      "invalid_or_duplicate_rate": 0.16666666666666663,
+      "invalid_or_duplicate_rate": 0.33333333333333337,
       "delta_fitness_by_operator": {
-        "exploit": -1.253347440030876,
-        "crossover": 0.052438561567262676,
+        "exploit": -0.4240033314415581,
+        "crossover": -1.5160864747991232,
         "explore": null
       },
       "family_metrics": {
         "cross_sectional_composite": {
-          "information_ratio": 0.46763734147253816,
-          "turnover": 0.2209602518784519
+          "information_ratio": 0.7187366180999015,
+          "turnover": 0.18529895007896535
         }
       },
-      "critic_revisions": 3,
-      "revision_win_rate": 0.3333333333333333,
+      "critic_revisions": 5,
+      "revision_win_rate": 0.2,
       "most_improved": [
         {
-          "id": "Evo_SelfImproving.g6.s2",
-          "operator": "crossover",
-          "delta_fitness": 0.2397012425860876
-        },
-        {
-          "id": "Evo_SelfImproving.g5.s2",
-          "operator": "crossover",
-          "delta_fitness": 0.04906938045957698
+          "id": "Evo_SelfImproving.g6.s1",
+          "operator": "exploit",
+          "delta_fitness": 0.00265373314197781
         }
       ],
       "most_degraded": [
         {
-          "id": "Evo_SelfImproving.g5.s1",
-          "operator": "exploit",
-          "delta_fitness": -1.383887063811071
+          "id": "Evo_SelfImproving.g5.s3",
+          "operator": "crossover",
+          "delta_fitness": -2.3481419023979706
         },
         {
-          "id": "Evo_SelfImproving.g6.s1",
+          "id": "Evo_SelfImproving.g6.s2",
           "operator": "exploit",
-          "delta_fitness": -1.1228078162506812
+          "delta_fitness": -0.850660396025094
         }
       ]
     },
     "prediction_check": {
-      "metric": "lower_invalid_or_duplicate_rate",
-      "value": 0.16666666666666663,
-      "parent_value": 0.16666666666666663,
+      "metric": "policy_yield_above_parent",
+      "value": -0.1662243778096703,
+      "parent_value": 0.21925858838146522,
       "achieved": false
     }
   }

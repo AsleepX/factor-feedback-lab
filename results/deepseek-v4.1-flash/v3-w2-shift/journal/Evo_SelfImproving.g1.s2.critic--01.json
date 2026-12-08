@@ -3,7 +3,7 @@
   "role": "ADVERSARIAL_CRITIC",
   "policy_version": "v0",
   "attempt": 1,
-  "prompt": "ROLE=ADVERSARIAL_CRITIC\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReview dimensional consistency, constant or duplicate risk, previous failures and whether the hypothesis matches the AST. A nonempty deterministic_flags list requires REVISE. Return exactly {verdict: APPROVE|REVISE, critique: nonempty short text, risk_flags: list of strings}.\nEvidence:\n{\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"deterministic_flags\":[],\"history\":[{\"error\":null,\"fitness\":2.7236643918685837,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.25365613389520447},{\"error\":null,\"fitness\":1.0375471309972042,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.17600211990549613},{\"error\":null,\"fitness\":0.8857152338959161,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.26745068367824004},{\"error\":null,\"fitness\":1.6549470250507254,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.24990393916531753}],\"proposal\":{\"change\":\"Crossover: lengthen parent windows to 10-day reversal and 20-day return-volume correlation, then add their cross-sectional ranks.\",\"hypothesis\":\"Rank-scaled combination of 10-day reversal and slower return-volume correlation preserves both parent mechanisms while reducing turnover and fee drag.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}}}}",
+  "prompt": "ROLE=ADVERSARIAL_CRITIC\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReview dimensional consistency, constant or duplicate risk, previous failures and whether the hypothesis matches the AST. A nonempty deterministic_flags list requires REVISE. Return exactly {verdict: APPROVE|REVISE, critique: nonempty short text, risk_flags: list of strings}.\nEvidence:\n{\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"deterministic_flags\":[],\"history\":[{\"error\":null,\"fitness\":2.7236643918685837,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.25365613389520447},{\"error\":null,\"fitness\":1.0375471309972042,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.17600211990549613},{\"error\":null,\"fitness\":0.8857152338959161,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.26745068367824004},{\"error\":null,\"fitness\":0.7727445041856513,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"mean\",\"window\":10},\"turnover\":0.24981820980779462}],\"proposal\":{\"change\":\"Crossover: add rank-scaled parent1 5-day reversal to rank-scaled parent2 negative 10-day return-volume correlation.\",\"hypothesis\":\"Rank-scaled short-horizon reversal combined with negative return-volume correlation should preserve alpha and diversify noisy single-signal turnover, improving net ranking returns after costs.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}}}}",
   "provider": {
     "provider": "openai",
     "model": "deepseek-flash",
@@ -12,29 +12,28 @@
     "json_mode": true,
     "temperature": null
   },
-  "raw_response": "{\"verdict\":\"APPROVE\",\"critique\":\"AST matches the stated 10-day reversal plus 20-day return-volume correlation rank combination; units are consistent as dimensionless ranks, no constant or exact duplicate signal is evident, and prior history shows no failures. The turnover/fee-drag reduction claim is plausible but not directly evidenced.\",\"risk_flags\":[\"turnover_reduction_unverified\",\"fee_drag_claim_unverified\"]}",
+  "raw_response": "{\"verdict\":\"APPROVE\",\"critique\":\"AST matches the stated crossover: rank-scaled negative 5-day return plus rank-scaled negative 10-day return-volume correlation. Both cs_rank terms are dimensionless and additive; no constant, duplicate, or prior-failure issue is evidenced. Net-of-cost/turnover benefit remains unverified.\",\"risk_flags\":[\"net-of-cost and turnover improvement for combined signal not directly evidenced\"]}",
   "usage": {
-    "prompt_tokens": 665,
-    "completion_tokens": 1420,
-    "total_tokens": 2085,
+    "prompt_tokens": 685,
+    "completion_tokens": 1473,
+    "total_tokens": 2158,
     "prompt_tokens_details": {
       "cached_tokens": 256
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 1330
+      "reasoning_tokens": 1379
     },
     "prompt_cache_hit_tokens": 256,
-    "prompt_cache_miss_tokens": 409
+    "prompt_cache_miss_tokens": 429
   },
-  "latency_ms": 8725.668,
+  "latency_ms": 7595.208,
   "transport_error": null,
   "transient": false,
   "response": {
     "verdict": "APPROVE",
-    "critique": "AST matches the stated 10-day reversal plus 20-day return-volume correlation rank combination; units are consistent as dimensionless ranks, no constant or exact duplicate signal is evident, and prior history shows no failures. The turnover/fee-drag reduction claim is plausible but not directly evidenced.",
+    "critique": "AST matches the stated crossover: rank-scaled negative 5-day return plus rank-scaled negative 10-day return-volume correlation. Both cs_rank terms are dimensionless and additive; no constant, duplicate, or prior-failure issue is evidenced. Net-of-cost/turnover benefit remains unverified.",
     "risk_flags": [
-      "turnover_reduction_unverified",
-      "fee_drag_claim_unverified"
+      "net-of-cost and turnover improvement for combined signal not directly evidenced"
     ]
   },
   "parse_error": null,

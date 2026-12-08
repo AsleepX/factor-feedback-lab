@@ -15,18 +15,18 @@
   "raw_response": "{\"action\":\"call_tool\",\"tool_name\":\"turnover_and_microstructure\",\"target_version_id\":\"Evo_SelfImproving.g0.s1\"}",
   "usage": {
     "prompt_tokens": 555,
-    "completion_tokens": 387,
-    "total_tokens": 942,
+    "completion_tokens": 425,
+    "total_tokens": 980,
     "prompt_tokens_details": {
       "cached_tokens": 384
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 354
+      "reasoning_tokens": 392
     },
     "prompt_cache_hit_tokens": 384,
     "prompt_cache_miss_tokens": 171
   },
-  "latency_ms": 1943.005,
+  "latency_ms": 2792.216,
   "transport_error": null,
   "transient": false,
   "response": {

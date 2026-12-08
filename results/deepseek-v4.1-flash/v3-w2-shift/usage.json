@@ -1,8 +1,8 @@
 {
-  "attempts": 120,
-  "input_tokens": 136041,
-  "output_tokens": 155540,
-  "validation_errors": 1,
-  "parse_errors": 16,
+  "attempts": 126,
+  "input_tokens": 171233,
+  "output_tokens": 202486,
+  "validation_errors": 3,
+  "parse_errors": 18,
   "transport_errors": 0
 }

@@ -1,0 +1,78 @@
+{
+  "key": "Evo_SelfImproving.g3.s2.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v1",
+  "attempt": 3,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":10,\"critique\":{\"critique\":\"AST matches the stated ranked low-vol, ranked 5-day reversal, and negative 1-day return-volume correlation. But the final add mixes cs_rank legs with an unranked raw corr leg, so scaling is unverified and it regresses from high-fitness g1.s2, which applied cs_rank to the corr leg. No exact duplicate, but turnover/transaction-cost evidence is absent; invalid g2.s1 is null and provides no support.\",\"risk_flags\":[\"scaling_mismatch_cs_rank_vs_raw_corr\",\"unranked_corr_leg_regresses_vs_g1_s2\",\"turnover_and_transaction_costs_unverified\",\"no_support_from_invalid_g2_s1\",\"overlap_between_vol_and_reversal_legs\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2013-01-04\",\"2015-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Re-optimize net-of-cost using a 10-20 day holding horizon or rank buffer to lower turnover while preserving stronger longer-horizon IC.\",\"Run a turnover-cap and cost-sensitivity experiment to quantify net alpha improvement from reduced fee drag.\"],\"economic_diagnosis\":\"Alpha is positive but modest, and annual fee drag consumes about 44% of annual alpha. Short-horizon IC is weak while longer-horizon IC improves, so the main issue is cost drag from frequent rebalancing rather than absent alpha.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.10096140293619499},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.0441982976085616},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.3512045171960525},{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.17600211990549613},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":11.36349949122144},{\"key\":\"ic_decay.decay_curve.1.rank_ic\",\"value\":0.019212971828896187},{\"key\":\"ic_decay.decay_curve.20.rank_ic\",\"value\":0.061261546228872706}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":3,\"initial_proposal\":{\"change\":\"Blend ranked negative low-volatility with ranked negative 5-day reversal and negative 1-day return-volume correlation.\",\"hypothesis\":\"Cross-sectionally ranking low-volatility and reversal legs while retaining the bounded negative return-volume correlation combines both parents' mechanisms and can improve net alpha without adding raw scale-driven turnover.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"}}}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"low\",\"cross_sectional_composite\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"crossover\",\"parents\":[{\"error\":null,\"fitness\":1.0375471309972042,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.17600211990549613},{\"error\":null,\"fitness\":2.6041598940939137,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.2512379343568768}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\",\"blending degraded price_mom_rev without regime checks\",\"duplicate or redundant pool features\",\"ignoring turnover and transaction costs\"],\"critic_checklist\":[\"Check units and scaling before addition.\",\"Reject constant or stale features.\",\"Check redundancy and duplicate pool entries.\",\"Include turnover and transaction costs.\",\"Verify regime robustness and IC decay.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"pool_redundancy\",\"turnover_and_microstructure\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\"],\"evidence\":{\"key\":\"invalid_or_duplicate_rate\",\"value\":0.16666666666666663},\"expected_improvement_metric\":\"lower_invalid_or_duplicate_rate\",\"hypothesis_priors\":[\"Normalize cross-sectional signals before blending.\",\"Prefer stable cross-sectional composites over degraded price momentum/reversal.\",\"Deduplicate pool features to lower invalid or duplicate attempts.\",\"Check turnover and regime stability before scaling.\"],\"meta_rationale\":\"Telemetry shows exploit has the worst delta_fitness at -1.9509198876829323, versus crossover -0.5930566991958311 and explore -1.056985572657333, so exploit weight is reduced and crossover increased while duplicate reduction is prioritized.\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.5,\"exploit\":0.2,\"explore\":0.3}},\"recent_development\":[{\"error\":null,\"fitness\":0.8857152338959161,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.26745068367824004},{\"error\":null,\"fitness\":0.7727445041856513,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"mean\",\"window\":10},\"turnover\":0.24981820980779462},{\"error\":null,\"fitness\":2.6041598940939137,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.2512379343568768},{\"error\":null,\"fitness\":1.1346540010879982,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08575005795312475},{\"error\":\"three rejected responses for Evo_SelfImproving.g2.s1.author; see journal\",\"fitness\":null,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":1.5375509934769214,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"sub\",\"right\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10}},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.25705837884713467},{\"error\":null,\"fitness\":0.6096932465539178,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.20475049219138453},{\"error\":null,\"fitness\":0.10480307833058436,\"id\":\"Evo_SelfImproving.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":60},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":60}},\"op\":\"cs_rank\"},\"turnover\":0.07689695919654688}],\"slot\":2}\nPrevious raw response:\n{\"tree\":{\"op\":\"add\",\"left\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"std\",\"window\":60,\"arg\":{\"op\":\"return\",\"window\":1,\"arg\":{\"field\":\"close\"}}}}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"return\",\"window\":20,\"arg\":{\"field\":\"close\"}}}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"corr\",\"window\":20,\"left\":{\"op\":\"return\",\"window\":1,\"arg\":{\"field\":\"close\"}},\"right\":{\"field\":\"volume\"}}}}},\"hypothesis\":\"Ranking all three legs should fix scaling, while 60-day low-vol and 20-day reversal/correlation reduce overlap and cost drag versus short-window blending.\",\"change\":\"Revise crossover: apply cs_rank to the correlation leg, use 60-day low-vol, and lengthen reversal and correlation windows to 20 days.\"}\nValidation feedback:\nExtra data: line 1 column 436 (char 435)\nReturn the corrected JSON object.",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"std\",\"window\":60,\"arg\":{\"op\":\"return\",\"window\":1,\"arg\":{\"field\":\"close\"}}}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"corr\",\"window\":20,\"left\":{\"op\":\"return\",\"window\":1,\"arg\":{\"field\":\"close\"}},\"right\":{\"field\":\"volume\"}}}}},\"hypothesis\":\"Ranked 60-day low-vol plus ranked negative 20-day return-volume correlation should fix scaling and lower turnover while preserving both parents' mechanisms.\",\"change\":\"Apply cs_rank to the correlation leg, drop the reversal leg to avoid overlap, and lengthen low-vol/correlation windows for lower cost drag.\"}",
+  "usage": {
+    "prompt_tokens": 2808,
+    "completion_tokens": 2565,
+    "total_tokens": 5373,
+    "prompt_tokens_details": {
+      "cached_tokens": 2560
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2396
+    },
+    "prompt_cache_hit_tokens": 2560,
+    "prompt_cache_miss_tokens": 248
+  },
+  "latency_ms": 12095.836,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "add",
+      "left": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "std",
+            "window": 60,
+            "arg": {
+              "op": "return",
+              "window": 1,
+              "arg": {
+                "field": "close"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "corr",
+            "window": 20,
+            "left": {
+              "op": "return",
+              "window": 1,
+              "arg": {
+                "field": "close"
+              }
+            },
+            "right": {
+              "field": "volume"
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "Ranked 60-day low-vol plus ranked negative 20-day return-volume correlation should fix scaling and lower turnover while preserving both parents' mechanisms.",
+    "change": "Apply cs_rank to the correlation leg, drop the reversal leg to avoid overlap, and lengthen low-vol/correlation windows for lower cost drag."
+  },
+  "parse_error": null,
+  "validation_error": null
+}
