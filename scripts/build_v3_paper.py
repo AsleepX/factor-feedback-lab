@@ -34,6 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", type=Path, default=SOURCE)
     parser.add_argument("--results", type=Path, default=ROOT / "results")
+    parser.add_argument("--deepseek-results", type=Path, help="default: deepseek-v4.1-flash under --results")
     parser.add_argument("--output", type=Path, default=DOCS)
     args = parser.parse_args()
     source, out = args.paper.resolve(), args.output.resolve()
@@ -41,6 +42,10 @@ def main():
         parser.error("keep the output directory outside the LaTeX source tree")
     subprocess.run([sys.executable, ROOT / "scripts/verify_paper_numbers.py", "--check",
                     "--paper", source, "--results", args.results.resolve()], check=True)
+    secondary = args.deepseek_results or args.results / "deepseek-v4.1-flash"
+    subprocess.run([sys.executable, ROOT / "scripts/compare_v3_models.py", "--check",
+                    "--astra", args.results.resolve(), "--deepseek", secondary.resolve(),
+                    "--output", source / "sections/v3-model-comparison.tex"], check=True)
     out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".factorlab-tex-", dir=out) as tmp:
         stage = Path(tmp)

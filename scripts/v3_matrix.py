@@ -68,7 +68,7 @@ def main():
     p.add_argument("--provider", choices=["demo", "codex", "openai"], default="demo")
     p.add_argument("--model")
     p.add_argument("--jobs", type=int, choices=[1, 2, 3], default=1, help="independent windows in parallel")
-    p.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="low")
+    p.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="high")
     args = p.parse_args()
     if args.action == "plan":
         rows = plan()

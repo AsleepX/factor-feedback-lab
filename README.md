@@ -50,34 +50,46 @@ factorlab-auto replay --evidence results/autoresearch-v2 --output runs/verify-v2
 ```bash
 python scripts/v3_matrix.py plan
 python scripts/v3_matrix.py run --provider demo --output runs/v3-matrix-demo --jobs 3
-python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/v3-matrix-real --jobs 3
+python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/v3-matrix-real --jobs 3
 python scripts/v3_matrix.py replay --output results --replay-output runs/verify-v3-published --jobs 3
 ```
 
 每个实验内的模型响应、输入提示和修复尝试按调用保存。同一源码、配置和环境中断后可以沿用原目录恢复。如果研究策略或提示已修改，请使用新的输出目录。历史实验的源码、配置和归档可从它们所在的 Git 提交取回。
+
+### 双模型实验
+
+Astra 通过本机已登录的 Codex CLI 运行。DeepSeek 使用同一套研究与撮合代码，通过官方 OpenAI 兼容接口提交 JSON 请求。双模型正式运行均指定 `high`。DeepSeek V4.1 Flash 使用官方模型标识 `deepseek-flash`，后端版本见[模型说明](https://api-docs.deepseek.com/quick_start/pricing/)。选择和冻结均在各模型自己的窗口内进行。分别给两个模型指定新的输出目录。预登记预算为每模型 573–759 次逻辑调用，重试另计。论文将按模型分别报告实际调用次数与用量。
+
+```bash
+export OPENAI_BASE_URL=https://api.deepseek.com
+# 通过本机的凭据管理工具向当前进程注入 DEEPSEEK_API_KEY。
+OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --output runs/v3-deepseek --jobs 3
+```
 
 ### 实验命令
 
 `research` 运行开发集进化与验证集冻结。`evaluate` 另行计算冻结策略的样本外结果与费用敏感性。`trade --frozen-from` 使用既有研究归档运行交易团队。`run` 按配置串联所有阶段。`stress` 重新撮合各档费率。每项运行使用独立输出目录，网络中断后以相同命令和目录重试，日志会复用已完成的请求。
 
 ```bash
-factorlab-v3 evaluate --config configs/v3_w3_main.json --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/w3-ablation
-factorlab-v3 trade --frozen-from runs/w3-ablation --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/w3-trading
-factorlab-v3 run --config configs/v3_w1_crash.json --provider codex --model gpt-6.2-astra --output runs/w1
-factorlab-v3 run --config configs/v3_w2_shift.json --provider codex --model gpt-6.2-astra --output runs/w2
+factorlab-v3 evaluate --config configs/v3_w3_main.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w3-ablation
+factorlab-v3 trade --frozen-from runs/w3-ablation --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w3-trading
+factorlab-v3 run --config configs/v3_w1_crash.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w1
+factorlab-v3 run --config configs/v3_w2_shift.json --provider codex --model gpt-6.2-astra --reasoning-effort high --output runs/w2
 ```
 
 已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
 
 ### 核对已归档的账户、图表与论文数值
 
-账户核对器直接读取原始 Qlib 价格和复权因子，逐笔复算费用、非现金零碎股调整和日终资产，并检查三档成本、收益归因及风控干预的 20 日估值。下面的制图、表格和编译命令需要四份通过回放的正式归档。编译使用包含中文字体的 TeX Live、XeLaTeX 和 latexmk。
+账户核对器直接读取原始 Qlib 价格和复权因子，逐笔复算费用、非现金零碎股调整和日终资产，并检查三档成本、收益归因及风控干预的 20 日估值。Astra 的四份归档位于 `results/`，DeepSeek V4.1 Flash 的四份归档位于 `results/deepseek-v4.1-flash/`。跨模型表和 PDF 编译会核验八份独立回放记录。编译使用包含中文字体的 TeX Live、XeLaTeX 和 latexmk。
 
 ```bash
 python scripts/verify_v3_accounts.py --trading results/v3-w3-trading --research results/v3-w3-ablation --data "$QLIB_DATA_DIR"
 python scripts/v3_figures.py --research results/v3-w3-ablation --trading results/v3-w3-trading --cross-window results/v3-w1-crash --cross-window results/v3-w2-shift --output 'docs/期末论文/课程报告单栏版/figures' --format pdf
 python scripts/verify_paper_numbers.py --write
+python scripts/compare_v3_models.py --write
 python scripts/verify_paper_numbers.py --check
+python scripts/compare_v3_models.py --check
 python scripts/build_v3_paper.py
 ```
 
