@@ -1,0 +1,53 @@
+% Editable TikZ source, sized for the report's 160 mm text block.
+\begingroup
+\definecolor{vthreeink}{HTML}{20313F}
+\definecolor{vthreeblue}{HTML}{346783}
+\definecolor{vthreegreen}{HTML}{316F62}
+\definecolor{vthreeochre}{HTML}{9B6935}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  stage/.style={rounded corners=2pt,draw=vthreeink!55,line width=.45pt,
+    align=center,text=vthreeink,text width=43mm,minimum height=15mm,inner sep=1.5mm,
+    font=\linespread{1.02}\fontsize{9bp}{12bp}\selectfont},
+  research/.style={stage,fill=vthreeblue!7,draw=vthreeblue!75},
+  freeze/.style={stage,fill=vthreeochre!8,draw=vthreeochre!72},
+  trade/.style={stage,fill=vthreegreen!7,draw=vthreegreen!76},
+  proof/.style={stage,fill=vthreeink!5},
+  phase/.style={anchor=west,text=vthreeink,font=\heiti\fontsize{9bp}{11bp}\selectfont,inner sep=0pt},
+  link/.style={-{Stealth[length=2mm,width=1.5mm]},draw=vthreeink!85,line width=.7pt},
+  feedback/.style={link,dashed,draw=vthreeblue!95},
+  note/.style={fill=white,text=vthreeblue,inner sep=1.5pt,font=\fontsize{8bp}{10bp}\selectfont}
+]
+\node[phase] at (-2.3,1.77) {开发期\quad 研究策略与因子共同演化};
+\node[research] (meta) at (0,0) {\textbf{第二层\quad 元策略试验}\\调节操作概率、诊断偏好\\比较策略收益，保留或回滚};
+\node[research] (factor) at (5.4,0) {\textbf{第一层\quad 因子提案与修订}\\选择父代并生成因果语法树\\ReAct 调用诊断，评审员复核};
+\node[research] (archive) at (10.8,0) {\textbf{开发期评估与行为档案}\\Qlib 费后评价与衰减\\MAP-Elites 更新格中精英};
+\draw[link] (meta) -- (factor);
+\draw[link] (factor) -- (archive);
+\draw[feedback] (archive.north) -- ++(0,.55) -| (meta.north);
+\node[note] at (5.4,1.30) {按周期回传档案表现、覆盖率与无效提案率};
+
+\node[phase] at (-2.3,-1.36) {验证期\quad 历史成分股与可用行情限定选型样本};
+\node[freeze] (validate) at (10.8,-2.47) {\textbf{验证期排序}\\逐个评估开发期候选\\按验证净信息比率排序};
+\node[freeze] (pool) at (5.4,-2.47) {\textbf{单因子与正交池}\\开发期截面秩相关筛重\\生成等权与 ICIR 权重};
+\node[freeze] (seal) at (0,-2.47) {\textbf{冻结后开放测试期}\\锁定语法树、入池成员与权重\\核验配置、策略及档案摘要};
+\draw[link] (archive) -- (validate);
+\draw[link] (validate) -- (pool);
+\draw[link] (pool) -- (seal);
+
+\node[phase] at (3.1,-3.83) {样本外\quad 五类交易职责与下一交易日执行};
+\node[trade] (analysts) at (0,-4.91) {\textbf{信号分析师与宏观分析师}\\读取当日排名、持仓及历史量价\\形成信号意见与市场状态判断};
+\node[trade] (debate) at (5.4,-4.91) {\textbf{多空辩论席}\\双方各陈述、反驳两轮\\逐条核对引用的快照数值};
+\node[trade] (pm) at (10.8,-4.91) {\textbf{组合经理}\\综合两份分析与辩论记录\\拟定标的、方向与手数};
+\draw[link] (seal) -- (analysts);
+\draw[link] (analysts) -- (debate);
+\draw[link] (debate) -- (pm);
+
+\node[trade] (risk) at (10.8,-6.92) {\textbf{独立风控经理}\\逐单批准、否决或减量\\组合仓位上限约束最终订单};
+\node[trade] (exchange) at (5.4,-6.92) {\textbf{Qlib 模拟撮合}\\次日收盘撮合，检查交易限制\\逐日核对费用、现金与持仓};
+\node[proof] (replay) at (0,-6.92) {\textbf{独立回放与核对}\\重用原始模型响应，重新计算\\核对决策日志、交易账本与净值};
+\draw[link] (pm) -- (risk);
+\draw[link] (risk) -- (exchange);
+\draw[link] (exchange) -- (replay);
+\end{tikzpicture}
+\endgroup

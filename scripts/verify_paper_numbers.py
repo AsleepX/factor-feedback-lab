@@ -14,11 +14,15 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from factorlab.v3.config import unseal
+from factorlab.v3.config import sha256_file, unseal, verify_freeze
 from factorlab.v3.metrics import paired_block_bootstrap
 
 PAPER = ROOT / "docs/期末论文/课程报告单栏版"
 WINDOWS = {"W1": "v3-w1-crash", "W2": "v3-w2-shift", "W3": "v3-w3-ablation"}
+CONFIGS = {"W1": "v3_w1_crash.json", "W2": "v3_w2_shift.json", "W3": "v3_w3_main.json"}
+POOLS = {"orthogonal_pool_ew", "orthogonal_pool_icir_ridge"}
+ACCOUNTS = {"CSI300_BH", "Fixed_Rank_Rule", "Exposure_Matched_Rule", "Full_Agent_Team", "Single_Agent_PM"}
+FIGURES = ("fig_evolution_trajectory", "fig_quintile_and_decay", "fig_trading_attribution", "fig_stress_and_cost")
 LABEL = {"Seed_Rev5": "五日反转", "Random_AST": "随机树", "Linear_AutoResearch": "线性研究",
          "Evo_NoMeta": "进化（固定策略）", "Evo_SelfImproving": "双层进化",
          "orthogonal_pool_ew": "等权池", "orthogonal_pool_icir_ridge": "ICIR 池",
@@ -160,10 +164,10 @@ def _table(key, caption, headers, rows):
 
 def validate_real_archive(directory):
     manifest = unseal(directory / "manifest.json")
-    if not manifest["provider"]["is_llm"] or manifest["provider"]["provider"] == "demo":
+    if manifest["provider"]["is_llm"] is not True or manifest["provider"]["provider"] not in {"codex", "openai"}:
         raise ValueError(f"Real-provider evidence required: {directory.name}")
     verification = read(directory / "verification.json")
-    if not verification["matched"] or verification["model_calls"] != 0 or not verification["files"]:
+    if verification["matched"] is not True or verification["model_calls"] != 0 or not verification["files"]:
         raise ValueError(f"Expected independent zero-model verification for {directory.name}")
     published = {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_file()
                  and p.name not in {".lock", ".DS_Store", "verification.json"}}
@@ -172,6 +176,14 @@ def validate_real_archive(directory):
     for name, digest in verification["files"].items():
         if hashlib.sha256((directory / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Archive differs from replay verification: {directory.name}/{name}")
+    receipt = unseal(directory/"artifacts.json")
+    if receipt != {k:v for k,v in verification["files"].items() if k != "artifacts.json"}:
+        raise ValueError(f"Sealed artifact receipt differs from independent replay: {directory.name}")
+    journal = sorted((directory/"journal").glob("*.json"))
+    if (not journal or len(journal) != read(directory/"usage.json")["attempts"]
+            or verification["journal_attempts_replayed"] != len(journal)
+            or any(read(p)["provider"] != manifest["provider"] for p in journal)):
+        raise ValueError(f"Archived journal count or provider differs from the run: {directory.name}")
     return manifest
 
 
@@ -404,7 +416,13 @@ def _case_tables(research, trading):
         parts.append("样本外交易期无符合预登记规则的建仓后卖出成交。\n")
     risk = cases["risk"]["selected"]
     interventions = read(trading/"risk-interventions.json")
-    if risk != next((r for r in interventions if r["vol_label"] == "HIGH_VOL_STRESS"), None):
+    # Reapply the preregistered event rule independently of the report generator.
+    # An unchanged cap may cancel a purchase even when the reviewer approves it.
+    first_risk = next((r for r in interventions
+                       if r["vol_label"] == "HIGH_VOL_STRESS"
+                       and (r["action"] in {"VETO", "SCALE_DOWN", "LOWER_CAP"}
+                            or r["portfolio_equity_cap"] < r["previous_cap"])), None)
+    if risk != first_risk:
         raise ValueError("Selected risk case differs from the first high-volatility intervention")
     if risk:
         # Only cap-only events archive an index return. Order cuts archive the
@@ -421,10 +439,18 @@ def _case_tables(research, trading):
             if index_return is not None and not math.isclose(index_return, derived, abs_tol=1e-7):
                 raise ValueError("Risk case's index markout differs from the archived index NAV")
             index_return = derived
+        liquidation = risk["action"] == "CAP_LIQUIDATION"
+        quantity = risk["additional_lots"] if liquidation else risk["withheld_lots"]
+        if liquidation:
+            effect = risk["hypothetical_gross_risk_effect_cny"]
+            move = risk["forward_20d_return"]
+            if (risk["side"] != "sell" or quantity <= 0 or risk["withheld_lots"] != 0
+                    or (effect is not None and (move is None or effect * move > 0))):
+                raise ValueError("Additional risk sale has inconsistent quantity or 20-day markout")
         parts.append(_table("risk-case","高波动期首次风控干预及执行后 20 个交易日回报",
-                     ["信号日","动作","标的","减量（手）","标的收益（百分数）","指数收益（百分数）"],
+                     ["信号日","动作","标的","调整手数","标的收益（百分数）","指数收益（百分数）"],
                      [(risk["decision_date"],risk["action"].replace("_",r"\_"),risk["instrument"] or "组合仓位",
-                       risk["withheld_lots"],_fmt(risk["forward_20d_return"],2,True),
+                       quantity,_fmt(risk["forward_20d_return"],2,True),
                        _fmt(index_return,2,True))]))
     else:
         parts.append("样本外交易期无符合预登记规则的高波动期风控干预。\n")
@@ -436,41 +462,104 @@ def render_tables(windows, trading):
                "crosswindow": "".join(_research_tables(windows[w],w) for w in ("W1","W2")),
                "trading": _trading_tables(trading), "stress": _stress_tables(windows, trading),
                "audit": _audit_tables(windows, trading), "cases": _case_tables(windows["W3"], trading)}
-    path = windows["W3"]
-    test = read(path / "out-of-sample.json")
-    pairs = test["paired_bootstrap"]
-    outputs["ablation"] += _table("factor-bootstrap","W3 样本外因子差异的配对区块自助区间",
-                 ["对照","单位","估计","下限","上限","双侧 $p$"],_pair_rows(pairs))
-    q = test["test"]["orthogonal_pool_ew"]
-    outputs["ablation"] += _table("quintiles", "W3 样本外等权池的分组费前年化表现与夏普",
-                ["分组","年化收益（百分数）","年化夏普"],
-                [(f"Q{i+1}",_fmt(r,2,True),_fmt(q["q_sharpe"][i])) for i,r in enumerate(q["q_annual_returns"])])
+    for window, path in windows.items():
+        target = "ablation" if window == "W3" else "crosswindow"
+        test = read(path/"out-of-sample.json")
+        outputs[target] += _table(window+"-factor-bootstrap", window+" 样本外因子差异的配对区块自助区间",
+                     ["对照","单位","估计","下限","上限","双侧 $p$"],_pair_rows(test["paired_bootstrap"]))
+        q = test["test"]["orthogonal_pool_ew"]
+        outputs[target] += _table(window+"-quintiles", window+" 样本外等权池的分组费前年化表现与夏普",
+                    ["分组","年化收益（百分数）","年化夏普"],
+                    [(f"Q{i+1}",_fmt(q["q_annual_returns"][i],2,True),_fmt(q["q_sharpe"][i])) for i in range(5)])
+        decay = [(LABEL[k], *[_fmt(test["test"][k]["decay_curve"][str(h)]["rank_ic"],4)
+                               for h in (1,3,5,10,20)]) for k in ("Seed_Rev5", "orthogonal_pool_ew",
+                                                                  "orthogonal_pool_icir_ridge")]
+        outputs[target] += _table(window+"-decay", window+" 样本外可执行远期收益的平均日截面秩相关",
+                                  ["信号","1 日","3 日","5 日","10 日","20 日"],decay)
     return {f"v3-{key}.tex": "% 由 scripts/verify_paper_numbers.py 从已回放归档生成。\n" + text
             for key,text in outputs.items()}
 
 
+def _check_costs(path, category, expected):
+    scenarios = read(path/"stress.json")["scenarios"]
+    if set(scenarios) != {"1x","2x","3x"}:
+        raise ValueError(f"Incomplete fee scenarios in {path.name}")
+    for i in (1,2,3):
+        row = scenarios[f"{i}x"]
+        if row["cost_multiplier"] != i or row["slippage_bps"] != (10 if i == 3 else 0):
+            raise ValueError(f"Unexpected cost or slippage for {i}x in {path.name}")
+        if expected - set(row[category]):
+            raise ValueError(f"Missing {category} at {i}x in {path.name}")
+
+
 def _check_matrix(windows, trading):
+    if set(windows) != set(WINDOWS) or len({p.resolve() for p in [*windows.values(), trading]}) != 4:
+        raise ValueError("The publication needs three distinct research windows and separate W3 trading evidence")
+    manifests = {}
     for window, path in windows.items():
         manifest = validate_real_archive(path)
+        manifests[window] = manifest
         cfg = manifest["config"]
-        config_file = {"W1": "v3_w1_crash.json", "W2": "v3_w2_shift.json", "W3": "v3_w3_main.json"}[window]
-        if cfg != read(ROOT/"configs"/config_file):
+        if cfg != read(ROOT/"configs"/CONFIGS[window]):
             raise ValueError(f"Expected the registered {window} configuration in {path.name}")
-        needed = set(cfg["arms"]) | {"orthogonal_pool_ew", "orthogonal_pool_icir_ridge"}
+        needed = set(cfg["arms"]) | POOLS
         inside = read(path/"in-sample.json")
         test = read(path/"out-of-sample.json")["test"]
-        if any(needed - set(x) for x in (inside["development"], inside["validation"], test)):
+        if set(inside) != {"development","validation"} or any(needed - set(x) for x in (*inside.values(), test)):
             raise ValueError(f"Missing frozen arm or split result: {path.name}")
+        frozen = verify_freeze(path)
+        if needed - set(frozen["selections"]):
+            raise ValueError(f"Missing registered selection: {path.name}")
         archive = read(path/"archive.json")
-        slots = unseal(path/"run.json")["budget"]["candidate_slots"]
-        if set(archive) != set(cfg["arms"]) or any(len(archive[k]) != n for k,n in slots.items()):
+        plan = unseal(path/"run.json")
+        slots = plan["budget"]["candidate_slots"]
+        if plan["external_freeze"] or plan["command"] != ("evaluate" if window == "W3" else "run"):
+            raise ValueError(f"Expected the registered research command: {path.name}")
+        if set(archive) != set(cfg["arms"]) or set(slots) != set(archive) or any(len(archive[k]) != n for k,n in slots.items()):
             raise ValueError(f"Candidate counts differ from pre-registration: {path.name}")
-    validate_real_archive(trading)
-    expected = {"CSI300_BH", "Fixed_Rank_Rule", "Exposure_Matched_Rule", "Full_Agent_Team", "Single_Agent_PM"}
-    if set(read(trading/"accounts.json")) != expected:
+        _check_costs(path, "factors", needed)
+    manifest = validate_real_archive(trading)
+    parent = windows["W3"]
+    if manifest != manifests["W3"] or unseal(trading/"source-freeze/manifest.json") != manifests["W3"]:
+        raise ValueError("Trading run and parent research have different manifest inputs")
+    for w, other in manifests.items():
+        if any(other[k] != manifest[k] for k in ("provider","runtime","source_sha256","macro_sha256")):
+            raise ValueError(f"{w} has different provider, runtime, source or macro provenance")
+    plan = unseal(trading/"run.json")
+    if plan["external_freeze"] is not True or plan["command"] != "trade":
+        raise ValueError("Expected a separate W3 trading run using the frozen research archive")
+    if set(read(trading/"accounts.json")) != ACCOUNTS:
         raise ValueError("Expected five W3 trading accounts")
-    if read(trading/"source-freeze/frozen_v3.json") != read(windows["W3"]/"frozen_v3.json"):
+    _check_costs(trading, "accounts", ACCOUNTS)
+    if verify_freeze(trading/"source-freeze") != verify_freeze(parent):
         raise ValueError("W3 trading archive has a different freeze from the W3 research archive")
+
+
+def figure_evidence(windows, trading):
+    return {w: sha256_file(p/"artifacts.json") for w,p in {**windows,"W3-trading":trading}.items()}
+
+
+def check_figures(root, included, windows, trading):
+    folder = root/"figures"
+    if folder/"fig_architecture_v3.tex" not in included:
+        raise ValueError("Main paper does not include the registered v3 architecture diagram")
+    references = set()
+    for path in included:
+        tex = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text())
+        graphics = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
+        references.update(root/(name if Path(name).suffix else name+".pdf") for name in graphics)
+    expected = {f"{stem}.pdf" for stem in FIGURES}
+    missing = [name for name in sorted(expected) if folder/name not in references]
+    if missing:
+        raise ValueError(f"Main paper does not include generated figures: {missing}")
+    receipt = read(folder/"v3-figure-evidence.json")
+    if (receipt["source_artifacts"] != figure_evidence(windows, trading)
+            or receipt["renderer_sha256"] != sha256_file(ROOT/"scripts/v3_figures.py")
+            or set(receipt["pdf_sha256"]) != expected):
+        raise ValueError("Paper figures do not match the current archives and renderer")
+    for name in expected:
+        if receipt["pdf_sha256"][name] != sha256_file(folder/name):
+            raise ValueError(f"Paper figure differs from its render receipt: {name}")
 
 
 def paper_inputs(root):
@@ -515,6 +604,7 @@ def main():
             missing = [name for name in rendered if args.paper/"sections"/name not in included]
             if missing:
                 raise ValueError(f"Paper does not include generated tables: {missing}")
+            check_figures(args.paper, included, windows, trading)
         print(f"Verified four replayed real-model archives and {len(rendered)} v3 table sources.")
     except (ValueError, KeyError, IndexError, OSError) as exc:
         p.exit(1, f"Paper verification failed: {exc}\n")

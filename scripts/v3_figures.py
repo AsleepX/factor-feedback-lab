@@ -4,6 +4,12 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+if __package__:
+    from .verify_paper_numbers import (ACCOUNTS, CONFIGS, FIGURES, ROOT, _check_matrix, figure_evidence, sha256_file)
+else:
+    from verify_paper_numbers import (ACCOUNTS, CONFIGS, FIGURES, ROOT, _check_matrix, figure_evidence, sha256_file)
 
 import matplotlib
 matplotlib.use("Agg")
@@ -154,11 +160,16 @@ def _quintiles(directory, output, formats, source):
 def _trading(directory, output, formats, source):
     base = _read(directory / "stress.json")["scenarios"]["1x"]["accounts"]
     required = ("CSI300_BH", "Fixed_Rank_Rule", "Exposure_Matched_Rule", "Full_Agent_Team")
-    if not all(k in base and "nav_file" in base[k] for k in required):
+    if not base:
         return
+    if set(base) != ACCOUNTS:
+        raise ValueError("Trading figure requires all five registered accounts")
     navs = {k: pd.read_csv(directory / base[k]["nav_file"], parse_dates=["date"]).set_index("date")
             for k in _ordered(base)}
     index = (1 + navs["CSI300_BH"]["net_return"]).cumprod()
+    if (not index.index.is_unique or not index.index.is_monotonic_increasing
+            or any(not f.index.equals(index.index) or f.net_return.isna().any() for f in navs.values())):
+        raise ValueError("Trading NAVs must share unique, ordered dates and finite daily returns")
     fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.8))
     for key, frame in navs.items():
         wealth = (1 + frame["net_return"]).cumprod()
@@ -192,10 +203,9 @@ def _trading(directory, output, formats, source):
 
 def _stress(directory, extras, output, formats, source):
     stress = _read(directory / "stress.json")
-    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.3))
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.8))
     scenarios = sorted(stress["scenarios"].values(), key=lambda s: s["cost_multiplier"])
-    focus = [k for k in ("Seed_Rev5", "Evo_SelfImproving", POOL, "orthogonal_pool_icir_ridge")
-             if k in scenarios[0]["factors"]]
+    focus = _ordered(scenarios[0]["factors"])
     for key in focus:
         for a, metric in zip(axes[:2], ("sharpe", "information_ratio")):
             _curves(a, range(len(scenarios)), [s["factors"][key][metric] for s in scenarios],
@@ -212,19 +222,31 @@ def _stress(directory, extras, output, formats, source):
         if record["provider"] != provider:
             raise ValueError("Cross-window charts require the same provider and model")
         vals = _read(run / "out-of-sample.json")["test"]
-        windows.append((record["config"]["periods"]["test"][0][:4], vals))
-    windows.sort(key=lambda x: x[0])
-    for i, k in enumerate(focus):
-        x = np.arange(len(windows)) + (i - (len(focus) - 1) / 2) * .19
-        y = []
-        for _, vals in windows:
-            rel = (vals.get(k, {}).get("benchmarks") or {}).get("SH000300") or {}
-            y.append(rel.get("excess_period_return", np.nan))
-        axes[2].bar(x, y, .18, color=COLORS[list(LABELS).index(k) % len(COLORS)])
-    axes[2].set_xticks(range(len(windows)), [w[0] for w in windows])
-    axes[2].set_xlabel("Test window starting year")
-    axes[2].yaxis.set_major_formatter(PercentFormatter(1))
-    _label(axes[2], "Frozen factors across windows", "Geometric excess return")
+        windows.append((record["config"]["periods"]["test"][0], vals, record["config"]["arms"]))
+    windows.sort(key=lambda row: row[0])
+    if len({start for start, _, _ in windows}) != len(windows):
+        raise ValueError("Cross-window charts cannot repeat a test window")
+    matrix = np.full((len(focus), len(windows)), np.nan)
+    for col, (_, vals, arms) in enumerate(windows):
+        for row, key in enumerate(focus):
+            if key not in arms and key not in {POOL, "orthogonal_pool_icir_ridge"}:
+                continue
+            excess = vals[key]["benchmarks"]["SH000300"]["excess_period_return"]
+            if not np.isfinite(excess):
+                raise ValueError(f"Missing index-relative wealth for {key}")
+            matrix[row, col] = excess
+    bound = max(.01, np.nanmax(np.abs(matrix)))
+    cmap = plt.get_cmap("RdBu").copy()
+    cmap.set_bad("#e9ecef")
+    axes[2].imshow(matrix, cmap=cmap, vmin=-bound, vmax=bound, aspect="auto")
+    for (row,col), val in np.ndenumerate(matrix):
+        label = f"{val:.1%}" if np.isfinite(val) else "n/r"
+        axes[2].text(col,row,label,ha="center",va="center",fontsize=7,
+                     color="white" if np.isfinite(val) and abs(val) > .62*bound else "#17262d")
+    axes[2].set_xticks(range(len(windows)), [w[0][:4] for w in windows])
+    axes[2].set_yticks(range(len(focus)), [LABELS[k] for k in focus])
+    axes[2].set_xlabel("Test start year (n/r = not registered)")
+    axes[2].set_title("Geometric excess vs CSI 300",loc="left",fontweight="bold",fontsize=10)
     _save(fig, output, "fig_stress_and_cost", formats, source)
 
 
@@ -236,17 +258,48 @@ def generate_figures(research_dir, output_dir, trading_dir=None, cross_window_di
     identity, cfg = record["provider"], record["config"]
     provider = identity.get("name", identity.get("provider", identity.get("type", "unknown")))
     caption = f"{cfg['name']}  |  {provider}" + (f" / {identity['model']}" if identity.get("model") else "")
+    trading = Path(trading_dir) if trading_dir else research_dir
+    extras = [Path(x) for x in cross_window_dirs]
+    tr = _read(trading / "manifest.json")["data"]
+    if tr["config"] != cfg or tr["provider"] != identity:
+        raise ValueError("Trading and research evidence must use the same configuration and provider")
+    windows = {}
+    publication = identity["is_llm"] is True
+    if publication:
+        if "pdf" not in formats:
+            raise ValueError("Publication output requires vector PDFs")
+        for key, cfg_file in CONFIGS.items():
+            registered = _read(ROOT / "configs" / cfg_file)
+            matches = [p for p in [research_dir, *extras] if _read(p/"manifest.json")["data"]["config"] == registered]
+            if len(matches) != 1:
+                raise ValueError(f"Supply the registered {key} research archive exactly once")
+            windows[key] = matches[0]
+        if len(extras) != 2 or windows["W3"] != research_dir:
+            raise ValueError("Publication needs W3 research and distinct W1/W2 cross-window inputs")
+        _check_matrix(windows, trading)
+    if not publication and output.resolve().is_relative_to((ROOT/"docs/期末论文").resolve()):
+        raise ValueError("Choose a separate output directory for demonstration figures")
     output.mkdir(parents=True, exist_ok=True)
-    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 8.3, "pdf.fonttype": 42,
-                         "axes.labelcolor": "#33434b", "axes.edgecolor": "#a1aaad"}):
-        _evolution(research_dir, output, formats, caption)
-        _quintiles(research_dir, output, formats, caption)
-        trading = Path(trading_dir) if trading_dir else research_dir
-        tr = _read(trading / "manifest.json")["data"]
-        if tr["config"] != cfg or tr["provider"] != identity:
-            raise ValueError("Trading and research evidence must use the same configuration and provider")
-        _trading(trading, output, formats, caption)
-        _stress(research_dir, [Path(x) for x in cross_window_dirs], output, formats, caption)
+    with TemporaryDirectory(prefix=".v3-figures-", dir=output) as staging, plt.rc_context({
+        "font.family": "DejaVu Sans", "font.size": 8.3, "pdf.fonttype": 42,
+        "axes.labelcolor": "#33434b", "axes.edgecolor": "#a1aaad"}):
+        stage = Path(staging)
+        _evolution(research_dir, stage, formats, caption)
+        _quintiles(research_dir, stage, formats, caption)
+        _trading(trading, stage, formats, caption)
+        _stress(research_dir, extras, stage, formats, caption)
+        receipt = None
+        if publication:
+            hashes = {f"{stem}.pdf": sha256_file(stage/f"{stem}.pdf") for stem in FIGURES}
+            receipt = stage/"v3-figure-evidence.json"
+            receipt.write_text(json.dumps({"source_artifacts": figure_evidence(windows,trading),
+                                           "renderer_sha256": sha256_file(Path(__file__)),
+                                           "pdf_sha256": hashes}, indent=2,sort_keys=True)+"\n")
+        for path in sorted(stage.iterdir()):
+            if path != receipt:
+                path.replace(output/path.name)
+        if receipt is not None:
+            receipt.replace(output/receipt.name)
 
 
 if __name__ == "__main__":
