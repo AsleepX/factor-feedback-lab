@@ -1,0 +1,66 @@
+{
+  "key": "Linear_AutoResearch.g4.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":12,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":4,\"last_development_metrics\":{\"annual_fee_drag\":0.020821141390189295,\"annual_return\":0.1704675737908954,\"annual_vol\":0.2846534315564704,\"avg_exposure\":0.993448304530963,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.52,\"annual_alpha\":0.12152111136524771,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.8304399398002384,\"excess_annual_return\":0.12443243700647111,\"excess_max_drawdown\":-0.1078699118975911,\"excess_period_return\":0.38510140742743815,\"information_ratio\":0.9455313584816021,\"n_days\":700,\"tracking_error\":0.11193361451363604},\"SH000300\":{\"active_win_rate\":0.5357142857142857,\"annual_alpha\":0.12819358266524078,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.9668525666093609,\"excess_annual_return\":0.12844197673605495,\"excess_max_drawdown\":-0.09219512817331621,\"excess_period_return\":0.3988644948943818,\"information_ratio\":1.041433618017617,\"n_days\":700,\"tracking_error\":0.12078426293451537}},\"calmar\":0.363891232316382,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.018359256424091513,\"rank_ic_std\":0.13235554258953341,\"rank_icir\":0.13871165547655237,\"rank_icir_ann\":2.2019792660221693},\"10\":{\"n_days\":689,\"rank_ic\":0.0597842618475275,\"rank_ic_std\":0.14234055147852764,\"rank_icir\":0.42000864283953593,\"rank_icir_ann\":6.66743050470697},\"20\":{\"n_days\":679,\"rank_ic\":0.07856295100592496,\"rank_ic_std\":0.14462773588280403,\"rank_icir\":0.5432080542945563,\"rank_icir_ann\":8.623160530984006},\"3\":{\"n_days\":696,\"rank_ic\":0.03513205856001044,\"rank_ic_std\":0.1335728539710707,\"rank_icir\":0.2630179524921985,\"rank_icir_ann\":4.175280555838551},\"5\":{\"n_days\":694,\"rank_ic\":0.04544028067978492,\"rank_ic_std\":0.13546833957163357,\"rank_icir\":0.3354310005088444,\"rank_icir_ann\":5.324802056207894}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":3.856746664615067,\"ic_win_rate\":0.5530085959885387,\"information_ratio\":1.041433618017617,\"long_short_annual\":0.24562142702535716,\"long_short_sharpe\":1.78499894744624,\"max_drawdown\":-0.4684574912832301,\"mid_vs_bot_spread\":0.12543944905848714,\"monotonicity_spearman\":0.9999999999999999,\"n_days\":700,\"period_return\":0.5484143416724054,\"q_annual_returns\":[-0.10166817782048287,-0.010781595362368557,0.023771271238004266,0.1338290385528953,0.1348340763440401],\"q_mean_daily_returns\":[-0.0002000530018068926,0.00018544781946451343,0.00031175419688910286,0.0007037945564228424,0.0007039987467655709],\"q_sharpe\":[-0.15061891003556643,0.13847666254630228,0.23793064035799907,0.5539320242400065,0.5586351312908283],\"quintile_days\":698,\"rank_ic\":0.018359256424091513,\"rank_ic_std\":0.13235554258953341,\"rank_icir\":0.13871165547655237,\"rank_icir_ann\":2.2019792660221693,\"sharpe\":0.6967669923057923,\"sortino\":0.9395834428516602,\"top_vs_mid_spread\":0.11106280510603583,\"turnover\":0.08331017769345549,\"win_day_rate\":0.5614285714285714},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":1.9315243427906097,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":40},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08331017769345549}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":1.3166117778399484,\"id\":\"Linear_AutoResearch.g1.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.17148406712125683},{\"error\":null,\"fitness\":1.3912135529094825,\"id\":\"Linear_AutoResearch.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.14405295842192714},{\"error\":null,\"fitness\":2.0569219248293193,\"id\":\"Linear_AutoResearch.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12238873918833401},{\"error\":null,\"fitness\":1.2044210551367347,\"id\":\"Linear_AutoResearch.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":40},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.07636842846695485},{\"error\":null,\"fitness\":2.0889332055648744,\"id\":\"Linear_AutoResearch.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.10636057294261804},{\"error\":null,\"fitness\":2.113882942432228,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09065049721048897},{\"error\":null,\"fitness\":0.6629467159032464,\"id\":\"Linear_AutoResearch.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":60},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12772723930708033},{\"error\":null,\"fitness\":1.9315243427906097,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":40},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08331017769345549}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"window\":20,\"arg\":{\"op\":\"corr\",\"window\":30,\"left\":{\"op\":\"return\",\"window\":5,\"arg\":{\"field\":\"close\"}},\"right\":{\"op\":\"return\",\"window\":5,\"arg\":{\"field\":\"volume\"}}}}}},\"hypothesis\":\"A 30-day price-volume return correlation, smoothed over 20 days and cross-sectionally ranked short, improves net ranking returns versus the 40-day parent while keeping turnover contained.\",\"change\":\"Shortened the price-volume correlation lookback from 40 to 30 days, retaining 20-day smoothing and the negative cross-sectional rank.\"}",
+  "usage": {
+    "prompt_tokens": 2703,
+    "completion_tokens": 1445,
+    "total_tokens": 4148,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1300
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2447
+  },
+  "latency_ms": 7904.019,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mean",
+          "window": 20,
+          "arg": {
+            "op": "corr",
+            "window": 30,
+            "left": {
+              "op": "return",
+              "window": 5,
+              "arg": {
+                "field": "close"
+              }
+            },
+            "right": {
+              "op": "return",
+              "window": 5,
+              "arg": {
+                "field": "volume"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "A 30-day price-volume return correlation, smoothed over 20 days and cross-sectionally ranked short, improves net ranking returns versus the 40-day parent while keeping turnover contained.",
+    "change": "Shortened the price-volume correlation lookback from 40 to 30 days, retaining 20-day smoothing and the negative cross-sectional rank."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

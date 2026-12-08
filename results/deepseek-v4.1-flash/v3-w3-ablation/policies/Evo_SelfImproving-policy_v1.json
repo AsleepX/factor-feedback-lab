@@ -1,0 +1,47 @@
+{
+  "hypothesis_priors": [
+    "Favor cross-sectional composite signals with positive information ratio.",
+    "Penalize high-turnover price momentum/reversal variants.",
+    "Shift generation from degraded exploit variants toward explore and crossover.",
+    "Require net return stability after transaction costs."
+  ],
+  "preferred_operators": [
+    "cs_rank",
+    "cs_zscore",
+    "corr",
+    "std",
+    "mean"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price",
+    "high-turnover price momentum reversal without cost control",
+    "reusing degraded exploit variants"
+  ],
+  "diagnostic_playbook": [
+    "turnover_and_microstructure",
+    "ic_decay",
+    "regime_stability",
+    "benchmark_attribution",
+    "pool_redundancy",
+    "quintile_analysis"
+  ],
+  "critic_checklist": [
+    "Check unit scaling and constant-signal handling.",
+    "Check turnover and transaction-cost sensitivity.",
+    "Reject redundant, invalid, or duplicate expressions.",
+    "Compare cross-sectional composite against price momentum/reversal stability."
+  ],
+  "selection_weights": {
+    "exploit": 0.15,
+    "crossover": 0.35,
+    "explore": 0.5
+  },
+  "meta_rationale": "Telemetry shows exploit delta_fitness -0.9383095567186316 and two most_degraded entries, while explore has the best most_improved delta_fitness 0.27275213131715925; shift weight from exploit to explore/crossover.",
+  "expected_improvement_metric": "policy_yield_above_parent",
+  "evidence": {
+    "key": "policy_yield",
+    "value": 0.4544840763693393
+  },
+  "policy_version": "v1",
+  "parent_version": "v0"
+}

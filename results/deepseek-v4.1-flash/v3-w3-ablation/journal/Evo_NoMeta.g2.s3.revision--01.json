@@ -1,0 +1,52 @@
+{
+  "key": "Evo_NoMeta.g2.s3.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":8,\"critique\":{\"critique\":\"AST matches the stated negative 60-day standard deviation of 10-day close returns and is dimensionally consistent, but the claim of an 'empty low volatility_risk niche' is contradicted by g0.s2, which already uses a negative volatility signal. The proposal is a horizon/cross-sectional-rank variant of that family, so redundancy must be justified; turnover is also not supplied for the proposal.\",\"risk_flags\":[\"hypothesis_claims_empty_niche_but_g0.s2_is_low_volatility_signal\",\"potential_redundancy_with_g0.s2_volatility_family\",\"proposal_turnover_not_supplied\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run a next experiment that blends or shifts toward the 10-day signal horizon and compares net alpha, IC t-stat, and information ratio versus the current 1-day setup; include pool redundancy and long-leg attribution diagnostics to test whether weak alpha is horizon-specific or leg-specific.\"],\"economic_diagnosis\":\"Gross alpha is positive but weak and statistically fragile: rank IC is low with a t-stat below 2, active win rate is near 50%, and information ratio is modest after fee drag. Cost drag is not the dominant issue given low turnover; the main bottleneck is insufficient alpha signal strength, with possible horizon mismatch since 10-day IC is higher than 1-day.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.059105538531125525},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.4151582496305202},{\"key\":\"benchmark_attribution.active_win_rate\",\"value\":0.49142857142857144},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.018857270715691075},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.07549793214487845},{\"key\":\"benchmark_attribution.excess_max_drawdown\",\"value\":-0.3823121144076551},{\"key\":\"ic_decay.rank_ic\",\"value\":0.010813490311571564},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":1.36770071792861},{\"key\":\"ic_decay.decay_curve.10.rank_ic\",\"value\":0.018101936747265963}],\"primary_bottleneck\":\"alpha_weak\"},\"generation\":2,\"initial_proposal\":{\"change\":\"Replace the parent’s long-horizon mean-return reversal signal with a negative cross-sectional rank of 60-day standard deviation of 10-day close returns.\",\"hypothesis\":\"Low-volatility stocks should outperform on a risk-adjusted basis; ranking negative 60-day volatility of 10-day close returns targets the empty low volatility_risk niche while keeping turnover low.\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"std\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"occupied_cells\":[[\"low\",\"price_mom_rev\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"],[\"mid\",\"volume_price\"]],\"operator\":\"explore\",\"parents\":[{\"error\":null,\"fitness\":0.856105660182017,\"id\":\"Evo_NoMeta.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"turnover\":0.07549793214487845}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":1.4242408337675394,\"id\":\"Evo_NoMeta.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.20289313941902767},{\"error\":null,\"fitness\":1.128023699107129,\"id\":\"Evo_NoMeta.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.16407737749671253},{\"error\":null,\"fitness\":0.6066012947716183,\"id\":\"Evo_NoMeta.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.20687523872323416},{\"error\":null,\"fitness\":1.4605389038104597,\"id\":\"Evo_NoMeta.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.21075953068820882},{\"error\":null,\"fitness\":1.4370656694107768,\"id\":\"Evo_NoMeta.g1.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":0.21604667793591883},{\"error\":null,\"fitness\":0.856105660182017,\"id\":\"Evo_NoMeta.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"turnover\":0.07549793214487845},{\"error\":null,\"fitness\":1.5009003841607325,\"id\":\"Evo_NoMeta.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":0.18271612974962795},{\"error\":null,\"fitness\":1.9684430410605311,\"id\":\"Evo_NoMeta.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":60},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":0.12088405500365862}],\"slot\":3,\"target_cell\":[\"low\",\"volatility_risk\"]}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"skew\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":10},\"window\":60}},\"hypothesis\":\"Stocks with more positive 10-day return skew over 60 days should have lower crash-risk and outperform, targeting low volatility_risk without duplicating the std-based g0.s2 signal.\",\"change\":\"Replace the negative 60-day std ranking with a positive cross-sectional rank of 60-day skew of 10-day close returns, keeping the 10-day horizon while shifting risk measurement from volatility to skew.\"}",
+  "usage": {
+    "prompt_tokens": 2192,
+    "completion_tokens": 2883,
+    "total_tokens": 5075,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2755
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2192
+  },
+  "latency_ms": 15247.139,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "cs_rank",
+      "arg": {
+        "op": "skew",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 10
+        },
+        "window": 60
+      }
+    },
+    "hypothesis": "Stocks with more positive 10-day return skew over 60 days should have lower crash-risk and outperform, targeting low volatility_risk without duplicating the std-based g0.s2 signal.",
+    "change": "Replace the negative 60-day std ranking with a positive cross-sectional rank of 60-day skew of 10-day close returns, keeping the 10-day horizon while shifting risk measurement from volatility to skew."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

@@ -1,0 +1,71 @@
+{
+  "key": "Evo_NoMeta.g5.s3.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"quintile_analysis\",\"regime_stability\",\"pool_redundancy\"],\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"benchmark_attribution\":{\"active_win_rate\":0.4614285714285714,\"annual_alpha\":0.07055472755803166,\"annual_fee_drag\":0.041187170322478234,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.7405136005652745,\"excess_annual_return\":0.06506316250564481,\"excess_max_drawdown\":-0.1780717173756351,\"excess_period_return\":0.19135907572674737,\"gross_period_return\":0.4784690863544485,\"information_ratio\":0.4256401309395476,\"n_days\":700,\"net_period_return\":0.3187249270174366,\"tracking_error\":0.12153324034030959,\"turnover\":0.16407737749671253},\"ic_decay\":{\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.02168383529693013,\"rank_ic_std\":0.24503720587640643,\"rank_icir\":0.08849201173093352,\"rank_icir_ann\":1.4047671363351628},\"10\":{\"n_days\":689,\"rank_ic\":0.06429358022140212,\"rank_ic_std\":0.229857566417961,\"rank_icir\":0.27971052344865616,\"rank_icir_ann\":4.44026690479707},\"20\":{\"n_days\":679,\"rank_ic\":0.08901428211703521,\"rank_ic_std\":0.2332196617737602,\"rank_icir\":0.38167571910547343,\"rank_icir_ann\":6.0589142053489615},\"3\":{\"n_days\":696,\"rank_ic\":0.038744970384289944,\"rank_ic_std\":0.2355356151538114,\"rank_icir\":0.16449728997030189,\"rank_icir_ann\":2.6113135236329903},\"5\":{\"n_days\":694,\"rank_ic\":0.048186499518332336,\"rank_ic_std\":0.23561113132581665,\"rank_icir\":0.2045170754334916,\"rank_icir_ann\":3.246607922779537}},\"first_half_decay_horizon\":null,\"ic_t_stat_nw\":2.437644908397293,\"rank_ic\":0.02168383529693013},\"turnover_and_microstructure\":{\"implied_holding_days\":12.189370835355241,\"mean_top30_jaccard\":0.8143488590940708,\"order_restrictions\":{\"buy_candidates\":1828,\"definition\":\"Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits.\",\"filtered_before_submission\":{\"invalid_factor\":0,\"limit_down\":48,\"limit_up\":49,\"missing_close\":928,\"missing_quote\":0,\"other\":0},\"full_fills\":3516,\"partial_fills\":0,\"positive_order_zero_fill_rate\":0.0,\"ranked_candidates\":4541,\"restricted_candidates\":1025,\"sell_candidates\":2713,\"status\":\"measured\",\"submitted\":3516,\"submitted_positive\":3516,\"zero_fills_after_submission\":{\"invalid_factor\":0,\"limit_down\":0,\"limit_up\":0,\"missing_close\":0,\"missing_quote\":0,\"other\":0},\"zero_size\":0},\"rejection_denominator\":\"Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.\",\"suspension_limit_rejection_rate\":0.22572120678264698,\"turnover\":0.16407737749671253}},\"step\":4,\"version_id\":\"Evo_NoMeta.g0.s2\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"cost_drag\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.07055472755803166},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.041187170322478234},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.16407737749671253},{\"key\":\"ic_decay.decay_curve.20.rank_ic\",\"value\":0.08901428211703521},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":12.189370835355241},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.8143488590940708}],\"economic_diagnosis\":\"Alpha is positive, but annual fee drag is large relative to annual alpha, so cost is the primary bottleneck; turnover is low and signal IC improves at longer horizons, which argues against high turnover being the main issue.\",\"actionable_directions\":[\"Test a longer rebalance/holding horizon aligned with the stronger 20-day IC to reduce fee drag while monitoring alpha decay.\",\"Run a cost-sensitivity experiment that estimates net excess return after higher/lower transaction-cost assumptions, using the observed low turnover and high top30 overlap as controls.\"]}}",
+  "usage": {
+    "prompt_tokens": 1255,
+    "completion_tokens": 1595,
+    "total_tokens": 2850,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1302
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 231
+  },
+  "latency_ms": 8531.317,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "cost_drag",
+      "key_observations": [
+        {
+          "key": "benchmark_attribution.annual_alpha",
+          "value": 0.07055472755803166
+        },
+        {
+          "key": "benchmark_attribution.annual_fee_drag",
+          "value": 0.041187170322478234
+        },
+        {
+          "key": "benchmark_attribution.turnover",
+          "value": 0.16407737749671253
+        },
+        {
+          "key": "ic_decay.decay_curve.20.rank_ic",
+          "value": 0.08901428211703521
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 12.189370835355241
+        },
+        {
+          "key": "turnover_and_microstructure.mean_top30_jaccard",
+          "value": 0.8143488590940708
+        }
+      ],
+      "economic_diagnosis": "Alpha is positive, but annual fee drag is large relative to annual alpha, so cost is the primary bottleneck; turnover is low and signal IC improves at longer horizons, which argues against high turnover being the main issue.",
+      "actionable_directions": [
+        "Test a longer rebalance/holding horizon aligned with the stronger 20-day IC to reduce fee drag while monitoring alpha decay.",
+        "Run a cost-sensitivity experiment that estimates net excess return after higher/lower transaction-cost assumptions, using the observed low turnover and high top30 overlap as controls."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

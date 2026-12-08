@@ -1,0 +1,66 @@
+{
+  "key": "Linear_AutoResearch.g3.s2.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":10,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":3,\"last_development_metrics\":{\"annual_fee_drag\":0.022672398610820325,\"annual_return\":0.1732339461075727,\"annual_vol\":0.28432159031404686,\"avg_exposure\":0.9937228337376247,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.5328571428571428,\"annual_alpha\":0.1240556083367965,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.8281079323025299,\"excess_annual_return\":0.12709000637051093,\"excess_max_drawdown\":-0.12448704284174639,\"excess_period_return\":0.39421400746703195,\"information_ratio\":0.955083656071229,\"n_days\":700,\"tracking_error\":0.11324194201422894},\"SH000300\":{\"active_win_rate\":0.53,\"annual_alpha\":0.1304384218942206,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.9678718345437329,\"excess_annual_return\":0.13110902255203483,\"excess_max_drawdown\":-0.0979903054931609,\"excess_period_return\":0.408067642464087,\"information_ratio\":1.0729799158145568,\"n_days\":700,\"tracking_error\":0.11939419878046063}},\"calmar\":0.38905950976165005,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.02094085907330435,\"rank_ic_std\":0.13461922664576356,\"rank_icir\":0.15555622770295685,\"rank_icir_ann\":2.4693785603361604},\"10\":{\"n_days\":689,\"rank_ic\":0.06685161912263303,\"rank_ic_std\":0.1360525543130731,\"rank_icir\":0.49136614494425085,\"rank_icir_ann\":7.800195733194032},\"20\":{\"n_days\":679,\"rank_ic\":0.08304487031032737,\"rank_ic_std\":0.13587906795043037,\"rank_icir\":0.6111675003586478,\"rank_icir_ann\":9.701983292123765},\"3\":{\"n_days\":696,\"rank_ic\":0.038695455399906556,\"rank_ic_std\":0.13207536641153023,\"rank_icir\":0.2929801101542008,\"rank_icir_ann\":4.6509150633379495},\"5\":{\"n_days\":694,\"rank_ic\":0.050304928736159875,\"rank_ic_std\":0.13232691134526156,\"rank_icir\":0.38015644909074064,\"rank_icir_ann\":6.034796541548918}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":4.501765950108469,\"ic_win_rate\":0.5644699140401146,\"information_ratio\":1.0729799158145568,\"long_short_annual\":0.3040926865810969,\"long_short_sharpe\":2.048866064441908,\"max_drawdown\":-0.445263363986916,\"mid_vs_bot_spread\":0.14925893480026442,\"monotonicity_spearman\":0.9999999999999999,\"n_days\":700,\"period_return\":0.5586013796145863,\"q_annual_returns\":[-0.11314346851411594,-0.017886192334170326,0.03611546628614848,0.10024791865797011,0.17668629784436085],\"q_mean_daily_returns\":[-0.00024749096096291623,0.00015666900580951177,0.00035782466888848607,0.0005908586833417904,0.000842022944419646],\"q_sharpe\":[-0.184827338421445,0.11705773470358309,0.2741365106459401,0.45777084327553685,0.677887207188543],\"quintile_days\":698,\"rank_ic\":0.02094085907330435,\"rank_ic_std\":0.13461922664576356,\"rank_icir\":0.15555622770295685,\"rank_icir_ann\":2.4693785603361604,\"sharpe\":0.7057357147665506,\"sortino\":0.9473365214946231,\"top_vs_mid_spread\":0.14057083155821237,\"turnover\":0.09065049721048897,\"win_day_rate\":0.5457142857142857},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":2.113882942432228,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09065049721048897}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":0.6066012947716183,\"id\":\"Linear_AutoResearch.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.20687523872323416},{\"error\":\"three rejected responses for Linear_AutoResearch.g1.s1.author; see journal\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g1.s1\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":1.3166117778399484,\"id\":\"Linear_AutoResearch.g1.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.17148406712125683},{\"error\":null,\"fitness\":1.3912135529094825,\"id\":\"Linear_AutoResearch.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.14405295842192714},{\"error\":null,\"fitness\":2.0569219248293193,\"id\":\"Linear_AutoResearch.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12238873918833401},{\"error\":null,\"fitness\":1.2044210551367347,\"id\":\"Linear_AutoResearch.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":40},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.07636842846695485},{\"error\":null,\"fitness\":2.0889332055648744,\"id\":\"Linear_AutoResearch.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.10636057294261804},{\"error\":null,\"fitness\":2.113882942432228,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09065049721048897}],\"slot\":2}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"right\":{\"op\":\"std\",\"arg\":{\"field\":\"volume\"},\"window\":60},\"window\":30},\"window\":20}}},\"hypothesis\":\"Parent has monotone quintiles and rising IC to 20d but high drawdown; negative price-return vs volume-volatility correlation targets an unoccupied liquidity niche and should stabilize net ranks.\",\"change\":\"Swap corr right leg from return(volume,5) to std(volume,60); keep corr30, mean20, cs_rank, neg.\"}",
+  "usage": {
+    "prompt_tokens": 2600,
+    "completion_tokens": 6105,
+    "total_tokens": 8705,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5951
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2344
+  },
+  "latency_ms": 31274.155,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mean",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "right": {
+              "op": "std",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 60
+            },
+            "window": 30
+          },
+          "window": 20
+        }
+      }
+    },
+    "hypothesis": "Parent has monotone quintiles and rising IC to 20d but high drawdown; negative price-return vs volume-volatility correlation targets an unoccupied liquidity niche and should stabilize net ranks.",
+    "change": "Swap corr right leg from return(volume,5) to std(volume,60); keep corr30, mean20, cs_rank, neg."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

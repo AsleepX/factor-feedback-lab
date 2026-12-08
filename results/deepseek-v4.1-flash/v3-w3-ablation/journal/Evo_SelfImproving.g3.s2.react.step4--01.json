@@ -1,0 +1,79 @@
+{
+  "key": "Evo_SelfImproving.g3.s2.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"quintile_analysis\",\"regime_stability\",\"pool_redundancy\"],\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"diagnostic_playbook\":[\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"pool_redundancy\",\"quintile_analysis\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"benchmark_attribution\":{\"active_win_rate\":0.5014285714285714,\"annual_alpha\":0.08325587573082507,\"annual_fee_drag\":0.04595746897420556,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.9184350232736568,\"excess_annual_return\":0.07883853545155439,\"excess_max_drawdown\":-0.2835821374673537,\"excess_period_return\":0.23465521925758215,\"gross_period_return\":0.5525046726378584,\"information_ratio\":0.640821882115306,\"n_days\":700,\"net_period_return\":0.3666497759409295,\"tracking_error\":0.12068638037961028,\"turnover\":0.18300115773688927},\"ic_decay\":{\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.031182646250324953,\"rank_ic_std\":0.16137014256114013,\"rank_icir\":0.193236776986241,\"rank_icir_ann\":3.0675387363434585},\"10\":{\"n_days\":689,\"rank_ic\":0.058957168548117105,\"rank_ic_std\":0.15854766452422855,\"rank_icir\":0.37185769166033683,\"rank_icir_ann\":5.903057851438731},\"20\":{\"n_days\":679,\"rank_ic\":0.0648753629816194,\"rank_ic_std\":0.14456875186332838,\"rank_icir\":0.4487509378440987,\"rank_icir_ann\":7.123700292854934},\"3\":{\"n_days\":696,\"rank_ic\":0.045336166594422564,\"rank_ic_std\":0.1585217835992148,\"rank_icir\":0.2859932910485315,\"rank_icir_ann\":4.540002748483976},\"5\":{\"n_days\":694,\"rank_ic\":0.04837959240838759,\"rank_ic_std\":0.16091954258457092,\"rank_icir\":0.30064460556716904,\"rank_icir_ann\":4.7725851560630055}},\"first_half_decay_horizon\":null,\"ic_t_stat_nw\":5.1745084293876635,\"rank_ic\":0.031182646250324953},\"turnover_and_microstructure\":{\"implied_holding_days\":10.928892607747919,\"mean_top30_jaccard\":0.671244614440062,\"order_restrictions\":{\"buy_candidates\":2029,\"definition\":\"Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits.\",\"filtered_before_submission\":{\"invalid_factor\":0,\"limit_down\":40,\"limit_up\":67,\"missing_close\":1366,\"missing_quote\":0,\"other\":0},\"full_fills\":3905,\"partial_fills\":0,\"positive_order_zero_fill_rate\":0.0,\"ranked_candidates\":5378,\"restricted_candidates\":1473,\"sell_candidates\":3349,\"status\":\"measured\",\"submitted\":3905,\"submitted_positive\":3905,\"zero_fills_after_submission\":{\"invalid_factor\":0,\"limit_down\":0,\"limit_up\":0,\"missing_close\":0,\"missing_quote\":0,\"other\":0},\"zero_size\":0},\"rejection_denominator\":\"Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.\",\"suspension_limit_rejection_rate\":0.27389364075864636,\"turnover\":0.18300115773688927}},\"step\":4,\"version_id\":\"Evo_SelfImproving.g3.s1\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"cost_drag\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.04595746897420556},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.08325587573082507},{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.18300115773688927},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":10.928892607747919},{\"key\":\"ic_decay.decay_curve.1.rank_ic\",\"value\":0.031182646250324953},{\"key\":\"ic_decay.decay_curve.10.rank_ic\",\"value\":0.058957168548117105},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.640821882115306},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.27389364075864636}],\"economic_diagnosis\":\"Alpha is present (IC t-stat 5.17, IR 0.64), but annual fee drag of 4.60% is material versus annual alpha 8.33%; daily turnover 0.183 implies ~10.9-day holding, so cost drag from trading is the main leakage.\",\"actionable_directions\":[\"Re-run with a turnover penalty or longer rebalance horizon (target 20-day holding) and compare net alpha after fees.\",\"Test execution timing/filtering to reduce the 27.4% suspension/limit rejection rate, especially missing-close candidates.\"]}}",
+  "usage": {
+    "prompt_tokens": 1273,
+    "completion_tokens": 6001,
+    "total_tokens": 7274,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5643
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1145
+  },
+  "latency_ms": 28586.021,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "cost_drag",
+      "key_observations": [
+        {
+          "key": "benchmark_attribution.annual_fee_drag",
+          "value": 0.04595746897420556
+        },
+        {
+          "key": "benchmark_attribution.annual_alpha",
+          "value": 0.08325587573082507
+        },
+        {
+          "key": "turnover_and_microstructure.turnover",
+          "value": 0.18300115773688927
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 10.928892607747919
+        },
+        {
+          "key": "ic_decay.decay_curve.1.rank_ic",
+          "value": 0.031182646250324953
+        },
+        {
+          "key": "ic_decay.decay_curve.10.rank_ic",
+          "value": 0.058957168548117105
+        },
+        {
+          "key": "benchmark_attribution.information_ratio",
+          "value": 0.640821882115306
+        },
+        {
+          "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+          "value": 0.27389364075864636
+        }
+      ],
+      "economic_diagnosis": "Alpha is present (IC t-stat 5.17, IR 0.64), but annual fee drag of 4.60% is material versus annual alpha 8.33%; daily turnover 0.183 implies ~10.9-day holding, so cost drag from trading is the main leakage.",
+      "actionable_directions": [
+        "Re-run with a turnover penalty or longer rebalance horizon (target 20-day holding) and compare net alpha after fees.",
+        "Test execution timing/filtering to reduce the 27.4% suspension/limit rejection rate, especially missing-close candidates."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

@@ -1,0 +1,43 @@
+{
+  "key": "Evo_SelfImproving.g2.s2.critic",
+  "role": "ADVERSARIAL_CRITIC",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=ADVERSARIAL_CRITIC\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReview dimensional consistency, constant or duplicate risk, previous failures and whether the hypothesis matches the AST. A nonempty deterministic_flags list requires REVISE. Return exactly {verdict: APPROVE|REVISE, critique: nonempty short text, risk_flags: list of strings}.\nEvidence:\n{\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"deterministic_flags\":[],\"history\":[{\"error\":null,\"fitness\":1.4242408337675394,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.20289313941902767},{\"error\":null,\"fitness\":1.128023699107129,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.16407737749671253},{\"error\":null,\"fitness\":0.6066012947716183,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.20687523872323416},{\"error\":null,\"fitness\":0.8110303762689699,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.2049689543561502},{\"error\":null,\"fitness\":1.5291602304046272,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.20979612925767105},{\"error\":null,\"fitness\":1.6969929650846987,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"turnover\":0.1408058841773957},{\"error\":null,\"fitness\":0.43358430914600493,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":20}},\"op\":\"cs_rank\"},\"turnover\":0.14773078859891814}],\"proposal\":{\"change\":\"Crossover merges parent 1 negative 20-day realized volatility with parent 2 negative 10-day mean of 20-day returns, then cross-sectionally z-scores the sum into a low-vol/reversal composite.\",\"hypothesis\":\"Combining low short-horizon volatility with smoothed 20-day reversal should preserve stronger 20-day IC while reducing fast cost-heavy signal reliance and improving net ranking returns after fee drag.\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"}},\"op\":\"cs_zscore\"}}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"verdict\":\"APPROVE\",\"critique\":\"AST matches the stated low-vol/reversal crossover: negative 20-day realized volatility plus negative 10-day mean of 20-day returns, then cs_zscore. Components are dimensionless and nonconstant; history has no failures and deterministic_flags is empty. Minor horizon/scale and cost-modeling risks remain but are not disqualifying.\",\"risk_flags\":[\"Mixed horizons may create implicit weighting between daily volatility and 20-day return reversal.\",\"Transaction costs are not represented in the AST; turnover is only inferred from related parents.\",\"The second branch repeats a prior g1.s3 component, though the combined tree is not exactly redundant.\"]}",
+  "usage": {
+    "prompt_tokens": 1053,
+    "completion_tokens": 1417,
+    "total_tokens": 2470,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1275
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 541
+  },
+  "latency_ms": 8456.337,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "verdict": "APPROVE",
+    "critique": "AST matches the stated low-vol/reversal crossover: negative 20-day realized volatility plus negative 10-day mean of 20-day returns, then cs_zscore. Components are dimensionless and nonconstant; history has no failures and deterministic_flags is empty. Minor horizon/scale and cost-modeling risks remain but are not disqualifying.",
+    "risk_flags": [
+      "Mixed horizons may create implicit weighting between daily volatility and 20-day return reversal.",
+      "Transaction costs are not represented in the AST; turnover is only inferred from related parents.",
+      "The second branch repeats a prior g1.s3 component, though the combined tree is not exactly redundant."
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

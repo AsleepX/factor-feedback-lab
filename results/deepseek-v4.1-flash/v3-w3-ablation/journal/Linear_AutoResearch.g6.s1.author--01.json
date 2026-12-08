@@ -1,0 +1,83 @@
+{
+  "key": "Linear_AutoResearch.g6.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":18,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":6,\"last_development_metrics\":{\"annual_fee_drag\":0.03760500525424186,\"annual_return\":0.12185450496811945,\"annual_vol\":0.25040819271259357,\"avg_exposure\":0.9920301641856272,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.49,\"annual_alpha\":0.08130451525786983,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.7065103034265203,\"excess_annual_return\":0.07773134705682128,\"excess_max_drawdown\":-0.1801371730698601,\"excess_period_return\":0.23113870801023917,\"information_ratio\":0.38394677814871453,\"n_days\":700,\"tracking_error\":0.1410523853943317},\"SH000300\":{\"active_win_rate\":0.5,\"annual_alpha\":0.0838820098841265,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.8652849418694711,\"excess_annual_return\":0.08157435843894234,\"excess_max_drawdown\":-0.11475982171252175,\"excess_period_return\":0.2433719420762963,\"information_ratio\":0.7157728141145925,\"n_days\":700,\"tracking_error\":0.10353656469988425}},\"calmar\":0.2888232156283878,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.02492485046842172,\"rank_ic_std\":0.20251667286924901,\"rank_icir\":0.12307554788100815,\"rank_icir_ann\":1.9537637529970207},\"10\":{\"n_days\":689,\"rank_ic\":0.06998639163878224,\"rank_ic_std\":0.18568432022773576,\"rank_icir\":0.3769106166473627,\"rank_icir_ann\":5.983270548893539},\"20\":{\"n_days\":679,\"rank_ic\":0.09471554055016397,\"rank_ic_std\":0.18833008936957624,\"rank_icir\":0.5029230372439083,\"rank_icir_ann\":7.983655710915938},\"3\":{\"n_days\":696,\"rank_ic\":0.04274664216310741,\"rank_ic_std\":0.19304930802652645,\"rank_icir\":0.22142862152727166,\"rank_icir_ann\":3.515070394278024},\"5\":{\"n_days\":694,\"rank_ic\":0.053110394927440754,\"rank_ic_std\":0.19064838935294082,\"rank_icir\":0.278577726817924,\"rank_icir_ann\":4.422284315771495}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":3.6454297607163295,\"ic_win_rate\":0.5544412607449857,\"information_ratio\":0.7157728141145925,\"long_short_annual\":0.24777236505046107,\"long_short_sharpe\":1.1742088917757199,\"max_drawdown\":-0.4218999663964085,\"mid_vs_bot_spread\":0.2080941890123329,\"monotonicity_spearman\":0.8999999999999998,\"n_days\":700,\"period_return\":0.3762983864204592,\"q_annual_returns\":[-0.1225967339273224,-0.01535290801750111,0.0854974550850105,0.07870189925389148,0.16014614538067162],\"q_mean_daily_returns\":[-0.00022059058659685518,0.0001928507647631484,0.0005474582339359007,0.0004848762961392135,0.0007422925775968929],\"q_sharpe\":[-0.14417286392726486,0.13650864375546998,0.41438183222008157,0.4030291845184977,0.6779547923535416],\"quintile_days\":698,\"rank_ic\":0.02492485046842172,\"rank_ic_std\":0.20251667286924901,\"rank_icir\":0.12307554788100815,\"rank_icir_ann\":1.9537637529970207,\"sharpe\":0.5856716591336156,\"sortino\":0.7855964810519035,\"top_vs_mid_spread\":0.07464869029566112,\"turnover\":0.1498749464961787,\"win_day_rate\":0.5385714285714286},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":1.583632002945882,\"id\":\"Linear_AutoResearch.g5.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20}},\"op\":\"neg\"},\"turnover\":0.1498749464961787}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":0.6629467159032464,\"id\":\"Linear_AutoResearch.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":60},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12772723930708033},{\"error\":null,\"fitness\":1.9315243427906097,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":40},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08331017769345549},{\"error\":\"canonical AST already submitted\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s1\",\"status\":\"duplicate\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":1.838105240447458,\"id\":\"Linear_AutoResearch.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"cs_rank\"}},\"turnover\":0.16310673966084785},{\"error\":\"AST exceeds 6 levels or 25 nodes\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s3\",\"status\":\"invalid\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":null},{\"error\":null,\"fitness\":1.6720442699226556,\"id\":\"Linear_AutoResearch.g5.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"}},\"turnover\":0.18835254184779254},{\"error\":null,\"fitness\":0.864836826809833,\"id\":\"Linear_AutoResearch.g5.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18715935981411622},{\"error\":null,\"fitness\":1.583632002945882,\"id\":\"Linear_AutoResearch.g5.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20}},\"op\":\"neg\"},\"turnover\":0.1498749464961787}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"sub\",\"left\":{\"op\":\"neg\",\"arg\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"std\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":20}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"right\":{\"op\":\"return\",\"arg\":{\"field\":\"volume\"},\"window\":5},\"window\":30},\"window\":20}}},\"hypothesis\":\"Diagnostics show strongest ICIR at 20 days but high drawdown (-42%); unit-ranking both legs preserves the low-volatility/low-correlation tilt without scale dominance and should improve net risk-adjusted returns after costs.\",\"change\":\"Replace parent's neg(add(...)) with sub(neg(cs_rank(20d std of 5d close return)), cs_rank(20d mean of 30d close-volume return corr)); keep same windows and negative tilt.\"}",
+  "usage": {
+    "prompt_tokens": 2981,
+    "completion_tokens": 5057,
+    "total_tokens": 8038,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4839
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2725
+  },
+  "latency_ms": 24853.57,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "sub",
+      "left": {
+        "op": "neg",
+        "arg": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mean",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "right": {
+              "op": "return",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 5
+            },
+            "window": 30
+          },
+          "window": 20
+        }
+      }
+    },
+    "hypothesis": "Diagnostics show strongest ICIR at 20 days but high drawdown (-42%); unit-ranking both legs preserves the low-volatility/low-correlation tilt without scale dominance and should improve net risk-adjusted returns after costs.",
+    "change": "Replace parent's neg(add(...)) with sub(neg(cs_rank(20d std of 5d close return)), cs_rank(20d mean of 30d close-volume return corr)); keep same windows and negative tilt."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

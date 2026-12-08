@@ -1,0 +1,72 @@
+{
+  "key": "Evo_SelfImproving.g4.s2.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"benchmark_attribution\",\"regime_stability\",\"pool_redundancy\"],\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"diagnostic_playbook\":[\"turnover_and_microstructure\",\"ic_decay\",\"regime_stability\",\"benchmark_attribution\",\"pool_redundancy\",\"quintile_analysis\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"ic_decay\":{\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.017606539225930102,\"rank_ic_std\":0.14054568237307394,\"rank_icir\":0.12527271509624974,\"rank_icir_ann\":1.988642701239142},\"10\":{\"n_days\":689,\"rank_ic\":0.013467818556266066,\"rank_ic_std\":0.13549607057397298,\"rank_icir\":0.0993963773208716,\"rank_icir_ann\":1.5778685736706008},\"20\":{\"n_days\":679,\"rank_ic\":0.01788748074950974,\"rank_ic_std\":0.13549058239312814,\"rank_icir\":0.1320201037855821,\"rank_icir_ann\":2.095754176065523},\"3\":{\"n_days\":696,\"rank_ic\":0.024801302191315613,\"rank_ic_std\":0.1370582352948279,\"rank_icir\":0.1809544836030114,\"rank_icir_ann\":2.8725633734141},\"5\":{\"n_days\":694,\"rank_ic\":0.019258800907854878,\"rank_ic_std\":0.13646325356989872,\"rank_icir\":0.14112810887943694,\"rank_icir_ann\":2.2403392745750197}},\"first_half_decay_horizon\":null,\"ic_t_stat_nw\":3.446322780425293,\"rank_ic\":0.017606539225930102},\"quintile_analysis\":{\"dropped_days\":2,\"long_short_annual\":0.08940319048557877,\"long_short_sharpe\":0.6864270426022908,\"mid_vs_bot_spread\":0.06529147939206104,\"monotonicity_spearman\":0.9999999999999999,\"n_days\":698,\"q_annual_returns\":[-0.029382858819247404,0.02122159285658909,0.03590862057281363,0.06271362511211853,0.06708551106406535],\"q_mean_daily_returns\":[9.843857177833203e-05,0.0002969349067546821,0.00035938463299949866,0.0004574887317400889,0.0004761000848100922],\"q_sharpe\":[0.0753872608201946,0.22918094665386846,0.27396524133273326,0.3514127023567612,0.3634023665474778],\"top_vs_mid_spread\":0.03117689049125172},\"turnover_and_microstructure\":{\"implied_holding_days\":9.667662560020915,\"mean_top30_jaccard\":0.5281152011044445,\"order_restrictions\":{\"buy_candidates\":2333,\"definition\":\"Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits.\",\"filtered_before_submission\":{\"invalid_factor\":0,\"limit_down\":66,\"limit_up\":73,\"missing_close\":1198,\"missing_quote\":0,\"other\":0},\"full_fills\":4482,\"partial_fills\":0,\"positive_order_zero_fill_rate\":0.0,\"ranked_candidates\":5820,\"restricted_candidates\":1337,\"sell_candidates\":3487,\"status\":\"measured\",\"submitted\":4483,\"submitted_positive\":4482,\"zero_fills_after_submission\":{\"invalid_factor\":0,\"limit_down\":0,\"limit_up\":0,\"missing_close\":0,\"missing_quote\":0,\"other\":0},\"zero_size\":1},\"rejection_denominator\":\"Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.\",\"suspension_limit_rejection_rate\":0.2297250859106529,\"turnover\":0.20687523872323416}},\"step\":4,\"version_id\":\"Evo_SelfImproving.g0.s3\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"high_turnover\",\"key_observations\":[{\"key\":\"turnover_and_microstructure.turnover\",\"value\":0.20687523872323416},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":9.667662560020915},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.5281152011044445},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.2297250859106529},{\"key\":\"ic_decay.rank_ic\",\"value\":0.017606539225930102},{\"key\":\"quintile_analysis.long_short_sharpe\",\"value\":0.6864270426022908}],\"economic_diagnosis\":\"Signal is monotonic and statistically positive, but portfolio churn is high: implied holding is about 9.7 days and top-30 Jaccard is about 0.53. Combined with a 22.97% rejection rate, implementation and turnover friction likely consume the modest long-short spread.\",\"actionable_directions\":[\"Backtest a turnover-penalized Top-K with a longer rebalance interval and compare net long-short Sharpe.\",\"Audit missing_close/suspension and limit filters to reduce the 22.97% pre-submission rejection rate.\",\"Run transaction-cost sensitivity using turnover 0.2069 and Jaccard 0.528 to estimate break-even costs.\"]}}",
+  "usage": {
+    "prompt_tokens": 1342,
+    "completion_tokens": 1729,
+    "total_tokens": 3071,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1401
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 190
+  },
+  "latency_ms": 8154.714,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "high_turnover",
+      "key_observations": [
+        {
+          "key": "turnover_and_microstructure.turnover",
+          "value": 0.20687523872323416
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 9.667662560020915
+        },
+        {
+          "key": "turnover_and_microstructure.mean_top30_jaccard",
+          "value": 0.5281152011044445
+        },
+        {
+          "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+          "value": 0.2297250859106529
+        },
+        {
+          "key": "ic_decay.rank_ic",
+          "value": 0.017606539225930102
+        },
+        {
+          "key": "quintile_analysis.long_short_sharpe",
+          "value": 0.6864270426022908
+        }
+      ],
+      "economic_diagnosis": "Signal is monotonic and statistically positive, but portfolio churn is high: implied holding is about 9.7 days and top-30 Jaccard is about 0.53. Combined with a 22.97% rejection rate, implementation and turnover friction likely consume the modest long-short spread.",
+      "actionable_directions": [
+        "Backtest a turnover-penalized Top-K with a longer rebalance interval and compare net long-short Sharpe.",
+        "Audit missing_close/suspension and limit filters to reduce the 22.97% pre-submission rejection rate.",
+        "Run transaction-cost sensitivity using turnover 0.2069 and Jaccard 0.528 to estimate break-even costs."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

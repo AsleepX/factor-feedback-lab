@@ -1,0 +1,44 @@
+{
+  "key": "Evo_SelfImproving.g3.s1.critic",
+  "role": "ADVERSARIAL_CRITIC",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=ADVERSARIAL_CRITIC\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReview dimensional consistency, constant or duplicate risk, previous failures and whether the hypothesis matches the AST. A nonempty deterministic_flags list requires REVISE. Return exactly {verdict: APPROVE|REVISE, critique: nonempty short text, risk_flags: list of strings}.\nEvidence:\n{\"critic_checklist\":[\"Check unit scaling and constant-signal handling.\",\"Check turnover and transaction-cost sensitivity.\",\"Reject redundant, invalid, or duplicate expressions.\",\"Compare cross-sectional composite against price momentum/reversal stability.\"],\"deterministic_flags\":[\"AST exceeds 6 levels or 25 nodes\"],\"history\":[{\"error\":null,\"fitness\":1.128023699107129,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.16407737749671253},{\"error\":null,\"fitness\":0.6066012947716183,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.20687523872323416},{\"error\":null,\"fitness\":0.8110303762689699,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.2049689543561502},{\"error\":null,\"fitness\":1.5291602304046272,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.20979612925767105},{\"error\":null,\"fitness\":1.6969929650846987,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"},\"op\":\"cs_zscore\"},\"turnover\":0.1408058841773957},{\"error\":null,\"fitness\":0.43358430914600493,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":20}},\"op\":\"cs_rank\"},\"turnover\":0.14773078859891814},{\"error\":null,\"fitness\":1.565776652816667,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"neg\"}},\"op\":\"cs_zscore\"},\"turnover\":0.14997850837858753},{\"error\":null,\"fitness\":1.269505818078255,\"id\":\"Evo_SelfImproving.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20}},\"op\":\"cs_zscore\"},\"turnover\":0.15417701582332757}],\"proposal\":{\"change\":\"Crossover combines parent momentum cs_zscore with parent negative return-volume corr by equal-weighting their cross-sectional ranks before z-scoring.\",\"hypothesis\":\"Ranked medium-term momentum plus ranked negative short-term return-volume correlation preserves the lower-turnover momentum mechanism while diversifying with the volume-price signal.\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":10},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"op\":\"cs_zscore\"}}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"verdict\":\"REVISE\",\"critique\":\"Nonempty deterministic_flags requires REVISE: the AST exceeds the allowed complexity. The hypothesis matches the rank-add-zscore AST and units are dimensionless, but the correlation leg duplicates a prior component and may be unstable for constant or low-variance inputs.\",\"risk_flags\":[\"deterministic_flags nonempty: AST exceeds 6 levels or 25 nodes\",\"duplicate/redundant corr-rank leg with prior g1.s2\",\"corr undefined/unstable when return or volume variance is zero\",\"turnover and transaction-cost sensitivity not evidenced for proposal\"]}",
+  "usage": {
+    "prompt_tokens": 1271,
+    "completion_tokens": 1577,
+    "total_tokens": 2848,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1448
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1271
+  },
+  "latency_ms": 8052.946,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "verdict": "REVISE",
+    "critique": "Nonempty deterministic_flags requires REVISE: the AST exceeds the allowed complexity. The hypothesis matches the rank-add-zscore AST and units are dimensionless, but the correlation leg duplicates a prior component and may be unstable for constant or low-variance inputs.",
+    "risk_flags": [
+      "deterministic_flags nonempty: AST exceeds 6 levels or 25 nodes",
+      "duplicate/redundant corr-rank leg with prior g1.s2",
+      "corr undefined/unstable when return or volume variance is zero",
+      "turnover and transaction-cost sensitivity not evidenced for proposal"
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

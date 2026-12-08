@@ -1,0 +1,45 @@
+{
+  "key": "Evo_NoMeta.g5.s2.critic",
+  "role": "ADVERSARIAL_CRITIC",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=ADVERSARIAL_CRITIC\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReview dimensional consistency, constant or duplicate risk, previous failures and whether the hypothesis matches the AST. A nonempty deterministic_flags list requires REVISE. Return exactly {verdict: APPROVE|REVISE, critique: nonempty short text, risk_flags: list of strings}.\nEvidence:\n{\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"deterministic_flags\":[],\"history\":[{\"error\":null,\"fitness\":-2.2350699242891885,\"id\":\"Evo_NoMeta.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":10},\"op\":\"skew\",\"window\":60},\"op\":\"cs_rank\"},\"turnover\":0.13367296766469836},{\"error\":\"three rejected responses for Evo_NoMeta.g3.s1.author; see journal\",\"fitness\":null,\"id\":\"Evo_NoMeta.g3.s1\",\"status\":\"invalid\",\"tree\":null,\"turnover\":null},{\"error\":null,\"fitness\":1.237211347217802,\"id\":\"Evo_NoMeta.g3.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.21161491337126237},{\"error\":null,\"fitness\":1.0981795359300033,\"id\":\"Evo_NoMeta.g3.s3\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"volume\"},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":0.07660981091760181},{\"error\":null,\"fitness\":1.3679393159127826,\"id\":\"Evo_NoMeta.g4.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.10713194523632333},{\"error\":\"canonical AST already submitted\",\"fitness\":null,\"id\":\"Evo_NoMeta.g4.s2\",\"status\":\"duplicate\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":60},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":1.0874210929012886,\"id\":\"Evo_NoMeta.g4.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60}},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.0880261161639566},{\"error\":null,\"fitness\":1.11539636798851,\"id\":\"Evo_NoMeta.g5.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"field\":\"high\"},\"op\":\"div\",\"right\":{\"field\":\"low\"}},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.13680657635318694}],\"proposal\":{\"change\":\"Crossover: combine parent1 mean-return and parent2 return-volatility into a single risk-adjusted ratio instead of separate additive rank legs.\",\"hypothesis\":\"Risk-adjusted short-term reversal: penalize high 20-day mean one-day returns relative to their volatility, combining the parents' reversal and low-volatility mechanisms to reduce noisy high-vol exposures and cost drag.\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"div\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20}},\"op\":\"neg\"}}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"verdict\":\"REVISE\",\"critique\":\"Supplied deterministic_flags is empty, units are consistent, and the AST is not an evidence duplicate; the hypothesis broadly matches neg(mean(return1,20)/std(return1,20)). However, dividing by 20-day return std without epsilon, winsorization, or cs_rank creates zero/near-zero denominator and outlier-exposure risk, and turnover/cost impact is unverified.\",\"risk_flags\":[\"division_by_zero_or_near_zero_std\",\"constant_signal_risk_zero_std\",\"outlier_sensitivity_no_cs_rank\",\"turnover_cost_unverified\",\"prior_invalid_and_duplicate_failures_context\"]}",
+  "usage": {
+    "prompt_tokens": 1295,
+    "completion_tokens": 2733,
+    "total_tokens": 4028,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2585
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1295
+  },
+  "latency_ms": 13825.102,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "verdict": "REVISE",
+    "critique": "Supplied deterministic_flags is empty, units are consistent, and the AST is not an evidence duplicate; the hypothesis broadly matches neg(mean(return1,20)/std(return1,20)). However, dividing by 20-day return std without epsilon, winsorization, or cs_rank creates zero/near-zero denominator and outlier-exposure risk, and turnover/cost impact is unverified.",
+    "risk_flags": [
+      "division_by_zero_or_near_zero_std",
+      "constant_signal_risk_zero_std",
+      "outlier_sensitivity_no_cs_rank",
+      "turnover_cost_unverified",
+      "prior_invalid_and_duplicate_failures_context"
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

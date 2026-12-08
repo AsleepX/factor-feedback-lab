@@ -1,0 +1,87 @@
+{
+  "key": "Evo_NoMeta.g6.s3.revision",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":20,\"critique\":{\"critique\":\"The AST is dimensionally plausible because both branches are cross-sectional ranks, but the hypothesis overstates what the tree implements: multiplying by a negative-correlation rank is not clearly a gate, and the claimed 'empty high volume_price cell' is unsupported by the supplied evidence. The corr(return20, volume,60) component already appears in prior trials (g4.s2, g6.s2), so redundancy and duplicate risk remain. Correlation can be constant or undefined, and reduced turnover is not demonstrated; prior short-term reversal trial g5.s2 had high turnover. Need clearer gating semantics and transaction-cost/turnover validation.\",\"risk_flags\":[\"hypothesis_ast_mismatch\",\"redundancy_with_prior_corr_signals\",\"possible_constant_or_undefined_corr\",\"turnover_reduction_unsubstantiated\",\"transaction_costs_not_addressed\"],\"verdict\":\"REVISE\"},\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Run a cost-aware rebalance experiment that lowers turnover and lengthens holding period, then compare net excess annual return against the current baseline.\",\"Add an explicit transaction-cost penalty to portfolio construction and test whether net information ratio improves from 0.11852657352825817.\",\"Separately test stricter liquidity and limit/suspension filters to reduce the 0.2359208523592085 rejection rate, while treating it as execution refinement rather than alpha repair.\"],\"economic_diagnosis\":\"Signal is statistically positive but economically consumed by trading costs: annual fee drag 0.05295066987118415 exceeds annual alpha 0.012029173190051715, leaving net excess annual return of only 0.00035299826847245974. Turnover 0.21075953068820882 and implied holding period 9.489487822777223 days imply cost drag is the primary bottleneck; 23.59% suspension/limit rejection is a secondary execution issue.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.05295066987118415},{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.012029173190051715},{\"key\":\"benchmark_attribution.excess_annual_return\",\"value\":0.00035299826847245974},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.21075953068820882},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.11852657352825817},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":9.489487822777223},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.2359208523592085},{\"key\":\"ic_decay.rank_ic\",\"value\":0.035858753908849135},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":4.7161804916490215}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":6,\"initial_proposal\":{\"change\":\"Explore the empty high volume_price cell by gating the parent short-term reversal signal with a 60-day return-volume correlation rank.\",\"hypothesis\":\"Negative return-volume correlation identifies liquidity-driven reversal candidates; multiplying by short-term reversal targets high volume-price opportunity while reducing unfiltered turnover.\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"}}},\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"low\",\"cross_sectional_composite\"],[\"low\",\"price_mom_rev\"],[\"mid\",\"cross_sectional_composite\"],[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"],[\"mid\",\"volume_price\"]],\"operator\":\"explore\",\"parents\":[{\"error\":null,\"fitness\":1.4605389038104597,\"id\":\"Evo_NoMeta.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.21075953068820882}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":1.3679393159127826,\"id\":\"Evo_NoMeta.g4.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.10713194523632333},{\"error\":\"canonical AST already submitted\",\"fitness\":null,\"id\":\"Evo_NoMeta.g4.s2\",\"status\":\"duplicate\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":60},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":1.0874210929012886,\"id\":\"Evo_NoMeta.g4.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60}},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.0880261161639566},{\"error\":null,\"fitness\":1.11539636798851,\"id\":\"Evo_NoMeta.g5.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"mean\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"field\":\"high\"},\"op\":\"div\",\"right\":{\"field\":\"low\"}},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.13680657635318694},{\"error\":null,\"fitness\":1.2153434798561216,\"id\":\"Evo_NoMeta.g5.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"mean\",\"window\":20},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"div\",\"right\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"max2\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"abs\"},\"op\":\"cs_rank\"}}},\"turnover\":0.26537931507891593},{\"error\":null,\"fitness\":1.4235296279005953,\"id\":\"Evo_NoMeta.g5.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09600379116692546},{\"error\":null,\"fitness\":0.9212382185697707,\"id\":\"Evo_NoMeta.g6.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.061631373600106495},{\"error\":null,\"fitness\":1.370165359706116,\"id\":\"Evo_NoMeta.g6.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"std\",\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":20},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":60},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.1431794530101661}],\"slot\":3,\"target_cell\":[\"high\",\"volume_price\"]}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"min2\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"neg\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":1},\"window\":20}}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mul\",\"left\":{\"op\":\"div\",\"left\":{\"field\":\"volume\"},\"right\":{\"op\":\"mean\",\"arg\":{\"field\":\"volume\"},\"window\":20}},\"right\":{\"op\":\"abs\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":1}}}}},\"hypothesis\":\"Short-term reversal is more implementable among liquid volume-price-active names; min2 gating requires both high reversal rank and high volume-ratio-times-absolute-return rank, targeting high volume_price while aiming to reduce ungated turnover.\",\"change\":\"Replace the redundant return-volume corr multiplier with a min2 gate: reversal rank must co-occur with high volume-price activity rank.\"}",
+  "usage": {
+    "prompt_tokens": 2596,
+    "completion_tokens": 2574,
+    "total_tokens": 5170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2372
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2596
+  },
+  "latency_ms": 13935.461,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "min2",
+      "left": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "neg",
+          "arg": {
+            "op": "mean",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 1
+            },
+            "window": 20
+          }
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "field": "volume"
+            },
+            "right": {
+              "op": "mean",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 20
+            }
+          },
+          "right": {
+            "op": "abs",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 1
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "Short-term reversal is more implementable among liquid volume-price-active names; min2 gating requires both high reversal rank and high volume-ratio-times-absolute-return rank, targeting high volume_price while aiming to reduce ungated turnover.",
+    "change": "Replace the redundant return-volume corr multiplier with a min2 gate: reversal rank must co-occur with high volume-price activity rank."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

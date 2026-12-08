@@ -1,0 +1,80 @@
+{
+  "key": "Linear_AutoResearch.g5.s3.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":17,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":5,\"last_development_metrics\":{\"annual_fee_drag\":0.0470088443511011,\"annual_return\":0.08662221779412782,\"annual_vol\":0.2369539793765553,\"avg_exposure\":0.9890451355061582,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.46714285714285714,\"annual_alpha\":0.05178311107648898,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.6445243709198503,\"excess_annual_return\":0.04388476521598084,\"excess_max_drawdown\":-0.23261339461943242,\"excess_period_return\":0.12671133902516063,\"information_ratio\":0.11680037999546658,\"n_days\":700,\"tracking_error\":0.16182723787960396},\"SH000300\":{\"active_win_rate\":0.47,\"annual_alpha\":0.052384370958815415,\"benchmark_period_return\":0.10690802956530465,\"beta\":0.8134920548310488,\"excess_annual_return\":0.047607085296308416,\"excess_max_drawdown\":-0.1522007382504449,\"excess_period_return\":0.13790692847864472,\"information_ratio\":0.3617845450106532,\"n_days\":700,\"tracking_error\":0.1073941183238208}},\"calmar\":0.24783802223615953,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.019110758338749523,\"rank_ic_std\":0.22408511794463587,\"rank_icir\":0.0852834785015539,\"rank_icir_ann\":1.3538332503458104},\"10\":{\"n_days\":689,\"rank_ic\":0.048089453713573795,\"rank_ic_std\":0.20968891255901786,\"rank_icir\":0.22933713149968674,\"rank_icir_ann\":3.6406140980465316},\"20\":{\"n_days\":679,\"rank_ic\":0.06988313328019485,\"rank_ic_std\":0.2159838612889257,\"rank_icir\":0.32355719942755756,\"rank_icir_ann\":5.136311307539086},\"3\":{\"n_days\":696,\"rank_ic\":0.030764057849320153,\"rank_ic_std\":0.21440490941153528,\"rank_icir\":0.1434857901983517,\"rank_icir_ann\":2.2777663052185666},\"5\":{\"n_days\":694,\"rank_ic\":0.03637192939291561,\"rank_ic_std\":0.21635401014864952,\"rank_icir\":0.16811303551954357,\"rank_icir_ann\":2.6687117047972833}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":2.421170924592558,\"ic_win_rate\":0.5601719197707736,\"information_ratio\":0.3617845450106532,\"long_short_annual\":0.1135142562264928,\"long_short_sharpe\":0.5715067834805295,\"max_drawdown\":-0.3495114148045749,\"mid_vs_bot_spread\":0.13654925055855527,\"monotonicity_spearman\":0.9999999999999999,\"n_days\":700,\"period_return\":0.25955831603100465,\"q_annual_returns\":[-0.08042014836974154,0.01382020680630247,0.05612910218881373,0.07904954418815358,0.09999788512076235],\"q_mean_daily_returns\":[-2.1272148820855516e-05,0.00031448866422142165,0.0004459550285301982,0.000491874218708969,0.0005163617919411993],\"q_sharpe\":[-0.013588404990039583,0.22007879793246463,0.33256638362188035,0.40277573182251136,0.49567612798015137],\"quintile_days\":698,\"rank_ic\":0.019110758338749523,\"rank_ic_std\":0.22408511794463587,\"rank_icir\":0.0852834785015539,\"rank_icir_ann\":1.3538332503458104,\"sharpe\":0.47014131577512214,\"sortino\":0.6337114071819381,\"top_vs_mid_spread\":0.043868782931948624,\"turnover\":0.18715935981411622,\"win_day_rate\":0.5342857142857143},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":0.864836826809833,\"id\":\"Linear_AutoResearch.g5.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18715935981411622}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":2.113882942432228,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09065049721048897},{\"error\":null,\"fitness\":0.6629467159032464,\"id\":\"Linear_AutoResearch.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":60},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12772723930708033},{\"error\":null,\"fitness\":1.9315243427906097,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":40},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08331017769345549},{\"error\":\"canonical AST already submitted\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s1\",\"status\":\"duplicate\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":1.838105240447458,\"id\":\"Linear_AutoResearch.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"cs_rank\"}},\"turnover\":0.16310673966084785},{\"error\":\"AST exceeds 6 levels or 25 nodes\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s3\",\"status\":\"invalid\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":null},{\"error\":null,\"fitness\":1.6720442699226556,\"id\":\"Linear_AutoResearch.g5.s1\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"}},\"turnover\":0.18835254184779254},{\"error\":null,\"fitness\":0.864836826809833,\"id\":\"Linear_AutoResearch.g5.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.18715935981411622}],\"slot\":3}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"add\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"std\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":20}},\"right\":{\"op\":\"mean\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"right\":{\"op\":\"return\",\"arg\":{\"field\":\"volume\"},\"window\":5},\"window\":30},\"window\":20}}},\"hypothesis\":\"Low 5-day momentum volatility plus low price-volume return correlation identifies stable, less crowded names.\",\"change\":\"Combined the parent low-volatility rank with the recent price-volume correlation mechanism and negated their sum.\"}",
+  "usage": {
+    "prompt_tokens": 2890,
+    "completion_tokens": 6397,
+    "total_tokens": 9287,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6240
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2634
+  },
+  "latency_ms": 32045.526,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "add",
+        "left": {
+          "op": "cs_rank",
+          "arg": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "window": 20
+          }
+        },
+        "right": {
+          "op": "mean",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "right": {
+              "op": "return",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 5
+            },
+            "window": 30
+          },
+          "window": 20
+        }
+      }
+    },
+    "hypothesis": "Low 5-day momentum volatility plus low price-volume return correlation identifies stable, less crowded names.",
+    "change": "Combined the parent low-volatility rank with the recent price-volume correlation mechanism and negated their sum."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

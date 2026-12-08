@@ -1,0 +1,94 @@
+{
+  "key": "Linear_AutoResearch.g5.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":15,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"generation\":5,\"last_development_metrics\":{\"annual_fee_drag\":0.04094403244331512,\"annual_return\":0.10411681062825906,\"annual_vol\":0.2962929178560671,\"avg_exposure\":0.989990174717622,\"benchmarks\":{\"CSI300_EW\":{\"active_win_rate\":0.5128571428571429,\"annual_alpha\":0.06299172625549729,\"benchmark_period_return\":0.11790684304356458,\"beta\":0.8687332180385774,\"excess_annual_return\":0.06069128604184737,\"excess_max_drawdown\":-0.12783109773363488,\"excess_period_return\":0.17782443062361386,\"information_ratio\":0.4772327663969163,\"n_days\":700,\"tracking_error\":0.10655073073965159},\"SH000300\":{\"active_win_rate\":0.5342857142857143,\"annual_alpha\":0.07020265075676624,\"benchmark_period_return\":0.10690802956530465,\"beta\":1.008255167924622,\"excess_annual_return\":0.06447353539026568,\"excess_max_drawdown\":-0.21122190264884788,\"excess_period_return\":0.18952790632037453,\"information_ratio\":0.569451501179288,\"n_days\":700,\"tracking_error\":0.12433288735304387}},\"calmar\":0.23346652744582824,\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.02876320881929029,\"rank_ic_std\":0.15905335452596492,\"rank_icir\":0.1808400011745417,\"rank_icir_ann\":2.8707460212027947},\"10\":{\"n_days\":689,\"rank_ic\":0.0522127575854131,\"rank_ic_std\":0.16543001530643,\"rank_icir\":0.3156184050923174,\"rank_icir_ann\":5.010286854414684},\"20\":{\"n_days\":679,\"rank_ic\":0.06377837718998587,\"rank_ic_std\":0.1641545282863495,\"rank_icir\":0.388526456478444,\"rank_icir_ann\":6.1676662896667365},\"3\":{\"n_days\":696,\"rank_ic\":0.03796203536448957,\"rank_ic_std\":0.1603433747748854,\"rank_icir\":0.2367546237428674,\"rank_icir_ann\":3.758363137009772},\"5\":{\"n_days\":694,\"rank_ic\":0.04191945535936363,\"rank_ic_std\":0.1601553556542557,\"rank_icir\":0.261742451185083,\"rank_icir_ann\":4.155032600305158}},\"dropped_days\":2,\"ic_days\":698,\"ic_t_stat_nw\":4.721106765992196,\"ic_win_rate\":0.5816618911174785,\"information_ratio\":0.569451501179288,\"long_short_annual\":0.34314191381904036,\"long_short_sharpe\":1.7850778425860145,\"max_drawdown\":-0.4459603343028157,\"mid_vs_bot_spread\":0.15772187321424858,\"monotonicity_spearman\":0.9999999999999999,\"n_days\":700,\"period_return\":0.3166979908980281,\"q_annual_returns\":[-0.12053985521269783,-0.022700074232062772,0.03718201800155074,0.0964336139374038,0.19489254679576273],\"q_mean_daily_returns\":[-0.0002961277394531212,0.0001300202276087537,0.00035726725025445223,0.0005878149568342829,0.0009345195053410108],\"q_sharpe\":[-0.22925563892939216,0.09880572332016396,0.2765070163139634,0.4441508779927242,0.6974894833987741],\"quintile_days\":698,\"rank_ic\":0.02876320881929029,\"rank_ic_std\":0.15905335452596492,\"rank_icir\":0.1808400011745417,\"rank_icir_ann\":2.8707460212027947,\"sharpe\":0.48381133708509216,\"sortino\":0.6531617150066069,\"top_vs_mid_spread\":0.157710528794212,\"turnover\":0.16310673966084785,\"win_day_rate\":0.5242857142857142},\"operator\":\"linear\",\"parents\":[{\"error\":null,\"fitness\":1.838105240447458,\"id\":\"Linear_AutoResearch.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"cs_rank\"}},\"turnover\":0.16310673966084785}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":1.2044210551367347,\"id\":\"Linear_AutoResearch.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":20},\"op\":\"mean\",\"window\":40},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.07636842846695485},{\"error\":null,\"fitness\":2.0889332055648744,\"id\":\"Linear_AutoResearch.g2.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":20},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.10636057294261804},{\"error\":null,\"fitness\":2.113882942432228,\"id\":\"Linear_AutoResearch.g3.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.09065049721048897},{\"error\":null,\"fitness\":0.6629467159032464,\"id\":\"Linear_AutoResearch.g3.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"std\",\"window\":60},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.12772723930708033},{\"error\":null,\"fitness\":1.9315243427906097,\"id\":\"Linear_AutoResearch.g3.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":40},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":0.08331017769345549},{\"error\":\"canonical AST already submitted\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s1\",\"status\":\"duplicate\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"},\"turnover\":null},{\"error\":null,\"fitness\":1.838105240447458,\"id\":\"Linear_AutoResearch.g4.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"sub\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"cs_rank\"}},\"turnover\":0.16310673966084785},{\"error\":\"AST exceeds 6 levels or 25 nodes\",\"fitness\":null,\"id\":\"Linear_AutoResearch.g4.s3\",\"status\":\"invalid\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"left\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"close\"}},\"op\":\"div\",\"right\":{\"left\":{\"field\":\"high\"},\"op\":\"sub\",\"right\":{\"field\":\"low\"}}},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"add\",\"right\":{\"arg\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"corr\",\"right\":{\"arg\":{\"field\":\"volume\"},\"op\":\"return\",\"window\":5},\"window\":30},\"op\":\"mean\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"neg\"}},\"turnover\":null}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"sub\",\"left\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"div\",\"left\":{\"op\":\"sub\",\"left\":{\"field\":\"high\"},\"right\":{\"field\":\"close\"}},\"right\":{\"op\":\"sub\",\"left\":{\"field\":\"high\"},\"right\":{\"field\":\"low\"}}},\"window\":20}},\"right\":{\"op\":\"cs_rank\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"corr\",\"left\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"right\":{\"op\":\"return\",\"arg\":{\"field\":\"volume\"},\"window\":5},\"window\":30},\"window\":20}}},\"hypothesis\":\"Smoothed 30d close-volume return correlation is a more stable negative signal; subtracting it from 20d range-position preserves diversification and reduces turnover.\",\"change\":\"Crossover g4.s2 range-position leg with g3.s1 corr-mean mechanism: add 20d mean over the corr leg; no new fields.\"}",
+  "usage": {
+    "prompt_tokens": 2923,
+    "completion_tokens": 2554,
+    "total_tokens": 5477,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2339
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2667
+  },
+  "latency_ms": 12824.05,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "sub",
+      "left": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mean",
+          "arg": {
+            "op": "div",
+            "left": {
+              "op": "sub",
+              "left": {
+                "field": "high"
+              },
+              "right": {
+                "field": "close"
+              }
+            },
+            "right": {
+              "op": "sub",
+              "left": {
+                "field": "high"
+              },
+              "right": {
+                "field": "low"
+              }
+            }
+          },
+          "window": 20
+        }
+      },
+      "right": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "mean",
+          "arg": {
+            "op": "corr",
+            "left": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 5
+            },
+            "right": {
+              "op": "return",
+              "arg": {
+                "field": "volume"
+              },
+              "window": 5
+            },
+            "window": 30
+          },
+          "window": 20
+        }
+      }
+    },
+    "hypothesis": "Smoothed 30d close-volume return correlation is a more stable negative signal; subtracting it from 20d range-position preserves diversification and reduces turnover.",
+    "change": "Crossover g4.s2 range-position leg with g3.s1 corr-mean mechanism: add 20d mean over the corr leg; no new fields."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

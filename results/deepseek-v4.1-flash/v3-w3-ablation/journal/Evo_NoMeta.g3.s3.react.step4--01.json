@@ -1,0 +1,100 @@
+{
+  "key": "Evo_NoMeta.g3.s3.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"ic_decay\",\"regime_stability\",\"pool_redundancy\"],\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"benchmark_attribution\":{\"active_win_rate\":0.49142857142857144,\"annual_alpha\":0.059105538531125525,\"annual_fee_drag\":0.018857270715691075,\"benchmark_period_return\":0.10690802956530465,\"beta\":1.0584668177014571,\"excess_annual_return\":0.0487311145812217,\"excess_max_drawdown\":-0.3823121144076551,\"excess_period_return\":0.14130159845069934,\"gross_period_return\":0.3311375336965412,\"information_ratio\":0.4151582496305202,\"n_days\":700,\"net_period_return\":0.26331590348079614,\"tracking_error\":0.15258569036439432,\"turnover\":0.07549793214487845},\"quintile_analysis\":{\"dropped_days\":2,\"long_short_annual\":0.16927997341218748,\"long_short_sharpe\":0.9001180234198352,\"mid_vs_bot_spread\":0.10097664588118993,\"monotonicity_spearman\":0.7,\"n_days\":698,\"q_annual_returns\":[-0.08265477635199414,0.06762190235108023,0.01832186952919579,0.05851650098306749,0.1042664809581686],\"q_mean_daily_returns\":[-7.415569910581738e-05,0.0004648756705531756,0.0002730736071487997,0.0004325771045411781,0.0006212355308575601],\"q_sharpe\":[-0.051150270696971784,0.3663053194059381,0.21739839992373933,0.3393978272090676,0.46390060184248566],\"top_vs_mid_spread\":0.0859446114289728},\"turnover_and_microstructure\":{\"implied_holding_days\":26.49079177641654,\"mean_top30_jaccard\":0.9088759518808533,\"order_restrictions\":{\"buy_candidates\":869,\"definition\":\"Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits.\",\"filtered_before_submission\":{\"invalid_factor\":0,\"limit_down\":31,\"limit_up\":58,\"missing_close\":1719,\"missing_quote\":0,\"other\":0},\"full_fills\":1599,\"partial_fills\":0,\"positive_order_zero_fill_rate\":0.0,\"ranked_candidates\":3407,\"restricted_candidates\":1808,\"sell_candidates\":2538,\"status\":\"measured\",\"submitted\":1599,\"submitted_positive\":1599,\"zero_fills_after_submission\":{\"invalid_factor\":0,\"limit_down\":0,\"limit_up\":0,\"missing_close\":0,\"missing_quote\":0,\"other\":0},\"zero_size\":0},\"rejection_denominator\":\"Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.\",\"suspension_limit_rejection_rate\":0.530672145582624,\"turnover\":0.07549793214487845}},\"step\":4,\"version_id\":\"Evo_NoMeta.g1.s3\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"regime_fragile\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.059105538531125525},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":0.4151582496305202},{\"key\":\"benchmark_attribution.active_win_rate\",\"value\":0.49142857142857144},{\"key\":\"benchmark_attribution.excess_max_drawdown\",\"value\":-0.3823121144076551},{\"key\":\"benchmark_attribution.tracking_error\",\"value\":0.15258569036439432},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.018857270715691075},{\"key\":\"quintile_analysis.long_short_annual\",\"value\":0.16927997341218748},{\"key\":\"quintile_analysis.monotonicity_spearman\",\"value\":0.7},{\"key\":\"quintile_analysis.q_annual_returns.0\",\"value\":-0.08265477635199414},{\"key\":\"quintile_analysis.q_annual_returns.4\",\"value\":0.1042664809581686},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":26.49079177641654},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.9088759518808533},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.530672145582624}],\"economic_diagnosis\":\"Gross alpha exists and the long-short spread is strong, but benchmark-relative delivery is fragile: low IR, active win rate near 49%, high tracking error, and a large excess drawdown. Fee drag is material at about 1.89% annual versus 5.91% annual alpha, but it is secondary to the regime/drawdown fragility.\",\"actionable_directions\":[\"Run regime_stability over 2015-01-05 to 2017-12-29 to localize the subperiods driving the -0.3823 excess max drawdown and ~49% active win rate; test beta/tracking-error controls or a regime filter.\",\"Run ic_decay and a cost-aware rebalance test; if signal decay is fast, reduce turnover or trade less frequently, otherwise retain the signal and focus on regime hedging.\",\"Run pool_redundancy; with mean_top30_jaccard 0.9089, test diversification or position-limit constraints to reduce concentration risk.\"]}}",
+  "usage": {
+    "prompt_tokens": 1131,
+    "completion_tokens": 5120,
+    "total_tokens": 6251,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4556
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1003
+  },
+  "latency_ms": 22311.401,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "regime_fragile",
+      "key_observations": [
+        {
+          "key": "benchmark_attribution.annual_alpha",
+          "value": 0.059105538531125525
+        },
+        {
+          "key": "benchmark_attribution.information_ratio",
+          "value": 0.4151582496305202
+        },
+        {
+          "key": "benchmark_attribution.active_win_rate",
+          "value": 0.49142857142857144
+        },
+        {
+          "key": "benchmark_attribution.excess_max_drawdown",
+          "value": -0.3823121144076551
+        },
+        {
+          "key": "benchmark_attribution.tracking_error",
+          "value": 0.15258569036439432
+        },
+        {
+          "key": "benchmark_attribution.annual_fee_drag",
+          "value": 0.018857270715691075
+        },
+        {
+          "key": "quintile_analysis.long_short_annual",
+          "value": 0.16927997341218748
+        },
+        {
+          "key": "quintile_analysis.monotonicity_spearman",
+          "value": 0.7
+        },
+        {
+          "key": "quintile_analysis.q_annual_returns.0",
+          "value": -0.08265477635199414
+        },
+        {
+          "key": "quintile_analysis.q_annual_returns.4",
+          "value": 0.1042664809581686
+        },
+        {
+          "key": "turnover_and_microstructure.implied_holding_days",
+          "value": 26.49079177641654
+        },
+        {
+          "key": "turnover_and_microstructure.mean_top30_jaccard",
+          "value": 0.9088759518808533
+        },
+        {
+          "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+          "value": 0.530672145582624
+        }
+      ],
+      "economic_diagnosis": "Gross alpha exists and the long-short spread is strong, but benchmark-relative delivery is fragile: low IR, active win rate near 49%, high tracking error, and a large excess drawdown. Fee drag is material at about 1.89% annual versus 5.91% annual alpha, but it is secondary to the regime/drawdown fragility.",
+      "actionable_directions": [
+        "Run regime_stability over 2015-01-05 to 2017-12-29 to localize the subperiods driving the -0.3823 excess max drawdown and ~49% active win rate; test beta/tracking-error controls or a regime filter.",
+        "Run ic_decay and a cost-aware rebalance test; if signal decay is fast, reduce turnover or trade less frequently, otherwise retain the signal and focus on regime hedging.",
+        "Run pool_redundancy; with mean_top30_jaccard 0.9089, test diversification or position-limit constraints to reduce concentration risk."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

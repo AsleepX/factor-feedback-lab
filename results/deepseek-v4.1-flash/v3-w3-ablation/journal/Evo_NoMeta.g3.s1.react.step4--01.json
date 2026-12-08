@@ -1,0 +1,78 @@
+{
+  "key": "Evo_NoMeta.g3.s1.react.step4",
+  "role": "REACT_REVIEWER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=REACT_REVIEWER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {\"action\":\"call_tool\",\"tool_name\":<available tool>,\"target_version_id\":<version_id>} or {\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":<one of alpha_weak, cost_drag, high_turnover, regime_fragile, redundant, long_leg_weak>, \"key_observations\":[{\"key\":\"tool.field\",\"value\":<exact observed number>}], \"economic_diagnosis\":<brief conclusion>,\"actionable_directions\":[<next experiment>]}}. Open at least two distinct tools. Finish is mandatory on the last step. Use dot paths and zero-based array indices for nested numeric values.\nEvidence:\n{\"available_tools\":[\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\"],\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"max_steps\":4,\"must_finish\":true,\"observations\":{\"benchmark_attribution\":{\"active_win_rate\":0.5142857142857142,\"annual_alpha\":0.17699543157552433,\"annual_fee_drag\":0.030297412556429145,\"benchmark_period_return\":0.10690802956530465,\"beta\":1.054230590728805,\"excess_annual_return\":0.18133219066650974,\"excess_max_drawdown\":-0.17979053950623858,\"excess_period_return\":0.5886690690963872,\"gross_period_return\":0.9127230709120717,\"information_ratio\":1.2568687452681402,\"n_days\":700,\"net_period_return\":0.7585105489048287,\"tracking_error\":0.14395279593948818,\"turnover\":0.12088405500365862},\"ic_decay\":{\"decay_curve\":{\"1\":{\"n_days\":698,\"rank_ic\":0.018534591366916014,\"rank_ic_std\":0.17325122808958116,\"rank_icir\":0.10698101001242272,\"rank_icir_ann\":1.698270884996289},\"10\":{\"n_days\":689,\"rank_ic\":0.04773267399564932,\"rank_ic_std\":0.1770450070353793,\"rank_icir\":0.26960756925560064,\"rank_icir_ann\":4.279887478985657},\"20\":{\"n_days\":679,\"rank_ic\":0.04631979387941942,\"rank_ic_std\":0.17640713790310372,\"rank_icir\":0.26257324068633653,\"rank_icir_ann\":4.168220974778119},\"3\":{\"n_days\":696,\"rank_ic\":0.03347014079763593,\"rank_ic_std\":0.17727870894400988,\"rank_icir\":0.18879955183003302,\"rank_icir_ann\":2.997099970696302},\"5\":{\"n_days\":694,\"rank_ic\":0.03998161610991201,\"rank_ic_std\":0.1757169852295206,\"rank_icir\":0.2275341570292037,\"rank_icir_ann\":3.6119927656319533}},\"first_half_decay_horizon\":null,\"ic_t_stat_nw\":2.8549860021431215,\"rank_ic\":0.018534591366916014},\"pool_redundancy\":{\"correlations\":{\"Evo_NoMeta.g0.s2\":0.3297772798314818,\"Evo_NoMeta.g0.s3\":0.00506452697821552,\"Evo_NoMeta.g1.s1\":0.20543442132279394,\"Evo_NoMeta.g1.s3\":0.775122293411507,\"Evo_NoMeta.g2.s1\":0.23583376689359},\"max_abs_correlation\":0.775122293411507,\"max_ast_similarity\":0.25,\"mean_abs_correlation\":0.31024645768751763,\"nearest_version_id\":\"Evo_NoMeta.g1.s3\",\"peer_count\":5}},\"step\":4,\"version_id\":\"Evo_NoMeta.g2.s2\"}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"action\":\"finish\",\"final_diagnosis\":{\"primary_bottleneck\":\"redundant\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":0.17699543157552433},{\"key\":\"benchmark_attribution.information_ratio\",\"value\":1.2568687452681402},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.12088405500365862},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.030297412556429145},{\"key\":\"ic_decay.rank_ic\",\"value\":0.018534591366916014},{\"key\":\"ic_decay.decay_curve.10.rank_ic\",\"value\":0.04773267399564932},{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.775122293411507},{\"key\":\"pool_redundancy.mean_abs_correlation\",\"value\":0.31024645768751763}],\"economic_diagnosis\":\"Alpha and IR are strong with low turnover and moderate fee drag, but the version is highly correlated with nearest peer Evo_NoMeta.g1.s3, so redundancy is the main marginal bottleneck.\",\"actionable_directions\":[\"Run quintile_analysis and regime_stability to validate signal shape and regime dependence, then test an orthogonalized or diversified variant to reduce correlation with Evo_NoMeta.g1.s3 below 0.70.\"]}}",
+  "usage": {
+    "prompt_tokens": 1088,
+    "completion_tokens": 1667,
+    "total_tokens": 2755,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1350
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 960
+  },
+  "latency_ms": 6795.037,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "action": "finish",
+    "final_diagnosis": {
+      "primary_bottleneck": "redundant",
+      "key_observations": [
+        {
+          "key": "benchmark_attribution.annual_alpha",
+          "value": 0.17699543157552433
+        },
+        {
+          "key": "benchmark_attribution.information_ratio",
+          "value": 1.2568687452681402
+        },
+        {
+          "key": "benchmark_attribution.turnover",
+          "value": 0.12088405500365862
+        },
+        {
+          "key": "benchmark_attribution.annual_fee_drag",
+          "value": 0.030297412556429145
+        },
+        {
+          "key": "ic_decay.rank_ic",
+          "value": 0.018534591366916014
+        },
+        {
+          "key": "ic_decay.decay_curve.10.rank_ic",
+          "value": 0.04773267399564932
+        },
+        {
+          "key": "pool_redundancy.max_abs_correlation",
+          "value": 0.775122293411507
+        },
+        {
+          "key": "pool_redundancy.mean_abs_correlation",
+          "value": 0.31024645768751763
+        }
+      ],
+      "economic_diagnosis": "Alpha and IR are strong with low turnover and moderate fee drag, but the version is highly correlated with nearest peer Evo_NoMeta.g1.s3, so redundancy is the main marginal bottleneck.",
+      "actionable_directions": [
+        "Run quintile_analysis and regime_stability to validate signal shape and regime dependence, then test an orthogonalized or diversified variant to reduce correlation with Evo_NoMeta.g1.s3 below 0.70."
+      ]
+    }
+  },
+  "parse_error": null,
+  "validation_error": null
+}

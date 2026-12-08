@@ -1,0 +1,52 @@
+{
+  "key": "Evo_SelfImproving.g1.s1.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":3,\"dev_bounds\":[\"2015-01-05\",\"2017-12-29\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Test a cost-aware lower-turnover variant that reduces rebalancing frequency or adds a holding buffer, then compare net annual alpha and fee drag against the current 0.20289313941902767 turnover baseline.\",\"Run execution experiments targeting missing_close and suspension/limit rejections, then verify whether reducing the 0.2553553213192792 rejection rate improves net returns without degrading IC.\"],\"economic_diagnosis\":\"The signal has positive rank IC and statistical strength, but annual fee drag of 0.050963068003731085 offsets annual alpha of -0.05096921734549563, turning positive gross period return into negative net period return; the dominant issue is cost drag rather than weak alpha.\",\"key_observations\":[{\"key\":\"benchmark_attribution.annual_alpha\",\"value\":-0.05096921734549563},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.050963068003731085},{\"key\":\"benchmark_attribution.gross_period_return\",\"value\":0.07814733352992098},{\"key\":\"benchmark_attribution.net_period_return\",\"value\":-0.06407692334868353},{\"key\":\"benchmark_attribution.turnover\",\"value\":0.20289313941902767},{\"key\":\"ic_decay.rank_ic\",\"value\":0.045137425659392},{\"key\":\"ic_decay.ic_t_stat_nw\",\"value\":6.202031085290789},{\"key\":\"turnover_and_microstructure.implied_holding_days\",\"value\":9.857405754215643},{\"key\":\"turnover_and_microstructure.suspension_limit_rejection_rate\",\"value\":0.2553553213192792},{\"key\":\"turnover_and_microstructure.mean_top30_jaccard\",\"value\":0.3869037884255887}],\"primary_bottleneck\":\"cost_drag\"},\"generation\":1,\"occupied_cells\":[[\"mid\",\"price_mom_rev\"],[\"mid\",\"volatility_risk\"],[\"mid\",\"volume_price\"]],\"operator\":\"exploit\",\"parents\":[{\"error\":null,\"fitness\":1.4242408337675394,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.20289313941902767}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":1.4242408337675394,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.20289313941902767},{\"error\":null,\"fitness\":1.128023699107129,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.16407737749671253},{\"error\":null,\"fitness\":0.6066012947716183,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.20687523872323416}],\"slot\":1}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"tree\":{\"op\":\"neg\",\"arg\":{\"op\":\"mean\",\"arg\":{\"op\":\"return\",\"arg\":{\"field\":\"close\"},\"window\":5},\"window\":10}},\"hypothesis\":\"Smoothing the 5-day reversal signal over 10 days should reduce turnover and fee drag while retaining positive rank IC.\",\"change\":\"Replace the raw 5-day close return reversal with a 10-day moving average of that reversal to lower rebalancing frequency.\"}",
+  "usage": {
+    "prompt_tokens": 1328,
+    "completion_tokens": 628,
+    "total_tokens": 1956,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 533
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1072
+  },
+  "latency_ms": 4004.233,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "mean",
+        "arg": {
+          "op": "return",
+          "arg": {
+            "field": "close"
+          },
+          "window": 5
+        },
+        "window": 10
+      }
+    },
+    "hypothesis": "Smoothing the 5-day reversal signal over 10 days should reduce turnover and fee drag while retaining positive rank IC.",
+    "change": "Replace the raw 5-day close return reversal with a 10-day moving average of that reversal to lower rebalancing frequency."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

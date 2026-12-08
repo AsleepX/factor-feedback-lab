@@ -1,0 +1,608 @@
+{
+  "research": {
+    "rule": "first_critic_revision_or_positive_policy_update",
+    "selected": {
+      "id": "Evo_SelfImproving.g2.s1",
+      "generation": 2,
+      "slot": 1,
+      "policy_version": "v0",
+      "operator": "exploit",
+      "parents": [
+        "Evo_SelfImproving.g1.s3"
+      ],
+      "react": {
+        "version_id": "Evo_SelfImproving.g1.s3",
+        "bounds": [
+          "2015-01-05",
+          "2017-12-29"
+        ],
+        "trajectory": [
+          {
+            "action": "call_tool",
+            "tool_name": "benchmark_attribution",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "gross_period_return": 0.5570342571599929,
+              "net_period_return": 0.41169254006096434,
+              "n_days": 700,
+              "benchmark_period_return": 0.10690802956530465,
+              "excess_period_return": 0.2753476371612844,
+              "excess_annual_return": 0.0915064074379075,
+              "tracking_error": 0.16154694633769998,
+              "information_ratio": 0.657939874127386,
+              "excess_max_drawdown": -0.3108035055274294,
+              "beta": 1.0807728930319958,
+              "annual_alpha": 0.10042823957283385,
+              "active_win_rate": 0.5142857142857142,
+              "annual_fee_drag": 0.03531289144978243,
+              "turnover": 0.1408058841773957
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "turnover_and_microstructure",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "turnover": 0.1408058841773957,
+              "implied_holding_days": 14.203951856729795,
+              "mean_top30_jaccard": 0.8265220655465391,
+              "suspension_limit_rejection_rate": 0.3358498705780846,
+              "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+              "order_restrictions": {
+                "status": "measured",
+                "ranked_candidates": 4636,
+                "buy_candidates": 1650,
+                "sell_candidates": 2986,
+                "filtered_before_submission": {
+                  "missing_close": 1395,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 85,
+                  "limit_down": 77,
+                  "other": 0
+                },
+                "submitted": 3079,
+                "zero_size": 0,
+                "submitted_positive": 3079,
+                "full_fills": 3079,
+                "partial_fills": 0,
+                "zero_fills_after_submission": {
+                  "missing_close": 0,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 0,
+                  "limit_down": 0,
+                  "other": 0
+                },
+                "restricted_candidates": 1557,
+                "positive_order_zero_fill_rate": 0.0,
+                "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+              }
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "ic_decay",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "rank_ic": 0.027585506536746483,
+              "ic_t_stat_nw": 3.474135296848697,
+              "decay_curve": {
+                "1": {
+                  "n_days": 698,
+                  "rank_ic": 0.027585506536746483,
+                  "rank_ic_std": 0.21072375623867787,
+                  "rank_icir": 0.1309083846507631,
+                  "rank_icir_ann": 2.078106181914625
+                },
+                "3": {
+                  "n_days": 696,
+                  "rank_ic": 0.038722805016512145,
+                  "rank_ic_std": 0.21156621948212453,
+                  "rank_icir": 0.18302924309607885,
+                  "rank_icir_ann": 2.9054991593076616
+                },
+                "5": {
+                  "n_days": 694,
+                  "rank_ic": 0.04486631076889066,
+                  "rank_ic_std": 0.21227876544122312,
+                  "rank_icir": 0.21135562323266613,
+                  "rank_icir_ann": 3.3551665036122005
+                },
+                "10": {
+                  "n_days": 689,
+                  "rank_ic": 0.05645340574971036,
+                  "rank_ic_std": 0.20970970392095403,
+                  "rank_icir": 0.2691978706478426,
+                  "rank_icir_ann": 4.273383715213955
+                },
+                "20": {
+                  "n_days": 679,
+                  "rank_ic": 0.06312973952499445,
+                  "rank_ic_std": 0.200411211683829,
+                  "rank_icir": 0.3150010370906227,
+                  "rank_icir_ann": 5.000486441215324
+                }
+              },
+              "first_half_decay_horizon": null
+            }
+          },
+          {
+            "action": "finish",
+            "final_diagnosis": {
+              "primary_bottleneck": "high_turnover",
+              "key_observations": [
+                {
+                  "key": "benchmark_attribution.annual_alpha",
+                  "value": 0.10042823957283385
+                },
+                {
+                  "key": "benchmark_attribution.annual_fee_drag",
+                  "value": 0.03531289144978243
+                },
+                {
+                  "key": "ic_decay.decay_curve.1.rank_ic",
+                  "value": 0.027585506536746483
+                },
+                {
+                  "key": "ic_decay.decay_curve.20.rank_ic",
+                  "value": 0.06312973952499445
+                },
+                {
+                  "key": "turnover_and_microstructure.implied_holding_days",
+                  "value": 14.203951856729795
+                },
+                {
+                  "key": "turnover_and_microstructure.turnover",
+                  "value": 0.1408058841773957
+                },
+                {
+                  "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+                  "value": 0.3358498705780846
+                }
+              ],
+              "economic_diagnosis": "Alpha is positive and statistically supported, but the signal is stronger at a 20-day horizon than at 1 day while the portfolio holds for about 14 days. This mismatch drives turnover, fee drag, and execution friction, making high turnover the primary bottleneck rather than weak alpha.",
+              "actionable_directions": [
+                "Extend the rebalance/holding horizon toward the stronger 20-day IC and re-test net alpha after fee drag.",
+                "Reduce turnover and measure whether lower execution rejection improves net excess return."
+              ]
+            }
+          }
+        ],
+        "final_diagnosis": {
+          "primary_bottleneck": "high_turnover",
+          "key_observations": [
+            {
+              "key": "benchmark_attribution.annual_alpha",
+              "value": 0.10042823957283385
+            },
+            {
+              "key": "benchmark_attribution.annual_fee_drag",
+              "value": 0.03531289144978243
+            },
+            {
+              "key": "ic_decay.decay_curve.1.rank_ic",
+              "value": 0.027585506536746483
+            },
+            {
+              "key": "ic_decay.decay_curve.20.rank_ic",
+              "value": 0.06312973952499445
+            },
+            {
+              "key": "turnover_and_microstructure.implied_holding_days",
+              "value": 14.203951856729795
+            },
+            {
+              "key": "turnover_and_microstructure.turnover",
+              "value": 0.1408058841773957
+            },
+            {
+              "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+              "value": 0.3358498705780846
+            }
+          ],
+          "economic_diagnosis": "Alpha is positive and statistically supported, but the signal is stronger at a 20-day horizon than at 1 day while the portfolio holds for about 14 days. This mismatch drives turnover, fee drag, and execution friction, making high turnover the primary bottleneck rather than weak alpha.",
+          "actionable_directions": [
+            "Extend the rebalance/holding horizon toward the stronger 20-day IC and re-test net alpha after fee drag.",
+            "Reduce turnover and measure whether lower execution rejection improves net excess return."
+          ]
+        }
+      },
+      "critic": {
+        "verdict": "REVISE",
+        "critique": "AST matches the stated change from mean window 10 to 20, dimensions are consistent, no constants or failures are evident. But the IC-matching and churn-reduction claims are unsupported by the supplied evidence; the proposal is an incremental near-duplicate of parent g1.s3 with unverified turnover and transaction-cost benefit.",
+        "risk_flags": [
+          "unsupported_ic_claim",
+          "turnover_reduction_unverified",
+          "incremental_parameter_change",
+          "near_duplicate_parent",
+          "transaction_cost_not_evaluated"
+        ]
+      },
+      "initial_proposal": {
+        "tree": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "mean",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 20
+              },
+              "window": 20
+            }
+          }
+        },
+        "hypothesis": "Doubling the smoothing window on the 20-day reversal signal lowers turnover while preserving the stronger 20-day IC horizon.",
+        "change": "Exploit the parent by increasing the mean smoothing window from 10 to 20, matching the signal horizon to the 20-day IC and reducing rebalance churn."
+      },
+      "tree": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "div",
+          "left": {
+            "op": "neg",
+            "arg": {
+              "op": "mean",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 20
+              },
+              "window": 20
+            }
+          },
+          "right": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 20
+            },
+            "window": 20
+          }
+        }
+      },
+      "hypothesis": "A volatility-normalized 20-day reversal should be less noise-sensitive than the parent and less dependent on a single smoothing-window choice.",
+      "change": "Replace the near-duplicate mean-window tweak with cs_rank(neg(mean(return20,20)) / std(return20,20)).",
+      "bounds": [
+        "2015-01-05",
+        "2017-12-29"
+      ],
+      "stats": {
+        "node_count": 9,
+        "depth": 6,
+        "fields_used": [
+          "close"
+        ],
+        "ops_used": [
+          "cs_rank",
+          "div",
+          "mean",
+          "neg",
+          "return",
+          "std"
+        ],
+        "signal_family": "cross_sectional_composite"
+      },
+      "metrics": {
+        "n_days": 700,
+        "period_return": 0.1473461952276225,
+        "annual_return": 0.05072729148701782,
+        "annual_vol": 0.2710825027511902,
+        "sharpe": 0.31951758478838255,
+        "sortino": 0.4248179102398647,
+        "calmar": 0.10726925976502902,
+        "max_drawdown": -0.4728968168339639,
+        "turnover": 0.14773078859891814,
+        "annual_fee_drag": 0.03706875015555738,
+        "avg_exposure": 0.993008080185925,
+        "win_day_rate": 0.5285714285714286,
+        "benchmarks": {
+          "SH000300": {
+            "n_days": 700,
+            "benchmark_period_return": 0.10690802956530465,
+            "excess_period_return": 0.03653254342928425,
+            "excess_annual_return": 0.013000965055316005,
+            "tracking_error": 0.12605554187951445,
+            "information_ratio": 0.11159607058970084,
+            "excess_max_drawdown": -0.3505239261790951,
+            "beta": 0.90471436177391,
+            "annual_alpha": 0.02098011644793913,
+            "active_win_rate": 0.48
+          },
+          "CSI300_EW": {
+            "n_days": 700,
+            "benchmark_period_return": 0.11790684304356458,
+            "excess_period_return": 0.026334351889203633,
+            "excess_annual_return": 0.00940160620547581,
+            "tracking_error": 0.13172025053247155,
+            "information_ratio": -0.04467609333455751,
+            "excess_max_drawdown": -0.29395692392971695,
+            "beta": 0.7708004784378413,
+            "annual_alpha": 0.015316294975056708,
+            "active_win_rate": 0.4828571428571429
+          }
+        },
+        "information_ratio": 0.11159607058970084,
+        "ic_days": 698,
+        "quintile_days": 698,
+        "rank_ic": 0.010368935960123423,
+        "rank_ic_std": 0.1792941886071435,
+        "rank_icir": 0.05783196901514241,
+        "rank_icir_ann": 0.918054047059559,
+        "ic_win_rate": 0.5085959885386819,
+        "ic_t_stat_nw": 1.4779670919922148,
+        "decay_curve": {
+          "1": {
+            "n_days": 698,
+            "rank_ic": 0.010368935960123423,
+            "rank_ic_std": 0.1792941886071435,
+            "rank_icir": 0.05783196901514241,
+            "rank_icir_ann": 0.918054047059559
+          },
+          "3": {
+            "n_days": 696,
+            "rank_ic": 0.01771292687053439,
+            "rank_ic_std": 0.1856608749026737,
+            "rank_icir": 0.0954047366189553,
+            "rank_icir_ann": 1.5145032419482378
+          },
+          "5": {
+            "n_days": 694,
+            "rank_ic": 0.01910435855564847,
+            "rank_ic_std": 0.18766522861028703,
+            "rank_icir": 0.1018002039968807,
+            "rank_icir_ann": 1.616028139148339
+          },
+          "10": {
+            "n_days": 689,
+            "rank_ic": 0.025121287216338946,
+            "rank_ic_std": 0.18849386777740573,
+            "rank_icir": 0.13327376382347314,
+            "rank_icir_ann": 2.1156554121988003
+          },
+          "20": {
+            "n_days": 679,
+            "rank_ic": 0.01845499953798633,
+            "rank_ic_std": 0.17478217071930077,
+            "rank_icir": 0.10558857040186873,
+            "rank_icir_ann": 1.6761665914450803
+          }
+        },
+        "dropped_days": 2,
+        "q_mean_daily_returns": [
+          -0.00010296411276063607,
+          0.00034761789016641545,
+          0.0004927313069836798,
+          0.00043630408926089304,
+          0.0006030245154739171
+        ],
+        "q_annual_returns": [
+          -0.08141279470249752,
+          0.029850695460792442,
+          0.06902742427236896,
+          0.05925123574266977,
+          0.10661481749507673
+        ],
+        "q_sharpe": [
+          -0.07606019012511779,
+          0.25821771056186194,
+          0.3683613818657587,
+          0.3411290098586048,
+          0.4795796947187998
+        ],
+        "long_short_annual": 0.1752677265109448,
+        "long_short_sharpe": 0.9791526940919161,
+        "monotonicity_spearman": 0.8999999999999998,
+        "top_vs_mid_spread": 0.037587393222707766,
+        "mid_vs_bot_spread": 0.15044021897486648
+      },
+      "correlations": {
+        "Evo_SelfImproving.g0.s1": 0.05632399700002493,
+        "Evo_SelfImproving.g0.s2": 0.2579473400265537,
+        "Evo_SelfImproving.g0.s3": 0.08640694543301736,
+        "Evo_SelfImproving.g1.s1": 0.2738191175752583,
+        "Evo_SelfImproving.g1.s2": 0.08593138593267458,
+        "Evo_SelfImproving.g1.s3": 0.7740775699469508
+      },
+      "fitness": 0.43358430914600493,
+      "tools": {
+        "benchmark_attribution": {
+          "gross_period_return": 0.27166848304226754,
+          "net_period_return": 0.1473461952276225,
+          "n_days": 700,
+          "benchmark_period_return": 0.10690802956530465,
+          "excess_period_return": 0.03653254342928425,
+          "excess_annual_return": 0.013000965055316005,
+          "tracking_error": 0.12605554187951445,
+          "information_ratio": 0.11159607058970084,
+          "excess_max_drawdown": -0.3505239261790951,
+          "beta": 0.90471436177391,
+          "annual_alpha": 0.02098011644793913,
+          "active_win_rate": 0.48,
+          "annual_fee_drag": 0.03706875015555738,
+          "turnover": 0.14773078859891814
+        },
+        "ic_decay": {
+          "rank_ic": 0.010368935960123423,
+          "ic_t_stat_nw": 1.4779670919922148,
+          "decay_curve": {
+            "1": {
+              "n_days": 698,
+              "rank_ic": 0.010368935960123423,
+              "rank_ic_std": 0.1792941886071435,
+              "rank_icir": 0.05783196901514241,
+              "rank_icir_ann": 0.918054047059559
+            },
+            "3": {
+              "n_days": 696,
+              "rank_ic": 0.01771292687053439,
+              "rank_ic_std": 0.1856608749026737,
+              "rank_icir": 0.0954047366189553,
+              "rank_icir_ann": 1.5145032419482378
+            },
+            "5": {
+              "n_days": 694,
+              "rank_ic": 0.01910435855564847,
+              "rank_ic_std": 0.18766522861028703,
+              "rank_icir": 0.1018002039968807,
+              "rank_icir_ann": 1.616028139148339
+            },
+            "10": {
+              "n_days": 689,
+              "rank_ic": 0.025121287216338946,
+              "rank_ic_std": 0.18849386777740573,
+              "rank_icir": 0.13327376382347314,
+              "rank_icir_ann": 2.1156554121988003
+            },
+            "20": {
+              "n_days": 679,
+              "rank_ic": 0.01845499953798633,
+              "rank_ic_std": 0.17478217071930077,
+              "rank_icir": 0.10558857040186873,
+              "rank_icir_ann": 1.6761665914450803
+            }
+          },
+          "first_half_decay_horizon": null
+        },
+        "quintile_analysis": {
+          "n_days": 698,
+          "dropped_days": 2,
+          "q_mean_daily_returns": [
+            -0.00010296411276063607,
+            0.00034761789016641545,
+            0.0004927313069836798,
+            0.00043630408926089304,
+            0.0006030245154739171
+          ],
+          "q_annual_returns": [
+            -0.08141279470249752,
+            0.029850695460792442,
+            0.06902742427236896,
+            0.05925123574266977,
+            0.10661481749507673
+          ],
+          "q_sharpe": [
+            -0.07606019012511779,
+            0.25821771056186194,
+            0.3683613818657587,
+            0.3411290098586048,
+            0.4795796947187998
+          ],
+          "long_short_annual": 0.1752677265109448,
+          "long_short_sharpe": 0.9791526940919161,
+          "monotonicity_spearman": 0.8999999999999998,
+          "top_vs_mid_spread": 0.037587393222707766,
+          "mid_vs_bot_spread": 0.15044021897486648
+        },
+        "regime_stability": {
+          "quarter_rank_ic": {
+            "2015Q1": 0.040340709932454775,
+            "2015Q2": 0.05662023280455744,
+            "2015Q3": 0.0347452654924755,
+            "2015Q4": 0.01775641183581266,
+            "2016Q1": 0.00952127836950943,
+            "2016Q2": 0.004345493293368517,
+            "2016Q3": 0.015375423453796602,
+            "2016Q4": -0.004406477906013477,
+            "2017Q1": -0.004583546353926326,
+            "2017Q2": -0.020150574260517858,
+            "2017Q3": 0.0015543269014413775,
+            "2017Q4": -0.023365736029228496
+          },
+          "month_regimes": {
+            "bull": {
+              "n_days": 460,
+              "mean_rank_ic": 0.004076376003327204,
+              "mean_active_return": 1.9465129617205106e-05
+            },
+            "bear_or_flat": {
+              "n_days": 240,
+              "mean_rank_ic": 0.022377237877676204,
+              "mean_active_return": 0.00012550784357870463
+            },
+            "high_vol": {
+              "n_days": 334,
+              "mean_rank_ic": 0.02579174268306386,
+              "mean_active_return": 0.0007857798205965047
+            },
+            "low_vol": {
+              "n_days": 366,
+              "mean_rank_ic": -0.003782760318618622,
+              "mean_active_return": -0.0006103131639246697
+            }
+          }
+        },
+        "turnover_and_microstructure": {
+          "turnover": 0.14773078859891814,
+          "implied_holding_days": 13.538139334176995,
+          "mean_top30_jaccard": 0.8136107447331445,
+          "suspension_limit_rejection_rate": 0.2934144751141056,
+          "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+          "order_restrictions": {
+            "status": "measured",
+            "ranked_candidates": 4601,
+            "buy_candidates": 1664,
+            "sell_candidates": 2937,
+            "filtered_before_submission": {
+              "missing_close": 1274,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 47,
+              "limit_down": 29,
+              "other": 0
+            },
+            "submitted": 3251,
+            "zero_size": 0,
+            "submitted_positive": 3251,
+            "full_fills": 3251,
+            "partial_fills": 0,
+            "zero_fills_after_submission": {
+              "missing_close": 0,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 0,
+              "limit_down": 0,
+              "other": 0
+            },
+            "restricted_candidates": 1350,
+            "positive_order_zero_fill_rate": 0.0,
+            "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+          }
+        },
+        "pool_redundancy": {
+          "peer_count": 4,
+          "mean_abs_correlation": 0.29368896310163667,
+          "max_abs_correlation": 0.7740775699469508,
+          "nearest_version_id": "Evo_SelfImproving.g1.s3",
+          "correlations": {
+            "Evo_SelfImproving.g0.s1": 0.05632399700002493,
+            "Evo_SelfImproving.g0.s2": 0.2579473400265537,
+            "Evo_SelfImproving.g0.s3": 0.08640694543301736,
+            "Evo_SelfImproving.g1.s3": 0.7740775699469508
+          },
+          "max_ast_similarity": 0.16666666666666666
+        }
+      },
+      "status": "ok",
+      "cell": [
+        "mid",
+        "cross_sectional_composite"
+      ],
+      "admitted": false,
+      "delta_fitness": -1.2634086559386937,
+      "archive_coverage": 0.3333333333333333,
+      "archive_best": 1.6969929650846987
+    },
+    "performance_key": "research_case"
+  }
+}
