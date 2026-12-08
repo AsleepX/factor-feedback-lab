@@ -52,7 +52,7 @@ python scripts/verify_v3_project.py --output runs/phase7-project.json
 python scripts/verify_v3_project.py --check runs/phase7-project.json
 ```
 
-本分支交付 DeepSeek V4.1 Flash 的正式实验。W1、W2 覆盖两个独立行情窗口；W3 包含因子消融与五账户交易两个独立归档。每个窗口都保留逐次调用日志、冻结凭据、样本外结果和零模型回放记录。[实验归档](results/deepseek-v4.1-flash/) · [工程验收](docs/phase7-project.md) · [离线全矩阵回放](docs/phase7-demo-verification.json)
+本分支交付 DeepSeek V4.1 Flash 的正式实验。W1、W2 覆盖两个独立行情窗口；W3 包含因子消融与五账户交易两个独立归档。每个窗口都保留逐次调用日志、冻结凭据、样本外结果和零模型回放记录。[DeepSeek 正式结果与回放](results/deepseek-v4.1-flash/README.md) · [工程验收](docs/phase7-project.md) · [离线全矩阵回放](docs/phase7-demo-verification.json)
 
 ### 复算 DeepSeek 实验
 

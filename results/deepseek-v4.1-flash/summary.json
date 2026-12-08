@@ -1,0 +1,1938 @@
+{
+  "status": "final",
+  "source_project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+  "project_receipt_file_sha256": "a8cd6cda4d3d88cb6fbfe4658e590f46dca3f32a8eb6a5899758f7cc19e01c2a",
+  "verified_studies": 4,
+  "pending_studies": [],
+  "raw_market_source": {
+    "market_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+    "index_close_sha256": "483437a2e91919a7e1d81bc8348c6ca2d23d9ba16e936c57388f05b9e024563c"
+  },
+  "row_count": 139,
+  "csv_missing_value": "NA",
+  "definitions": {
+    "rates": "Decimal fractions. IR uses annualized arithmetic active returns; benchmark excess is the ratio of compounded net wealth to compounded benchmark wealth minus one.",
+    "annual_fee_drag": "252 times the mean daily fee as a fraction of prior equity. fees_cny_total sums daily cash charges, with fee_source identifying explicit cash or reconstructed values.",
+    "costs": "One and two times registered fees have zero extra slippage. Three times fees includes 10 bps extra slippage per side. gross_return compounds pre-fee daily returns under that same execution scenario.",
+    "risk": "max_drawdown uses net wealth with an initial peak of one. RankIC is a cross-sectional signal metric. DSR uses the frozen trial count and independent-Gaussian null Sharpe dispersion.",
+    "missing": "Signal metrics and DSR do not apply to explicit/monthly accounts. An unavailable archived benchmark and undefined ratios such as the price index's IR against itself are NA. The per-benchmark status identifies absent benchmark coverage. Model token sums cover the attempts with reported tokens; a completely unreported total is null. Cash billing is outside this archive.",
+    "evidence": "All nav_source and signal_source paths are relative to that model's archived matrix. The two W3 studies share a factor freeze; factor results in the trading study repeat the independent execution against that same frozen signal. The research_case row is a prespecified illustrative case.",
+    "monthly_attribution": "Separate monthly contributions to the terminal difference in initial-capital wealth. Each interval begins on its execution day and ends the session before the next execution, with any starting cash-only sessions included in the first interval. The execution-day return includes prior holdings and that day's costs. Exposure = matched minus fixed; selection_execution = team minus matched. Signed exposure gaps are matched minus team; projected and realized exposures can differ."
+  },
+  "studies": {
+    "v3-w1-crash": {
+      "model_identity": {
+        "model": "deepseek-flash",
+        "backend": "openai",
+        "effort": "high",
+        "window": "W1",
+        "study": "v3-w1-crash"
+      },
+      "proof": {
+        "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+        "manifest_sha256": "781c288c41baefb3d80a3318bfbefe5b98e78c9f522f7bf8626ed850d2256279",
+        "frozen_sha256": "8e35ea738e73f6197a4469af41f3d2f6993349838a49d8539d300f1746b7b92c",
+        "artifacts_seal": "373d54f9dc29abf1c816b7086372b647c73f798068ad7adef28d06fb7de5ba74",
+        "verification_file_sha256": "89975345f1b3471e88a34a0d65123e00d55d35d667c24d12079c5b1ad0b4b559",
+        "files": 201,
+        "replayed_attempts": 128,
+        "replay_model_calls": 0,
+        "original_and_separate_replay_sha256_verified": true,
+        "registered_budget": {
+          "candidate_slots": {
+            "Seed_Rev5": 1,
+            "Random_AST": 21,
+            "Evo_SelfImproving": 21
+          },
+          "monthly_decision_dates_expected": 0,
+          "trading_calls_range_before_retries": [
+            0,
+            0
+          ],
+          "research_calls_range_before_retries": [
+            92,
+            128
+          ]
+        }
+      },
+      "usage": {
+        "attempts": 128,
+        "parse_errors": 25,
+        "transport_errors": 0,
+        "validation_errors": 1,
+        "input_tokens": 159220,
+        "output_tokens": 169430,
+        "logical_requests": 107,
+        "retry_attempts": 21,
+        "attempts_with_reported_tokens": {
+          "input_tokens": 128,
+          "output_tokens": 128
+        },
+        "attempts_by_role": {
+          "ADVERSARIAL_CRITIC": 15,
+          "FACTOR_RESEARCHER": 47,
+          "META_EVOLVER": 3,
+          "REACT_REVIEWER": 63
+        },
+        "failed_final_requests": [
+          "Evo_SelfImproving.g2.s2.author",
+          "Evo_SelfImproving.g3.s1.revision",
+          "Evo_SelfImproving.g3.s3.author",
+          "Evo_SelfImproving.g5.s2.author",
+          "Evo_SelfImproving.g5.s3.revision"
+        ]
+      },
+      "registered_costs_and_factor_portfolio": {
+        "topk": 30,
+        "n_drop": 5,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0,
+        "account": 10000000.0
+      },
+      "registered_cost_scenarios": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "research": {
+        "candidate_status_by_arm": {
+          "Seed_Rev5": {
+            "ok": 1
+          },
+          "Random_AST": {
+            "duplicate": 2,
+            "ok": 19
+          },
+          "Evo_SelfImproving": {
+            "invalid": 5,
+            "ok": 16
+          }
+        },
+        "operator_counts_by_arm": {
+          "Seed_Rev5": {
+            "seed": 1
+          },
+          "Random_AST": {
+            "random": 21
+          },
+          "Evo_SelfImproving": {
+            "crossover": 5,
+            "exploit": 5,
+            "explore": 8,
+            "seed": 3
+          }
+        },
+        "frozen_selections": {
+          "Seed_Rev5": {
+            "ids": [
+              "Seed_Rev5.g0.s1"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Random_AST": {
+            "ids": [
+              "Random_AST.g1.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Evo_SelfImproving": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "orthogonal_pool_ew": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2",
+              "Evo_SelfImproving.g6.s3"
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "method": "equal_weight_zscore"
+          },
+          "orthogonal_pool_icir_ridge": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2",
+              "Evo_SelfImproving.g6.s3"
+            ],
+            "weights": [
+              0.0,
+              1.0
+            ],
+            "method": "positive_pooled_icir"
+          },
+          "research_case": {
+            "ids": [
+              "Evo_SelfImproving.g1.s3"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          }
+        },
+        "policies": [
+          {
+            "generation": 2,
+            "tested_version": "v0",
+            "policy_yield": 0.3107838318470679,
+            "rollback_event": false,
+            "active_version": "v0",
+            "prediction_check": null
+          },
+          {
+            "generation": 4,
+            "tested_version": "v1",
+            "policy_yield": -0.16277537140685433,
+            "rollback_event": true,
+            "active_version": "v0",
+            "prediction_check": {
+              "metric": "lower_invalid_or_duplicate_rate",
+              "value": 0.33333333333333337,
+              "parent_value": 0.16666666666666663,
+              "achieved": false
+            }
+          },
+          {
+            "generation": 6,
+            "tested_version": "v2",
+            "policy_yield": -0.023911477387235813,
+            "rollback_event": true,
+            "active_version": "v0",
+            "prediction_check": {
+              "metric": "lower_invalid_or_duplicate_rate",
+              "value": 0.33333333333333337,
+              "parent_value": 0.16666666666666663,
+              "achieved": false
+            }
+          }
+        ],
+        "rollback_count": 2,
+        "test_paired_bootstrap": {
+          "Evo_SelfImproving_minus_Seed_Rev5": {
+            "n_days": 456,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": -6.79609866965757,
+              "ci95": [
+                -16.44613113114731,
+                2.982777947869898
+              ],
+              "p_value": 0.1770822917708229,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": -0.46130457841971834,
+              "ci95": [
+                -1.1124671759552218,
+                0.1963833928728923
+              ],
+              "p_value": 0.16898310168983102,
+              "n_valid": 10000
+            }
+          },
+          "orthogonal_pool_icir_ridge_minus_orthogonal_pool_ew": {
+            "n_days": 456,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": 3.1444565376136984,
+              "ci95": [
+                -2.3237618808548905,
+                8.388032653988354
+              ],
+              "p_value": 0.2538746125387461,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": 0.3162599778116333,
+              "ci95": [
+                -0.15959534519056903,
+                0.8405071806189909
+              ],
+              "p_value": 0.21287871212878712,
+              "n_valid": 10000
+            }
+          }
+        }
+      },
+      "independently_recomputed_benchmark_coverage": {
+        "development": {
+          "SH000300": {
+            "sessions": 723,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 723,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "validation": {
+          "SH000300": {
+            "sessions": 244,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 244,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "test": {
+          "SH000300": {
+            "sessions": 456,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 456,
+            "dates_with_unavailable_return": []
+          }
+        }
+      }
+    },
+    "v3-w2-shift": {
+      "model_identity": {
+        "model": "deepseek-flash",
+        "backend": "openai",
+        "effort": "high",
+        "window": "W2",
+        "study": "v3-w2-shift"
+      },
+      "proof": {
+        "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+        "manifest_sha256": "c1410e24588fa5a01db1df8f3d5a3959ce1a5dfa774f315ce64f7bdb28655c40",
+        "frozen_sha256": "eb144a88d263a38012425fe5a4821c2279238f3d5bbbc25a5d10517a663a416c",
+        "artifacts_seal": "a9bf316867552c35d2877a4ec2417a4b17b91ef1d02807cc9f94ee64e1732894",
+        "verification_file_sha256": "3f3334c14299ace171e296247ca2c46ee151f699783cfcdfe096c1f7e38f0edf",
+        "files": 199,
+        "replayed_attempts": 126,
+        "replay_model_calls": 0,
+        "original_and_separate_replay_sha256_verified": true,
+        "registered_budget": {
+          "candidate_slots": {
+            "Seed_Rev5": 1,
+            "Random_AST": 21,
+            "Evo_SelfImproving": 21
+          },
+          "monthly_decision_dates_expected": 0,
+          "trading_calls_range_before_retries": [
+            0,
+            0
+          ],
+          "research_calls_range_before_retries": [
+            92,
+            128
+          ]
+        }
+      },
+      "usage": {
+        "attempts": 126,
+        "parse_errors": 18,
+        "transport_errors": 0,
+        "validation_errors": 3,
+        "input_tokens": 171233,
+        "output_tokens": 202486,
+        "logical_requests": 108,
+        "retry_attempts": 18,
+        "attempts_with_reported_tokens": {
+          "input_tokens": 126,
+          "output_tokens": 126
+        },
+        "attempts_by_role": {
+          "ADVERSARIAL_CRITIC": 16,
+          "FACTOR_RESEARCHER": 44,
+          "META_EVOLVER": 4,
+          "REACT_REVIEWER": 62
+        },
+        "failed_final_requests": [
+          "Evo_SelfImproving.g2.s1.author",
+          "Evo_SelfImproving.g4.s3.author",
+          "Evo_SelfImproving.g5.s2.revision"
+        ]
+      },
+      "registered_costs_and_factor_portfolio": {
+        "topk": 30,
+        "n_drop": 5,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0,
+        "account": 10000000.0
+      },
+      "registered_cost_scenarios": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "research": {
+        "candidate_status_by_arm": {
+          "Seed_Rev5": {
+            "ok": 1
+          },
+          "Random_AST": {
+            "duplicate": 2,
+            "ok": 19
+          },
+          "Evo_SelfImproving": {
+            "duplicate": 1,
+            "invalid": 3,
+            "ok": 17
+          }
+        },
+        "operator_counts_by_arm": {
+          "Seed_Rev5": {
+            "seed": 1
+          },
+          "Random_AST": {
+            "random": 21
+          },
+          "Evo_SelfImproving": {
+            "crossover": 8,
+            "exploit": 7,
+            "explore": 3,
+            "seed": 3
+          }
+        },
+        "frozen_selections": {
+          "Seed_Rev5": {
+            "ids": [
+              "Seed_Rev5.g0.s1"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Random_AST": {
+            "ids": [
+              "Random_AST.g3.s1"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Evo_SelfImproving": {
+            "ids": [
+              "Evo_SelfImproving.g6.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "orthogonal_pool_ew": {
+            "ids": [
+              "Evo_SelfImproving.g6.s2",
+              "Evo_SelfImproving.g0.s2",
+              "Evo_SelfImproving.g6.s3",
+              "Evo_SelfImproving.g1.s2"
+            ],
+            "weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "method": "equal_weight_zscore"
+          },
+          "orthogonal_pool_icir_ridge": {
+            "ids": [
+              "Evo_SelfImproving.g6.s2",
+              "Evo_SelfImproving.g0.s2",
+              "Evo_SelfImproving.g6.s3",
+              "Evo_SelfImproving.g1.s2"
+            ],
+            "weights": [
+              0.20144166223234547,
+              0.1699932761867025,
+              0.18760425786182033,
+              0.4409608037191316
+            ],
+            "method": "positive_pooled_icir"
+          },
+          "research_case": {
+            "ids": [
+              "Evo_SelfImproving.g2.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          }
+        },
+        "policies": [
+          {
+            "generation": 2,
+            "tested_version": "v0",
+            "policy_yield": 0.21925858838146522,
+            "rollback_event": false,
+            "active_version": "v0",
+            "prediction_check": null
+          },
+          {
+            "generation": 4,
+            "tested_version": "v1",
+            "policy_yield": 0.09524887835176482,
+            "rollback_event": true,
+            "active_version": "v0",
+            "prediction_check": {
+              "metric": "lower_invalid_or_duplicate_rate",
+              "value": 0.16666666666666663,
+              "parent_value": 0.16666666666666663,
+              "achieved": false
+            }
+          },
+          {
+            "generation": 6,
+            "tested_version": "v2",
+            "policy_yield": -0.1662243778096703,
+            "rollback_event": true,
+            "active_version": "v0",
+            "prediction_check": {
+              "metric": "policy_yield_above_parent",
+              "value": -0.1662243778096703,
+              "parent_value": 0.21925858838146522,
+              "achieved": false
+            }
+          }
+        ],
+        "rollback_count": 2,
+        "test_paired_bootstrap": {
+          "Evo_SelfImproving_minus_Seed_Rev5": {
+            "n_days": 487,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": 3.2911739908366457,
+              "ci95": [
+                -1.7800938038555834,
+                8.448652514096969
+              ],
+              "p_value": 0.20767923207679231,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": 0.3623193742995996,
+              "ci95": [
+                -0.3099317461383849,
+                1.0708464334963284
+              ],
+              "p_value": 0.30886911308869114,
+              "n_valid": 10000
+            }
+          },
+          "orthogonal_pool_icir_ridge_minus_orthogonal_pool_ew": {
+            "n_days": 487,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": -0.4843876632726447,
+              "ci95": [
+                -2.8596591833145704,
+                1.7798966274493306
+              ],
+              "p_value": 0.6904309569043096,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": -0.06927959427551633,
+              "ci95": [
+                -0.4197019488455942,
+                0.26323259734462445
+              ],
+              "p_value": 0.6933306669333067,
+              "n_valid": 10000
+            }
+          }
+        }
+      },
+      "independently_recomputed_benchmark_coverage": {
+        "development": {
+          "SH000300": {
+            "sessions": 712,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 712,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "validation": {
+          "SH000300": {
+            "sessions": 226,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 226,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "test": {
+          "SH000300": {
+            "sessions": 487,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 487,
+            "dates_with_unavailable_return": []
+          }
+        }
+      }
+    },
+    "v3-w3-ablation": {
+      "model_identity": {
+        "model": "deepseek-flash",
+        "backend": "openai",
+        "effort": "high",
+        "window": "W3",
+        "study": "v3-w3-ablation"
+      },
+      "proof": {
+        "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+        "manifest_sha256": "e043bd996ad9de254b73be1a51bb4188274420c8dcc5be362c7071d55420234d",
+        "frozen_sha256": "c76718b6752ba924e1696900b47081dc0541f64b84e49a72ea857bb4cf74dc94",
+        "artifacts_seal": "c340f8656c366e310824068482865b251cb67b3b648da1f69ce3a31f3e09eb37",
+        "verification_file_sha256": "5bdc5cce7233e21477e00731525ea1ee2c76e4be69c92a86152ec96072fe25be",
+        "files": 360,
+        "replayed_attempts": 269,
+        "replay_model_calls": 0,
+        "original_and_separate_replay_sha256_verified": true,
+        "registered_budget": {
+          "candidate_slots": {
+            "Seed_Rev5": 1,
+            "Random_AST": 21,
+            "Linear_AutoResearch": 21,
+            "Evo_NoMeta": 21,
+            "Evo_SelfImproving": 21
+          },
+          "monthly_decision_dates_expected": 21,
+          "trading_calls_range_before_retries": [
+            189,
+            231
+          ],
+          "research_calls_range_before_retries": [
+            200,
+            272
+          ]
+        }
+      },
+      "usage": {
+        "attempts": 269,
+        "parse_errors": 33,
+        "transport_errors": 0,
+        "validation_errors": 4,
+        "input_tokens": 363572,
+        "output_tokens": 449432,
+        "logical_requests": 239,
+        "retry_attempts": 30,
+        "attempts_with_reported_tokens": {
+          "input_tokens": 269,
+          "output_tokens": 269
+        },
+        "attempts_by_role": {
+          "ADVERSARIAL_CRITIC": 31,
+          "FACTOR_RESEARCHER": 99,
+          "META_EVOLVER": 3,
+          "REACT_REVIEWER": 136
+        },
+        "failed_final_requests": [
+          "Evo_NoMeta.g3.s1.author",
+          "Evo_SelfImproving.g4.s1.revision",
+          "Evo_SelfImproving.g4.s2.author",
+          "Evo_SelfImproving.g5.s2.author",
+          "Evo_SelfImproving.g5.s3.author",
+          "Evo_SelfImproving.g6.s1.author",
+          "Linear_AutoResearch.g1.s1.author"
+        ]
+      },
+      "registered_costs_and_factor_portfolio": {
+        "topk": 30,
+        "n_drop": 5,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0,
+        "account": 10000000.0
+      },
+      "registered_cost_scenarios": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "research": {
+        "candidate_status_by_arm": {
+          "Seed_Rev5": {
+            "ok": 1
+          },
+          "Random_AST": {
+            "duplicate": 2,
+            "ok": 19
+          },
+          "Linear_AutoResearch": {
+            "duplicate": 1,
+            "invalid": 2,
+            "ok": 18
+          },
+          "Evo_NoMeta": {
+            "duplicate": 1,
+            "invalid": 1,
+            "ok": 19
+          },
+          "Evo_SelfImproving": {
+            "invalid": 5,
+            "ok": 16
+          }
+        },
+        "operator_counts_by_arm": {
+          "Seed_Rev5": {
+            "seed": 1
+          },
+          "Random_AST": {
+            "random": 21
+          },
+          "Linear_AutoResearch": {
+            "linear": 18,
+            "seed": 3
+          },
+          "Evo_NoMeta": {
+            "crossover": 6,
+            "exploit": 6,
+            "explore": 6,
+            "seed": 3
+          },
+          "Evo_SelfImproving": {
+            "crossover": 6,
+            "exploit": 5,
+            "explore": 7,
+            "seed": 3
+          }
+        },
+        "frozen_selections": {
+          "Seed_Rev5": {
+            "ids": [
+              "Seed_Rev5.g0.s1"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Random_AST": {
+            "ids": [
+              "Random_AST.g1.s3"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Linear_AutoResearch": {
+            "ids": [
+              "Linear_AutoResearch.g2.s3"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Evo_NoMeta": {
+            "ids": [
+              "Evo_NoMeta.g6.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "Evo_SelfImproving": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          },
+          "orthogonal_pool_ew": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2",
+              "Evo_SelfImproving.g2.s3"
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "method": "equal_weight_zscore"
+          },
+          "orthogonal_pool_icir_ridge": {
+            "ids": [
+              "Evo_SelfImproving.g3.s2",
+              "Evo_SelfImproving.g2.s3"
+            ],
+            "weights": [
+              0.6775954721705871,
+              0.3224045278294129
+            ],
+            "method": "positive_pooled_icir"
+          },
+          "research_case": {
+            "ids": [
+              "Evo_SelfImproving.g2.s1"
+            ],
+            "weights": [
+              1.0
+            ],
+            "method": "single"
+          }
+        },
+        "policies": [
+          {
+            "generation": 2,
+            "tested_version": "v0",
+            "policy_yield": 0.4544840763693393,
+            "rollback_event": false,
+            "active_version": "v0",
+            "prediction_check": null
+          },
+          {
+            "generation": 4,
+            "tested_version": "v1",
+            "policy_yield": 0.5320015350817295,
+            "rollback_event": false,
+            "active_version": "v1",
+            "prediction_check": {
+              "metric": "policy_yield_above_parent",
+              "value": 0.5320015350817295,
+              "parent_value": 0.4544840763693393,
+              "achieved": true
+            }
+          },
+          {
+            "generation": 6,
+            "tested_version": "v2",
+            "policy_yield": -0.1866841883097755,
+            "rollback_event": true,
+            "active_version": "v1",
+            "prediction_check": {
+              "metric": "lower_invalid_or_duplicate_rate",
+              "value": 0.5,
+              "parent_value": 0.33333333333333337,
+              "achieved": false
+            }
+          }
+        ],
+        "rollback_count": 1,
+        "test_paired_bootstrap": {
+          "Evo_SelfImproving_minus_Seed_Rev5": {
+            "n_days": 423,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": 2.797931879220554,
+              "ci95": [
+                -4.568304465982944,
+                10.532907129904801
+              ],
+              "p_value": 0.47015298470152983,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": 0.49745061607321106,
+              "ci95": [
+                -0.24139507191235465,
+                1.177389791496985
+              ],
+              "p_value": 0.1715828417158284,
+              "n_valid": 10000
+            }
+          },
+          "Evo_SelfImproving_minus_Evo_NoMeta": {
+            "n_days": 423,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": 6.089554282009648,
+              "ci95": [
+                -0.6449969668522517,
+                12.92396631399535
+              ],
+              "p_value": 0.07889211078892111,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": 0.40542556923054685,
+              "ci95": [
+                -0.4234335647903736,
+                1.1812933041422022
+              ],
+              "p_value": 0.3193680631936806,
+              "n_valid": 10000
+            }
+          },
+          "orthogonal_pool_icir_ridge_minus_orthogonal_pool_ew": {
+            "n_days": 423,
+            "block_size": 10,
+            "n_resamples": 10000,
+            "seed": 20261208,
+            "mean_diff_bps": {
+              "estimate": 1.0753912518434703,
+              "ci95": [
+                -0.8244292634003517,
+                3.012169804093514
+              ],
+              "p_value": 0.26687331266873315,
+              "n_valid": 10000
+            },
+            "sharpe_diff": {
+              "estimate": 0.09663595542740255,
+              "ci95": [
+                -0.11337585846129788,
+                0.3280545430875021
+              ],
+              "p_value": 0.38076192380761925,
+              "n_valid": 10000
+            }
+          }
+        }
+      },
+      "independently_recomputed_benchmark_coverage": {
+        "development": {
+          "SH000300": {
+            "sessions": 700,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 700,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "validation": {
+          "SH000300": {
+            "sessions": 243,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 243,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "test": {
+          "SH000300": {
+            "sessions": 423,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 423,
+            "dates_with_unavailable_return": [
+              "2019-04-29",
+              "2019-04-30",
+              "2019-05-06"
+            ]
+          }
+        }
+      }
+    },
+    "v3-w3-trading": {
+      "model_identity": {
+        "model": "deepseek-flash",
+        "backend": "openai",
+        "effort": "high",
+        "window": "W3",
+        "study": "v3-w3-trading"
+      },
+      "proof": {
+        "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a",
+        "manifest_sha256": "e043bd996ad9de254b73be1a51bb4188274420c8dcc5be362c7071d55420234d",
+        "frozen_sha256": "c76718b6752ba924e1696900b47081dc0541f64b84e49a72ea857bb4cf74dc94",
+        "artifacts_seal": "91b17f40bd6194d72ae82323e4dc0058904b468aabb1ed465c189752541c3fd0",
+        "verification_file_sha256": "db6408a922c5694224d05c30b6810c18c8cf24365880eec5896eeed6d4766366",
+        "files": 340,
+        "replayed_attempts": 267,
+        "replay_model_calls": 0,
+        "original_and_separate_replay_sha256_verified": true,
+        "registered_budget": {
+          "candidate_slots": {
+            "Seed_Rev5": 1,
+            "Random_AST": 21,
+            "Linear_AutoResearch": 21,
+            "Evo_NoMeta": 21,
+            "Evo_SelfImproving": 21
+          },
+          "monthly_decision_dates_expected": 21,
+          "trading_calls_range_before_retries": [
+            189,
+            231
+          ],
+          "research_calls_range_before_retries": [
+            200,
+            272
+          ]
+        }
+      },
+      "usage": {
+        "attempts": 267,
+        "parse_errors": 0,
+        "transport_errors": 0,
+        "validation_errors": 59,
+        "input_tokens": 1529928,
+        "output_tokens": 699055,
+        "logical_requests": 208,
+        "retry_attempts": 59,
+        "attempts_with_reported_tokens": {
+          "input_tokens": 267,
+          "output_tokens": 267
+        },
+        "attempts_by_role": {
+          "BEAR": 64,
+          "BULL": 63,
+          "MACRO_ANALYST": 21,
+          "PORTFOLIO_MANAGER": 58,
+          "RISK_MANAGER": 21,
+          "SIGNAL_ANALYST": 40
+        },
+        "failed_final_requests": []
+      },
+      "registered_costs_and_factor_portfolio": {
+        "topk": 30,
+        "n_drop": 5,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0,
+        "account": 10000000.0
+      },
+      "registered_cost_scenarios": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "trading_attribution": {
+        "total": -0.22941306748367807,
+        "exposure": -0.15718762362449135,
+        "selection_execution": -0.07222544385918672,
+        "additivity_residual": 0.0,
+        "initial_cash_cny": 1000000.0,
+        "cost_multiplier": 1,
+        "slippage_bps_per_side": 0,
+        "monthly_count": 21,
+        "monthly": [
+          {
+            "signal_date": "2019-01-02",
+            "execution_date": "2019-01-03",
+            "team_projected": 0.14982120278620262,
+            "team_actual": 0.1498212027862027,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.14970619720066303,
+            "matched_actual": 0.1482819893848395,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.0001150055855395904,
+            "actual_gap": -0.0015392134013632042,
+            "fill_day_change_in_gap": -0.0014242078158236138,
+            "period_start": "2019-01-02",
+            "period_end": "2019-02-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.004185123869894003,
+              "Fixed_Rank_Rule": -0.05717347873150469,
+              "Exposure_Matched_Rule": -0.00955813556076146,
+              "Single_Agent_PM": -0.05717347873150469
+            },
+            "total": 0.06135860260139869,
+            "exposure": 0.04761534317074323,
+            "selection_execution": 0.013743259430655463
+          },
+          {
+            "signal_date": "2019-02-01",
+            "execution_date": "2019-02-11",
+            "team_projected": 0.389571786262687,
+            "team_actual": 0.398462447910097,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.38965014078047416,
+            "matched_actual": 0.4003189481974332,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 7.835451778714919e-05,
+            "actual_gap": 0.0018565002873361935,
+            "fill_day_change_in_gap": 0.0017781457695490444,
+            "period_start": "2019-02-11",
+            "period_end": "2019-03-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.11803611241104028,
+              "Fixed_Rank_Rule": 0.40922537032746575,
+              "Exposure_Matched_Rule": 0.15587117653043037,
+              "Single_Agent_PM": 0.40922537032746575
+            },
+            "total": -0.26729842415805505,
+            "exposure": -0.23144719362551902,
+            "selection_execution": -0.03585123053253603
+          },
+          {
+            "signal_date": "2019-03-01",
+            "execution_date": "2019-03-04",
+            "team_projected": 0.5165391972304719,
+            "team_actual": 0.6430226734364456,
+            "team_unfilled_orders": 1,
+            "matched_projected": 0.5169818978989089,
+            "matched_actual": 0.6394422662757737,
+            "matched_unfilled_orders": 1,
+            "projected_gap": 0.0004427006684369905,
+            "actual_gap": -0.0035804071606718724,
+            "fill_day_change_in_gap": -0.004023107829108863,
+            "period_start": "2019-03-04",
+            "period_end": "2019-04-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.010715825128578604,
+              "Fixed_Rank_Rule": 0.005191114875571001,
+              "Exposure_Matched_Rule": 0.0013027094072712853,
+              "Single_Agent_PM": 0.005191114875571001
+            },
+            "total": 0.0051336190824624595,
+            "exposure": -0.005405829056803757,
+            "selection_execution": 0.010539448139266216
+          },
+          {
+            "signal_date": "2019-04-01",
+            "execution_date": "2019-04-02",
+            "team_projected": 0.5502888631001425,
+            "team_actual": 0.5491428925075684,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.5507843089117896,
+            "matched_actual": 0.5504540622356741,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 0.0004954458116471772,
+            "actual_gap": 0.0013111697281056323,
+            "fill_day_change_in_gap": 0.0008157239164584551,
+            "period_start": "2019-04-02",
+            "period_end": "2019-05-06",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.073175801605189,
+              "Fixed_Rank_Rule": -0.019411424878199135,
+              "Exposure_Matched_Rule": -0.011152450408448589,
+              "Single_Agent_PM": -0.019411424878199135
+            },
+            "total": -0.057110979721678,
+            "exposure": 0.01314075580994123,
+            "selection_execution": -0.07025173553161923
+          },
+          {
+            "signal_date": "2019-05-06",
+            "execution_date": "2019-05-07",
+            "team_projected": 0.40962037637080506,
+            "team_actual": 0.41429672391462535,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.40987617883007416,
+            "matched_actual": 0.41368290927591866,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 0.0002558024592690944,
+            "actual_gap": -0.000613814638706689,
+            "fill_day_change_in_gap": -0.0008696170979757833,
+            "period_start": "2019-05-07",
+            "period_end": "2019-06-03",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.043170324584379305,
+              "Fixed_Rank_Rule": -0.10543684361813188,
+              "Exposure_Matched_Rule": -0.045464606069826496,
+              "Single_Agent_PM": -0.10543684361813188
+            },
+            "total": 0.09268030057430532,
+            "exposure": 0.08654745574251232,
+            "selection_execution": 0.006132844831792994
+          },
+          {
+            "signal_date": "2019-06-03",
+            "execution_date": "2019-06-04",
+            "team_projected": 0.29993425687631053,
+            "team_actual": 0.2977487381256346,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.29995543246015083,
+            "matched_actual": 0.2943535486296702,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 2.1175583840293832e-05,
+            "actual_gap": -0.0033951894959644013,
+            "fill_day_change_in_gap": -0.003416365079804695,
+            "period_start": "2019-06-04",
+            "period_end": "2019-07-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.021279656404652236,
+              "Fixed_Rank_Rule": 0.07291050629572493,
+              "Exposure_Matched_Rule": 0.020434392523556832,
+              "Single_Agent_PM": 0.07291050629572493
+            },
+            "total": -0.06400401275414769,
+            "exposure": -0.06330798176130603,
+            "selection_execution": -0.0006960309928416564
+          },
+          {
+            "signal_date": "2019-07-01",
+            "execution_date": "2019-07-02",
+            "team_projected": 0.24671750051482938,
+            "team_actual": 0.24717666332263943,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.2468342493132381,
+            "matched_actual": 0.24759512887092328,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 0.00011674879840872787,
+            "actual_gap": 0.00041846554828384175,
+            "fill_day_change_in_gap": 0.0003017167498751139,
+            "period_start": "2019-07-02",
+            "period_end": "2019-08-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.001848453636582037,
+              "Fixed_Rank_Rule": 0.0018273839958478089,
+              "Exposure_Matched_Rule": -0.0029470495525067975,
+              "Single_Agent_PM": 0.0018273839958478089
+            },
+            "total": -0.004196647809189713,
+            "exposure": -0.0055508040396539116,
+            "selection_execution": 0.0013541562304641985
+          },
+          {
+            "signal_date": "2019-08-01",
+            "execution_date": "2019-08-02",
+            "team_projected": 0.1998152197203315,
+            "team_actual": 0.19839921549940776,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.19895960760331555,
+            "matched_actual": 0.19782335375199078,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.0008556121170159581,
+            "actual_gap": -0.0005758617474169725,
+            "fill_day_change_in_gap": 0.0002797503695989856,
+            "period_start": "2019-08-02",
+            "period_end": "2019-09-02",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.01952572244441142,
+              "Fixed_Rank_Rule": -0.052115638834828615,
+              "Exposure_Matched_Rule": -0.018690623709111565,
+              "Single_Agent_PM": -0.052115638834828615
+            },
+            "total": 0.045597187302937714,
+            "exposure": 0.04505150543914671,
+            "selection_execution": 0.0005456818637910033
+          },
+          {
+            "signal_date": "2019-09-02",
+            "execution_date": "2019-09-03",
+            "team_projected": 0.1497315632678426,
+            "team_actual": 0.14968847823424858,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.14962243064104097,
+            "matched_actual": 0.14947565098689208,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.00010913262680162239,
+            "actual_gap": -0.00021282724735649516,
+            "fill_day_change_in_gap": -0.00010369462055487277,
+            "period_start": "2019-09-03",
+            "period_end": "2019-10-08",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.000499240593760053,
+              "Fixed_Rank_Rule": -0.005036889981808068,
+              "Exposure_Matched_Rule": -0.0009140447102846672,
+              "Single_Agent_PM": -0.005036889981808068
+            },
+            "total": 0.0055100613248040275,
+            "exposure": 0.00502477343785368,
+            "selection_execution": 0.0004852878869503474
+          },
+          {
+            "signal_date": "2019-10-08",
+            "execution_date": "2019-10-09",
+            "team_projected": 0.09974045734077829,
+            "team_actual": 0.09975818866115704,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.09959692481441075,
+            "matched_actual": 0.09958655314331255,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.00014353252636753466,
+            "actual_gap": -0.00017163551784449282,
+            "fill_day_change_in_gap": -2.810299147695816e-05,
+            "period_start": "2019-10-09",
+            "period_end": "2019-11-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 2.7344113874727682e-05,
+              "Fixed_Rank_Rule": -0.021052480459974654,
+              "Exposure_Matched_Rule": -0.0017915318302298422,
+              "Single_Agent_PM": -0.021052480459974654
+            },
+            "total": 0.025029832825230303,
+            "exposure": 0.023068765457466167,
+            "selection_execution": 0.0019610673677641355
+          },
+          {
+            "signal_date": "2019-11-01",
+            "execution_date": "2019-11-04",
+            "team_projected": 0.0998556507015377,
+            "team_actual": 0.09983269383254345,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.09983996881387369,
+            "matched_actual": 0.1000465257258708,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -1.568188766400136e-05,
+            "actual_gap": 0.0002138318933273542,
+            "fill_day_change_in_gap": 0.00022951378099135555,
+            "period_start": "2019-11-04",
+            "period_end": "2019-12-02",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.0006490679119319775,
+              "Fixed_Rank_Rule": -0.03971938960319776,
+              "Exposure_Matched_Rule": -0.003574605767875938,
+              "Single_Agent_PM": -0.03971938960319776
+            },
+            "total": 0.04552593935957705,
+            "exposure": 0.042327341458884726,
+            "selection_execution": 0.0031985979006923237
+          },
+          {
+            "signal_date": "2019-12-02",
+            "execution_date": "2019-12-03",
+            "team_projected": 0.05581738634703937,
+            "team_actual": 0.05421797639400239,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.055560435542005245,
+            "matched_actual": 0.05544863585780968,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.0002569508050341285,
+            "actual_gap": 0.0012306594638072932,
+            "fill_day_change_in_gap": 0.0014876102688414217,
+            "period_start": "2019-12-03",
+            "period_end": "2020-01-02",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.005863521959923901,
+              "Fixed_Rank_Rule": 0.07944213092213226,
+              "Exposure_Matched_Rule": 0.004105887580944989,
+              "Single_Agent_PM": 0.07944213092213226
+            },
+            "total": -0.08280142581950911,
+            "exposure": -0.08428461499017836,
+            "selection_execution": 0.0014831891706692524
+          },
+          {
+            "signal_date": "2020-01-02",
+            "execution_date": "2020-01-03",
+            "team_projected": 0.5369172948142152,
+            "team_actual": 0.5408059065548101,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.5370887692190688,
+            "matched_actual": 0.5416313841104936,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 0.00017147440485354437,
+            "actual_gap": 0.0008254775556835181,
+            "fill_day_change_in_gap": 0.0006540031508299737,
+            "period_start": "2020-01-03",
+            "period_end": "2020-02-03",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.08379549483544668,
+              "Fixed_Rank_Rule": -0.15884117564741052,
+              "Exposure_Matched_Rule": -0.08867128799208401,
+              "Single_Agent_PM": -0.15884117564741052
+            },
+            "total": 0.10674449148153109,
+            "exposure": 0.09584473652725967,
+            "selection_execution": 0.010899754954271423
+          },
+          {
+            "signal_date": "2020-02-03",
+            "execution_date": "2020-02-04",
+            "team_projected": 0.2844812807368199,
+            "team_actual": 0.293666160534068,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.2845468016911429,
+            "matched_actual": 0.29512315790790355,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 6.55209543229951e-05,
+            "actual_gap": 0.0014569973738355335,
+            "fill_day_change_in_gap": 0.0013914764195125384,
+            "period_start": "2020-02-04",
+            "period_end": "2020-03-02",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.025317496893222602,
+              "Fixed_Rank_Rule": 0.07110130206526333,
+              "Exposure_Matched_Rule": 0.020479381159269616,
+              "Single_Agent_PM": 0.07110130206526333
+            },
+            "total": -0.04863503097602684,
+            "exposure": -0.051958345452751464,
+            "selection_execution": 0.003323314476724626
+          },
+          {
+            "signal_date": "2020-03-02",
+            "execution_date": "2020-03-03",
+            "team_projected": 0.2498874292981632,
+            "team_actual": 0.2503600113575406,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.2499090513202776,
+            "matched_actual": 0.25031314047814524,
+            "matched_unfilled_orders": 0,
+            "projected_gap": 2.162202211439257e-05,
+            "actual_gap": -4.6870879395366494e-05,
+            "fill_day_change_in_gap": -6.849290150975906e-05,
+            "period_start": "2020-03-03",
+            "period_end": "2020-04-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.018920555417026197,
+              "Fixed_Rank_Rule": -0.06835016084439771,
+              "Exposure_Matched_Rule": -0.01882596191183128,
+              "Single_Agent_PM": -0.06835016084439771
+            },
+            "total": 0.05625183517007604,
+            "exposure": 0.05534136588311933,
+            "selection_execution": 0.0009104692869567055
+          },
+          {
+            "signal_date": "2020-04-01",
+            "execution_date": "2020-04-02",
+            "team_projected": 0.17080894732070256,
+            "team_actual": 0.17382974344197455,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.17069033760957747,
+            "matched_actual": 0.17517166919082316,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.000118609711125095,
+            "actual_gap": 0.0013419257488486158,
+            "fill_day_change_in_gap": 0.0014605354599737108,
+            "period_start": "2020-04-02",
+            "period_end": "2020-05-06",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.0017458120925812892,
+              "Fixed_Rank_Rule": 0.06042178525918884,
+              "Exposure_Matched_Rule": 0.012171288216905829,
+              "Single_Agent_PM": 0.06042178525918884
+            },
+            "total": -0.059494854833366584,
+            "exposure": -0.04914943071638367,
+            "selection_execution": -0.010345424116982915
+          },
+          {
+            "signal_date": "2020-05-06",
+            "execution_date": "2020-05-07",
+            "team_projected": 0.1489957803046383,
+            "team_actual": 0.1486218919791672,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.14894944347492364,
+            "matched_actual": 0.15047643298290525,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -4.633682971466602e-05,
+            "actual_gap": 0.0018545410037380528,
+            "fill_day_change_in_gap": 0.0019008778334527188,
+            "period_start": "2020-05-07",
+            "period_end": "2020-06-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.008777968609316789,
+              "Fixed_Rank_Rule": 0.002543569511040733,
+              "Exposure_Matched_Rule": -0.0005758386108227764,
+              "Single_Agent_PM": 0.002543569511040733
+            },
+            "total": -0.010918136871608697,
+            "exposure": -0.0033017369636094696,
+            "selection_execution": -0.007616399907999227
+          },
+          {
+            "signal_date": "2020-06-01",
+            "execution_date": "2020-06-02",
+            "team_projected": 0.04977402328083503,
+            "team_actual": 0.05109071671153176,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.049759668163747627,
+            "matched_actual": 0.04980232848595778,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -1.4355117087402891e-05,
+            "actual_gap": -0.0012883882255739776,
+            "fill_day_change_in_gap": -0.0012740331084865747,
+            "period_start": "2020-06-02",
+            "period_end": "2020-07-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.00014008922804675805,
+              "Fixed_Rank_Rule": 0.03298472305494493,
+              "Exposure_Matched_Rule": 0.0032021089468572406,
+              "Single_Agent_PM": 0.03298472305494493
+            },
+            "total": -0.035601938653974874,
+            "exposure": -0.03228636792172879,
+            "selection_execution": -0.003315570732246087
+          },
+          {
+            "signal_date": "2020-07-01",
+            "execution_date": "2020-07-02",
+            "team_projected": 0.36035931865893317,
+            "team_actual": 0.3521961986265302,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.36029565246394313,
+            "matched_actual": 0.352852150954715,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -6.366619499004189e-05,
+            "actual_gap": 0.0006559523281848278,
+            "fill_day_change_in_gap": 0.0007196185231748697,
+            "period_start": "2020-07-02",
+            "period_end": "2020-08-03",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 0.07325335134784661,
+              "Fixed_Rank_Rule": 0.16820217746693245,
+              "Exposure_Matched_Rule": 0.06904413500245243,
+              "Single_Agent_PM": 0.16820217746693245
+            },
+            "total": -0.11911973804790288,
+            "exposure": -0.11793714104064901,
+            "selection_execution": -0.0011825970072538716
+          },
+          {
+            "signal_date": "2020-08-03",
+            "execution_date": "2020-08-04",
+            "team_projected": 0.39368480263003947,
+            "team_actual": 0.3968073916629915,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.39271511415563987,
+            "matched_actual": 0.3967506491196582,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.0009696884743995993,
+            "actual_gap": -5.6742543333321294e-05,
+            "fill_day_change_in_gap": 0.000912945931066278,
+            "period_start": "2020-08-04",
+            "period_end": "2020-09-01",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": 8.1149300217076e-05,
+              "Fixed_Rank_Rule": 0.0073586244030074965,
+              "Exposure_Matched_Rule": -0.0011878221978045556,
+              "Single_Agent_PM": 0.0073586244030074965
+            },
+            "total": -0.009469087944940724,
+            "exposure": -0.010817118988950991,
+            "selection_execution": 0.0013480310440102672
+          },
+          {
+            "signal_date": "2020-09-01",
+            "execution_date": "2020-09-02",
+            "team_projected": 0.34803530193294246,
+            "team_actual": 0.3453731919040859,
+            "team_unfilled_orders": 0,
+            "matched_projected": 0.3475822126480848,
+            "matched_actual": 0.3452523225234838,
+            "matched_unfilled_orders": 0,
+            "projected_gap": -0.0004530892848576551,
+            "actual_gap": -0.0001208693806020733,
+            "fill_day_change_in_gap": 0.0003322199042555818,
+            "period_start": "2020-09-02",
+            "period_end": "2020-09-24",
+            "account_interval_net_returns": {
+              "Full_Agent_Team": -0.03111446941062257,
+              "Fixed_Rank_Rule": -0.08895140573354621,
+              "Exposure_Matched_Rule": -0.030013614520435605,
+              "Single_Agent_PM": -0.08895140573354621
+            },
+            "total": 0.08540534038439995,
+            "exposure": 0.08429689800611806,
+            "selection_execution": 0.001108442378281893
+          }
+        ],
+        "actual_exposure_matching": {
+          "mean_abs_gap": 0.0010841591033037966,
+          "max_abs_gap": 0.0035804071606718724,
+          "at_or_above_threshold": [],
+          "within_threshold_fraction": 1.0
+        },
+        "projected_exposure_matching": {
+          "mean_abs_gap": 0.00023002411339417432,
+          "max_abs_gap": 0.0009696884743995993,
+          "at_or_above_threshold": [],
+          "within_threshold_fraction": 1.0
+        },
+        "trading_quality": {
+          "CSI300_BH": {
+            "sessions": 0,
+            "submitted_orders": 0,
+            "partial_or_rejected": {},
+            "claims": 0,
+            "incorrect_claims": 0,
+            "hallucination_rate": null,
+            "grounding_score": null,
+            "fail_closed_sessions": 0,
+            "order_flow": {
+              "decision_order_lines": 0,
+              "exchange_submitted": 0,
+              "pre_exchange_rejected": 0,
+              "exchange_zero_fills": 0,
+              "exchange_partial_fills": 0,
+              "exchange_zero_fill_rate": null,
+              "exchange_partial_fill_rate": null,
+              "exchange_zero_fills_by_reason": {},
+              "exchange_partial_fills_by_reason": {},
+              "pre_exchange_rejections_by_reason": {}
+            }
+          },
+          "Full_Agent_Team": {
+            "sessions": 21,
+            "submitted_orders": 120,
+            "partial_or_rejected": {
+              "missing_execution_adjustment": 1
+            },
+            "claims": 1898,
+            "incorrect_claims": 37,
+            "hallucination_rate": 0.019494204425711276,
+            "grounding_score": 0.9805057955742887,
+            "fail_closed_sessions": 0,
+            "order_flow": {
+              "decision_order_lines": 120,
+              "exchange_submitted": 119,
+              "pre_exchange_rejected": 1,
+              "exchange_zero_fills": 0,
+              "exchange_partial_fills": 0,
+              "exchange_zero_fill_rate": 0.0,
+              "exchange_partial_fill_rate": 0.0,
+              "exchange_zero_fills_by_reason": {},
+              "exchange_partial_fills_by_reason": {},
+              "pre_exchange_rejections_by_reason": {
+                "missing_execution_adjustment": 1
+              }
+            },
+            "cap_feasibility": {
+              "reviewed_sessions": 21,
+              "constrained_at_signal": [],
+              "above_at_execution": [
+                "2019-03-04",
+                "2020-03-03"
+              ],
+              "max_projected_excess": 0.0,
+              "max_execution_excess": 0.09302267343644555,
+              "cap_liquidation_orders": 0
+            }
+          },
+          "Exposure_Matched_Rule": {
+            "sessions": 21,
+            "submitted_orders": 207,
+            "partial_or_rejected": {
+              "missing_execution_adjustment": 1
+            },
+            "claims": 0,
+            "incorrect_claims": 0,
+            "hallucination_rate": null,
+            "grounding_score": null,
+            "fail_closed_sessions": 0,
+            "order_flow": {
+              "decision_order_lines": 207,
+              "exchange_submitted": 206,
+              "pre_exchange_rejected": 1,
+              "exchange_zero_fills": 0,
+              "exchange_partial_fills": 0,
+              "exchange_zero_fill_rate": 0.0,
+              "exchange_partial_fill_rate": 0.0,
+              "exchange_zero_fills_by_reason": {},
+              "exchange_partial_fills_by_reason": {},
+              "pre_exchange_rejections_by_reason": {
+                "missing_execution_adjustment": 1
+              }
+            }
+          },
+          "Fixed_Rank_Rule": {
+            "sessions": 21,
+            "submitted_orders": 227,
+            "partial_or_rejected": {
+              "missing_execution_adjustment": 1,
+              "insufficient_execution_cash": 2
+            },
+            "claims": 0,
+            "incorrect_claims": 0,
+            "hallucination_rate": null,
+            "grounding_score": null,
+            "fail_closed_sessions": 0,
+            "order_flow": {
+              "decision_order_lines": 227,
+              "exchange_submitted": 226,
+              "pre_exchange_rejected": 1,
+              "exchange_zero_fills": 1,
+              "exchange_partial_fills": 1,
+              "exchange_zero_fill_rate": 0.004424778761061947,
+              "exchange_partial_fill_rate": 0.004424778761061947,
+              "exchange_zero_fills_by_reason": {
+                "insufficient_execution_cash": 1
+              },
+              "exchange_partial_fills_by_reason": {
+                "insufficient_execution_cash": 1
+              },
+              "pre_exchange_rejections_by_reason": {
+                "missing_execution_adjustment": 1
+              }
+            }
+          },
+          "Single_Agent_PM": {
+            "sessions": 21,
+            "submitted_orders": 227,
+            "partial_or_rejected": {
+              "missing_execution_adjustment": 1,
+              "insufficient_execution_cash": 2
+            },
+            "claims": 345,
+            "incorrect_claims": 30,
+            "hallucination_rate": 0.08695652173913043,
+            "grounding_score": 0.9130434782608696,
+            "fail_closed_sessions": 0,
+            "order_flow": {
+              "decision_order_lines": 227,
+              "exchange_submitted": 226,
+              "pre_exchange_rejected": 1,
+              "exchange_zero_fills": 1,
+              "exchange_partial_fills": 1,
+              "exchange_zero_fill_rate": 0.004424778761061947,
+              "exchange_partial_fill_rate": 0.004424778761061947,
+              "exchange_zero_fills_by_reason": {
+                "insufficient_execution_cash": 1
+              },
+              "exchange_partial_fills_by_reason": {
+                "insufficient_execution_cash": 1
+              },
+              "pre_exchange_rejections_by_reason": {
+                "missing_execution_adjustment": 1
+              }
+            }
+          }
+        },
+        "ledger_reconciliation": {
+          "Full_Agent_Team": {
+            "max_cash_error_cny": 3.4924596548080444e-10,
+            "max_daily_fee_error_cny": 4.092726157978177e-12,
+            "max_daily_notional_error_cny": 1.862645149230957e-09,
+            "max_share_error": 7.87221850206965e-12
+          },
+          "Exposure_Matched_Rule": {
+            "max_cash_error_cny": 8.149072527885437e-10,
+            "max_daily_fee_error_cny": 2.9558577807620168e-12,
+            "max_daily_notional_error_cny": 2.6193447411060333e-09,
+            "max_share_error": 2.731241014602981e-12
+          },
+          "Fixed_Rank_Rule": {
+            "max_cash_error_cny": 5.820766091346741e-10,
+            "max_daily_fee_error_cny": 7.275957614183426e-12,
+            "max_daily_notional_error_cny": 7.916241884231567e-09,
+            "max_share_error": 8.05309031265411e-12
+          },
+          "Single_Agent_PM": {
+            "max_cash_error_cny": 5.820766091346741e-10,
+            "max_daily_fee_error_cny": 7.275957614183426e-12,
+            "max_daily_notional_error_cny": 7.916241884231567e-09,
+            "max_share_error": 8.05309031265411e-12
+          }
+        }
+      },
+      "independently_recomputed_benchmark_coverage": {
+        "development": {
+          "SH000300": {
+            "sessions": 700,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 700,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "validation": {
+          "SH000300": {
+            "sessions": 243,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 243,
+            "dates_with_unavailable_return": []
+          }
+        },
+        "test": {
+          "SH000300": {
+            "sessions": 423,
+            "dates_with_unavailable_return": []
+          },
+          "CSI300_EW": {
+            "sessions": 423,
+            "dates_with_unavailable_return": [
+              "2019-04-29",
+              "2019-04-30",
+              "2019-05-06"
+            ]
+          }
+        }
+      },
+      "independent_trading_ledger_verification": {
+        "matched": true,
+        "trading_days": 423,
+        "risk_interventions": 38,
+        "accounts": {
+          "CSI300_BH": {
+            "final_equity_cny": 1536625.303986504,
+            "period_return": 0.5366253039865039,
+            "fees_cny": 0.0,
+            "inventory_adjustments": 0
+          },
+          "Full_Agent_Team": {
+            "final_equity_cny": 961596.1256813972,
+            "period_return": -0.038403874318602815,
+            "fees_cny": 8945.500987925732,
+            "inventory_adjustments": 22
+          },
+          "Exposure_Matched_Rule": {
+            "final_equity_cny": 1033821.5695405849,
+            "period_return": 0.03382156954058502,
+            "fees_cny": 11437.148372253967,
+            "inventory_adjustments": 26
+          },
+          "Fixed_Rank_Rule": {
+            "final_equity_cny": 1191009.1931650746,
+            "period_return": 0.1910091931650746,
+            "fees_cny": 41382.06431449848,
+            "inventory_adjustments": 30
+          },
+          "Single_Agent_PM": {
+            "final_equity_cny": 1191009.1931650746,
+            "period_return": 0.1910091931650746,
+            "fees_cny": 41382.06431449848,
+            "inventory_adjustments": 30
+          }
+        },
+        "cost_scenarios": {
+          "1x": {
+            "CSI300_BH": {
+              "final_equity_cny": 1536625.303986504,
+              "period_return": 0.5366253039865039,
+              "fees_cny": 0.0,
+              "inventory_adjustments": 0
+            },
+            "Full_Agent_Team": {
+              "final_equity_cny": 961596.1256813972,
+              "period_return": -0.038403874318602815,
+              "fees_cny": 8945.500987925732,
+              "inventory_adjustments": 22
+            },
+            "Exposure_Matched_Rule": {
+              "final_equity_cny": 1033821.5695405849,
+              "period_return": 0.03382156954058502,
+              "fees_cny": 11437.148372253967,
+              "inventory_adjustments": 26
+            },
+            "Fixed_Rank_Rule": {
+              "final_equity_cny": 1191009.1931650746,
+              "period_return": 0.1910091931650746,
+              "fees_cny": 41382.06431449848,
+              "inventory_adjustments": 30
+            },
+            "Single_Agent_PM": {
+              "final_equity_cny": 1191009.1931650746,
+              "period_return": 0.1910091931650746,
+              "fees_cny": 41382.06431449848,
+              "inventory_adjustments": 30
+            }
+          },
+          "2x": {
+            "CSI300_BH": {
+              "final_equity_cny": 1536625.303986504,
+              "period_return": 0.5366253039865039,
+              "fees_cny": 0.0,
+              "inventory_adjustments": 0
+            },
+            "Full_Agent_Team": {
+              "final_equity_cny": 952650.6246934718,
+              "period_return": -0.04734937530652816,
+              "fees_cny": 17891.001975851465,
+              "inventory_adjustments": 22
+            },
+            "Exposure_Matched_Rule": {
+              "final_equity_cny": 1022384.421168331,
+              "period_return": 0.02238442116833106,
+              "fees_cny": 22874.296744507934,
+              "inventory_adjustments": 26
+            },
+            "Fixed_Rank_Rule": {
+              "final_equity_cny": 1142657.6240187546,
+              "period_return": 0.14265762401875448,
+              "fees_cny": 81446.74961549706,
+              "inventory_adjustments": 31
+            },
+            "Single_Agent_PM": {
+              "final_equity_cny": 1142657.6240187546,
+              "period_return": 0.14265762401875448,
+              "fees_cny": 81446.74961549706,
+              "inventory_adjustments": 31
+            }
+          },
+          "3x": {
+            "CSI300_BH": {
+              "final_equity_cny": 1536625.303986504,
+              "period_return": 0.5366253039865039,
+              "fees_cny": 0.0,
+              "inventory_adjustments": 0
+            },
+            "Full_Agent_Team": {
+              "final_equity_cny": 934616.3599100867,
+              "period_return": -0.06538364008991326,
+              "fees_cny": 26823.87139386033,
+              "inventory_adjustments": 17
+            },
+            "Exposure_Matched_Rule": {
+              "final_equity_cny": 999433.9212164502,
+              "period_return": -0.0005660787835498615,
+              "fees_cny": 34295.11470666493,
+              "inventory_adjustments": 30
+            },
+            "Fixed_Rank_Rule": {
+              "final_equity_cny": 1028477.0750902598,
+              "period_return": 0.028477075090259873,
+              "fees_cny": 117282.63853751846,
+              "inventory_adjustments": 32
+            },
+            "Single_Agent_PM": {
+              "final_equity_cny": 1028477.0750902598,
+              "period_return": 0.028477075090259873,
+              "fees_cny": 117282.63853751846,
+              "inventory_adjustments": 32
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary_csv_sha256": "0e7d32d84f526fc7d263876a218cb3d6ef016f1d7938eba3548b2fd6abd63af9"
+}

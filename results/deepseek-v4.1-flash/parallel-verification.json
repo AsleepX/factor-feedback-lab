@@ -1,0 +1,27 @@
+{
+  "method": "Isolated Single_Agent_PM journal, same frozen inputs and monthly account function. Main run validates each original model response before reuse.",
+  "study": "v3-w3-trading",
+  "model": "deepseek-flash",
+  "reasoning_effort": "high",
+  "manifest_sha256": "e043bd996ad9de254b73be1a51bb4188274420c8dcc5be362c7071d55420234d",
+  "freeze_sha256": "c76718b6752ba924e1696900b47081dc0541f64b84e49a72ea857bb4cf74dc94",
+  "sessions": 21,
+  "first_signal_date": "2019-01-02",
+  "last_signal_date": "2020-09-01",
+  "attempts_matched_byte_for_byte": 28,
+  "sorted_attempt_hashes_sha256": "809aa57f0d9eadaa04564035688aa748bab9fcccce41f58120919225d705ced4",
+  "account_including_orders_cash_and_nav_sha256": "fc5f7747d8b0b26d08835533fecba24163d417554598d40620538eb6add280c6",
+  "concurrent_observation": {
+    "single_pm_window_utc": [
+      "2026-12-08T15:30:27+00:00",
+      "2026-12-08T15:35:57+00:00"
+    ],
+    "full_team_window_utc": [
+      "2026-12-08T15:10:45+00:00",
+      "2026-12-08T15:57:01+00:00"
+    ],
+    "pm_span_within_team_span_seconds": 330.0,
+    "single_pm_summed_provider_latency_seconds": 329.0,
+    "timing_basis": "Original journal file write times and provider-sidecar client call durations. Measures overlap of the two runs; there is no separately timed serial control."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "matched": true,
+  "trading_days": 423,
+  "risk_interventions": 38,
+  "accounts": {
+    "CSI300_BH": {
+      "final_equity_cny": 1536625.303986504,
+      "period_return": 0.5366253039865039,
+      "fees_cny": 0.0,
+      "inventory_adjustments": 0
+    },
+    "Full_Agent_Team": {
+      "final_equity_cny": 961596.1256813972,
+      "period_return": -0.038403874318602815,
+      "fees_cny": 8945.500987925732,
+      "inventory_adjustments": 22
+    },
+    "Exposure_Matched_Rule": {
+      "final_equity_cny": 1033821.5695405849,
+      "period_return": 0.03382156954058502,
+      "fees_cny": 11437.148372253967,
+      "inventory_adjustments": 26
+    },
+    "Fixed_Rank_Rule": {
+      "final_equity_cny": 1191009.1931650746,
+      "period_return": 0.1910091931650746,
+      "fees_cny": 41382.06431449848,
+      "inventory_adjustments": 30
+    },
+    "Single_Agent_PM": {
+      "final_equity_cny": 1191009.1931650746,
+      "period_return": 0.1910091931650746,
+      "fees_cny": 41382.06431449848,
+      "inventory_adjustments": 30
+    }
+  },
+  "cost_scenarios": {
+    "1x": {
+      "CSI300_BH": {
+        "final_equity_cny": 1536625.303986504,
+        "period_return": 0.5366253039865039,
+        "fees_cny": 0.0,
+        "inventory_adjustments": 0
+      },
+      "Full_Agent_Team": {
+        "final_equity_cny": 961596.1256813972,
+        "period_return": -0.038403874318602815,
+        "fees_cny": 8945.500987925732,
+        "inventory_adjustments": 22
+      },
+      "Exposure_Matched_Rule": {
+        "final_equity_cny": 1033821.5695405849,
+        "period_return": 0.03382156954058502,
+        "fees_cny": 11437.148372253967,
+        "inventory_adjustments": 26
+      },
+      "Fixed_Rank_Rule": {
+        "final_equity_cny": 1191009.1931650746,
+        "period_return": 0.1910091931650746,
+        "fees_cny": 41382.06431449848,
+        "inventory_adjustments": 30
+      },
+      "Single_Agent_PM": {
+        "final_equity_cny": 1191009.1931650746,
+        "period_return": 0.1910091931650746,
+        "fees_cny": 41382.06431449848,
+        "inventory_adjustments": 30
+      }
+    },
+    "2x": {
+      "CSI300_BH": {
+        "final_equity_cny": 1536625.303986504,
+        "period_return": 0.5366253039865039,
+        "fees_cny": 0.0,
+        "inventory_adjustments": 0
+      },
+      "Full_Agent_Team": {
+        "final_equity_cny": 952650.6246934718,
+        "period_return": -0.04734937530652816,
+        "fees_cny": 17891.001975851465,
+        "inventory_adjustments": 22
+      },
+      "Exposure_Matched_Rule": {
+        "final_equity_cny": 1022384.421168331,
+        "period_return": 0.02238442116833106,
+        "fees_cny": 22874.296744507934,
+        "inventory_adjustments": 26
+      },
+      "Fixed_Rank_Rule": {
+        "final_equity_cny": 1142657.6240187546,
+        "period_return": 0.14265762401875448,
+        "fees_cny": 81446.74961549706,
+        "inventory_adjustments": 31
+      },
+      "Single_Agent_PM": {
+        "final_equity_cny": 1142657.6240187546,
+        "period_return": 0.14265762401875448,
+        "fees_cny": 81446.74961549706,
+        "inventory_adjustments": 31
+      }
+    },
+    "3x": {
+      "CSI300_BH": {
+        "final_equity_cny": 1536625.303986504,
+        "period_return": 0.5366253039865039,
+        "fees_cny": 0.0,
+        "inventory_adjustments": 0
+      },
+      "Full_Agent_Team": {
+        "final_equity_cny": 934616.3599100867,
+        "period_return": -0.06538364008991326,
+        "fees_cny": 26823.87139386033,
+        "inventory_adjustments": 17
+      },
+      "Exposure_Matched_Rule": {
+        "final_equity_cny": 999433.9212164502,
+        "period_return": -0.0005660787835498615,
+        "fees_cny": 34295.11470666493,
+        "inventory_adjustments": 30
+      },
+      "Fixed_Rank_Rule": {
+        "final_equity_cny": 1028477.0750902598,
+        "period_return": 0.028477075090259873,
+        "fees_cny": 117282.63853751846,
+        "inventory_adjustments": 32
+      },
+      "Single_Agent_PM": {
+        "final_equity_cny": 1028477.0750902598,
+        "period_return": 0.028477075090259873,
+        "fees_cny": 117282.63853751846,
+        "inventory_adjustments": 32
+      }
+    }
+  }
+}
