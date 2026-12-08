@@ -1,5 +1,6 @@
 """Small synthetic two-model ledger fixtures for the publication comparison."""
 from contextlib import redirect_stderr, redirect_stdout
+from copy import deepcopy
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +12,7 @@ import pandas as pd
 
 from factorlab.experiment import digest, dump, read
 from factorlab.v3.config import seal
+from factorlab.v3.dsl import BINARY, PAIR, UNARY, WINDOW_OPS, ast_stats
 from factorlab.v3.metrics import compute_portfolio_metrics
 from factorlab.v3.replay import inventory
 from scripts import compare_v3_models as comp
@@ -22,6 +24,8 @@ def curves(dates, name, challenger):
     movement = np.resize([0., .003, -.001, .002, -.004], n)
     fixed = name in {"Seed_Rev5", "Random_AST", comp.INDEX}
     alpha = 0 if name == comp.INDEX else .1 + len(name)/40 + .1*(challenger and not fixed)
+    # Keep distinct method/model/split IR values so column-order tests cannot pass on identical fixtures.
+    movement[1::3] += .00007*(dates[0].year%11 + sum(map(ord,name))%9 + int(challenger and not fixed))
     net = idx + alpha*movement
     nav = pd.DataFrame({"gross_return": net+.0001, "cost": .0001, "net_return": net,
                         "nav": np.cumprod(1+net)}, index=dates)
@@ -102,8 +106,38 @@ def synthetic_matrix(root, challenger, effort="high"):
             dump(p/"development-input.json","test-development-"+w)
             dump(p/"validation-input.json","test-validation-"+w)
             archive = {k:[{"test_slot":i} for i in range(num)] for k,num in slots.items()}
+            selection = {k:{"fixture":True} for k in names}
+            validation = {"test_fixture":True}
+            trees = {}
+            if w == "W3":
+                best = comp.EVO+".g0.s1"
+                second = comp.EVO+".g0.s2"
+                ids = [best,second] if challenger else [best]
+                first_tree = {"op":"neg","arg":{"op":"return","window":5,"arg":{"field":"close"}}}
+                # B's second formula includes signed operand order, two inputs and multiple lookbacks.
+                pair = {"op":"corr","left":{"field":"close"},"right":{"field":"volume"},"window":20}
+                second_tree = {"op":"sub","left":{"op":"cs_rank","arg":pair},
+                               "right":{"op":"cs_zscore","arg":{"op":"ema","window":10,"arg":first_tree}}}
+                trees = {k:t for k,t in zip(ids,[first_tree,second_tree])}
+                validation = {comp.EVO:{}}
+                archive[comp.EVO] = [{"status":"invalid","id":f"{comp.EVO}.g{i//3}.s{i%3+1}"}
+                                     for i in range(slots[comp.EVO])]
+                for i, key in enumerate(ids):
+                    strength = (.01 if i==0 else .03) if challenger else -.01
+                    times = {"1":{"n_days":20,"rank_ic":strength,"rank_ic_std":.1}}
+                    ir = (.823 if i==0 else .314) if challenger else -.112
+                    validation[comp.EVO][key] = {"information_ratio":ir,"turnover":.12,"benchmarks":{"SH000300":{"information_ratio":ir}},
+                                                  "decay_curve":times}
+                    archive[comp.EVO][i].update(status="ok", tree=trees[key], stats=ast_stats(trees[key]),
+                                                hypothesis="UNTRUSTED-MODEL-HYPOTHESIS", metrics={"decay_curve":times})
+                selection[comp.EVO] = {"ids":[best],"method":"single","weights":[1]}
+                selection[comp.POOL] = {"ids":ids,"method":"equal_weight_zscore","weights":[1/len(ids)]*len(ids)}
+                selection[comp.RIDGE] = {"ids":ids,"method":("positive_pooled_icir" if challenger else
+                                              "equal_weight_no_positive_icir"),"weights":([.25,.75] if challenger else [1.])}
+                for pool in (comp.POOL,comp.RIDGE):
+                    selection[pool]["dev_rank_correlations"] = {k:{j:(1.0 if k==j else .32) for j in ids} for k in ids}
             dump(p/"archive.json",archive)
-            dump(p/"validation.json",{"test_fixture":True})
+            dump(p/"validation.json",validation)
             gens = cfg["research"]["generations"]
             every = cfg["research"]["meta_interval"]
             schedule = sorted(set(range(every,gens+1,every))|{gens})
@@ -112,7 +146,7 @@ def synthetic_matrix(root, challenger, effort="high"):
             dump(p/"policies"/policy_name,cycles)
             frozen = {"manifest_sha256":digest(manifest),"archive_digest":digest(archive),
                       "validation_digest":digest(read(p/"validation.json")),"policies_digest":digest({policy_name:cycles}),
-                      "selections":{k:{"fixture":True} for k in names}}
+                      "selections":selection,"trees":trees}
             dump(p/"frozen_v3.json",seal(frozen))
             metrics = {}
             for split,days in dates.items():
@@ -146,6 +180,18 @@ class ModelComparisonTests(TestCase):
             self.assertIn("沪深 300",tex)
             self.assertIn("95\\% 下限",tex)
             self.assertEqual(tex.count("artifacts sha256"),8)
+            self.assertEqual(tex.count("canonical AST sha256"),3)
+            self.assertNotIn("UNTRUSTED-MODEL-HYPOTHESIS",tex)
+            self.assertIn("前项减后项（截面排名（20 日相关系数（收盘价，成交量））",tex)
+            self.assertIn(r"B & \texttt{Evo\_SelfImproving.g0.s2} & 50.00 & 75.00 & 0.314",tex)
+            self.assertIn(r"A & \texttt{Evo\_SelfImproving.g0.s1} & 100.00 & 100.00 & -0.112",tex)
+            w3 = [comp.stages(r)["W3"] for r in (first,second)]
+            metrics = [{**read(r/"in-sample.json"),"test":read(r/"out-of-sample.json")["test"]} for r in w3]
+            table = tex.split("tab:v3-models-W3-all-splits}",1)[1].split(r"\end{tabular}",1)[0]
+            for name in [*read(w3[0]/"manifest.json")["data"]["config"]["arms"],comp.POOL,comp.RIDGE]:
+                values = [f"{m[split][name]['information_ratio']:.3f}" for split in ("development","validation","test")
+                          for m in metrics]
+                self.assertIn(" & ".join([comp.paper.LABEL[name],*values])+r" \\", table)
             output.write_text(tex.replace("1/3","3/1"))
             with redirect_stderr(StringIO()),self.assertRaises(SystemExit):
                 comp.main([*argv,"--check"])
@@ -153,6 +199,51 @@ class ModelComparisonTests(TestCase):
             (stage/"journal/fixture--01.json").write_text("{}")
             with self.assertRaisesRegex(ValueError,"differs from replay"):
                 comp.comparison_tex(first,second)
+
+    def test_economic_formula_formatter_covers_complete_dsl(self):
+        self.assertEqual(set(comp.OP_LABELS), BINARY | PAIR | UNARY | WINDOW_OPS)
+        # Thirteen leaves and twelve binary operators reach the supported 25-node limit.
+        nodes=[{"field":"volume" if i%2 else "close"} for i in range(13)]
+        while len(nodes)>1:
+            merged=[{"op":"sub","left":nodes[i],"right":nodes[i+1]} for i in range(0,len(nodes)-1,2)]
+            nodes=merged+([nodes[-1]] if len(nodes)%2 else [])
+        self.assertEqual(ast_stats(nodes[0])["node_count"],25)
+        rendered=comp.describe_tree(nodes[0])
+        self.assertEqual(rendered.count("前项减后项"),12)
+        self.assertEqual(rendered.count("收盘价"),7)
+        self.assertEqual(rendered.count("成交量"),6)
+
+    def test_reject_corrupt_member_ids_weights_formulas_and_validation_hash(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            synthetic_matrix(root,True)
+            folder=comp.stages(root)["W3"]
+            record=read(folder/"frozen_v3.json")["data"]
+            for kind in ("duplicate","permuted","wrong-weight","missing-tree","mismatched-tree","excess-correlation","stale-hash"):
+                with self.subTest(kind=kind):
+                    frozen=deepcopy(record)
+                    weights=frozen["selections"][comp.RIDGE]
+                    key=weights["ids"][0]
+                    if kind=="duplicate":
+                        frozen["selections"][comp.POOL]["ids"][1]=key
+                    elif kind=="permuted":
+                        weights["ids"].reverse()
+                    elif kind=="wrong-weight":
+                        weights["weights"]=[.7,.3]  # sums to one, still the wrong weighting rule
+                    elif kind=="missing-tree":
+                        del frozen["trees"][key]
+                    elif kind=="mismatched-tree":
+                        frozen["trees"][key]={"field":"open"}
+                    elif kind=="excess-correlation":
+                        other=weights["ids"][1]
+                        for name in (comp.POOL,comp.RIDGE):
+                            corr=frozen["selections"][name]["dev_rank_correlations"]
+                            corr[key][other]=corr[other][key]=1.0
+                    else:
+                        del frozen["validation_digest"]
+                    dump(folder/"frozen_v3.json",seal(frozen))
+                    with self.assertRaises((ValueError,KeyError)):
+                        comp.frozen_members(folder,"B")
 
     def test_reject_lower_effort_and_swapped_trading_freeze(self):
         with TemporaryDirectory() as temp:

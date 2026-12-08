@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -14,7 +15,10 @@ if __package__:
     from . import verify_paper_numbers as paper
 else:
     import verify_paper_numbers as paper
-from factorlab.v3.config import sha256_file, unseal
+from factorlab.experiment import digest
+from factorlab.v3.config import sha256_file, unseal, verify_freeze
+from factorlab.v3.dsl import ast_stats, canonical_expr
+from factorlab.v3.factor_pool import _pooled_icir
 from factorlab.v3.metrics import paired_block_bootstrap
 
 POOL = "orthogonal_pool_ew"
@@ -126,7 +130,8 @@ def research_stage(folders, window, config, budget, calendar):
         require([r["generation"] for r in cycles] == sorted(set(range(interval, generations + 1, interval)) | {generations}),
                 f"{window}: meta-policy checkpoint schedule differs")
         policy.append((len(cycles), sum(bool(r["rollback_event"]) for r in cycles)))
-    rows, split_ir, pairs = [], {}, []
+    rows, pairs = [], []
+    split_ir = {name: [] for name in arms}
     for split in paper.SPLITS:
         reference_index = None
         for name in arms:
@@ -137,8 +142,7 @@ def research_stage(folders, window, config, budget, calendar):
             if reference_index is None:
                 reference_index = navs[0].index
             require(reference_index.equals(navs[0].index), f"{window}/{split}: factor calendars differ")
-            if name == EVO:
-                split_ir[split] = [paper._fmt(m["information_ratio"]) for m in metrics]
+            split_ir[name].extend(paper._fmt(m["information_ratio"]) for m in metrics)
             if split == "test":
                 rows.append(performance_row(name, metrics))
                 if name in {EVO, POOL}:
@@ -148,9 +152,98 @@ def research_stage(folders, window, config, budget, calendar):
     require(set(slots) == set(config["arms"]) and all(
         n == (1 if name == "Seed_Rev5" else expected) for name, n in slots.items()),
         f"{window}: level-one slots differ from the registered generation budget")
-    decisions = (window, expected, policy[0][0], policy[0][1], policy[1][1],
-                 *split_ir["development"], *split_ir["validation"], *split_ir["test"])
-    return rows, decisions, pairs
+    decisions = (window, expected, policy[0][0], policy[0][1], policy[1][1], *split_ir[EVO])
+    return rows, decisions, pairs, [(paper.LABEL[name], *split_ir[name]) for name in arms]
+
+
+FIELD_LABELS = {"open":"开盘价", "high":"最高价", "low":"最低价", "close":"收盘价",
+                "volume":"成交量", "vwap":"成交量加权均价"}
+OP_LABELS = {"neg":"取负", "abs":"绝对值", "sign":"符号", "log1p_abs":"保留符号的对数压缩",
+             "cs_rank":"截面排名", "cs_zscore":"截面缩尾标准化", "lag":"滞后值", "delta":"差分",
+             "return":"相对变化率", "mean":"均值", "ema":"指数加权均值", "std":"标准差",
+             "ts_rank":"时序百分位", "ts_max":"最大值", "ts_min":"最小值", "skew":"偏度",
+             "ts_argmax":"最大值相对位置", "ts_argmin":"最小值相对位置",
+             "add":"相加", "sub":"前项减后项", "mul":"相乘", "div":"前项除以后项",
+             "max2":"两项取大", "min2":"两项取小", "corr":"相关系数", "cov":"协方差"}
+FAMILY_LABELS = {"volatility_risk":"波动风险", "volume_price":"量价", "price_mom_rev":"价格动量或反转",
+                 "cross_sectional_composite":"截面复合"}
+
+
+def describe_tree(tree):
+    """Render the complete frozen DSL as breakable Chinese text, keeping operand order and horizons."""
+    if "field" in tree:
+        return FIELD_LABELS[tree["field"]]
+    horizon = f"{tree['window']} 日" if "window" in tree else ""
+    args = [describe_tree(tree[k]) for k in ("arg","left","right") if k in tree]
+    return horizon + OP_LABELS[tree["op"]] + "（" + "，".join(args) + "）"
+
+
+def frozen_members(folder, group):
+    """Join only selected IDs; validate the two weighting rules and the formula against the archive."""
+    frozen = verify_freeze(folder)
+    config = unseal(folder/"manifest.json")["config"]
+    validation = paper.read(folder/"validation.json")
+    require(frozen.get("validation_digest") == digest(validation), "Missing or mismatched validation hash")
+    validation = validation[EVO]
+    rows = [r for r in paper.read(folder/"archive.json")[EVO] if r["status"] == "ok"]
+    candidates = {r["id"]:r for r in rows}
+    require(len(candidates) == len(rows) and set(candidates) == set(validation),
+            "Candidate IDs differ between development and validation")
+    equal, weighted = (frozen["selections"][name] for name in (POOL,RIDGE))
+    ids = equal["ids"]
+    require(isinstance(ids,list) and 1 <= len(ids) <= config["research"]["pool_size"] and
+            all(isinstance(key,str) and re.fullmatch(r"Evo_SelfImproving\.g[0-9]+\.s[0-9]+",key) for key in ids)
+            and len(set(ids)) == len(ids) and ids == weighted["ids"] and set(ids) <= candidates.keys()
+            and frozen["selections"][EVO]["ids"] == [ids[0]], "Invalid, mismatched or unarchived pool IDs")
+    def validation_order(key):
+        turnover = validation[key]["turnover"]
+        return -validation[key]["information_ratio"], float("inf") if turnover is None else turnover
+
+    ranked = sorted((k for k in candidates if validation[k]["information_ratio"] is not None
+                     and np.isfinite(validation[k]["information_ratio"])), key=validation_order)
+    require(bool(ranked) and ranked[0] == ids[0] and [k for k in ranked if k in ids] == ids
+            and all(validation[k]["information_ratio"] > 0 for k in ids[1:]),
+            "Frozen members differ from validation ranking or admission threshold")
+    correlations = equal["dev_rank_correlations"]
+    require(correlations == weighted["dev_rank_correlations"] and set(correlations) == set(ids)
+            and all(set(correlations[k]) == set(ids) for k in ids), "Frozen correlation matrix IDs differ")
+    matrix = np.asarray([[correlations[k][j] for j in ids] for k in ids],dtype=float)
+    require(np.isfinite(matrix).all() and np.allclose(np.diag(matrix), 1)
+            and np.allclose(matrix,matrix.T)
+            and (np.abs(matrix[~np.eye(len(ids),dtype=bool)]) < config["research"]["correlation_limit"]).all(),
+            "Frozen members exceed the registered orthogonality threshold")
+    strengths = [_pooled_icir(candidates[k]["metrics"],validation[k]) for k in ids]
+    uniform = [1/len(ids)] * len(ids)
+    total = sum(strengths)
+    expected = [x/total for x in strengths] if total else uniform
+    method = "positive_pooled_icir" if total else "equal_weight_no_positive_icir"
+    for selection, weights, expected_method in ((equal,uniform,"equal_weight_zscore"),(weighted,expected,method)):
+        actual = selection["weights"]
+        require(selection["method"] == expected_method and isinstance(actual,list) and len(actual) == len(ids)
+                and all(type(x) in (int,float) and np.isfinite(x) and 0 <= x <= 1 for x in actual)
+                and np.isclose(sum(actual),1,rtol=0,atol=1e-12)
+                and np.allclose(actual,weights,rtol=0,atol=1e-12), "Frozen pool weights differ from registered rule")
+    numerical, formulas = [], []
+    for index,key in enumerate(ids):
+        require(key in frozen["trees"], f"{key}: frozen AST missing")
+        tree = frozen["trees"][key]
+        canonical = canonical_expr(tree,config["allowed_fields"])
+        row = candidates[key]
+        require(tree == row["tree"], f"{key}: frozen AST differs from development candidate")
+        stats = ast_stats(tree,config["allowed_fields"])
+        require(stats == row["stats"], f"{key}: frozen formula disagrees with archived AST statistics")
+        valid_ir = validation[key]["information_ratio"]
+        require(type(valid_ir) in (int,float) and np.isfinite(valid_ir), f"{key}: missing validation IR")
+        close_value(valid_ir, validation[key]["benchmarks"]["SH000300"]["information_ratio"],
+                    f"{key}: validation IR disagrees with index benchmark")
+        formula_hash = sha256(canonical.encode("utf-8")).hexdigest()
+        identifier = key.replace("_", r"\_")
+        numerical.append((group, r"\texttt{"+identifier+"}", paper._fmt(equal["weights"][index],2,True),
+                          paper._fmt(weighted["weights"][index],2,True), paper._fmt(valid_ir)))
+        formulas.append(f"% {group} {key} canonical AST sha256 {formula_hash}\n" +
+                        r"\noindent\textbf{"+group+" "+key.split(".",1)[1]+"}（"+
+                        FAMILY_LABELS[stats["signal_family"]]+"）\n"+describe_tree(tree)+r"。\par"+"\n")
+    return numerical, formulas
 
 
 def trading_stage(folders, cfg, calendar):
@@ -261,8 +354,21 @@ def comparison_tex(astra, deepseek):
         bootstrap_specs[stage] = cfg["bootstrap"]
         usage.extend(usage_row(stage, tag, p) for tag,p in zip(("A","B"),folders))
         if stage != TRADING:
-            rows, decision, pairs = research_stage(folders, stage, cfg, budget, coverage)
+            rows, decision, pairs, split_rows = research_stage(folders, stage, cfg, budget, coverage)
             decisions.append(decision)
+            if stage == "W3":
+                text.append(paper._table("models-W3-all-splits","W3 全部冻结方法相对沪深 300 的三段净 IR",
+                                         ["方法","开发 A","开发 B","验证 A","验证 B","测试 A","测试 B"],split_rows))
+                members, formulas = [], []
+                for tag, folder in zip(("A","B"),folders):
+                    member_rows, expressions = frozen_members(folder,tag)
+                    members.extend(member_rows)
+                    formulas.extend(expressions)
+                text.append(paper._table("models-W3-members","W3 各模型冻结池的成分、权重与单因子验证净 IR",
+                                         ["组别","归档因子 ID","等权（百分数）","ICIR 权重（百分数）","验证 IR"],members))
+                text.append("下列公式依次给出各成分的价格或成交量输入、运算方向与交易日窗口。"
+                            "模型内的代和槽编号对应上表同组归档 ID 的末两段。\n")
+                text.extend(formulas)
         else:
             rows, diagnostic, pairs = trading_stage(folders, cfg, coverage["test"])
         all_pairs.extend(pairs)
