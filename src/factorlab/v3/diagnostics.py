@@ -49,7 +49,8 @@ def _order_restrictions(nav):
             "zero_fills_after_submission": unfilled, "restricted_candidates": blocked,
             "positive_order_zero_fill_rate": sum(unfilled.values()) / positive if positive else None,
             "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. "
-                          "The registered Topk blocks both directions at either 9.5% limit. Other omitted or unfilled "
+                          "The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors "
+                          "are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled "
                           "orders have no observed price restriction; they are not attributed to suspension or limits.",
         },
     }

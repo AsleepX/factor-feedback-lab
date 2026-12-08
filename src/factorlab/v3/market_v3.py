@@ -7,13 +7,30 @@ import math
 
 import numpy as np
 import pandas as pd
-from qlib.backtest import backtest, get_exchange
+from qlib.backtest import backtest
+from qlib.backtest.exchange import Exchange
 from qlib.contrib.strategy.signal_strategy import TopkDropoutStrategy
 from qlib.data import D
 
 from factorlab.experiment import digest
 from factorlab.market import Market
 from .dsl import FIELDS, evaluate_frame, history_sessions, to_qlib_expr
+
+
+class _DailyLotExchange(Exchange):
+    """Keep real-share lot rounding independent of gaps elsewhere in the quote panel."""
+
+    def get_quote_from_qlib(self):
+        super().get_quote_from_qlib()
+        # Qlib 0.9.7 normally disables lot rounding for *all* dates/instruments if
+        # any adjusted close has no factor. Set the mode before its quote index
+        # is built, blocking only that security on that day. Keep its close for NAV.
+        self.trade_w_adj_price = False
+        factor = self.quote_df["$factor"]
+        invalid = ~np.isfinite(factor) | factor.le(0)
+        self.quote_df.loc[invalid, ["limit_buy", "limit_sell"]] = True
+        if (invalid & self.quote_df["$close"].notna()).any():
+            self.logger.warning("v3 retains real-share lots and blocks both sides only on rows with an invalid factor.")
 
 
 class _AuditedTopk(TopkDropoutStrategy):
@@ -25,7 +42,7 @@ class _AuditedTopk(TopkDropoutStrategy):
     unselected holdings. Only the unmodified parent generates trading instructions.
     """
 
-    reasons = ("missing_close", "missing_quote", "limit_up", "limit_down", "other")
+    reasons = ("missing_close", "missing_quote", "invalid_factor", "limit_up", "limit_down", "other")
     counts = ("buy_candidates", "sell_candidates", "submitted_orders", "zero_size_orders",
               "filled_orders", "partial_orders",
               *(f"filtered_{r}" for r in reasons), *(f"unfilled_{r}" for r in reasons))
@@ -58,6 +75,9 @@ class _AuditedTopk(TopkDropoutStrategy):
             return "missing_quote"
         if pd.isna(quotes.at[key, "$close"]):
             return "missing_close"
+        factor = quotes.at[key, "$factor"]
+        if not np.isfinite(factor) or factor <= 0:
+            return "invalid_factor"
         if quotes.at[key, "limit_buy"]:
             return "limit_up"
         if quotes.at[key, "limit_sell"]:
@@ -222,6 +242,16 @@ class MarketV3(Market):
         fields, members, index_close = self.load_panel(start, end, warmup=0)
         dates = members.index
         missing = members & fields["close"].isna()
+        factor_gaps = {"exchange_observed_closes": int(fields["close"].notna().sum().sum()),
+                       "member_observed_closes": int((members & fields["close"].notna()).sum().sum()),
+                       "exchange_invalid_factor_on_observed_close": 0,
+                       "member_invalid_factor_on_observed_close": 0}
+        first = self.calendar.get_loc(dates[0])
+        for code in members:
+            factors = self._prices(code, "factor", first, len(dates))
+            bad = fields["close"][code].notna().to_numpy() & (~np.isfinite(factors) | (factors <= 0))
+            factor_gaps["exchange_invalid_factor_on_observed_close"] += int(bad.sum())
+            factor_gaps["member_invalid_factor_on_observed_close"] += int((bad & members[code].to_numpy()).sum())
         absent = [s for s in members if not (self.data_dir / "features" / s.lower() / "close.day.bin").is_file()]
         scheduled = int(members.sum().sum())
         missing_days = int(missing.sum().sum())
@@ -240,6 +270,7 @@ class MarketV3(Market):
             "max_gap_before": str(gaps.idxmax().date()) if len(gaps) else None,
             "csi300_index_available": bool(index_close.gt(0).all()),
             "index_missing_days": int(index_close.isna().sum()),
+            "execution_adjustment_coverage": factor_gaps,
         }
 
     @lru_cache(maxsize=3)
@@ -247,8 +278,8 @@ class MarketV3(Market):
         dates = self._dates(start, end)
         codes = sorted(self.spans.loc[(self.spans.start <= dates[-1]) &
                                       (self.spans.end >= dates[0]), "code"].unique())
-        return get_exchange(start_time=dates[0], end_time=dates[-1], codes=codes,
-                            limit_threshold=.095, deal_price=self.deal_price, **self.fees)
+        return _DailyLotExchange(start_time=dates[0], end_time=dates[-1], codes=codes,
+                                 limit_threshold=.095, deal_price=self.deal_price, trade_unit=100, **self.fees)
 
     def backtest_scores(self, scores, start, end):
         """Qlib daily TopkDropout on supplied scores. First in-split trade at t+1 close.
