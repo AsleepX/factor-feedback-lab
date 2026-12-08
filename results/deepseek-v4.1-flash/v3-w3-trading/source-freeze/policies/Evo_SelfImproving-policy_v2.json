@@ -1,0 +1,52 @@
+{
+  "hypothesis_priors": [
+    "Lower invalid/duplicate rate before seeking further yield gains.",
+    "Keep cross-sectional composite signals with net-cost stability.",
+    "Favor explore and crossover over exploit after v1 telemetry.",
+    "Check duplicate expressions and pool redundancy during critique.",
+    "Maintain turnover and transaction-cost controls."
+  ],
+  "preferred_operators": [
+    "cs_rank",
+    "cs_zscore",
+    "corr",
+    "std",
+    "mean",
+    "ema",
+    "ts_rank"
+  ],
+  "avoided_antipatterns": [
+    "unscaled addition of volume and price",
+    "high-turnover price momentum reversal without cost control",
+    "reusing degraded exploit variants",
+    "duplicate or invalid expressions under high critic revision count"
+  ],
+  "diagnostic_playbook": [
+    "pool_redundancy",
+    "quintile_analysis",
+    "turnover_and_microstructure",
+    "ic_decay",
+    "regime_stability",
+    "benchmark_attribution"
+  ],
+  "critic_checklist": [
+    "Reject duplicate or invalid expressions before scoring.",
+    "Check unit scaling and constant-signal handling.",
+    "Check turnover and transaction-cost sensitivity.",
+    "Compare cross-sectional composite against price momentum/reversal stability.",
+    "Verify revisions materially change the signal."
+  ],
+  "selection_weights": {
+    "exploit": 0.05,
+    "crossover": 0.35,
+    "explore": 0.6
+  },
+  "meta_rationale": "v1 raised policy_yield to 0.5320015350817295, but latest_measures shows invalid_or_duplicate_rate 0.33333333333333337 and critic_revisions 5; v1 telemetry also has explore delta_fitness 0.857217899889667 and crossover 0.4211014203854271 while exploit is null, so reduce exploit and prioritize deduplication plus explore/crossover.",
+  "expected_improvement_metric": "lower_invalid_or_duplicate_rate",
+  "evidence": {
+    "key": "invalid_or_duplicate_rate",
+    "value": 0.33333333333333337
+  },
+  "policy_version": "v2",
+  "parent_version": "v1"
+}

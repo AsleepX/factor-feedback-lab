@@ -1,0 +1,176 @@
+{
+  "key": "Single_Agent_PM.2020-07-01.pm",
+  "role": "PORTFOLIO_MANAGER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=PORTFOLIO_MANAGER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nPropose next-close orders. The reference is optional. Return {rationale:string,orders:[{instrument,side:'buy'|'sell',quantity_lots:positive integer}],cited_facts:[{instrument,field,claimed_value:number}]}. Sells before buys. An empty orders list means hold. Respect all signal-day lot, single-name, cash and gross turnover limits.\nEvidence:\n{\"feasible_reference_orders\":[{\"instrument\":\"SZ002466\",\"quantity_lots\":1,\"side\":\"sell\"},{\"instrument\":\"SH600346\",\"quantity_lots\":1,\"side\":\"sell\"},{\"instrument\":\"SZ000069\",\"quantity_lots\":1,\"side\":\"sell\"},{\"instrument\":\"SH600271\",\"quantity_lots\":123,\"side\":\"sell\"},{\"instrument\":\"SH600795\",\"quantity_lots\":1123,\"side\":\"sell\"},{\"instrument\":\"SH603160\",\"quantity_lots\":9,\"side\":\"sell\"},{\"instrument\":\"SZ000786\",\"quantity_lots\":80,\"side\":\"sell\"},{\"instrument\":\"SZ002916\",\"quantity_lots\":11,\"side\":\"sell\"},{\"instrument\":\"SH601238\",\"quantity_lots\":1,\"side\":\"sell\"},{\"instrument\":\"SH603259\",\"quantity_lots\":29,\"side\":\"buy\"},{\"instrument\":\"SZ000661\",\"quantity_lots\":6,\"side\":\"buy\"},{\"instrument\":\"SZ002714\",\"quantity_lots\":33,\"side\":\"buy\"}],\"max_gross_turnover\":1.8,\"snapshot\":{\"candidates\":[{\"cash_only_max_buy_lots\":7,\"close_cny\":94.76999133671782,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH603259\",\"max_buy_lots\":29,\"max_sell_lots\":0,\"previous_rank\":13,\"previous_score\":2.0096683804156843,\"rank\":1,\"rank_5d_ago\":14.0,\"ret_5d\":0.05558028887160038,\"score\":2.673132145512324,\"vol_20d_ann\":0.3047772249489053,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":1,\"close_cny\":427.86998858015943,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ000661\",\"max_buy_lots\":6,\"max_sell_lots\":0,\"previous_rank\":1,\"previous_score\":2.6832028729649076,\"rank\":2,\"rank_5d_ago\":12.0,\"ret_5d\":0.06972841794015272,\"score\":2.673132145512324,\"vol_20d_ann\":0.38044480454027596,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":8,\"close_cny\":83.30999599873978,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002714\",\"max_buy_lots\":33,\"max_sell_lots\":0,\"previous_rank\":8,\"previous_score\":2.1754284853350803,\"rank\":3,\"rank_5d_ago\":9.0,\"ret_5d\":0.09517548553961452,\"score\":2.673132145512324,\"vol_20d_ann\":0.3926135374100182,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":14,\"close_cny\":47.580001075031525,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300014\",\"max_buy_lots\":58,\"max_sell_lots\":0,\"previous_rank\":2,\"previous_score\":2.6832028729649076,\"rank\":4,\"rank_5d_ago\":13.0,\"ret_5d\":0.06969426620391816,\"score\":2.673132145512324,\"vol_20d_ann\":0.3853000245939435,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":31,\"close_cny\":22.30999985271316,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300498\",\"max_buy_lots\":124,\"max_sell_lots\":0,\"previous_rank\":3,\"previous_score\":2.6153254159528503,\"rank\":5,\"rank_5d_ago\":5.0,\"ret_5d\":0.02058548565438545,\"score\":2.5633825464506583,\"vol_20d_ann\":0.28796083094580954,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":110,\"close_cny\":6.380000087993409,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600516\",\"max_buy_lots\":435,\"max_sell_lots\":0,\"previous_rank\":16,\"previous_score\":1.8719799731754003,\"rank\":6,\"rank_5d_ago\":29.0,\"ret_5d\":-0.019969249614564144,\"score\":2.354284721850612,\"vol_20d_ann\":0.2591644813548155,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":28,\"close_cny\":24.879998018573225,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002120\",\"max_buy_lots\":111,\"max_sell_lots\":0,\"previous_rank\":15,\"previous_score\":1.958921207419648,\"rank\":7,\"rank_5d_ago\":20.0,\"ret_5d\":0.007695299755099194,\"score\":2.3374783905064325,\"vol_20d_ann\":0.4470105988688876,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":124,\"close_cny\":5.649999983023207,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601766\",\"max_buy_lots\":491,\"max_sell_lots\":0,\"previous_rank\":5,\"previous_score\":2.366004553639545,\"rank\":8,\"rank_5d_ago\":8.0,\"ret_5d\":-0.008771997752630156,\"score\":2.2852739793713956,\"vol_20d_ann\":0.1311337230204041,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":80,\"close_cny\":8.68000006264846,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601186\",\"max_buy_lots\":319,\"max_sell_lots\":0,\"previous_rank\":4,\"previous_score\":2.5137640040854317,\"rank\":9,\"rank_5d_ago\":3.0,\"ret_5d\":0.014018589611374699,\"score\":2.28355997700034,\"vol_20d_ann\":0.2103034768558095,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":39,\"close_cny\":17.67000137311015,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300144\",\"max_buy_lots\":157,\"max_sell_lots\":0,\"previous_rank\":6,\"previous_score\":2.345785937574701,\"rank\":10,\"rank_5d_ago\":1.0,\"ret_5d\":-0.022676932142712714,\"score\":2.2164049120112113,\"vol_20d_ann\":0.372381764467027,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":136,\"close_cny\":5.140000087118006,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601390\",\"max_buy_lots\":540,\"max_sell_lots\":0,\"previous_rank\":7,\"previous_score\":2.3178550944896603,\"rank\":11,\"rank_5d_ago\":7.0,\"ret_5d\":0.005870783816818825,\"score\":2.209764166443093,\"vol_20d_ann\":0.17723504752476424,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":115,\"close_cny\":6.05999997367614,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600177\",\"max_buy_lots\":458,\"max_sell_lots\":0,\"previous_rank\":9,\"previous_score\":2.1324498742972207,\"rank\":12,\"rank_5d_ago\":6.0,\"ret_5d\":-0.0032894928092443987,\"score\":2.128448440028771,\"vol_20d_ann\":0.10426308952434768,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":201,\"close_cny\":3.4799999080261728,\"held_lots\":0,\"held_shares\":1.708113079033122,\"holding_pnl_return\":-0.031132278654433576,\"holding_weight\":5.350869996053151e-06,\"instrument\":\"SH600027\",\"max_buy_lots\":798,\"max_sell_lots\":0,\"previous_rank\":22,\"previous_score\":1.5070731860331081,\"rank\":19,\"rank_5d_ago\":60.0,\"ret_5d\":-0.005714290219126283,\"score\":1.6131718948460518,\"vol_20d_ann\":0.21444730849461044,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":165,\"close_cny\":4.24999989064178,\"held_lots\":0,\"held_shares\":45.39230341328022,\"holding_pnl_return\":-0.17715296764484434,\"holding_weight\":0.000173659957040606,\"instrument\":\"SH601857\",\"max_buy_lots\":653,\"max_sell_lots\":0,\"previous_rank\":18,\"previous_score\":1.6635686742775815,\"rank\":21,\"rank_5d_ago\":22.0,\"ret_5d\":0.0008824074099147428,\"score\":1.5856184361241392,\"vol_20d_ann\":0.11134603228687064,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":78,\"close_cny\":8.990000269594006,\"held_lots\":1,\"held_shares\":101.64851667679218,\"holding_pnl_return\":-0.08479124456888032,\"holding_weight\":0.0008226011252385111,\"instrument\":\"SH601238\",\"max_buy_lots\":307,\"max_sell_lots\":1,\"previous_rank\":37,\"previous_score\":1.0771296392261402,\"rank\":33,\"rank_5d_ago\":59.0,\"ret_5d\":-0.01208784651952588,\"score\":1.1104381841907038,\"vol_20d_ann\":0.25156181262062277,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":3,\"close_cny\":168.9299841978047,\"held_lots\":13,\"held_shares\":1300.0,\"holding_pnl_return\":0.07380795661097461,\"holding_weight\":0.1976872421189069,\"instrument\":\"SZ002916\",\"max_buy_lots\":3,\"max_sell_lots\":13,\"previous_rank\":40,\"previous_score\":1.0292013478590303,\"rank\":46,\"rank_5d_ago\":15.0,\"ret_5d\":0.03644387472840105,\"score\":0.8802977159211778,\"vol_20d_ann\":0.33787229871335894,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":165,\"close_cny\":4.25000011908896,\"held_lots\":0,\"held_shares\":1.5914409481647604,\"holding_pnl_return\":-0.021230601659137704,\"holding_weight\":6.0884678847469875e-06,\"instrument\":\"SH600011\",\"max_buy_lots\":653,\"max_sell_lots\":0,\"previous_rank\":56,\"previous_score\":0.747557563834402,\"rank\":47,\"rank_5d_ago\":110.0,\"ret_5d\":0.0023586357706426586,\"score\":0.878123618693953,\"vol_20d_ann\":0.16998030838037984,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":30,\"close_cny\":22.719999010168692,\"held_lots\":0,\"held_shares\":7.436991093280343,\"holding_pnl_return\":-0.11997143452885772,\"holding_weight\":0.00015210171765007186,\"instrument\":\"SH603156\",\"max_buy_lots\":122,\"max_sell_lots\":0,\"previous_rank\":38,\"previous_score\":1.0660272052675634,\"rank\":50,\"rank_5d_ago\":38.0,\"ret_5d\":0.07677724434393896,\"score\":0.8576131914174729,\"vol_20d_ann\":0.32119231075552257,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":31,\"close_cny\":22.610000799096373,\"held_lots\":80,\"held_shares\":8029.261824083103,\"holding_pnl_return\":-0.0060753095480825525,\"holding_weight\":0.16341982707947122,\"instrument\":\"SZ000786\",\"max_buy_lots\":42,\"max_sell_lots\":80,\"previous_rank\":41,\"previous_score\":1.0269031418235413,\"rank\":53,\"rank_5d_ago\":36.0,\"ret_5d\":0.0720720956897849,\"score\":0.8254906275683365,\"vol_20d_ann\":0.3613968017630242,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":3,\"close_cny\":224.5300046377068,\"held_lots\":9,\"held_shares\":903.1818441068282,\"holding_pnl_return\":-0.008229655703281713,\"holding_weight\":0.18254844298735642,\"instrument\":\"SH603160\",\"max_buy_lots\":3,\"max_sell_lots\":9,\"previous_rank\":63,\"previous_score\":0.6580876132458191,\"rank\":58,\"rank_5d_ago\":53.0,\"ret_5d\":0.04267667827006205,\"score\":0.6776917380900018,\"vol_20d_ann\":0.41132298865470296,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":370,\"close_cny\":1.8600000108458516,\"held_lots\":1123,\"held_shares\":112300.0,\"holding_pnl_return\":-0.011132714330710836,\"holding_weight\":0.18802744815883843,\"instrument\":\"SH600795\",\"max_buy_lots\":370,\"max_sell_lots\":1123,\"previous_rank\":74,\"previous_score\":0.48280829371788586,\"rank\":83,\"rank_5d_ago\":50.0,\"ret_5d\":0.010869547277655878,\"score\":0.38115213963901984,\"vol_20d_ann\":0.19451761997620998,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":43,\"close_cny\":16.30999884405379,\"held_lots\":123,\"held_shares\":12300.0,\"holding_pnl_return\":-0.04026448736420429,\"holding_weight\":0.1805874711000275,\"instrument\":\"SH600271\",\"max_buy_lots\":47,\"max_sell_lots\":123,\"previous_rank\":110,\"previous_score\":0.15480214449497726,\"rank\":106,\"rank_5d_ago\":82.0,\"ret_5d\":-0.028009533151682753,\"score\":0.18505290440803024,\"vol_20d_ann\":0.2067411301236109,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":28,\"close_cny\":24.709998963945786,\"held_lots\":0,\"held_shares\":1.8547865513302395,\"holding_pnl_return\":1.3148366109459455,\"holding_weight\":4.125676909371687e-05,\"instrument\":\"SH600703\",\"max_buy_lots\":112,\"max_sell_lots\":0,\"previous_rank\":126,\"previous_score\":-0.006837489342285209,\"rank\":112,\"rank_5d_ago\":220.0,\"ret_5d\":0.0004048221023673637,\"score\":0.14878027732660587,\"vol_20d_ann\":0.4050545307060929,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":340,\"close_cny\":2.0600000274055774,\"held_lots\":0,\"held_shares\":3.5211886963340726,\"holding_pnl_return\":-0.2871335527878671,\"holding_weight\":6.5295773983381e-06,\"instrument\":\"SZ000709\",\"max_buy_lots\":1348,\"max_sell_lots\":0,\"previous_rank\":114,\"previous_score\":0.1365872332509338,\"rank\":120,\"rank_5d_ago\":102.0,\"ret_5d\":-0.00961536906706828,\"score\":0.07600302488766597,\"vol_20d_ann\":0.24862224297780738,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":140,\"close_cny\":4.98999987621163,\"held_lots\":0,\"held_shares\":0.004426588523700901,\"holding_pnl_return\":-0.024103655817348968,\"holding_weight\":1.988374741290156e-08,\"instrument\":\"SH601398\",\"max_buy_lots\":556,\"max_sell_lots\":0,\"previous_rank\":129,\"previous_score\":-0.020834477616148983,\"rank\":133,\"rank_5d_ago\":144.0,\"ret_5d\":0.018013124346150988,\"score\":-0.033459667884433664,\"vol_20d_ann\":0.11134622909731662,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":108,\"close_cny\":6.499999968465251,\"held_lots\":1,\"held_shares\":105.08000429186508,\"holding_pnl_return\":0.008387996967044176,\"holding_weight\":0.0006148398180514235,\"instrument\":\"SZ000069\",\"max_buy_lots\":426,\"max_sell_lots\":1,\"previous_rank\":121,\"previous_score\":0.029530102873427277,\"rank\":134,\"rank_5d_ago\":79.0,\"ret_5d\":0.08153079097000937,\"score\":-0.04145753423861493,\"vol_20d_ann\":0.2920121939688328,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":340,\"close_cny\":2.0599998901259955,\"held_lots\":0,\"held_shares\":2.247532204332225,\"holding_pnl_return\":0.022021302210334825,\"holding_weight\":4.167750089832999e-06,\"instrument\":\"SH600219\",\"max_buy_lots\":1348,\"max_sell_lots\":0,\"previous_rank\":134,\"previous_score\":-0.058488190655430275,\"rank\":147,\"rank_5d_ago\":118.0,\"ret_5d\":0.01502104530317716,\"score\":-0.1318716230061483,\"vol_20d_ann\":0.13433651513759448,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":47,\"close_cny\":14.690000109300918,\"held_lots\":1,\"held_shares\":102.96735233287379,\"holding_pnl_return\":0.17561006782496813,\"holding_weight\":0.0013616010999922678,\"instrument\":\"SH600346\",\"max_buy_lots\":188,\"max_sell_lots\":1,\"previous_rank\":178,\"previous_score\":-0.33737122453929225,\"rank\":174,\"rank_5d_ago\":183.0,\"ret_5d\":0.09138184386577897,\"score\":-0.31442406658265726,\"vol_20d_ann\":0.35078158586360936,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":63,\"close_cny\":11.069999220682002,\"held_lots\":0,\"held_shares\":93.99723201359097,\"holding_pnl_return\":0.5553851025313781,\"holding_weight\":0.0009366799070600759,\"instrument\":\"SZ000625\",\"max_buy_lots\":249,\"max_sell_lots\":0,\"previous_rank\":190,\"previous_score\":-0.42385791024452923,\"rank\":187,\"rank_5d_ago\":221.0,\"ret_5d\":-0.03318783635439726,\"score\":-0.3822650016352481,\"vol_20d_ann\":0.45385022038420325,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":153,\"close_cny\":4.590000188454443,\"held_lots\":0,\"held_shares\":2.8735707082488333,\"holding_pnl_return\":0.547389288213564,\"holding_weight\":1.1873073064748236e-05,\"instrument\":\"SH601899\",\"max_buy_lots\":605,\"max_sell_lots\":0,\"previous_rank\":214,\"previous_score\":-0.5681513888803893,\"rank\":218,\"rank_5d_ago\":178.0,\"ret_5d\":0.08000007094755679,\"score\":-0.5911299073735925,\"vol_20d_ann\":0.3147217805680443,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":4,\"close_cny\":167.27999625427248,\"held_lots\":1,\"held_shares\":100.0,\"holding_pnl_return\":0.9932809538671425,\"holding_weight\":0.015058182594770063,\"instrument\":\"SH601888\",\"max_buy_lots\":15,\"max_sell_lots\":1,\"previous_rank\":274,\"previous_score\":-1.0126314041962485,\"rank\":280,\"rank_5d_ago\":263.0,\"ret_5d\":0.32499011029004543,\"score\":-1.064973066567364,\"vol_20d_ann\":0.7140483388628613,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":37,\"close_cny\":18.889999425819006,\"held_lots\":0,\"held_shares\":99.99908769025673,\"holding_pnl_return\":1.3280591358596365,\"holding_weight\":0.001700421280977435,\"instrument\":\"SZ002456\",\"max_buy_lots\":146,\"max_sell_lots\":0,\"previous_rank\":284,\"previous_score\":-1.146441417977182,\"rank\":289,\"rank_5d_ago\":280.0,\"ret_5d\":0.09190742488783665,\"score\":-1.2423714376490949,\"vol_20d_ann\":0.4609544244710413,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":72,\"close_cny\":9.65000022061127,\"held_lots\":0,\"held_shares\":99.99985660268854,\"holding_pnl_return\":0.0800869687594703,\"holding_weight\":0.0008686708527176346,\"instrument\":\"SH600637\",\"max_buy_lots\":286,\"max_sell_lots\":0,\"previous_rank\":297,\"previous_score\":-1.7023360945157069,\"rank\":296,\"rank_5d_ago\":287.0,\"ret_5d\":-0.020304655842426356,\"score\":-1.5278661054310212,\"vol_20d_ann\":0.16939288469801986,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":31,\"close_cny\":22.05999981875301,\"held_lots\":1,\"held_shares\":100.0,\"holding_pnl_return\":0.2894137886905863,\"holding_weight\":0.001985793356944191,\"instrument\":\"SZ002466\",\"max_buy_lots\":124,\"max_sell_lots\":1,\"previous_rank\":300,\"previous_score\":-2.1358553229638604,\"rank\":300,\"rank_5d_ago\":300.0,\"ret_5d\":-0.10470774419996132,\"score\":-2.0716269356254626,\"vol_20d_ann\":0.7335387328183711,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":0,\"close_cny\":2.2600000462425833,\"held_lots\":0,\"held_shares\":2.001121861343272,\"holding_pnl_return\":-0.29319034990368986,\"holding_weight\":4.071088406431917e-06,\"instrument\":\"SH601333\",\"max_buy_lots\":0,\"max_sell_lots\":0,\"previous_rank\":null,\"previous_score\":null,\"rank\":null,\"rank_5d_ago\":null,\"ret_5d\":0.00892859712187466,\"score\":null,\"vol_20d_ann\":0.12283153485016685,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":0,\"close_cny\":4.469999921270237,\"held_lots\":1,\"held_shares\":100.0,\"holding_pnl_return\":0.29126181726601397,\"holding_weight\":0.0004023797018191021,\"instrument\":\"SZ000959\",\"max_buy_lots\":0,\"max_sell_lots\":1,\"previous_rank\":null,\"previous_score\":null,\"rank\":null,\"rank_5d_ago\":null,\"ret_5d\":-0.004454301802015115,\"score\":null,\"vol_20d_ann\":0.7882991565252312,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":0,\"close_cny\":null,\"held_lots\":0,\"held_shares\":null,\"holding_pnl_return\":null,\"holding_weight\":0.0003168627559273664,\"instrument\":\"SZ002450\",\"max_buy_lots\":0,\"max_sell_lots\":0,\"previous_rank\":null,\"previous_score\":null,\"rank\":null,\"rank_5d_ago\":null,\"ret_5d\":null,\"score\":null,\"vol_20d_ann\":null,\"vol_20d_n\":0}],\"cash_cny\":70270.98467397608,\"drawdown\":-0.22976086810088503,\"equity_cny\":1110891.0069424384,\"equity_exposure\":0.9367435830924705,\"fees\":{\"close_cost\":0.0015,\"min_cost\":5.0,\"open_cost\":0.0005},\"initial_cash\":1000000.0,\"lot_size\":100,\"max_orders\":12,\"max_position_weight\":0.25,\"max_turnover\":1.8,\"previous_date\":\"2020-06-30\",\"recent_return_20d\":0.03298472305494471,\"return_since_start\":0.11089100694243847,\"shortlist_size\":12,\"signal_date\":\"2020-07-01\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"rationale\":\"Execute the feasible reference rebalance: exit or trim lower-ranked holdings and rotate proceeds into the top-ranked candidates SH603259, SZ000661, and SZ002714. The order set has 12 orders, sells precede buys, quantities match signal-day lot limits, and the reference is consistent with the cash, single-name weight, and 1.8 gross-turnover constraints.\",\"orders\":[{\"instrument\":\"SZ002466\",\"side\":\"sell\",\"quantity_lots\":1},{\"instrument\":\"SH600346\",\"side\":\"sell\",\"quantity_lots\":1},{\"instrument\":\"SZ000069\",\"side\":\"sell\",\"quantity_lots\":1},{\"instrument\":\"SH600271\",\"side\":\"sell\",\"quantity_lots\":123},{\"instrument\":\"SH600795\",\"side\":\"sell\",\"quantity_lots\":1123},{\"instrument\":\"SH603160\",\"side\":\"sell\",\"quantity_lots\":9},{\"instrument\":\"SZ000786\",\"side\":\"sell\",\"quantity_lots\":80},{\"instrument\":\"SZ002916\",\"side\":\"sell\",\"quantity_lots\":11},{\"instrument\":\"SH601238\",\"side\":\"sell\",\"quantity_lots\":1},{\"instrument\":\"SH603259\",\"side\":\"buy\",\"quantity_lots\":29},{\"instrument\":\"SZ000661\",\"side\":\"buy\",\"quantity_lots\":6},{\"instrument\":\"SZ002714\",\"side\":\"buy\",\"quantity_lots\":33}],\"cited_facts\":[{\"instrument\":\"SZ002466\",\"field\":\"max_sell_lots\",\"claimed_value\":1},{\"instrument\":\"SH600346\",\"field\":\"max_sell_lots\",\"claimed_value\":1},{\"instrument\":\"SZ000069\",\"field\":\"max_sell_lots\",\"claimed_value\":1},{\"instrument\":\"SH600271\",\"field\":\"max_sell_lots\",\"claimed_value\":123},{\"instrument\":\"SH600795\",\"field\":\"max_sell_lots\",\"claimed_value\":1123},{\"instrument\":\"SH603160\",\"field\":\"max_sell_lots\",\"claimed_value\":9},{\"instrument\":\"SZ000786\",\"field\":\"max_sell_lots\",\"claimed_value\":80},{\"instrument\":\"SZ002916\",\"field\":\"max_sell_lots\",\"claimed_value\":11},{\"instrument\":\"SH601238\",\"field\":\"max_sell_lots\",\"claimed_value\":1},{\"instrument\":\"SH603259\",\"field\":\"max_buy_lots\",\"claimed_value\":29},{\"instrument\":\"SZ000661\",\"field\":\"max_buy_lots\",\"claimed_value\":6},{\"instrument\":\"SZ002714\",\"field\":\"max_buy_lots\",\"claimed_value\":33},{\"instrument\":\"SH603259\",\"field\":\"close_cny\",\"claimed_value\":94.76999133671782},{\"instrument\":\"SZ000661\",\"field\":\"close_cny\",\"claimed_value\":427.86998858015943},{\"instrument\":\"SZ002714\",\"field\":\"close_cny\",\"claimed_value\":83.30999599873978}]}",
+  "usage": {
+    "prompt_tokens": 6665,
+    "completion_tokens": 2349,
+    "total_tokens": 9014,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1764
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 6665
+  },
+  "latency_ms": 10567.558,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "rationale": "Execute the feasible reference rebalance: exit or trim lower-ranked holdings and rotate proceeds into the top-ranked candidates SH603259, SZ000661, and SZ002714. The order set has 12 orders, sells precede buys, quantities match signal-day lot limits, and the reference is consistent with the cash, single-name weight, and 1.8 gross-turnover constraints.",
+    "orders": [
+      {
+        "instrument": "SZ002466",
+        "side": "sell",
+        "quantity_lots": 1
+      },
+      {
+        "instrument": "SH600346",
+        "side": "sell",
+        "quantity_lots": 1
+      },
+      {
+        "instrument": "SZ000069",
+        "side": "sell",
+        "quantity_lots": 1
+      },
+      {
+        "instrument": "SH600271",
+        "side": "sell",
+        "quantity_lots": 123
+      },
+      {
+        "instrument": "SH600795",
+        "side": "sell",
+        "quantity_lots": 1123
+      },
+      {
+        "instrument": "SH603160",
+        "side": "sell",
+        "quantity_lots": 9
+      },
+      {
+        "instrument": "SZ000786",
+        "side": "sell",
+        "quantity_lots": 80
+      },
+      {
+        "instrument": "SZ002916",
+        "side": "sell",
+        "quantity_lots": 11
+      },
+      {
+        "instrument": "SH601238",
+        "side": "sell",
+        "quantity_lots": 1
+      },
+      {
+        "instrument": "SH603259",
+        "side": "buy",
+        "quantity_lots": 29
+      },
+      {
+        "instrument": "SZ000661",
+        "side": "buy",
+        "quantity_lots": 6
+      },
+      {
+        "instrument": "SZ002714",
+        "side": "buy",
+        "quantity_lots": 33
+      }
+    ],
+    "cited_facts": [
+      {
+        "instrument": "SZ002466",
+        "field": "max_sell_lots",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SH600346",
+        "field": "max_sell_lots",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SZ000069",
+        "field": "max_sell_lots",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SH600271",
+        "field": "max_sell_lots",
+        "claimed_value": 123
+      },
+      {
+        "instrument": "SH600795",
+        "field": "max_sell_lots",
+        "claimed_value": 1123
+      },
+      {
+        "instrument": "SH603160",
+        "field": "max_sell_lots",
+        "claimed_value": 9
+      },
+      {
+        "instrument": "SZ000786",
+        "field": "max_sell_lots",
+        "claimed_value": 80
+      },
+      {
+        "instrument": "SZ002916",
+        "field": "max_sell_lots",
+        "claimed_value": 11
+      },
+      {
+        "instrument": "SH601238",
+        "field": "max_sell_lots",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SH603259",
+        "field": "max_buy_lots",
+        "claimed_value": 29
+      },
+      {
+        "instrument": "SZ000661",
+        "field": "max_buy_lots",
+        "claimed_value": 6
+      },
+      {
+        "instrument": "SZ002714",
+        "field": "max_buy_lots",
+        "claimed_value": 33
+      },
+      {
+        "instrument": "SH603259",
+        "field": "close_cny",
+        "claimed_value": 94.76999133671782
+      },
+      {
+        "instrument": "SZ000661",
+        "field": "close_cny",
+        "claimed_value": 427.86998858015943
+      },
+      {
+        "instrument": "SZ002714",
+        "field": "close_cny",
+        "claimed_value": 83.30999599873978
+      }
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

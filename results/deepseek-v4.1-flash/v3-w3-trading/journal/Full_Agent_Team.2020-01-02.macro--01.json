@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-01-02.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.06057670023370898,\"drawdown\":-0.14454106327604643,\"recent_return_20d\":0.007272295718739441,\"regime\":{\"as_of_date\":\"2020-01-02\",\"breadth_above_ma20\":0.9525423728813559,\"cs_return_dispersion_5d\":0.0352670964776975,\"index_ret_20d\":0.07855428796834008,\"index_ret_5d\":0.04043472410005511,\"index_ret_60d\":0.08040089025755703,\"limit_down_pct\":0.0,\"limit_up_pct\":0.006666666666666667,\"ma20_vs_ma60_ratio\":1.0143221358505705,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.12226383332441353,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.16071428571428573,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.6253230754418055,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Low-vol range regime: breadth above MA20 is very high (95.3%), 5d/20d/60d index returns are positive (4.0%/7.9%/8.0%), MA20/MA60 is slightly positive (1.014), volatility is low (12.2% annualized, 16th percentile), and there is no limit-down stress; volume ratio is elevated at 1.63. Internals are constructive though the trend label remains RANGE, so recommend moderate equity exposure rather than a defensive posture.\",\"recommended_equity_band\":[0.55,0.75],\"defensive_bias\":false}",
+  "usage": {
+    "prompt_tokens": 415,
+    "completion_tokens": 978,
+    "total_tokens": 1393,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 834
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 415
+  },
+  "latency_ms": 4715.724,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Low-vol range regime: breadth above MA20 is very high (95.3%), 5d/20d/60d index returns are positive (4.0%/7.9%/8.0%), MA20/MA60 is slightly positive (1.014), volatility is low (12.2% annualized, 16th percentile), and there is no limit-down stress; volume ratio is elevated at 1.63. Internals are constructive though the trend label remains RANGE, so recommend moderate equity exposure rather than a defensive posture.",
+    "recommended_equity_band": [
+      0.55,
+      0.75
+    ],
+    "defensive_bias": false
+  },
+  "parse_error": null,
+  "validation_error": null
+}

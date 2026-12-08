@@ -1,0 +1,152 @@
+[
+  {
+    "generation": 2,
+    "tested_version": "v0",
+    "policy_yield": 0.4544840763693393,
+    "parent_yield": null,
+    "rollback_margin": 0.05,
+    "rollback_event": false,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": -0.9383095567186316,
+        "crossover": -0.013148457815471915,
+        "explore": -0.07736750784464219
+      },
+      "family_metrics": {
+        "price_mom_rev": {
+          "information_ratio": -0.3196403116349758,
+          "turnover": 0.2049689543561502
+        },
+        "cross_sectional_composite": {
+          "information_ratio": 0.432705902679728,
+          "turnover": 0.16049766524718
+        }
+      },
+      "critic_revisions": 2,
+      "revision_win_rate": 0.0,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g1.s3",
+          "operator": "explore",
+          "delta_fitness": 0.27275213131715925
+        },
+        {
+          "id": "Evo_SelfImproving.g1.s2",
+          "operator": "crossover",
+          "delta_fitness": 0.10491939663708783
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g2.s1",
+          "operator": "exploit",
+          "delta_fitness": -1.2634086559386937
+        },
+        {
+          "id": "Evo_SelfImproving.g1.s1",
+          "operator": "exploit",
+          "delta_fitness": -0.6132104574985695
+        }
+      ]
+    }
+  },
+  {
+    "generation": 4,
+    "tested_version": "v1",
+    "policy_yield": 0.5320015350817295,
+    "parent_yield": 0.4544840763693393,
+    "rollback_margin": 0.05,
+    "rollback_event": false,
+    "active_version": "v1",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.33333333333333337,
+      "delta_fitness_by_operator": {
+        "exploit": null,
+        "crossover": 0.4211014203854271,
+        "explore": 0.857217899889667
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": 0.7249424746337577,
+          "turnover": 0.17176744344491784
+        }
+      },
+      "critic_revisions": 5,
+      "revision_win_rate": 0.8,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g3.s3",
+          "operator": "explore",
+          "delta_fitness": 1.689250128954563
+        },
+        {
+          "id": "Evo_SelfImproving.g4.s3",
+          "operator": "explore",
+          "delta_fitness": 0.7085126735734991
+        }
+      ],
+      "most_degraded": []
+    },
+    "prediction_check": {
+      "metric": "policy_yield_above_parent",
+      "value": 0.5320015350817295,
+      "parent_value": 0.4544840763693393,
+      "achieved": true
+    }
+  },
+  {
+    "generation": 6,
+    "tested_version": "v2",
+    "policy_yield": -0.1866841883097755,
+    "parent_yield": 0.5320015350817295,
+    "rollback_margin": 0.05,
+    "rollback_event": true,
+    "active_version": "v1",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.5,
+      "delta_fitness_by_operator": {
+        "exploit": 0.7830386914242806,
+        "crossover": 0.08367773548093682,
+        "explore": -4.026706276759595
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": -0.13092861717048376,
+          "turnover": 0.1818087719893964
+        }
+      },
+      "critic_revisions": 3,
+      "revision_win_rate": 0.6666666666666666,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g5.s1",
+          "operator": "exploit",
+          "delta_fitness": 0.7830386914242806
+        },
+        {
+          "id": "Evo_SelfImproving.g6.s2",
+          "operator": "crossover",
+          "delta_fitness": 0.08367773548093682
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g6.s3",
+          "operator": "explore",
+          "delta_fitness": -4.026706276759595
+        }
+      ]
+    },
+    "prediction_check": {
+      "metric": "lower_invalid_or_duplicate_rate",
+      "value": 0.5,
+      "parent_value": 0.33333333333333337,
+      "achieved": false
+    }
+  }
+]

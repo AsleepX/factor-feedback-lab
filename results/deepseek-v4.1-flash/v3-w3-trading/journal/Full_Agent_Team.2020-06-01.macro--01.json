@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-06-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.14208985071828728,\"drawdown\":-0.2171426785754621,\"recent_return_20d\":-0.0055085809941088915,\"regime\":{\"as_of_date\":\"2020-06-01\",\"breadth_above_ma20\":0.6094276094276094,\"cs_return_dispersion_5d\":0.06403327323675302,\"index_ret_20d\":0.026974176728910892,\"index_ret_5d\":0.037087516371336005,\"index_ret_60d\":-0.029335011749101247,\"limit_down_pct\":0.013377926421404682,\"limit_up_pct\":0.026755852842809364,\"ma20_vs_ma60_ratio\":1.0181833838963932,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.16126467894857888,\"trend_label\":\"RANGE\",\"vol_label\":\"NORMAL_VOL\",\"vol_percentile_252d\":0.5416666666666666,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.2986390401292822,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Range-bound normal-volatility regime as of 2020-06-01: 20d index return +2.7% and breadth above MA20 60.9% are constructive, but 60d return is -2.9%, drawdown is -21.7%, and volume ratio is elevated at 1.30. With vol at 16.1% annualized (54th percentile), maintain a cautious, range-trading posture rather than aggressive risk-on.\",\"recommended_equity_band\":[0.25,0.45],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 423,
+    "completion_tokens": 1097,
+    "total_tokens": 1520,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 968
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 423
+  },
+  "latency_ms": 6218.659,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Range-bound normal-volatility regime as of 2020-06-01: 20d index return +2.7% and breadth above MA20 60.9% are constructive, but 60d return is -2.9%, drawdown is -21.7%, and volume ratio is elevated at 1.30. With vol at 16.1% annualized (54th percentile), maintain a cautious, range-trading posture rather than aggressive risk-on.",
+    "recommended_equity_band": [
+      0.25,
+      0.45
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

@@ -1,0 +1,137 @@
+{
+  "key": "Full_Agent_Team.2019-02-01.BEAR.2",
+  "role": "BEAR",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=BEAR\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {argument:concise thesis, high_conviction:[instrument], contested:[instrument], recommended_exits:[instrument], cited_facts:[{instrument,field,claimed_value}]}. Cite observed numeric stock facts. Discuss counterarguments visible from prior speakers. Return only observed IDs in the three stance lists.\nEvidence:\n{\"macro\":{\"defensive_bias\":false,\"recommended_equity_band\":[0.3,0.5],\"regime_assessment\":\"Range-bound but constructive: trend_label RANGE, MA20/MA60 0.998 slightly below 1, breadth 62.8% above MA20, index 20d return +6.97% vs 60d +0.79%, annualized vol 14.0% at 5.8th percentile, no limit-downs and 1% limit-ups; low-vol backdrop supports moderate equity exposure rather than defensive posture.\"},\"prior_arguments\":[{\"argument\":\"Bull thesis: constructive low-vol macro and improving rank/score favor SH601899 as the high-conviction long; SH600518 is contested because its rank-2 status is offset by much higher volatility and negative 5d return; SH600219 is the only held position and is weak enough to exit. No prior_arguments were supplied, so no prior-speaker counterarguments are visible.\",\"audit\":{\"checks\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":1},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":2.8978323946902087},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.010067134469748718},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.12889574413621432},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":-0.025796685449929413},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":0.6826810552388198},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":190},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":-0.3650221742902566},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":710},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":0.1534278945468077}],\"grounding_score\":1.0,\"hallucination_rate\":0.0,\"n_claims\":11,\"n_errors\":0},\"cited_facts\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\"},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\"},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\"},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\"},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\"},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\"},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\"},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\"},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\"}],\"contested\":[\"SH600518\"],\"high_conviction\":[\"SH601899\"],\"recommended_exits\":[\"SH600219\"],\"role\":\"BULL\",\"round\":1},{\"argument\":\"Bear stance: there is no clean high-conviction short. SH601899 is contested, not a fresh bearish high-conviction: the prior bull's rank/score/low-vol case is real (rank 1, score 2.8978, vol 12.9%), but 5d return is only +1.01% and the macro tape is range-bound, so chasing is not compelling. SH600518 remains contested/watch-only as the prior speaker said: rank 2 but 5d -2.58% and 68.3% annualized vol. SH600219 is the clear exit: rank 190, score -0.3650, held 710 lots at 15.3% weight.\",\"audit\":{\"checks\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":1},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":2.8978323946902087},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.010067134469748718},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.12889574413621432},{\"claimed_value\":3.0100001281694886,\"field\":\"close_cny\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":3.0100001281694886},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2},{\"claimed_value\":2.640798754983627,\"field\":\"score\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2.640798754983627},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":-0.025796685449929413},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":0.6826810552388198},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":190},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":-0.3650221742902566},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":710},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":0.1534278945468077},{\"claimed_value\":-0.013636329122574287,\"field\":\"ret_5d\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":-0.013636329122574287}],\"grounding_score\":1.0,\"hallucination_rate\":0.0,\"n_claims\":14,\"n_errors\":0},\"cited_facts\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\"},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\"},{\"claimed_value\":3.0100001281694886,\"field\":\"close_cny\",\"instrument\":\"SH601899\"},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\"},{\"claimed_value\":2.640798754983627,\"field\":\"score\",\"instrument\":\"SH600518\"},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\"},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\"},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\"},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\"},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\"},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\"},{\"claimed_value\":-0.013636329122574287,\"field\":\"ret_5d\",\"instrument\":\"SH600219\"}],\"contested\":[\"SH601899\",\"SH600518\"],\"high_conviction\":[],\"recommended_exits\":[\"SH600219\"],\"role\":\"BEAR\",\"round\":1},{\"argument\":\"SH601899 remains the bull high-conviction long: rank improved to 1 from 2, score rose to 2.8978 from 2.8110, 5d return is +1.01%, and 20d annualized volatility is only 12.9%, consistent with the constructive low-vol/range macro. The prior bear's objection that +1.01% is insufficient and range-bound tape makes chasing unattractive is a timing caution, not a thesis break, because rank/score improved and volatility is the lowest among the top candidates. SH600518 is contested/watch-only: despite rank 2, its 5d return is -2.58%, 20d annualized volatility is 68.3%, and rank slipped from 1. SH600219 is the clear exit: rank 190, score -0.3650, held 710 lots at 15.34% weight.\",\"audit\":{\"checks\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":1},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":2.8978323946902087},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.010067134469748718},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":0.12889574413621432},{\"claimed_value\":2,\"field\":\"previous_rank\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":2},{\"claimed_value\":2.8110329717908424,\"field\":\"previous_score\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":2.8110329717908424},{\"claimed_value\":3.0100001281694886,\"field\":\"close_cny\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":3.0100001281694886},{\"claimed_value\":834,\"field\":\"max_buy_lots\",\"instrument\":\"SH601899\",\"matched\":true,\"observed\":834},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2},{\"claimed_value\":2.640798754983627,\"field\":\"score\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2.640798754983627},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":-0.025796685449929413},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":0.6826810552388198},{\"claimed_value\":1,\"field\":\"previous_rank\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":1},{\"claimed_value\":2.8110329717908424,\"field\":\"previous_score\",\"instrument\":\"SH600518\",\"matched\":true,\"observed\":2.8110329717908424},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":190},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":-0.3650221742902566},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":710},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":0.1534278945468077},{\"claimed_value\":-0.013636329122574287,\"field\":\"ret_5d\",\"instrument\":\"SH600219\",\"matched\":true,\"observed\":-0.013636329122574287}],\"grounding_score\":1.0,\"hallucination_rate\":0.0,\"n_claims\":19,\"n_errors\":0},\"cited_facts\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH601899\"},{\"claimed_value\":2.8978323946902087,\"field\":\"score\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.010067134469748718,\"field\":\"ret_5d\",\"instrument\":\"SH601899\"},{\"claimed_value\":0.12889574413621432,\"field\":\"vol_20d_ann\",\"instrument\":\"SH601899\"},{\"claimed_value\":2,\"field\":\"previous_rank\",\"instrument\":\"SH601899\"},{\"claimed_value\":2.8110329717908424,\"field\":\"previous_score\",\"instrument\":\"SH601899\"},{\"claimed_value\":3.0100001281694886,\"field\":\"close_cny\",\"instrument\":\"SH601899\"},{\"claimed_value\":834,\"field\":\"max_buy_lots\",\"instrument\":\"SH601899\"},{\"claimed_value\":2,\"field\":\"rank\",\"instrument\":\"SH600518\"},{\"claimed_value\":2.640798754983627,\"field\":\"score\",\"instrument\":\"SH600518\"},{\"claimed_value\":-0.025796685449929413,\"field\":\"ret_5d\",\"instrument\":\"SH600518\"},{\"claimed_value\":0.6826810552388198,\"field\":\"vol_20d_ann\",\"instrument\":\"SH600518\"},{\"claimed_value\":1,\"field\":\"previous_rank\",\"instrument\":\"SH600518\"},{\"claimed_value\":2.8110329717908424,\"field\":\"previous_score\",\"instrument\":\"SH600518\"},{\"claimed_value\":190,\"field\":\"rank\",\"instrument\":\"SH600219\"},{\"claimed_value\":-0.3650221742902566,\"field\":\"score\",\"instrument\":\"SH600219\"},{\"claimed_value\":710,\"field\":\"held_lots\",\"instrument\":\"SH600219\"},{\"claimed_value\":0.1534278945468077,\"field\":\"holding_weight\",\"instrument\":\"SH600219\"},{\"claimed_value\":-0.013636329122574287,\"field\":\"ret_5d\",\"instrument\":\"SH600219\"}],\"contested\":[\"SH600518\"],\"high_conviction\":[\"SH601899\"],\"recommended_exits\":[\"SH600219\"],\"role\":\"BULL\",\"round\":2}],\"round\":2,\"side\":\"BEAR\",\"signal\":{\"action\":\"finish\",\"preferred\":[\"SH601899\"],\"summary\":\"SH601899 is rank 1 with score 2.8978, 5d return +1.01%, and low 20d annualized volatility 12.9%; its 20-session history shows stable price around 0.41-0.43 with improving rank/score. SH600518 is rank 2 but has much higher 20d volatility 68.3%, 5d return -2.58%, and its history shows a sharp decline from about 28 to 21, so it is watch-only.\",\"watch\":[\"SH600518\"]},\"snapshot\":{\"candidates\":[{\"cash_only_max_buy_lots\":834,\"close_cny\":3.0100001281694886,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601899\",\"max_buy_lots\":834,\"max_sell_lots\":0,\"previous_rank\":2,\"previous_score\":2.8110329717908424,\"rank\":1,\"rank_5d_ago\":5.0,\"ret_5d\":0.010067134469748718,\"score\":2.8978323946902087,\"vol_20d_ann\":0.12889574413621432,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":391,\"close_cny\":6.419999894348154,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600518\",\"max_buy_lots\":391,\"max_sell_lots\":0,\"previous_rank\":1,\"previous_score\":2.8110329717908424,\"rank\":2,\"rank_5d_ago\":1.0,\"ret_5d\":-0.025796685449929413,\"score\":2.640798754983627,\"vol_20d_ann\":0.6826810552388198,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":239,\"close_cny\":10.479999434003577,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600703\",\"max_buy_lots\":239,\"max_sell_lots\":0,\"previous_rank\":3,\"previous_score\":2.7397165125260052,\"rank\":3,\"rank_5d_ago\":2.0,\"ret_5d\":0.020447730583492696,\"score\":2.5439190904108813,\"vol_20d_ann\":0.48951081411048275,\"vol_20d_n\":18},{\"cash_only_max_buy_lots\":404,\"close_cny\":6.19999939744065,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002252\",\"max_buy_lots\":404,\"max_sell_lots\":0,\"previous_rank\":6,\"previous_score\":2.0758153321835673,\"rank\":4,\"rank_5d_ago\":4.0,\"ret_5d\":-0.07875194027068722,\"score\":2.262419498124957,\"vol_20d_ann\":0.4444199859732616,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":325,\"close_cny\":7.719999796414439,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300072\",\"max_buy_lots\":325,\"max_sell_lots\":0,\"previous_rank\":4,\"previous_score\":2.3378817060892674,\"rank\":5,\"rank_5d_ago\":3.0,\"ret_5d\":-0.10128063855848657,\"score\":2.215230027270433,\"vol_20d_ann\":0.4555829822442651,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":130,\"close_cny\":19.219999478660792,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002411\",\"max_buy_lots\":130,\"max_sell_lots\":0,\"previous_rank\":5,\"previous_score\":2.11424773855413,\"rank\":6,\"rank_5d_ago\":21.0,\"ret_5d\":-0.0036289230911374926,\"score\":2.1392902975649246,\"vol_20d_ann\":0.18061689361189892,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":412,\"close_cny\":6.079999788281146,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ000792\",\"max_buy_lots\":412,\"max_sell_lots\":0,\"previous_rank\":10,\"previous_score\":1.921739099287225,\"rank\":7,\"rank_5d_ago\":7.0,\"ret_5d\":0.013333325981984112,\"score\":1.9444504832041367,\"vol_20d_ann\":0.4563482863816906,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":134,\"close_cny\":18.610000527434792,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600535\",\"max_buy_lots\":134,\"max_sell_lots\":0,\"previous_rank\":7,\"previous_score\":2.031385096621165,\"rank\":8,\"rank_5d_ago\":12.0,\"ret_5d\":0.012513675188866591,\"score\":1.7759737342526685,\"vol_20d_ann\":0.21793545796545605,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":329,\"close_cny\":7.619999588928783,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300070\",\"max_buy_lots\":329,\"max_sell_lots\":0,\"previous_rank\":8,\"previous_score\":1.997819487144829,\"rank\":9,\"rank_5d_ago\":9.0,\"ret_5d\":0.029729743615102278,\"score\":1.763464692712906,\"vol_20d_ann\":0.3726420002817395,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":437,\"close_cny\":5.739999689842051,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600028\",\"max_buy_lots\":437,\"max_sell_lots\":0,\"previous_rank\":9,\"previous_score\":1.9658803001473513,\"rank\":10,\"rank_5d_ago\":8.0,\"ret_5d\":0.04936017635608381,\"score\":1.7028806624991346,\"vol_20d_ann\":0.1642343674655174,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":209,\"close_cny\":11.970000768532183,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600867\",\"max_buy_lots\":209,\"max_sell_lots\":0,\"previous_rank\":11,\"previous_score\":1.6904351396441664,\"rank\":11,\"rank_5d_ago\":22.0,\"ret_5d\":-0.02682926126085694,\"score\":1.6519297634395504,\"vol_20d_ann\":0.5728742830179685,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":389,\"close_cny\":6.449999725759831,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600011\",\"max_buy_lots\":389,\"max_sell_lots\":0,\"previous_rank\":15,\"previous_score\":1.4908882049098322,\"rank\":12,\"rank_5d_ago\":42.0,\"ret_5d\":-0.034431102295841454,\"score\":1.6076890515285025,\"vol_20d_ann\":0.3285928991739796,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":446,\"close_cny\":2.1700001308532832,\"held_lots\":710,\"held_shares\":71000.0,\"holding_pnl_return\":0.0279222541895896,\"holding_weight\":0.1534278945468077,\"instrument\":\"SH600219\",\"max_buy_lots\":446,\"max_sell_lots\":710,\"previous_rank\":194,\"previous_score\":-0.3844128135376874,\"rank\":190,\"rank_5d_ago\":165.0,\"ret_5d\":-0.013636329122574287,\"score\":-0.3650221742902566,\"vol_20d_ann\":0.18068334488465337,\"vol_20d_n\":20}],\"cash_cny\":850115.1145793109,\"drawdown\":-0.006323116351154456,\"equity_cny\":1004185.123869894,\"equity_exposure\":0.15342789454680772,\"fees\":{\"close_cost\":0.0015,\"min_cost\":5.0,\"open_cost\":0.0005},\"initial_cash\":1000000.0,\"lot_size\":100,\"max_orders\":12,\"max_position_weight\":0.25,\"max_turnover\":1.8,\"previous_date\":\"2019-01-31\",\"recent_return_20d\":0.0014160939584526577,\"return_since_start\":0.004185123869894003,\"shortlist_size\":12,\"signal_date\":\"2019-02-01\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"argument\":\"Bear conclusion: there is still no clean high-conviction short, so the bear high_conviction list stays empty. The bull's strongest counterargument is real and must be conceded: SH601899 is rank 1 (improved from previous_rank 2), score 2.8978 (up from 2.8110), 5d return +1.01%, and 20d annualized vol only 12.9%, which is consistent with the non-defensive low-vol range macro (trend RANGE, breadth 62.8%, vol at 5.8th percentile). That undermines any aggressive bearish call, so SH601899 is downgraded to contested rather than a short: a +1.01% 5d move in a range tape is not a squeeze setup, and the bear's earlier timing caution (bull correctly notes it is a caution, not a thesis break) still argues against adding size at 3.01. SH600518 remains contested/watch-only: rank 2 but 5d return -2.58% and 20d annualized vol 68.3%, so its rank is not actionable for either side. The only asymmetric action is SH600219: rank 190, score -0.3650, ret_5d -1.36%, held 710 lots at 15.34% weight; with cash 850115 and equity exposure already only 15.3%, this is a position-level exit, not a macro de-risking call.\",\"high_conviction\":[],\"contested\":[\"SH601899\",\"SH600518\"],\"recommended_exits\":[\"SH600219\"],\"cited_facts\":[{\"instrument\":\"SH601899\",\"field\":\"rank\",\"claimed_value\":1},{\"instrument\":\"SH601899\",\"field\":\"previous_rank\",\"claimed_value\":2},{\"instrument\":\"SH601899\",\"field\":\"score\",\"claimed_value\":2.8978323946902087},{\"instrument\":\"SH601899\",\"field\":\"previous_score\",\"claimed_value\":2.8110329717908424},{\"instrument\":\"SH601899\",\"field\":\"ret_5d\",\"claimed_value\":0.010067134469748718},{\"instrument\":\"SH601899\",\"field\":\"vol_20d_ann\",\"claimed_value\":0.12889574413621432},{\"instrument\":\"SH601899\",\"field\":\"close_cny\",\"claimed_value\":3.0100001281694886},{\"instrument\":\"SH601899\",\"field\":\"max_buy_lots\",\"claimed_value\":834},{\"instrument\":\"SH600518\",\"field\":\"rank\",\"claimed_value\":2},{\"instrument\":\"SH600518\",\"field\":\"score\",\"claimed_value\":2.640798754983627},{\"instrument\":\"SH600518\",\"field\":\"ret_5d\",\"claimed_value\":-0.025796685449929413},{\"instrument\":\"SH600518\",\"field\":\"vol_20d_ann\",\"claimed_value\":0.6826810552388198},{\"instrument\":\"SH600219\",\"field\":\"rank\",\"claimed_value\":190},{\"instrument\":\"SH600219\",\"field\":\"score\",\"claimed_value\":-0.3650221742902566},{\"instrument\":\"SH600219\",\"field\":\"ret_5d\",\"claimed_value\":-0.013636329122574287},{\"instrument\":\"SH600219\",\"field\":\"held_lots\",\"claimed_value\":710},{\"instrument\":\"SH600219\",\"field\":\"holding_weight\",\"claimed_value\":0.1534278945468077},{\"instrument\":\"SH600219\",\"field\":\"close_cny\",\"claimed_value\":2.1700001308532832}]}",
+  "usage": {
+    "prompt_tokens": 5817,
+    "completion_tokens": 1381,
+    "total_tokens": 7198,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 635
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 4921
+  },
+  "latency_ms": 6026.951,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "argument": "Bear conclusion: there is still no clean high-conviction short, so the bear high_conviction list stays empty. The bull's strongest counterargument is real and must be conceded: SH601899 is rank 1 (improved from previous_rank 2), score 2.8978 (up from 2.8110), 5d return +1.01%, and 20d annualized vol only 12.9%, which is consistent with the non-defensive low-vol range macro (trend RANGE, breadth 62.8%, vol at 5.8th percentile). That undermines any aggressive bearish call, so SH601899 is downgraded to contested rather than a short: a +1.01% 5d move in a range tape is not a squeeze setup, and the bear's earlier timing caution (bull correctly notes it is a caution, not a thesis break) still argues against adding size at 3.01. SH600518 remains contested/watch-only: rank 2 but 5d return -2.58% and 20d annualized vol 68.3%, so its rank is not actionable for either side. The only asymmetric action is SH600219: rank 190, score -0.3650, ret_5d -1.36%, held 710 lots at 15.34% weight; with cash 850115 and equity exposure already only 15.3%, this is a position-level exit, not a macro de-risking call.",
+    "high_conviction": [],
+    "contested": [
+      "SH601899",
+      "SH600518"
+    ],
+    "recommended_exits": [
+      "SH600219"
+    ],
+    "cited_facts": [
+      {
+        "instrument": "SH601899",
+        "field": "rank",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SH601899",
+        "field": "previous_rank",
+        "claimed_value": 2
+      },
+      {
+        "instrument": "SH601899",
+        "field": "score",
+        "claimed_value": 2.8978323946902087
+      },
+      {
+        "instrument": "SH601899",
+        "field": "previous_score",
+        "claimed_value": 2.8110329717908424
+      },
+      {
+        "instrument": "SH601899",
+        "field": "ret_5d",
+        "claimed_value": 0.010067134469748718
+      },
+      {
+        "instrument": "SH601899",
+        "field": "vol_20d_ann",
+        "claimed_value": 0.12889574413621432
+      },
+      {
+        "instrument": "SH601899",
+        "field": "close_cny",
+        "claimed_value": 3.0100001281694886
+      },
+      {
+        "instrument": "SH601899",
+        "field": "max_buy_lots",
+        "claimed_value": 834
+      },
+      {
+        "instrument": "SH600518",
+        "field": "rank",
+        "claimed_value": 2
+      },
+      {
+        "instrument": "SH600518",
+        "field": "score",
+        "claimed_value": 2.640798754983627
+      },
+      {
+        "instrument": "SH600518",
+        "field": "ret_5d",
+        "claimed_value": -0.025796685449929413
+      },
+      {
+        "instrument": "SH600518",
+        "field": "vol_20d_ann",
+        "claimed_value": 0.6826810552388198
+      },
+      {
+        "instrument": "SH600219",
+        "field": "rank",
+        "claimed_value": 190
+      },
+      {
+        "instrument": "SH600219",
+        "field": "score",
+        "claimed_value": -0.3650221742902566
+      },
+      {
+        "instrument": "SH600219",
+        "field": "ret_5d",
+        "claimed_value": -0.013636329122574287
+      },
+      {
+        "instrument": "SH600219",
+        "field": "held_lots",
+        "claimed_value": 710
+      },
+      {
+        "instrument": "SH600219",
+        "field": "holding_weight",
+        "claimed_value": 0.1534278945468077
+      },
+      {
+        "instrument": "SH600219",
+        "field": "close_cny",
+        "claimed_value": 2.1700001308532832
+      }
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

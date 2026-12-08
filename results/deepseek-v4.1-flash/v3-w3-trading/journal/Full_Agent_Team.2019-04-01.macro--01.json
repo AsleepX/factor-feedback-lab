@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-04-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.6433227845206857,\"drawdown\":-0.039410768822058184,\"recent_return_20d\":0.0008414080608900587,\"regime\":{\"as_of_date\":\"2019-04-01\",\"breadth_above_ma20\":0.8631578947368421,\"cs_return_dispersion_5d\":0.05051190072959582,\"index_ret_20d\":0.04739728406342825,\"index_ret_5d\":0.06174475552275127,\"index_ret_60d\":0.3288469456633776,\"limit_down_pct\":0.0,\"limit_up_pct\":0.030405405405405407,\"ma20_vs_ma60_ratio\":1.0983834860478339,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.28747386763952343,\"trend_label\":\"BULL_TREND\",\"vol_label\":\"HIGH_VOL_STRESS\",\"vol_percentile_252d\":0.8511904761904762,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.3136919363143582,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"BULL_TREND with HIGH_VOL_STRESS: breadth is strong (86.3% above MA20) and index momentum is positive (5d +6.2%, 20d +4.7%, 60d +32.9%), but volatility is elevated (28.7% annualized, 85th percentile) and volume ratio is high (1.31); current drawdown is -3.9%, supporting a constructive but risk-controlled stance.\",\"recommended_equity_band\":[0.55,0.65],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 420,
+    "completion_tokens": 708,
+    "total_tokens": 1128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 580
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 420
+  },
+  "latency_ms": 4327.972,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "BULL_TREND with HIGH_VOL_STRESS: breadth is strong (86.3% above MA20) and index momentum is positive (5d +6.2%, 20d +4.7%, 60d +32.9%), but volatility is elevated (28.7% annualized, 85th percentile) and volume ratio is high (1.31); current drawdown is -3.9%, supporting a constructive but risk-controlled stance.",
+    "recommended_equity_band": [
+      0.55,
+      0.65
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

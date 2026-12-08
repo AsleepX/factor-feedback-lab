@@ -1,0 +1,4456 @@
+{
+  "feasibility_adjustments": [],
+  "sessions": [
+    {
+      "signal_date": "2019-01-02",
+      "execution_date": "2019-01-03",
+      "decision_orders": [
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 43
+        },
+        {
+          "instrument": "SH600219",
+          "side": "buy",
+          "quantity_lots": 147
+        },
+        {
+          "instrument": "SZ002352",
+          "side": "buy",
+          "quantity_lots": 9
+        },
+        {
+          "instrument": "SH601607",
+          "side": "buy",
+          "quantity_lots": 18
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "buy",
+          "quantity_lots": 15
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 43,
+          "status": "filled",
+          "filled_shares": 4300.0,
+          "filled_adjusted_amount": 5740.735251802225,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 6.949999872679261,
+          "trade_value_cny": 29884.999452520824,
+          "fee_cny": 14.942499726260412,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600219",
+          "side": "buy",
+          "quantity_lots": 147,
+          "status": "filled",
+          "filled_shares": 14700.0,
+          "filled_adjusted_amount": 11443.865528484394,
+          "execution_factor": 1.2845309972763062,
+          "fill_price_cny": 2.1099997243728716,
+          "trade_value_cny": 31016.995948281216,
+          "fee_cny": 15.508497974140608,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002352",
+          "side": "buy",
+          "quantity_lots": 9,
+          "status": "filled",
+          "filled_shares": 900.0,
+          "filled_adjusted_amount": 5533.0759023269475,
+          "execution_factor": 0.16265816986560822,
+          "fill_price_cny": 32.7299976501962,
+          "trade_value_cny": 29456.997885176588,
+          "fee_cny": 14.728498942588294,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601607",
+          "side": "buy",
+          "quantity_lots": 18,
+          "status": "filled",
+          "filled_shares": 1800.0,
+          "filled_adjusted_amount": 8920.506190691509,
+          "execution_factor": 0.20178227126598358,
+          "fill_price_cny": 16.540000542042282,
+          "trade_value_cny": 29772.00097567611,
+          "fee_cny": 14.886000487838055,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "buy",
+          "quantity_lots": 15,
+          "status": "filled",
+          "filled_shares": 1500.0,
+          "filled_adjusted_amount": 21169.870662129855,
+          "execution_factor": 0.07085541635751724,
+          "fill_price_cny": 18.760001442683862,
+          "trade_value_cny": 28140.0021640258,
+          "fee_cny": 14.0700010820129,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-02-01",
+      "execution_date": "2019-02-11",
+      "decision_orders": [
+        {
+          "instrument": "SH600219",
+          "side": "sell",
+          "quantity_lots": 146
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "sell",
+          "quantity_lots": 15
+        },
+        {
+          "instrument": "SZ002352",
+          "side": "sell",
+          "quantity_lots": 9
+        },
+        {
+          "instrument": "SH601607",
+          "side": "sell",
+          "quantity_lots": 17
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 43
+        },
+        {
+          "instrument": "SH601899",
+          "side": "buy",
+          "quantity_lots": 256
+        },
+        {
+          "instrument": "SH600518",
+          "side": "buy",
+          "quantity_lots": 120
+        },
+        {
+          "instrument": "SH600703",
+          "side": "buy",
+          "quantity_lots": 73
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "buy",
+          "quantity_lots": 124
+        },
+        {
+          "instrument": "SZ300072",
+          "side": "buy",
+          "quantity_lots": 99
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600219",
+          "side": "sell",
+          "quantity_lots": 146,
+          "status": "filled",
+          "filled_shares": 14600.0,
+          "filled_adjusted_amount": 11366.016103120553,
+          "execution_factor": 1.2845309972763062,
+          "fill_price_cny": 2.2100000306252365,
+          "trade_value_cny": 32266.000447128452,
+          "fee_cny": 48.39900067069268,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "sell",
+          "quantity_lots": 15,
+          "status": "filled",
+          "filled_shares": 1500.0,
+          "filled_adjusted_amount": 21169.872888181893,
+          "execution_factor": 0.07085540890693665,
+          "fill_price_cny": 21.700001640369578,
+          "trade_value_cny": 32550.00246055437,
+          "fee_cny": 48.82500369083156,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002352",
+          "side": "sell",
+          "quantity_lots": 9,
+          "status": "filled",
+          "filled_shares": 900.0,
+          "filled_adjusted_amount": 5533.0759023269475,
+          "execution_factor": 0.16265816986560822,
+          "fill_price_cny": 32.30000096190798,
+          "trade_value_cny": 29070.00086571719,
+          "fee_cny": 43.605001298575786,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601607",
+          "side": "sell",
+          "quantity_lots": 17,
+          "status": "filled",
+          "filled_shares": 1700.0,
+          "filled_adjusted_amount": 8424.92251343087,
+          "execution_factor": 0.20178227126598358,
+          "fill_price_cny": 16.870000610720666,
+          "trade_value_cny": 28679.001038225135,
+          "fee_cny": 43.0185015573377,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 43,
+          "status": "filled",
+          "filled_shares": 4300.0,
+          "filled_adjusted_amount": 5740.735251802225,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 4.1699999236075564,
+          "trade_value_cny": 17930.999671512494,
+          "fee_cny": 26.896499507268743,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601899",
+          "side": "buy",
+          "quantity_lots": 256,
+          "status": "filled",
+          "filled_shares": 25600.0,
+          "filled_adjusted_amount": 185036.5588280182,
+          "execution_factor": 0.13835103809833527,
+          "fill_price_cny": 3.049999994614727,
+          "trade_value_cny": 78079.99986213702,
+          "fee_cny": 39.03999993106851,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600518",
+          "side": "buy",
+          "quantity_lots": 120,
+          "status": "filled",
+          "filled_shares": 12000.0,
+          "filled_adjusted_amount": 3323.5196855801078,
+          "execution_factor": 3.6106300354003906,
+          "fill_price_cny": 6.690000052825923,
+          "trade_value_cny": 80280.00063391107,
+          "fee_cny": 40.140000316955536,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600703",
+          "side": "buy",
+          "quantity_lots": 73,
+          "status": "filled",
+          "filled_shares": 7300.0,
+          "filled_adjusted_amount": 3702.973446483436,
+          "execution_factor": 1.9713886976242065,
+          "fill_price_cny": 10.90999997762621,
+          "trade_value_cny": 79642.99983667134,
+          "fee_cny": 39.82149991833567,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "buy",
+          "quantity_lots": 124,
+          "status": "filled",
+          "filled_shares": 12400.0,
+          "filled_adjusted_amount": 1822.0192982944138,
+          "execution_factor": 6.805635929107666,
+          "fill_price_cny": 6.359999924329756,
+          "trade_value_cny": 78863.99906168898,
+          "fee_cny": 39.43199953084449,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300072",
+          "side": "buy",
+          "quantity_lots": 99,
+          "status": "filled",
+          "filled_shares": 9900.0,
+          "filled_adjusted_amount": 24863.551029169917,
+          "execution_factor": 0.3981732130050659,
+          "fill_price_cny": 7.980000113768401,
+          "trade_value_cny": 79002.00112630718,
+          "fee_cny": 39.50100056315359,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SZ300003",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 21169.870662129855,
+          "filled_adjusted_amount": 21169.872888181893,
+          "execution_factor": 0.07085540890693665,
+          "fill_price_cny": 21.700001640369578,
+          "signed_adjusted_amount": 0.002226052038167836,
+          "signed_shares": 0.00015772782741250177,
+          "signed_market_value_cny": 0.0034226941135832183,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-03-01",
+      "execution_date": "2019-03-04",
+      "decision_orders": [
+        {
+          "instrument": "SH600518",
+          "side": "sell",
+          "quantity_lots": 119
+        },
+        {
+          "instrument": "SH600219",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "sell",
+          "quantity_lots": 124
+        },
+        {
+          "instrument": "SH601899",
+          "side": "sell",
+          "quantity_lots": 256
+        },
+        {
+          "instrument": "SH600703",
+          "side": "sell",
+          "quantity_lots": 73
+        },
+        {
+          "instrument": "SZ300072",
+          "side": "sell",
+          "quantity_lots": 99
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 180
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 174
+        },
+        {
+          "instrument": "SH600100",
+          "side": "buy",
+          "quantity_lots": 115
+        },
+        {
+          "instrument": "SH600027",
+          "side": "buy",
+          "quantity_lots": 268
+        },
+        {
+          "instrument": "SZ300251",
+          "side": "buy",
+          "quantity_lots": 131
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600518",
+          "side": "sell",
+          "quantity_lots": 119,
+          "status": "filled",
+          "filled_shares": 11900.0,
+          "filled_adjusted_amount": 3295.823688200274,
+          "execution_factor": 3.6106300354003906,
+          "fill_price_cny": 11.219999894348154,
+          "trade_value_cny": 133517.99874274305,
+          "fee_cny": 200.27699811411458,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600219",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 77.84942536383942,
+          "execution_factor": 1.2845309972763062,
+          "fill_price_cny": 2.609999956382239,
+          "trade_value_cny": 260.99999563822394,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "sell",
+          "quantity_lots": 124,
+          "status": "rejected",
+          "filled_shares": 0.0,
+          "filled_adjusted_amount": 0.0,
+          "execution_factor": null,
+          "fill_price_cny": null,
+          "trade_value_cny": 0.0,
+          "fee_cny": 0.0,
+          "rejection_reason": "missing_execution_adjustment",
+          "exchange_submitted": false
+        },
+        {
+          "instrument": "SH601899",
+          "side": "sell",
+          "quantity_lots": 256,
+          "status": "filled",
+          "filled_shares": 25600.0,
+          "filled_adjusted_amount": 185036.5588280182,
+          "execution_factor": 0.13835103809833527,
+          "fill_price_cny": 3.6300003198851947,
+          "trade_value_cny": 92928.00818906099,
+          "fee_cny": 139.39201228359147,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600703",
+          "side": "sell",
+          "quantity_lots": 73,
+          "status": "filled",
+          "filled_shares": 7300.0,
+          "filled_adjusted_amount": 3702.973670401155,
+          "execution_factor": 1.971388578414917,
+          "fill_price_cny": 14.180000176571545,
+          "trade_value_cny": 103514.00128897227,
+          "fee_cny": 155.27100193345842,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300072",
+          "side": "sell",
+          "quantity_lots": 99,
+          "status": "filled",
+          "filled_shares": 9900.0,
+          "filled_adjusted_amount": 24863.551029169917,
+          "execution_factor": 0.3981732130050659,
+          "fill_price_cny": 11.039999473072665,
+          "trade_value_cny": 109295.99478341939,
+          "fee_cny": 163.9439921751291,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 180,
+          "status": "filled",
+          "filled_shares": 18000.0,
+          "filled_adjusted_amount": 24030.98477498606,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 6.879999567109488,
+          "trade_value_cny": 123839.99220797079,
+          "fee_cny": 61.9199961039854,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 174,
+          "status": "filled",
+          "filled_shares": 17400.0,
+          "filled_adjusted_amount": 47092.45061983118,
+          "execution_factor": 0.3694859743118286,
+          "fill_price_cny": 7.090000138733262,
+          "trade_value_cny": 123366.00241395876,
+          "fee_cny": 61.683001206979384,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600100",
+          "side": "buy",
+          "quantity_lots": 115,
+          "status": "filled",
+          "filled_shares": 11500.0,
+          "filled_adjusted_amount": 56489.89376925537,
+          "execution_factor": 0.2035762369632721,
+          "fill_price_cny": 11.189999538859167,
+          "trade_value_cny": 128684.99469688041,
+          "fee_cny": 64.3424973484402,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600027",
+          "side": "buy",
+          "quantity_lots": 268,
+          "status": "filled",
+          "filled_shares": 26800.0,
+          "filled_adjusted_amount": 70103.87961256418,
+          "execution_factor": 0.3822898268699646,
+          "fill_price_cny": 4.650000101344625,
+          "trade_value_cny": 124620.00271603596,
+          "fee_cny": 62.310001358017985,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300251",
+          "side": "buy",
+          "quantity_lots": 131,
+          "status": "filled",
+          "filled_shares": 13100.0,
+          "filled_adjusted_amount": 27625.85932378833,
+          "execution_factor": 0.47419339418411255,
+          "fill_price_cny": 8.930000270248359,
+          "trade_value_cny": 116983.0035402535,
+          "fee_cny": 58.49150177012675,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600219",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 77.84942536384006,
+          "filled_adjusted_amount": 77.84942536383942,
+          "execution_factor": 1.2845309972763062,
+          "fill_price_cny": 2.609999956382239,
+          "signed_adjusted_amount": -6.394884621840902e-13,
+          "signed_shares": -8.214427520760207e-13,
+          "signed_market_value_cny": -2.1439655470889205e-12,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SH600703",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 3702.9734464834364,
+          "filled_adjusted_amount": 3702.973670401155,
+          "execution_factor": 1.971388578414917,
+          "fill_price_cny": 14.180000176571545,
+          "signed_adjusted_amount": 0.00022391771835827967,
+          "signed_shares": 0.0004414288324762407,
+          "signed_market_value_cny": 0.006259460922456864,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SZ300072",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 24863.55102916992,
+          "filled_adjusted_amount": 24863.551029169917,
+          "execution_factor": 0.3981732130050659,
+          "fill_price_cny": 11.039999473072665,
+          "signed_adjusted_amount": -3.637978807091713e-12,
+          "signed_shares": -1.4485457104640442e-12,
+          "signed_market_value_cny": -1.599194388024472e-11,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-04-01",
+      "execution_date": "2019-04-02",
+      "decision_orders": [
+        {
+          "instrument": "SH600100",
+          "side": "sell",
+          "quantity_lots": 115
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "sell",
+          "quantity_lots": 124
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 180
+        },
+        {
+          "instrument": "SH601607",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 267
+        },
+        {
+          "instrument": "SZ300251",
+          "side": "sell",
+          "quantity_lots": 131
+        },
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 174
+        },
+        {
+          "instrument": "SH600104",
+          "side": "buy",
+          "quantity_lots": 47
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "buy",
+          "quantity_lots": 122
+        },
+        {
+          "instrument": "SH601006",
+          "side": "buy",
+          "quantity_lots": 149
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "buy",
+          "quantity_lots": 146
+        },
+        {
+          "instrument": "SH600741",
+          "side": "buy",
+          "quantity_lots": 60
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600100",
+          "side": "sell",
+          "quantity_lots": 115,
+          "status": "filled",
+          "filled_shares": 11500.0,
+          "filled_adjusted_amount": 56489.88963436732,
+          "execution_factor": 0.2035762518644333,
+          "fill_price_cny": 12.919999903380022,
+          "trade_value_cny": 148579.99888887026,
+          "fee_cny": 222.8699983333054,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "sell",
+          "quantity_lots": 124,
+          "status": "filled",
+          "filled_shares": 12400.0,
+          "filled_adjusted_amount": 1822.0191706345663,
+          "execution_factor": 6.805636405944824,
+          "fill_price_cny": 10.140000311088759,
+          "trade_value_cny": 125736.0038575006,
+          "fee_cny": 188.60400578625092,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 180,
+          "status": "filled",
+          "filled_shares": 18000.0,
+          "filled_adjusted_amount": 24030.98477498606,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 6.1399999745358524,
+          "trade_value_cny": 110519.99954164535,
+          "fee_cny": 165.77999931246802,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601607",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 495.5836406629162,
+          "execution_factor": 0.20178228616714478,
+          "fill_price_cny": 20.9300003396995,
+          "trade_value_cny": 2093.00003396995,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 267,
+          "status": "filled",
+          "filled_shares": 26700.0,
+          "filled_adjusted_amount": 69842.30341694344,
+          "execution_factor": 0.3822897970676422,
+          "fill_price_cny": 4.420000222958192,
+          "trade_value_cny": 118014.00595298373,
+          "fee_cny": 177.0210089294756,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300251",
+          "side": "sell",
+          "quantity_lots": 131,
+          "status": "filled",
+          "filled_shares": 13100.0,
+          "filled_adjusted_amount": 27625.861060031024,
+          "execution_factor": 0.47419336438179016,
+          "fill_price_cny": 8.939999267186964,
+          "trade_value_cny": 117113.99040014923,
+          "fee_cny": 175.67098560022384,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 174,
+          "status": "filled",
+          "filled_shares": 17400.0,
+          "filled_adjusted_amount": 47092.45441825549,
+          "execution_factor": 0.3694859445095062,
+          "fill_price_cny": 6.640000303277388,
+          "trade_value_cny": 115536.00527702655,
+          "fee_cny": 173.3040079155398,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600104",
+          "side": "buy",
+          "quantity_lots": 47,
+          "status": "filled",
+          "filled_shares": 4700.0,
+          "filled_adjusted_amount": 7598.264055979743,
+          "execution_factor": 0.6185623407363892,
+          "fill_price_cny": 26.41999954903537,
+          "trade_value_cny": 124173.99788046624,
+          "fee_cny": 62.08699894023312,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "buy",
+          "quantity_lots": 122,
+          "status": "filled",
+          "filled_shares": 12200.0,
+          "filled_adjusted_amount": 30502.263050790578,
+          "execution_factor": 0.39997032284736633,
+          "fill_price_cny": 10.24999968332683,
+          "trade_value_cny": 125049.99613658733,
+          "fee_cny": 62.52499806829367,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601006",
+          "side": "buy",
+          "quantity_lots": 149,
+          "status": "filled",
+          "filled_shares": 14900.0,
+          "filled_adjusted_amount": 48716.629606662456,
+          "execution_factor": 0.30585038661956787,
+          "fill_price_cny": 8.460000335196533,
+          "trade_value_cny": 126054.00499442832,
+          "fee_cny": 63.02700249721416,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "buy",
+          "quantity_lots": 146,
+          "status": "filled",
+          "filled_shares": 14600.0,
+          "filled_adjusted_amount": 13473.985416364125,
+          "execution_factor": 1.0835695266723633,
+          "fill_price_cny": 8.529999427920137,
+          "trade_value_cny": 124537.99164763401,
+          "fee_cny": 62.26899582381701,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600741",
+          "side": "buy",
+          "quantity_lots": 60,
+          "status": "filled",
+          "filled_shares": 6000.0,
+          "filled_adjusted_amount": 6464.472765206169,
+          "execution_factor": 0.928149938583374,
+          "fill_price_cny": 22.370000279993825,
+          "trade_value_cny": 134220.00167996294,
+          "fee_cny": 67.11000083998147,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600011",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 47092.45061983118,
+          "filled_adjusted_amount": 47092.45441825549,
+          "execution_factor": 0.3694859445095062,
+          "fill_price_cny": 6.640000303277388,
+          "signed_adjusted_amount": 0.0037984243099344894,
+          "signed_shares": 0.0014034643938040142,
+          "signed_market_value_cny": 0.00931900400049767,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SH600100",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 56489.89376925537,
+          "filled_adjusted_amount": 56489.88963436732,
+          "execution_factor": 0.2035762518644333,
+          "fill_price_cny": 12.919999903380022,
+          "signed_adjusted_amount": -0.004134888054977637,
+          "signed_shares": -0.0008417650121113641,
+          "signed_market_value_cny": -0.010875603875147508,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SH601607",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 495.58367726063807,
+          "filled_adjusted_amount": 495.5836406629162,
+          "execution_factor": 0.20178228616714478,
+          "fill_price_cny": 20.9300003396995,
+          "signed_adjusted_amount": -3.6597721873476985e-05,
+          "signed_shares": -7.384771988139507e-06,
+          "signed_market_value_cny": -0.00015456328022036322,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SZ002252",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 1822.0192982944138,
+          "filled_adjusted_amount": 1822.0191706345663,
+          "execution_factor": 6.805636405944824,
+          "fill_price_cny": 10.140000311088759,
+          "signed_adjusted_amount": -0.00012765984752149961,
+          "signed_shares": -0.0008688065058696829,
+          "signed_market_value_cny": -0.008809698239794522,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SZ300251",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 27625.85932378833,
+          "filled_adjusted_amount": 27625.861060031024,
+          "execution_factor": 0.47419336438179016,
+          "fill_price_cny": 8.939999267186964,
+          "signed_adjusted_amount": 0.0017362426951876841,
+          "signed_shares": 0.0008233147650143549,
+          "signed_market_value_cny": 0.0073604333958925405,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-05-06",
+      "execution_date": "2019-05-07",
+      "decision_orders": [
+        {
+          "instrument": "SH600741",
+          "side": "sell",
+          "quantity_lots": 59
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "sell",
+          "quantity_lots": 146
+        },
+        {
+          "instrument": "SH600104",
+          "side": "sell",
+          "quantity_lots": 46
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 148
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "sell",
+          "quantity_lots": 122
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "buy",
+          "quantity_lots": 51
+        },
+        {
+          "instrument": "SH601333",
+          "side": "buy",
+          "quantity_lots": 288
+        },
+        {
+          "instrument": "SZ000839",
+          "side": "buy",
+          "quantity_lots": 220
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 197
+        },
+        {
+          "instrument": "SZ300122",
+          "side": "buy",
+          "quantity_lots": 21
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600741",
+          "side": "sell",
+          "quantity_lots": 59,
+          "status": "filled",
+          "filled_shares": 5900.0,
+          "filled_adjusted_amount": 6356.731552452733,
+          "execution_factor": 0.928149938583374,
+          "fill_price_cny": 22.090000290268826,
+          "trade_value_cny": 130331.00171258608,
+          "fee_cny": 195.49650256887912,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "sell",
+          "quantity_lots": 146,
+          "status": "filled",
+          "filled_shares": 14600.0,
+          "filled_adjusted_amount": 13473.985416364125,
+          "execution_factor": 1.0835695266723633,
+          "fill_price_cny": 7.919999471926281,
+          "trade_value_cny": 115631.9922901237,
+          "fee_cny": 173.44798843518555,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600104",
+          "side": "sell",
+          "quantity_lots": 46,
+          "status": "filled",
+          "filled_shares": 4600.0,
+          "filled_adjusted_amount": 7436.598863299323,
+          "execution_factor": 0.6185623407363892,
+          "fill_price_cny": 26.170000175375133,
+          "trade_value_cny": 120382.00080672563,
+          "fee_cny": 180.57300121008845,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 148,
+          "status": "filled",
+          "filled_shares": 14800.0,
+          "filled_adjusted_amount": 48389.67236098016,
+          "execution_factor": 0.30585038661956787,
+          "fill_price_cny": 8.249999707677443,
+          "trade_value_cny": 122099.99567362615,
+          "fee_cny": 183.14999351043923,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "sell",
+          "quantity_lots": 122,
+          "status": "filled",
+          "filled_shares": 12200.0,
+          "filled_adjusted_amount": 30502.263050790578,
+          "execution_factor": 0.39997032284736633,
+          "fill_price_cny": 10.05209996410789,
+          "trade_value_cny": 122635.61956211626,
+          "fee_cny": 183.9534293431744,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "buy",
+          "quantity_lots": 51,
+          "status": "filled",
+          "filled_shares": 5100.0,
+          "filled_adjusted_amount": 42080.102008730275,
+          "execution_factor": 0.1211974248290062,
+          "fill_price_cny": 19.249998539974843,
+          "trade_value_cny": 98174.9925538717,
+          "fee_cny": 49.08749627693585,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601333",
+          "side": "buy",
+          "quantity_lots": 288,
+          "status": "filled",
+          "filled_shares": 28800.0,
+          "filled_adjusted_amount": 138133.56516459014,
+          "execution_factor": 0.20849385857582092,
+          "fill_price_cny": 3.25999983132961,
+          "trade_value_cny": 93887.99514229277,
+          "fee_cny": 46.94399757114638,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000839",
+          "side": "buy",
+          "quantity_lots": 220,
+          "status": "filled",
+          "filled_shares": 22000.0,
+          "filled_adjusted_amount": 31666.71845807011,
+          "execution_factor": 0.6947357058525085,
+          "fill_price_cny": 4.400000308860937,
+          "trade_value_cny": 96800.00679494061,
+          "fee_cny": 48.40000339747031,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "buy",
+          "quantity_lots": 197,
+          "status": "filled",
+          "filled_shares": 19700.0,
+          "filled_adjusted_amount": 26300.57778151252,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 4.510000089124517,
+          "trade_value_cny": 88847.00175575298,
+          "fee_cny": 44.42350087787649,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300122",
+          "side": "buy",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 18025.356027624228,
+          "execution_factor": 0.1165025532245636,
+          "fill_price_cny": 40.5600012483446,
+          "trade_value_cny": 85176.00262152366,
+          "fee_cny": 42.58800131076183,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-06-03",
+      "execution_date": "2019-06-04",
+      "decision_orders": [
+        {
+          "instrument": "SZ300122",
+          "side": "sell",
+          "quantity_lots": 21
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "sell",
+          "quantity_lots": 50
+        },
+        {
+          "instrument": "SH601333",
+          "side": "sell",
+          "quantity_lots": 287
+        },
+        {
+          "instrument": "SZ000839",
+          "side": "sell",
+          "quantity_lots": 219
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 197
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "buy",
+          "quantity_lots": 216
+        },
+        {
+          "instrument": "SH601800",
+          "side": "buy",
+          "quantity_lots": 59
+        },
+        {
+          "instrument": "SH600516",
+          "side": "buy",
+          "quantity_lots": 56
+        },
+        {
+          "instrument": "SZ000959",
+          "side": "buy",
+          "quantity_lots": 184
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "buy",
+          "quantity_lots": 69
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ300122",
+          "side": "sell",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 18025.354874865294,
+          "execution_factor": 0.1165025606751442,
+          "fill_price_cny": 39.97999732552419,
+          "trade_value_cny": 83957.9943836008,
+          "fee_cny": 125.93699157540121,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "sell",
+          "quantity_lots": 50,
+          "status": "filled",
+          "filled_shares": 5000.0,
+          "filled_adjusted_amount": 41255.00450548423,
+          "execution_factor": 0.1211974173784256,
+          "fill_price_cny": 18.139999884427475,
+          "trade_value_cny": 90699.99942213738,
+          "fee_cny": 136.04999913320606,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601333",
+          "side": "sell",
+          "quantity_lots": 287,
+          "status": "filled",
+          "filled_shares": 28700.0,
+          "filled_adjusted_amount": 137653.9445681877,
+          "execution_factor": 0.20849384367465973,
+          "fill_price_cny": 3.150000089338137,
+          "trade_value_cny": 90405.00256400452,
+          "fee_cny": 135.60750384600678,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000839",
+          "side": "sell",
+          "quantity_lots": 219,
+          "status": "filled",
+          "filled_shares": 21900.0,
+          "filled_adjusted_amount": 31522.778828715247,
+          "execution_factor": 0.6947357058525085,
+          "fill_price_cny": 4.249999935653971,
+          "trade_value_cny": 93074.99859082197,
+          "fee_cny": 139.61249788623294,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002450",
+          "side": "sell",
+          "quantity_lots": 197,
+          "status": "filled",
+          "filled_shares": 19700.0,
+          "filled_adjusted_amount": 26300.57778151252,
+          "execution_factor": 0.7490329742431641,
+          "fill_price_cny": 2.7099999618037782,
+          "trade_value_cny": 53386.99924753443,
+          "fee_cny": 80.08049887130166,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "buy",
+          "quantity_lots": 216,
+          "status": "filled",
+          "filled_shares": 21600.0,
+          "filled_adjusted_amount": 11683.12930588024,
+          "execution_factor": 1.8488197326660156,
+          "fill_price_cny": 2.9900001444320417,
+          "trade_value_cny": 64584.00311973209,
+          "fee_cny": 32.292001559866044,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601800",
+          "side": "buy",
+          "quantity_lots": 59,
+          "status": "filled",
+          "filled_shares": 5900.0,
+          "filled_adjusted_amount": 32311.64665949668,
+          "execution_factor": 0.18259669840335846,
+          "fill_price_cny": 10.869999870244936,
+          "trade_value_cny": 64132.999234445124,
+          "fee_cny": 32.06649961722256,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600516",
+          "side": "buy",
+          "quantity_lots": 56,
+          "status": "filled",
+          "filled_shares": 5600.0,
+          "filled_adjusted_amount": 6458.744400044437,
+          "execution_factor": 0.8670415878295898,
+          "fill_price_cny": 11.127499150313641,
+          "trade_value_cny": 62313.99524175639,
+          "fee_cny": 31.156997620878197,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000959",
+          "side": "buy",
+          "quantity_lots": 184,
+          "status": "filled",
+          "filled_shares": 18400.0,
+          "filled_adjusted_amount": 63127.114397720885,
+          "execution_factor": 0.291475385427475,
+          "fill_price_cny": 3.460000116560949,
+          "trade_value_cny": 63664.00214472146,
+          "fee_cny": 31.832001072360733,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "buy",
+          "quantity_lots": 69,
+          "status": "filled",
+          "filled_shares": 6900.0,
+          "filled_adjusted_amount": 14770.84219778352,
+          "execution_factor": 0.46713653206825256,
+          "fill_price_cny": 8.109999291205506,
+          "trade_value_cny": 55958.99510931799,
+          "fee_cny": 27.979497554658998,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SZ300122",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 18025.356027624228,
+          "filled_adjusted_amount": 18025.354874865294,
+          "execution_factor": 0.1165025606751442,
+          "fill_price_cny": 39.97999732552419,
+          "signed_adjusted_amount": -0.001152758934040321,
+          "signed_shares": -0.00013429936765684705,
+          "signed_market_value_cny": -0.005369288359740335,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-07-01",
+      "execution_date": "2019-07-02",
+      "decision_orders": [
+        {
+          "instrument": "SZ000959",
+          "side": "sell",
+          "quantity_lots": 184
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "sell",
+          "quantity_lots": 215
+        },
+        {
+          "instrument": "SH601800",
+          "side": "sell",
+          "quantity_lots": 58
+        },
+        {
+          "instrument": "SH600741",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600516",
+          "side": "sell",
+          "quantity_lots": 55
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "sell",
+          "quantity_lots": 68
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "buy",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SZ000963",
+          "side": "buy",
+          "quantity_lots": 20
+        },
+        {
+          "instrument": "SH600535",
+          "side": "buy",
+          "quantity_lots": 31
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "buy",
+          "quantity_lots": 77
+        },
+        {
+          "instrument": "SZ002925",
+          "side": "buy",
+          "quantity_lots": 12
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ000959",
+          "side": "sell",
+          "quantity_lots": 184,
+          "status": "filled",
+          "filled_shares": 18400.0,
+          "filled_adjusted_amount": 63127.114397720885,
+          "execution_factor": 0.291475385427475,
+          "fill_price_cny": 3.5700001155384844,
+          "trade_value_cny": 65688.00212590811,
+          "fee_cny": 98.53200318886216,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 309.0417921282762,
+          "execution_factor": 0.3235808312892914,
+          "fill_price_cny": 8.270000721155773,
+          "trade_value_cny": 827.0000721155773,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "sell",
+          "quantity_lots": 215,
+          "status": "filled",
+          "filled_shares": 21500.0,
+          "filled_adjusted_amount": 11629.040744278944,
+          "execution_factor": 1.8488197326660156,
+          "fill_price_cny": 3.029999824618235,
+          "trade_value_cny": 65144.99622929205,
+          "fee_cny": 97.71749434393809,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601800",
+          "side": "sell",
+          "quantity_lots": 58,
+          "status": "filled",
+          "filled_shares": 5800.0,
+          "filled_adjusted_amount": 31763.98903920708,
+          "execution_factor": 0.18259671330451965,
+          "fill_price_cny": 11.389999786189787,
+          "trade_value_cny": 66061.99875990076,
+          "fee_cny": 99.09299813985113,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600741",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 107.74120583442874,
+          "execution_factor": 0.9281499981880188,
+          "fill_price_cny": 23.28000029283756,
+          "trade_value_cny": 2328.000029283756,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600516",
+          "side": "sell",
+          "quantity_lots": 55,
+          "status": "filled",
+          "filled_shares": 5500.0,
+          "filled_adjusted_amount": 6343.409678615072,
+          "execution_factor": 0.8670415878295898,
+          "fill_price_cny": 12.819999582031306,
+          "trade_value_cny": 70509.9977011722,
+          "fee_cny": 105.76499655175829,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "sell",
+          "quantity_lots": 68,
+          "status": "filled",
+          "filled_shares": 6800.0,
+          "filled_adjusted_amount": 14556.772949695365,
+          "execution_factor": 0.4671365022659302,
+          "fill_price_cny": 8.670000318989441,
+          "trade_value_cny": 58956.0021691282,
+          "fee_cny": 88.43400325369231,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "buy",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 31509.564485855113,
+          "execution_factor": 0.09203554689884186,
+          "fill_price_cny": 18.129999007512627,
+          "trade_value_cny": 52576.99712178662,
+          "fee_cny": 26.28849856089331,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000963",
+          "side": "buy",
+          "quantity_lots": 20,
+          "status": "filled",
+          "filled_shares": 2000.0,
+          "filled_adjusted_amount": 1763.437537412259,
+          "execution_factor": 1.1341484785079956,
+          "fill_price_cny": 26.8000004624799,
+          "trade_value_cny": 53600.0009249598,
+          "fee_cny": 26.8000004624799,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600535",
+          "side": "buy",
+          "quantity_lots": 31,
+          "status": "filled",
+          "filled_shares": 3100.0,
+          "filled_adjusted_amount": 3095.965719071011,
+          "execution_factor": 1.0013030767440796,
+          "fill_price_cny": 17.290002225122116,
+          "trade_value_cny": 53599.006897878564,
+          "fee_cny": 26.799503448939284,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "buy",
+          "quantity_lots": 77,
+          "status": "filled",
+          "filled_shares": 7700.0,
+          "filled_adjusted_amount": 7106.142993561902,
+          "execution_factor": 1.0835695266723633,
+          "fill_price_cny": 7.12999986798157,
+          "trade_value_cny": 54900.99898345809,
+          "fee_cny": 27.450499491729047,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002925",
+          "side": "buy",
+          "quantity_lots": 12,
+          "status": "filled",
+          "filled_shares": 1200.0,
+          "filled_adjusted_amount": 37603.867101989585,
+          "execution_factor": 0.031911611557006836,
+          "fill_price_cny": 41.0,
+          "trade_value_cny": 49200.0,
+          "fee_cny": 24.6,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600741",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 107.74121275343532,
+          "filled_adjusted_amount": 107.74120583442874,
+          "execution_factor": 0.9281499981880188,
+          "fill_price_cny": 23.28000029283756,
+          "signed_adjusted_amount": -6.919006580119458e-06,
+          "signed_shares": -6.421875944800765e-06,
+          "signed_market_value_cny": -0.00014950127387552828,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-08-01",
+      "execution_date": "2019-08-02",
+      "decision_orders": [
+        {
+          "instrument": "SZ000963",
+          "side": "sell",
+          "quantity_lots": 20
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "sell",
+          "quantity_lots": 28
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "sell",
+          "quantity_lots": 77
+        },
+        {
+          "instrument": "SH600535",
+          "side": "sell",
+          "quantity_lots": 30
+        },
+        {
+          "instrument": "SH601800",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600104",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ002925",
+          "side": "sell",
+          "quantity_lots": 12
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH601155",
+          "side": "buy",
+          "quantity_lots": 41
+        },
+        {
+          "instrument": "SH603156",
+          "side": "buy",
+          "quantity_lots": 32
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ000963",
+          "side": "sell",
+          "quantity_lots": 20,
+          "status": "filled",
+          "filled_shares": 2000.0,
+          "filled_adjusted_amount": 1763.437537412259,
+          "execution_factor": 1.1341484785079956,
+          "fill_price_cny": 26.57999961530081,
+          "trade_value_cny": 53159.99923060162,
+          "fee_cny": 79.73999884590243,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "sell",
+          "quantity_lots": 28,
+          "status": "filled",
+          "filled_shares": 2800.0,
+          "filled_adjusted_amount": 30423.027779446315,
+          "execution_factor": 0.09203554689884186,
+          "fill_price_cny": 17.290001734019537,
+          "trade_value_cny": 48412.0048552547,
+          "fee_cny": 72.61800728288205,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000625",
+          "side": "sell",
+          "quantity_lots": 77,
+          "status": "filled",
+          "filled_shares": 7700.0,
+          "filled_adjusted_amount": 7089.848955000422,
+          "execution_factor": 1.086059808731079,
+          "fill_price_cny": 7.509999967071071,
+          "trade_value_cny": 57826.99974644724,
+          "fee_cny": 86.74049961967086,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600535",
+          "side": "sell",
+          "quantity_lots": 30,
+          "status": "filled",
+          "filled_shares": 3000.0,
+          "filled_adjusted_amount": 2996.0958571654946,
+          "execution_factor": 1.0013030767440796,
+          "fill_price_cny": 15.740000969100803,
+          "trade_value_cny": 47220.00290730241,
+          "fee_cny": 70.83000436095362,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601800",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 536.722261402482,
+          "execution_factor": 0.1863161027431488,
+          "fill_price_cny": 10.709999518533348,
+          "trade_value_cny": 1070.9999518533348,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600104",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 153.68641577791468,
+          "execution_factor": 0.6506755948066711,
+          "fill_price_cny": 24.179999404572424,
+          "trade_value_cny": 2417.9999404572427,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002925",
+          "side": "sell",
+          "quantity_lots": 12,
+          "status": "filled",
+          "filled_shares": 1200.0,
+          "filled_adjusted_amount": 37603.86271219859,
+          "execution_factor": 0.031911615282297134,
+          "fill_price_cny": 37.24000103196175,
+          "trade_value_cny": 44688.001238354096,
+          "fee_cny": 67.03200185753114,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002558",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 817.3160923932354,
+          "execution_factor": 0.12235168367624283,
+          "fill_price_cny": 17.80999886431209,
+          "trade_value_cny": 1780.9998864312088,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 257.17746120045774,
+          "execution_factor": 0.3888365626335144,
+          "fill_price_cny": 4.039999724078518,
+          "trade_value_cny": 403.9999724078518,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000709",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 52.24878334807214,
+          "execution_factor": 1.9139201641082764,
+          "fill_price_cny": 2.6800001445021358,
+          "trade_value_cny": 268.0000144502136,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601155",
+          "side": "buy",
+          "quantity_lots": 41,
+          "status": "filled",
+          "filled_shares": 4100.0,
+          "filled_adjusted_amount": 84088.99597657152,
+          "execution_factor": 0.04875786602497101,
+          "fill_price_cny": 25.570000779319606,
+          "trade_value_cny": 104837.0031952104,
+          "fee_cny": 52.4185015976052,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603156",
+          "side": "buy",
+          "quantity_lots": 32,
+          "status": "filled",
+          "filled_shares": 3200.0,
+          "filled_adjusted_amount": 146393.99101774849,
+          "execution_factor": 0.02185882069170475,
+          "fill_price_cny": 32.81999801454833,
+          "trade_value_cny": 105023.99364655466,
+          "fee_cny": 52.511996823277336,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SZ002925",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 37603.867101989585,
+          "filled_adjusted_amount": 37603.86271219859,
+          "execution_factor": 0.031911615282297134,
+          "fill_price_cny": 37.24000103196175,
+          "signed_adjusted_amount": -0.00438979099271819,
+          "signed_shares": -0.0001400853213293161,
+          "signed_market_value_cny": -0.005216777510866424,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-09-02",
+      "execution_date": "2019-09-03",
+      "decision_orders": [
+        {
+          "instrument": "SH600518",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH601333",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH601155",
+          "side": "sell",
+          "quantity_lots": 41
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 31
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600115",
+          "side": "buy",
+          "quantity_lots": 63
+        },
+        {
+          "instrument": "SH601857",
+          "side": "buy",
+          "quantity_lots": 52
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "buy",
+          "quantity_lots": 14
+        },
+        {
+          "instrument": "SH600887",
+          "side": "buy",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH601111",
+          "side": "buy",
+          "quantity_lots": 33
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600518",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 27.51135761529893,
+          "execution_factor": 3.6348624229431152,
+          "fill_price_cny": 3.5299999645802185,
+          "trade_value_cny": 352.9999964580218,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601333",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 470.19506944725674,
+          "execution_factor": 0.21267768740653992,
+          "fill_price_cny": 3.1700002200026094,
+          "trade_value_cny": 317.0000220002609,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601155",
+          "side": "sell",
+          "quantity_lots": 41,
+          "status": "filled",
+          "filled_shares": 4100.0,
+          "filled_adjusted_amount": 84088.98955184619,
+          "execution_factor": 0.04875786975026131,
+          "fill_price_cny": 24.689999748631244,
+          "trade_value_cny": 101228.9989693881,
+          "fee_cny": 151.84349845408215,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 31,
+          "status": "filled",
+          "filled_shares": 3100.0,
+          "filled_adjusted_amount": 141819.17879844384,
+          "execution_factor": 0.02185882069170475,
+          "fill_price_cny": 29.23999790377206,
+          "trade_value_cny": 90643.99350169337,
+          "fee_cny": 135.96599025254005,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002411",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 1086.536706408797,
+          "execution_factor": 0.09203554689884186,
+          "fill_price_cny": 16.549999263325034,
+          "trade_value_cny": 1654.9999263325035,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600115",
+          "side": "buy",
+          "quantity_lots": 63,
+          "status": "filled",
+          "filled_shares": 6300.0,
+          "filled_adjusted_amount": 25884.57549068617,
+          "execution_factor": 0.24338819086551666,
+          "fill_price_cny": 5.170000192855116,
+          "trade_value_cny": 32571.00121498723,
+          "fee_cny": 16.285500607493617,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601857",
+          "side": "buy",
+          "quantity_lots": 52,
+          "status": "filled",
+          "filled_shares": 5200.0,
+          "filled_adjusted_amount": 175646.48480371863,
+          "execution_factor": 0.029604919254779816,
+          "fill_price_cny": 6.150000062916745,
+          "trade_value_cny": 31980.000327167072,
+          "fee_cny": 15.990000163583536,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "buy",
+          "quantity_lots": 14,
+          "status": "filled",
+          "filled_shares": 1400.0,
+          "filled_adjusted_amount": 25755.866172990958,
+          "execution_factor": 0.05435654893517494,
+          "fill_price_cny": 22.879998081038433,
+          "trade_value_cny": 32031.997313453805,
+          "fee_cny": 16.015998656726904,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600887",
+          "side": "buy",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 403.1183972893227,
+          "execution_factor": 2.728726863861084,
+          "fill_price_cny": 28.41000077762468,
+          "trade_value_cny": 31251.000855387145,
+          "fee_cny": 15.625500427693574,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601111",
+          "side": "buy",
+          "quantity_lots": 33,
+          "status": "filled",
+          "filled_shares": 3300.0,
+          "filled_adjusted_amount": 8127.098294624713,
+          "execution_factor": 0.406048983335495,
+          "fill_price_cny": 7.900000168810523,
+          "trade_value_cny": 26070.000557074727,
+          "fee_cny": 13.035000278537364,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH601155",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 84088.99597657152,
+          "filled_adjusted_amount": 84088.98955184619,
+          "execution_factor": 0.04875786975026131,
+          "fill_price_cny": 24.689999748631244,
+          "signed_adjusted_amount": -0.006424725332180969,
+          "signed_shares": -0.000313255920927684,
+          "signed_market_value_cny": -0.007734288608961767,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SZ002411",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 1086.5367064087986,
+          "filled_adjusted_amount": 1086.536706408797,
+          "execution_factor": 0.09203554689884186,
+          "fill_price_cny": 16.549999263325034,
+          "signed_adjusted_amount": -1.5916157281026244e-12,
+          "signed_shares": -1.4648522398872342e-13,
+          "signed_market_value_cny": -2.424330349101375e-12,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-10-08",
+      "execution_date": "2019-10-09",
+      "decision_orders": [
+        {
+          "instrument": "SH600115",
+          "side": "sell",
+          "quantity_lots": 63
+        },
+        {
+          "instrument": "SH601857",
+          "side": "sell",
+          "quantity_lots": 52
+        },
+        {
+          "instrument": "SH601111",
+          "side": "sell",
+          "quantity_lots": 33
+        },
+        {
+          "instrument": "SH600887",
+          "side": "sell",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "sell",
+          "quantity_lots": 14
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 36
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "buy",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SH603156",
+          "side": "buy",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH600027",
+          "side": "buy",
+          "quantity_lots": 60
+        },
+        {
+          "instrument": "SH600170",
+          "side": "buy",
+          "quantity_lots": 61
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600115",
+          "side": "sell",
+          "quantity_lots": 63,
+          "status": "filled",
+          "filled_shares": 6300.0,
+          "filled_adjusted_amount": 25884.57549068617,
+          "execution_factor": 0.24338819086551666,
+          "fill_price_cny": 5.140000018367154,
+          "trade_value_cny": 32382.00011571307,
+          "fee_cny": 48.5730001735696,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601857",
+          "side": "sell",
+          "quantity_lots": 52,
+          "status": "filled",
+          "filled_shares": 5200.0,
+          "filled_adjusted_amount": 175431.89171532882,
+          "execution_factor": 0.029641132801771164,
+          "fill_price_cny": 6.099999610392761,
+          "trade_value_cny": 31719.997974042355,
+          "fee_cny": 47.579996961063536,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601111",
+          "side": "sell",
+          "quantity_lots": 33,
+          "status": "filled",
+          "filled_shares": 3300.0,
+          "filled_adjusted_amount": 8127.098294624713,
+          "execution_factor": 0.406048983335495,
+          "fill_price_cny": 7.829999875960963,
+          "trade_value_cny": 25838.999590671177,
+          "fee_cny": 38.75849938600677,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600887",
+          "side": "sell",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 403.11836206743646,
+          "execution_factor": 2.728727102279663,
+          "fill_price_cny": 28.199999807778187,
+          "trade_value_cny": 31019.999788556004,
+          "fee_cny": 46.52999968283401,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "sell",
+          "quantity_lots": 14,
+          "status": "filled",
+          "filled_shares": 1400.0,
+          "filled_adjusted_amount": 25755.866172990958,
+          "execution_factor": 0.05435654893517494,
+          "fill_price_cny": 23.350001113683053,
+          "trade_value_cny": 32690.001559156273,
+          "fee_cny": 49.03500233873441,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 36,
+          "status": "filled",
+          "filled_shares": 3600.0,
+          "filled_adjusted_amount": 9590.309778966126,
+          "execution_factor": 0.37537890672683716,
+          "fill_price_cny": 5.800000095271168,
+          "trade_value_cny": 20880.000342976204,
+          "fee_cny": 10.440000171488101,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "buy",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 10921.435694300406,
+          "execution_factor": 0.07325044274330139,
+          "fill_price_cny": 25.799998942176522,
+          "trade_value_cny": 20639.999153741217,
+          "fee_cny": 10.31999957687061,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603156",
+          "side": "buy",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 27448.87331582784,
+          "execution_factor": 0.02185882069170475,
+          "fill_price_cny": 27.65999966767118,
+          "trade_value_cny": 16595.99980060271,
+          "fee_cny": 8.297999900301354,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600027",
+          "side": "buy",
+          "quantity_lots": 60,
+          "status": "filled",
+          "filled_shares": 6000.0,
+          "filled_adjusted_amount": 15430.647672027464,
+          "execution_factor": 0.3888365626335144,
+          "fill_price_cny": 3.5899999923355144,
+          "trade_value_cny": 21539.99995401309,
+          "fee_cny": 10.769999977006545,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600170",
+          "side": "buy",
+          "quantity_lots": 61,
+          "status": "filled",
+          "filled_shares": 6100.0,
+          "filled_adjusted_amount": 842.544959049462,
+          "execution_factor": 7.239969730377197,
+          "fill_price_cny": 3.3399998169043035,
+          "trade_value_cny": 20373.99888311625,
+          "fee_cny": 10.186999441558125,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600887",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 403.1183972893227,
+          "filled_adjusted_amount": 403.11836206743646,
+          "execution_factor": 2.728727102279663,
+          "fill_price_cny": 28.199999807778187,
+          "signed_adjusted_amount": -3.5221886207637e-05,
+          "signed_shares": -9.611091548818934e-05,
+          "signed_market_value_cny": -0.002710327798292325,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-11-01",
+      "execution_date": "2019-11-04",
+      "decision_orders": [
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 36
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH600170",
+          "side": "sell",
+          "quantity_lots": 61
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 60
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "sell",
+          "quantity_lots": 7
+        },
+        {
+          "instrument": "SZ002294",
+          "side": "buy",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600893",
+          "side": "buy",
+          "quantity_lots": 10
+        },
+        {
+          "instrument": "SH600482",
+          "side": "buy",
+          "quantity_lots": 10
+        },
+        {
+          "instrument": "SZ000963",
+          "side": "buy",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SH601688",
+          "side": "buy",
+          "quantity_lots": 8
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 36,
+          "status": "filled",
+          "filled_shares": 3600.0,
+          "filled_adjusted_amount": 9590.309778966126,
+          "execution_factor": 0.37537890672683716,
+          "fill_price_cny": 5.719999625266739,
+          "trade_value_cny": 20591.99865096026,
+          "fee_cny": 30.887997976440392,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 27448.87565481565,
+          "execution_factor": 0.0218588188290596,
+          "fill_price_cny": 28.049999982957495,
+          "trade_value_cny": 16829.999989774496,
+          "fee_cny": 25.244999984661746,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600170",
+          "side": "sell",
+          "quantity_lots": 61,
+          "status": "filled",
+          "filled_shares": 6100.0,
+          "filled_adjusted_amount": 842.5449035579707,
+          "execution_factor": 7.2399702072143555,
+          "fill_price_cny": 3.4399998735454265,
+          "trade_value_cny": 20983.9992286271,
+          "fee_cny": 31.47599884294065,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600027",
+          "side": "sell",
+          "quantity_lots": 60,
+          "status": "filled",
+          "filled_shares": 6000.0,
+          "filled_adjusted_amount": 15430.647672027464,
+          "execution_factor": 0.3888365626335144,
+          "fill_price_cny": 3.549999961677572,
+          "trade_value_cny": 21299.99977006543,
+          "fee_cny": 31.949999655098146,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "sell",
+          "quantity_lots": 7,
+          "status": "filled",
+          "filled_shares": 700.0,
+          "filled_adjusted_amount": 9556.256232512857,
+          "execution_factor": 0.07325044274330139,
+          "fill_price_cny": 23.94000187967095,
+          "trade_value_cny": 16758.001315769667,
+          "fee_cny": 25.1370019736545,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002294",
+          "side": "buy",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 7200.466402960805,
+          "execution_factor": 0.15276788175106049,
+          "fill_price_cny": 18.830000822272243,
+          "trade_value_cny": 20713.00090449947,
+          "fee_cny": 10.356500452249735,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600893",
+          "side": "buy",
+          "quantity_lots": 10,
+          "status": "filled",
+          "filled_shares": 1000.0,
+          "filled_adjusted_amount": 3216.468906317835,
+          "execution_factor": 0.310899943113327,
+          "fill_price_cny": 21.079999167950447,
+          "trade_value_cny": 21079.99916795045,
+          "fee_cny": 10.539999583975225,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600482",
+          "side": "buy",
+          "quantity_lots": 10,
+          "status": "filled",
+          "filled_shares": 1000.0,
+          "filled_adjusted_amount": 2059.0610436790357,
+          "execution_factor": 0.4856582581996918,
+          "fill_price_cny": 21.180001186795252,
+          "trade_value_cny": 21180.001186795253,
+          "fee_cny": 10.590000593397626,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000963",
+          "side": "buy",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 705.3750149649036,
+          "execution_factor": 1.1341484785079956,
+          "fill_price_cny": 26.100000977514334,
+          "trade_value_cny": 20880.000782011466,
+          "fee_cny": 10.440000391005734,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601688",
+          "side": "buy",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 15578.015498774495,
+          "execution_factor": 0.05135442316532135,
+          "fill_price_cny": 17.76000083566987,
+          "trade_value_cny": 14208.000668535897,
+          "fee_cny": 7.1040003342679485,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600170",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 842.544959049462,
+          "filled_adjusted_amount": 842.5449035579707,
+          "execution_factor": 7.2399702072143555,
+          "fill_price_cny": 3.4399998735454265,
+          "signed_adjusted_amount": -5.549149136641063e-05,
+          "signed_shares": -0.00040175674424670557,
+          "signed_market_value_cny": -0.0013820431494046895,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2019-12-02",
+      "execution_date": "2019-12-03",
+      "decision_orders": [
+        {
+          "instrument": "SZ000963",
+          "side": "sell",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SH600482",
+          "side": "sell",
+          "quantity_lots": 9
+        },
+        {
+          "instrument": "SH601688",
+          "side": "sell",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SZ002294",
+          "side": "sell",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600893",
+          "side": "sell",
+          "quantity_lots": 10
+        },
+        {
+          "instrument": "SH600566",
+          "side": "buy",
+          "quantity_lots": 5
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "buy",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH600004",
+          "side": "buy",
+          "quantity_lots": 7
+        },
+        {
+          "instrument": "SH601319",
+          "side": "buy",
+          "quantity_lots": 21
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ000963",
+          "side": "sell",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 705.3750149649036,
+          "execution_factor": 1.1341484785079956,
+          "fill_price_cny": 22.860001343293888,
+          "trade_value_cny": 18288.00107463511,
+          "fee_cny": 27.432001611952668,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600482",
+          "side": "sell",
+          "quantity_lots": 9,
+          "status": "filled",
+          "filled_shares": 900.0,
+          "filled_adjusted_amount": 1853.1549393111322,
+          "execution_factor": 0.4856582581996918,
+          "fill_price_cny": 20.95000002147768,
+          "trade_value_cny": 18855.000019329913,
+          "fee_cny": 28.28250002899487,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601688",
+          "side": "sell",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 15578.014368733066,
+          "execution_factor": 0.05135442689061165,
+          "fill_price_cny": 17.45999872763468,
+          "trade_value_cny": 13967.998982107743,
+          "fee_cny": 20.951998473161616,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002294",
+          "side": "sell",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 7200.465700618801,
+          "execution_factor": 0.15276789665222168,
+          "fill_price_cny": 18.159998751472873,
+          "trade_value_cny": 19975.99862662016,
+          "fee_cny": 29.96399793993024,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600893",
+          "side": "sell",
+          "quantity_lots": 10,
+          "status": "filled",
+          "filled_shares": 1000.0,
+          "filled_adjusted_amount": 3216.468906317835,
+          "execution_factor": 0.310899943113327,
+          "fill_price_cny": 19.96999905387914,
+          "trade_value_cny": 19969.99905387914,
+          "fee_cny": 29.95499858081871,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600566",
+          "side": "buy",
+          "quantity_lots": 5,
+          "status": "filled",
+          "filled_shares": 500.0,
+          "filled_adjusted_amount": 6908.82279120342,
+          "execution_factor": 0.0723712295293808,
+          "fill_price_cny": 21.659999452308757,
+          "trade_value_cny": 10829.999726154378,
+          "fee_cny": 5.414999863077189,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "buy",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 11038.229116351034,
+          "execution_factor": 0.054356545209884644,
+          "fill_price_cny": 18.04000103075657,
+          "trade_value_cny": 10824.000618453942,
+          "fee_cny": 5.412000309226971,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600004",
+          "side": "buy",
+          "quantity_lots": 7,
+          "status": "filled",
+          "filled_shares": 700.0,
+          "filled_adjusted_amount": 1987.7053916612197,
+          "execution_factor": 0.3521648645401001,
+          "fill_price_cny": 17.069999624260326,
+          "trade_value_cny": 11948.999736982229,
+          "fee_cny": 5.974499868491114,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601319",
+          "side": "buy",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 16167.8274851869,
+          "execution_factor": 0.12988758087158203,
+          "fill_price_cny": 6.680000293692225,
+          "trade_value_cny": 14028.000616753674,
+          "fee_cny": 7.014000308376837,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH601688",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 15578.015498774495,
+          "filled_adjusted_amount": 15578.014368733066,
+          "execution_factor": 0.05135442689061165,
+          "fill_price_cny": 17.45999872763468,
+          "signed_adjusted_amount": -0.0011300414298602846,
+          "signed_shares": -5.8032629993122234e-05,
+          "signed_market_value_cny": -0.0010132496458412083,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SZ002294",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 7200.466402960805,
+          "filled_adjusted_amount": 7200.465700618801,
+          "execution_factor": 0.15276789665222168,
+          "fill_price_cny": 18.159998751472873,
+          "signed_adjusted_amount": -0.000702342003933154,
+          "signed_shares": -0.00010729531067137435,
+          "signed_market_value_cny": -0.0019484827078310523,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-01-02",
+      "execution_date": "2020-01-03",
+      "decision_orders": [
+        {
+          "instrument": "SH601319",
+          "side": "sell",
+          "quantity_lots": 21
+        },
+        {
+          "instrument": "SH600004",
+          "side": "sell",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH600566",
+          "side": "sell",
+          "quantity_lots": 5
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "sell",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH600867",
+          "side": "buy",
+          "quantity_lots": 89
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "buy",
+          "quantity_lots": 33
+        },
+        {
+          "instrument": "SH600406",
+          "side": "buy",
+          "quantity_lots": 52
+        },
+        {
+          "instrument": "SZ000413",
+          "side": "buy",
+          "quantity_lots": 344
+        },
+        {
+          "instrument": "SZ000895",
+          "side": "buy",
+          "quantity_lots": 35
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH601319",
+          "side": "sell",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 16167.8274851869,
+          "execution_factor": 0.12988758087158203,
+          "fill_price_cny": 7.760000220269169,
+          "trade_value_cny": 16296.000462565256,
+          "fee_cny": 24.444000693847887,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600004",
+          "side": "sell",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 1703.7474785667596,
+          "execution_factor": 0.3521648645401001,
+          "fill_price_cny": 17.379999072498464,
+          "trade_value_cny": 10427.999443499077,
+          "fee_cny": 15.641999165248615,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600566",
+          "side": "sell",
+          "quantity_lots": 5,
+          "status": "filled",
+          "filled_shares": 500.0,
+          "filled_adjusted_amount": 6908.82279120342,
+          "execution_factor": 0.0723712295293808,
+          "fill_price_cny": 24.100001008904925,
+          "trade_value_cny": 12050.000504452462,
+          "fee_cny": 18.075000756678694,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002468",
+          "side": "sell",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 11038.229116351034,
+          "execution_factor": 0.054356545209884644,
+          "fill_price_cny": 19.73999933110478,
+          "trade_value_cny": 11843.999598662867,
+          "fee_cny": 17.765999397994303,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600867",
+          "side": "buy",
+          "quantity_lots": 89,
+          "status": "filled",
+          "filled_shares": 8900.0,
+          "filled_adjusted_amount": 8818.919757913432,
+          "execution_factor": 1.0091938972473145,
+          "fill_price_cny": 13.15999892271572,
+          "trade_value_cny": 117123.99041216991,
+          "fee_cny": 58.56199520608495,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "buy",
+          "quantity_lots": 33,
+          "status": "filled",
+          "filled_shares": 3300.0,
+          "filled_adjusted_amount": 114778.5761741006,
+          "execution_factor": 0.028751010075211525,
+          "fill_price_cny": 34.60000009069953,
+          "trade_value_cny": 114180.00029930845,
+          "fee_cny": 57.09000014965422,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600406",
+          "side": "buy",
+          "quantity_lots": 52,
+          "status": "filled",
+          "filled_shares": 5200.0,
+          "filled_adjusted_amount": 2333.2457320588464,
+          "execution_factor": 2.2286550998687744,
+          "fill_price_cny": 21.96999911314675,
+          "trade_value_cny": 114243.9953883631,
+          "fee_cny": 57.12199769418155,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000413",
+          "side": "buy",
+          "quantity_lots": 344,
+          "status": "filled",
+          "filled_shares": 34400.0,
+          "filled_adjusted_amount": 56371.733386937325,
+          "execution_factor": 0.6102349162101746,
+          "fill_price_cny": 3.4599999238135646,
+          "trade_value_cny": 119023.99737918662,
+          "fee_cny": 59.51199868959331,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000895",
+          "side": "buy",
+          "quantity_lots": 35,
+          "status": "filled",
+          "filled_shares": 3500.0,
+          "filled_adjusted_amount": 1691.0412068544467,
+          "execution_factor": 2.069730758666992,
+          "fill_price_cny": 29.89999953922784,
+          "trade_value_cny": 104649.99838729744,
+          "fee_cny": 52.32499919364872,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-02-03",
+      "execution_date": "2020-02-04",
+      "decision_orders": [
+        {
+          "instrument": "SZ300498",
+          "side": "sell",
+          "quantity_lots": 33
+        },
+        {
+          "instrument": "SZ000895",
+          "side": "sell",
+          "quantity_lots": 35
+        },
+        {
+          "instrument": "SH600867",
+          "side": "sell",
+          "quantity_lots": 89
+        },
+        {
+          "instrument": "SZ000413",
+          "side": "sell",
+          "quantity_lots": 344
+        },
+        {
+          "instrument": "SH600406",
+          "side": "sell",
+          "quantity_lots": 18
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 146
+        },
+        {
+          "instrument": "SH600009",
+          "side": "buy",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600004",
+          "side": "buy",
+          "quantity_lots": 48
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ300498",
+          "side": "sell",
+          "quantity_lots": 33,
+          "status": "filled",
+          "filled_shares": 3300.0,
+          "filled_adjusted_amount": 114778.56873812727,
+          "execution_factor": 0.028751011937856674,
+          "fill_price_cny": 30.260001598903106,
+          "trade_value_cny": 99858.00527638025,
+          "fee_cny": 149.78700791457038,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000895",
+          "side": "sell",
+          "quantity_lots": 35,
+          "status": "filled",
+          "filled_shares": 3500.0,
+          "filled_adjusted_amount": 1691.0412068544467,
+          "execution_factor": 2.069730758666992,
+          "fill_price_cny": 29.299998617683514,
+          "trade_value_cny": 102549.99516189231,
+          "fee_cny": 153.82499274283848,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600867",
+          "side": "sell",
+          "quantity_lots": 89,
+          "status": "filled",
+          "filled_shares": 8900.0,
+          "filled_adjusted_amount": 8818.919757913432,
+          "execution_factor": 1.0091938972473145,
+          "fill_price_cny": 11.080000170097518,
+          "trade_value_cny": 98612.0015138679,
+          "fee_cny": 147.91800227080185,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000413",
+          "side": "sell",
+          "quantity_lots": 344,
+          "status": "filled",
+          "filled_shares": 34400.0,
+          "filled_adjusted_amount": 56371.733386937325,
+          "execution_factor": 0.6102349162101746,
+          "fill_price_cny": 2.5799999081855782,
+          "trade_value_cny": 88751.99684158388,
+          "fee_cny": 133.12799526237583,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600406",
+          "side": "sell",
+          "quantity_lots": 18,
+          "status": "filled",
+          "filled_shares": 1800.0,
+          "filled_adjusted_amount": 807.6619841742161,
+          "execution_factor": 2.2286550998687744,
+          "fill_price_cny": 17.24999879648986,
+          "trade_value_cny": 31049.997833681744,
+          "fee_cny": 46.574996750522615,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 146,
+          "status": "filled",
+          "filled_shares": 14600.0,
+          "filled_adjusted_amount": 38894.03410358485,
+          "execution_factor": 0.37537890672683716,
+          "fill_price_cny": 4.869999791991283,
+          "trade_value_cny": 71101.99696307273,
+          "fee_cny": 35.55099848153637,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600009",
+          "side": "buy",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 3333.252826862623,
+          "execution_factor": 0.33000797033309937,
+          "fill_price_cny": 68.20000162554196,
+          "trade_value_cny": 75020.00178809615,
+          "fee_cny": 37.510000894048076,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600004",
+          "side": "buy",
+          "quantity_lots": 48,
+          "status": "filled",
+          "filled_shares": 4800.0,
+          "filled_adjusted_amount": 13629.980981985565,
+          "execution_factor": 0.3521648347377777,
+          "fill_price_cny": 15.250000528912874,
+          "trade_value_cny": 73200.00253878179,
+          "fee_cny": 36.600001269390894,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SZ300498",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 114778.5761741006,
+          "filled_adjusted_amount": 114778.56873812727,
+          "execution_factor": 0.028751011937856674,
+          "fill_price_cny": 30.260001598903106,
+          "signed_adjusted_amount": -0.0074359733262099326,
+          "signed_shares": -0.00021379175787144557,
+          "signed_market_value_cny": -0.006469338935022249,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-03-02",
+      "execution_date": "2020-03-03",
+      "decision_orders": [
+        {
+          "instrument": "SH600406",
+          "side": "sell",
+          "quantity_lots": 34
+        },
+        {
+          "instrument": "SH600004",
+          "side": "sell",
+          "quantity_lots": 49
+        },
+        {
+          "instrument": "SH600009",
+          "side": "sell",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 145
+        },
+        {
+          "instrument": "SH601398",
+          "side": "buy",
+          "quantity_lots": 93
+        },
+        {
+          "instrument": "SH601857",
+          "side": "buy",
+          "quantity_lots": 96
+        },
+        {
+          "instrument": "SZ000069",
+          "side": "buy",
+          "quantity_lots": 73
+        },
+        {
+          "instrument": "SH601006",
+          "side": "buy",
+          "quantity_lots": 69
+        },
+        {
+          "instrument": "SH600028",
+          "side": "buy",
+          "quantity_lots": 83
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600406",
+          "side": "sell",
+          "quantity_lots": 34,
+          "status": "filled",
+          "filled_shares": 3400.0,
+          "filled_adjusted_amount": 1525.5837478846304,
+          "execution_factor": 2.2286550998687744,
+          "fill_price_cny": 20.9799995870623,
+          "trade_value_cny": 71331.99859601182,
+          "fee_cny": 106.99799789401773,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600004",
+          "side": "sell",
+          "quantity_lots": 49,
+          "status": "filled",
+          "filled_shares": 4900.0,
+          "filled_adjusted_amount": 13913.937741628537,
+          "execution_factor": 0.3521648645401001,
+          "fill_price_cny": 16.069998608747692,
+          "trade_value_cny": 78742.99318286369,
+          "fee_cny": 118.11448977429554,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600009",
+          "side": "sell",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 3333.2525258436312,
+          "execution_factor": 0.33000800013542175,
+          "fill_price_cny": 68.69999767908752,
+          "trade_value_cny": 75569.99744699628,
+          "fee_cny": 113.35499617049442,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 145,
+          "status": "filled",
+          "filled_shares": 14500.0,
+          "filled_adjusted_amount": 38627.63660972468,
+          "execution_factor": 0.37537890672683716,
+          "fill_price_cny": 4.830000192130188,
+          "trade_value_cny": 70035.00278588774,
+          "fee_cny": 105.05250417883161,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601398",
+          "side": "buy",
+          "quantity_lots": 93,
+          "status": "filled",
+          "filled_shares": 9300.0,
+          "filled_adjusted_amount": 17085.91625116678,
+          "execution_factor": 0.5443079471588135,
+          "fill_price_cny": 5.380000289094185,
+          "trade_value_cny": 50034.002688575914,
+          "fee_cny": 25.01700134428796,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601857",
+          "side": "buy",
+          "quantity_lots": 96,
+          "status": "filled",
+          "filled_shares": 9600.0,
+          "filled_adjusted_amount": 323874.28198051953,
+          "execution_factor": 0.029641130939126015,
+          "fill_price_cny": 5.190000088604233,
+          "trade_value_cny": 49824.000850600634,
+          "fee_cny": 24.912000425300317,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000069",
+          "side": "buy",
+          "quantity_lots": 73,
+          "status": "filled",
+          "filled_shares": 7300.0,
+          "filled_adjusted_amount": 2029.1876938456437,
+          "execution_factor": 3.597498655319214,
+          "fill_price_cny": 6.770000112002099,
+          "trade_value_cny": 49421.00081761532,
+          "fee_cny": 24.71050040880766,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601006",
+          "side": "buy",
+          "quantity_lots": 69,
+          "status": "filled",
+          "filled_shares": 6900.0,
+          "filled_adjusted_amount": 21323.88365685106,
+          "execution_factor": 0.3235808312892914,
+          "fill_price_cny": 7.2300001538097245,
+          "trade_value_cny": 49887.0010612871,
+          "fee_cny": 24.94350053064355,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600028",
+          "side": "buy",
+          "quantity_lots": 83,
+          "status": "filled",
+          "filled_shares": 8300.0,
+          "filled_adjusted_amount": 13780.66515306287,
+          "execution_factor": 0.6022931337356567,
+          "fill_price_cny": 4.710000255324152,
+          "trade_value_cny": 39093.00211919046,
+          "fee_cny": 19.54650105959523,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600004",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 13913.938895080024,
+          "filled_adjusted_amount": 13913.937741628537,
+          "execution_factor": 0.3521648645401001,
+          "fill_price_cny": 16.069998608747692,
+          "signed_adjusted_amount": -0.00115345148697088,
+          "signed_shares": -0.000406205086662677,
+          "signed_market_value_cny": -0.006527715177535455,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SH600009",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 3333.2528268626224,
+          "filled_adjusted_amount": 3333.2525258436312,
+          "execution_factor": 0.33000800013542175,
+          "fill_price_cny": 68.69999767908752,
+          "signed_adjusted_amount": -0.00030101899119472364,
+          "signed_shares": -9.933867528695288e-05,
+          "signed_market_value_cny": -0.006824566761657291,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-04-01",
+      "execution_date": "2020-04-02",
+      "decision_orders": [
+        {
+          "instrument": "SH600028",
+          "side": "sell",
+          "quantity_lots": 83
+        },
+        {
+          "instrument": "SH601398",
+          "side": "sell",
+          "quantity_lots": 92
+        },
+        {
+          "instrument": "SZ000069",
+          "side": "sell",
+          "quantity_lots": 73
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 69
+        },
+        {
+          "instrument": "SH601857",
+          "side": "sell",
+          "quantity_lots": 96
+        },
+        {
+          "instrument": "SH600637",
+          "side": "buy",
+          "quantity_lots": 39
+        },
+        {
+          "instrument": "SH600233",
+          "side": "buy",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SH601360",
+          "side": "buy",
+          "quantity_lots": 17
+        },
+        {
+          "instrument": "SZ002415",
+          "side": "buy",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600346",
+          "side": "buy",
+          "quantity_lots": 21
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600028",
+          "side": "sell",
+          "quantity_lots": 83,
+          "status": "filled",
+          "filled_shares": 8300.0,
+          "filled_adjusted_amount": 13780.66515306287,
+          "execution_factor": 0.6022931337356567,
+          "fill_price_cny": 4.5500002869922636,
+          "trade_value_cny": 37765.00238203579,
+          "fee_cny": 56.64750357305368,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601398",
+          "side": "sell",
+          "quantity_lots": 92,
+          "status": "filled",
+          "filled_shares": 9200.0,
+          "filled_adjusted_amount": 16902.194870703188,
+          "execution_factor": 0.5443080067634583,
+          "fill_price_cny": 5.189999576214253,
+          "trade_value_cny": 47747.99610117113,
+          "fee_cny": 71.6219941517567,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000069",
+          "side": "sell",
+          "quantity_lots": 73,
+          "status": "filled",
+          "filled_shares": 7300.0,
+          "filled_adjusted_amount": 2029.1876938456437,
+          "execution_factor": 3.597498655319214,
+          "fill_price_cny": 6.380000056995151,
+          "trade_value_cny": 46574.0004160646,
+          "fee_cny": 69.8610006240969,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601006",
+          "side": "sell",
+          "quantity_lots": 69,
+          "status": "filled",
+          "filled_shares": 6900.0,
+          "filled_adjusted_amount": 21323.88365685106,
+          "execution_factor": 0.3235808312892914,
+          "fill_price_cny": 6.8000004789284825,
+          "trade_value_cny": 46920.00330460653,
+          "fee_cny": 70.3800049569098,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601857",
+          "side": "sell",
+          "quantity_lots": 96,
+          "status": "filled",
+          "filled_shares": 9600.0,
+          "filled_adjusted_amount": 323874.28198051953,
+          "execution_factor": 0.029641130939126015,
+          "fill_price_cny": 4.709999917679755,
+          "trade_value_cny": 45215.999209725655,
+          "fee_cny": 67.82399881458848,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600637",
+          "side": "buy",
+          "quantity_lots": 39,
+          "status": "filled",
+          "filled_shares": 3900.0,
+          "filled_adjusted_amount": 28869.691621879825,
+          "execution_factor": 0.13508976995944977,
+          "fill_price_cny": 8.92999994153802,
+          "trade_value_cny": 34826.99977199828,
+          "fee_cny": 17.41349988599914,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600233",
+          "side": "buy",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 8074.836557917713,
+          "execution_factor": 0.35914039611816406,
+          "fill_price_cny": 11.340000690413346,
+          "trade_value_cny": 32886.0020021987,
+          "fee_cny": 16.44300100109935,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601360",
+          "side": "buy",
+          "quantity_lots": 17,
+          "status": "filled",
+          "filled_shares": 1700.0,
+          "filled_adjusted_amount": 9122.193323055862,
+          "execution_factor": 0.18635869026184082,
+          "fill_price_cny": 19.38999929635576,
+          "trade_value_cny": 32962.998803804796,
+          "fee_cny": 16.481499401902397,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002415",
+          "side": "buy",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 3320.827796727224,
+          "execution_factor": 0.33124271035194397,
+          "fill_price_cny": 30.419998234763977,
+          "trade_value_cny": 33461.99805824037,
+          "fee_cny": 16.730999029120188,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600346",
+          "side": "buy",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 4557.674354345218,
+          "execution_factor": 0.46076130867004395,
+          "fill_price_cny": 12.859999596392996,
+          "trade_value_cny": 27005.99915242529,
+          "fee_cny": 13.502999576212646,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-05-06",
+      "execution_date": "2020-05-07",
+      "decision_orders": [
+        {
+          "instrument": "SZ002415",
+          "side": "sell",
+          "quantity_lots": 11
+        },
+        {
+          "instrument": "SH600346",
+          "side": "sell",
+          "quantity_lots": 21
+        },
+        {
+          "instrument": "SH601360",
+          "side": "sell",
+          "quantity_lots": 17
+        },
+        {
+          "instrument": "SH600233",
+          "side": "sell",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SH601398",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600637",
+          "side": "sell",
+          "quantity_lots": 39
+        },
+        {
+          "instrument": "SH601238",
+          "side": "buy",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 70
+        },
+        {
+          "instrument": "SZ002466",
+          "side": "buy",
+          "quantity_lots": 17
+        },
+        {
+          "instrument": "SH600297",
+          "side": "buy",
+          "quantity_lots": 86
+        },
+        {
+          "instrument": "SH600271",
+          "side": "buy",
+          "quantity_lots": 11
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ002415",
+          "side": "sell",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 3320.827796727224,
+          "execution_factor": 0.33124271035194397,
+          "fill_price_cny": 31.609999801163525,
+          "trade_value_cny": 34770.99978127988,
+          "fee_cny": 52.156499671919825,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600346",
+          "side": "sell",
+          "quantity_lots": 21,
+          "status": "filled",
+          "filled_shares": 2100.0,
+          "filled_adjusted_amount": 4557.674354345218,
+          "execution_factor": 0.46076130867004395,
+          "fill_price_cny": 14.100000362211414,
+          "trade_value_cny": 29610.000760643972,
+          "fee_cny": 44.41500114096596,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601360",
+          "side": "sell",
+          "quantity_lots": 17,
+          "status": "filled",
+          "filled_shares": 1700.0,
+          "filled_adjusted_amount": 9122.193323055862,
+          "execution_factor": 0.18635869026184082,
+          "fill_price_cny": 18.29999936032342,
+          "trade_value_cny": 31109.998912549814,
+          "fee_cny": 46.66499836882472,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600233",
+          "side": "sell",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 8074.836557917713,
+          "execution_factor": 0.35914039611816406,
+          "fill_price_cny": 12.3800008497395,
+          "trade_value_cny": 35902.00246424456,
+          "fee_cny": 53.853003696366834,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601398",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 183.71950946416507,
+          "execution_factor": 0.5443080067634583,
+          "fill_price_cny": 5.0999997481376695,
+          "trade_value_cny": 509.9999748137669,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600637",
+          "side": "sell",
+          "quantity_lots": 39,
+          "status": "filled",
+          "filled_shares": 3900.0,
+          "filled_adjusted_amount": 28869.691621879825,
+          "execution_factor": 0.13508976995944977,
+          "fill_price_cny": 9.10999930397152,
+          "trade_value_cny": 35528.99728548893,
+          "fee_cny": 53.29349592823339,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601238",
+          "side": "buy",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 15594.450842781598,
+          "execution_factor": 0.18596358597278595,
+          "fill_price_cny": 9.979999527236203,
+          "trade_value_cny": 28941.998628984988,
+          "fee_cny": 14.470999314492493,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600011",
+          "side": "buy",
+          "quantity_lots": 70,
+          "status": "filled",
+          "filled_shares": 7000.0,
+          "filled_adjusted_amount": 18647.826050712054,
+          "execution_factor": 0.37537887692451477,
+          "fill_price_cny": 4.340000277874262,
+          "trade_value_cny": 30380.001945119835,
+          "fee_cny": 15.190000972559918,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002466",
+          "side": "buy",
+          "quantity_lots": 17,
+          "status": "filled",
+          "filled_shares": 1700.0,
+          "filled_adjusted_amount": 17523.36877326355,
+          "execution_factor": 0.09701330959796906,
+          "fill_price_cny": 17.099999646721972,
+          "trade_value_cny": 29069.999399427354,
+          "fee_cny": 14.534999699713676,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600297",
+          "side": "buy",
+          "quantity_lots": 86,
+          "status": "filled",
+          "filled_shares": 8600.0,
+          "filled_adjusted_amount": 34974.99002205752,
+          "execution_factor": 0.24588999152183533,
+          "fill_price_cny": 3.5700000690850557,
+          "trade_value_cny": 30702.000594131478,
+          "fee_cny": 15.351000297065738,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600271",
+          "side": "buy",
+          "quantity_lots": 11,
+          "status": "filled",
+          "filled_shares": 1100.0,
+          "filled_adjusted_amount": 836.5849846290872,
+          "execution_factor": 1.3148694038391113,
+          "fill_price_cny": 17.22000042792679,
+          "trade_value_cny": 18942.00047071947,
+          "fee_cny": 9.471000235359735,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-06-01",
+      "execution_date": "2020-06-02",
+      "decision_orders": [
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 71
+        },
+        {
+          "instrument": "SH601238",
+          "side": "sell",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ002466",
+          "side": "sell",
+          "quantity_lots": 17
+        },
+        {
+          "instrument": "SH600297",
+          "side": "sell",
+          "quantity_lots": 86
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600271",
+          "side": "sell",
+          "quantity_lots": 4
+        },
+        {
+          "instrument": "SH600795",
+          "side": "buy",
+          "quantity_lots": 97
+        },
+        {
+          "instrument": "SZ000786",
+          "side": "buy",
+          "quantity_lots": 6
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600011",
+          "side": "sell",
+          "quantity_lots": 71,
+          "status": "filled",
+          "filled_shares": 7100.0,
+          "filled_adjusted_amount": 18914.223565722226,
+          "execution_factor": 0.37537887692451477,
+          "fill_price_cny": 4.400000158785293,
+          "trade_value_cny": 31240.00112737558,
+          "fee_cny": 46.860001691063374,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601238",
+          "side": "sell",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 15594.452092356578,
+          "execution_factor": 0.18596357107162476,
+          "fill_price_cny": 9.410000349364461,
+          "trade_value_cny": 27289.001013156936,
+          "fee_cny": 40.93350151973541,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603156",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 4258.1060640730175,
+          "execution_factor": 0.023484619334340096,
+          "fill_price_cny": 22.180000347392717,
+          "trade_value_cny": 2218.0000347392715,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002466",
+          "side": "sell",
+          "quantity_lots": 17,
+          "status": "filled",
+          "filled_shares": 1700.0,
+          "filled_adjusted_amount": 17523.36877326355,
+          "execution_factor": 0.09701330959796906,
+          "fill_price_cny": 22.999999539202573,
+          "trade_value_cny": 39099.99921664438,
+          "fee_cny": 58.649998824966566,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600297",
+          "side": "sell",
+          "quantity_lots": 86,
+          "status": "filled",
+          "filled_shares": 8600.0,
+          "filled_adjusted_amount": 34974.99002205752,
+          "execution_factor": 0.24588999152183533,
+          "fill_price_cny": 3.3399999200067776,
+          "trade_value_cny": 28723.999312058284,
+          "fee_cny": 43.085998968087424,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002422",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 1337.4980430962278,
+          "execution_factor": 0.07476646453142166,
+          "fill_price_cny": 20.52999979571469,
+          "trade_value_cny": 2052.999979571469,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600271",
+          "side": "sell",
+          "quantity_lots": 4,
+          "status": "filled",
+          "filled_shares": 400.0,
+          "filled_adjusted_amount": 304.21269410263443,
+          "execution_factor": 1.3148695230484009,
+          "fill_price_cny": 16.549999025378686,
+          "trade_value_cny": 6619.999610151474,
+          "fee_cny": 9.929999415227211,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600795",
+          "side": "buy",
+          "quantity_lots": 97,
+          "status": "filled",
+          "filled_shares": 9700.0,
+          "filled_adjusted_amount": 2206.303760853308,
+          "execution_factor": 4.396493434906006,
+          "fill_price_cny": 1.8799999783082966,
+          "trade_value_cny": 18235.999789590478,
+          "fee_cny": 9.11799989479524,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000786",
+          "side": "buy",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 872.7989318664271,
+          "execution_factor": 0.6874435544013977,
+          "fill_price_cny": 22.81999991502931,
+          "trade_value_cny": 13691.999949017587,
+          "fee_cny": 6.845999974508794,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600011",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 18914.223544572214,
+          "filled_adjusted_amount": 18914.223565722226,
+          "execution_factor": 0.37537887692451477,
+          "fill_price_cny": 4.400000158785293,
+          "signed_adjusted_amount": 2.1150011889403686e-05,
+          "signed_shares": 7.93926770998449e-06,
+          "signed_market_value_cny": 3.49327791845707e-05,
+          "cash_flow_cny": 0.0
+        },
+        {
+          "instrument": "SH601238",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 15594.450842781598,
+          "filled_adjusted_amount": 15594.452092356578,
+          "execution_factor": 0.18596357107162476,
+          "fill_price_cny": 9.410000349364461,
+          "signed_adjusted_amount": 0.0012495749797380995,
+          "signed_shares": 0.00023237542555385013,
+          "signed_market_value_cny": 0.002186652835645445,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-07-01",
+      "execution_date": "2020-07-02",
+      "decision_orders": [
+        {
+          "instrument": "SH600535",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH600271",
+          "side": "sell",
+          "quantity_lots": 7
+        },
+        {
+          "instrument": "SH600795",
+          "side": "sell",
+          "quantity_lots": 97
+        },
+        {
+          "instrument": "SZ000786",
+          "side": "sell",
+          "quantity_lots": 6
+        },
+        {
+          "instrument": "SH603259",
+          "side": "buy",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SZ000661",
+          "side": "buy",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ002714",
+          "side": "buy",
+          "quantity_lots": 9
+        },
+        {
+          "instrument": "SZ300014",
+          "side": "buy",
+          "quantity_lots": 16
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "buy",
+          "quantity_lots": 38
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600535",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 97.63244514188675,
+          "execution_factor": 1.0242496728897095,
+          "fill_price_cny": 17.869999274909336,
+          "trade_value_cny": 1786.999927490934,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600271",
+          "side": "sell",
+          "quantity_lots": 7,
+          "status": "filled",
+          "filled_shares": 700.0,
+          "filled_adjusted_amount": 532.3722629457827,
+          "execution_factor": 1.3148694038391113,
+          "fill_price_cny": 17.940001037178497,
+          "trade_value_cny": 12558.000726024948,
+          "fee_cny": 18.83700108903742,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600795",
+          "side": "sell",
+          "quantity_lots": 97,
+          "status": "filled",
+          "filled_shares": 9700.0,
+          "filled_adjusted_amount": 2206.303760853308,
+          "execution_factor": 4.396493434906006,
+          "fill_price_cny": 1.8899998535810019,
+          "trade_value_cny": 18332.99857973572,
+          "fee_cny": 27.49949786960358,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000786",
+          "side": "sell",
+          "quantity_lots": 6,
+          "status": "filled",
+          "filled_shares": 600.0,
+          "filled_adjusted_amount": 869.6181053640964,
+          "execution_factor": 0.6899580359458923,
+          "fill_price_cny": 24.370000453541184,
+          "trade_value_cny": 14622.000272124711,
+          "fee_cny": 21.933000408187066,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603259",
+          "side": "buy",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 17637.710278424158,
+          "execution_factor": 0.0453573614358902,
+          "fill_price_cny": 92.99999835736023,
+          "trade_value_cny": 74399.99868588819,
+          "fee_cny": 37.199999342944096,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000661",
+          "side": "buy",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 777.727347423907,
+          "execution_factor": 0.1285797655582428,
+          "fill_price_cny": 410.0899898271402,
+          "trade_value_cny": 41008.99898271402,
+          "fee_cny": 20.504499491357013,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002714",
+          "side": "buy",
+          "quantity_lots": 9,
+          "status": "filled",
+          "filled_shares": 900.0,
+          "filled_adjusted_amount": 3916.189036624791,
+          "execution_factor": 0.2298152595758438,
+          "fill_price_cny": 81.5399977215316,
+          "trade_value_cny": 73385.99794937845,
+          "fee_cny": 36.692998974689225,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300014",
+          "side": "buy",
+          "quantity_lots": 16,
+          "status": "filled",
+          "filled_shares": 1600.0,
+          "filled_adjusted_amount": 14339.208823538249,
+          "execution_factor": 0.11158216744661331,
+          "fill_price_cny": 46.219998858196334,
+          "trade_value_cny": 73951.99817311413,
+          "fee_cny": 36.97599908655707,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "buy",
+          "quantity_lots": 38,
+          "status": "filled",
+          "filled_shares": 3800.0,
+          "filled_adjusted_amount": 127322.5740047716,
+          "execution_factor": 0.029845453798770905,
+          "fill_price_cny": 22.410001125870583,
+          "trade_value_cny": 85158.00427830822,
+          "fee_cny": 42.579002139154106,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600271",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 532.3722905264528,
+          "filled_adjusted_amount": 532.3722629457827,
+          "execution_factor": 1.3148694038391113,
+          "fill_price_cny": 17.940001037178497,
+          "signed_adjusted_amount": -2.7580670121096773e-05,
+          "signed_shares": -3.6264979279609704e-05,
+          "signed_market_value_cny": -0.0006505937658894548,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-08-03",
+      "execution_date": "2020-08-04",
+      "decision_orders": [
+        {
+          "instrument": "SZ300014",
+          "side": "sell",
+          "quantity_lots": 16
+        },
+        {
+          "instrument": "SZ002714",
+          "side": "sell",
+          "quantity_lots": 9
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "sell",
+          "quantity_lots": 38
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SZ000661",
+          "side": "sell",
+          "quantity_lots": 1
+        },
+        {
+          "instrument": "SH603259",
+          "side": "sell",
+          "quantity_lots": 8
+        },
+        {
+          "instrument": "SH600867",
+          "side": "buy",
+          "quantity_lots": 62
+        },
+        {
+          "instrument": "SH600009",
+          "side": "buy",
+          "quantity_lots": 12
+        },
+        {
+          "instrument": "SH603658",
+          "side": "buy",
+          "quantity_lots": 5
+        },
+        {
+          "instrument": "SZ002120",
+          "side": "buy",
+          "quantity_lots": 35
+        },
+        {
+          "instrument": "SH601100",
+          "side": "buy",
+          "quantity_lots": 13
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SZ300014",
+          "side": "sell",
+          "quantity_lots": 16,
+          "status": "filled",
+          "filled_shares": 1600.0,
+          "filled_adjusted_amount": 14339.208823538249,
+          "execution_factor": 0.11158216744661331,
+          "fill_price_cny": 58.279996835000354,
+          "trade_value_cny": 93247.99493600057,
+          "fee_cny": 139.87199240400085,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002714",
+          "side": "sell",
+          "quantity_lots": 9,
+          "status": "filled",
+          "filled_shares": 900.0,
+          "filled_adjusted_amount": 3916.189036624791,
+          "execution_factor": 0.2298152595758438,
+          "fill_price_cny": 93.10999640074616,
+          "trade_value_cny": 83798.99676067154,
+          "fee_cny": 125.69849514100731,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300498",
+          "side": "sell",
+          "quantity_lots": 38,
+          "status": "filled",
+          "filled_shares": 3800.0,
+          "filled_adjusted_amount": 127322.5740047716,
+          "execution_factor": 0.029845453798770905,
+          "fill_price_cny": 24.339999935093935,
+          "trade_value_cny": 92491.99975335695,
+          "fee_cny": 138.73799963003543,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002456",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 213.83652480163306,
+          "execution_factor": 0.4676469564437866,
+          "fill_price_cny": 20.37999881210541,
+          "trade_value_cny": 2037.999881210541,
+          "fee_cny": 5.0,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ000661",
+          "side": "sell",
+          "quantity_lots": 1,
+          "status": "filled",
+          "filled_shares": 100.0,
+          "filled_adjusted_amount": 777.727347423907,
+          "execution_factor": 0.1285797655582428,
+          "fill_price_cny": 499.01997788347495,
+          "trade_value_cny": 49901.9977883475,
+          "fee_cny": 74.85299668252125,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603259",
+          "side": "sell",
+          "quantity_lots": 8,
+          "status": "filled",
+          "filled_shares": 800.0,
+          "filled_adjusted_amount": 17637.710278424158,
+          "execution_factor": 0.0453573614358902,
+          "fill_price_cny": 114.26000425115174,
+          "trade_value_cny": 91408.0034009214,
+          "fee_cny": 137.1120051013821,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600867",
+          "side": "buy",
+          "quantity_lots": 62,
+          "status": "filled",
+          "filled_shares": 6200.0,
+          "filled_adjusted_amount": 6061.6041266493185,
+          "execution_factor": 1.0228315591812134,
+          "fill_price_cny": 14.240000242420484,
+          "trade_value_cny": 88288.001503007,
+          "fee_cny": 44.144000751503505,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600009",
+          "side": "buy",
+          "quantity_lots": 12,
+          "status": "filled",
+          "filled_shares": 1200.0,
+          "filled_adjusted_amount": 3636.275482738507,
+          "execution_factor": 0.33000800013542175,
+          "fill_price_cny": 69.26999210980065,
+          "trade_value_cny": 83123.99053176079,
+          "fee_cny": 41.5619952658804,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603658",
+          "side": "buy",
+          "quantity_lots": 5,
+          "status": "filled",
+          "filled_shares": 500.0,
+          "filled_adjusted_amount": 10978.720863300996,
+          "execution_factor": 0.0455426461994648,
+          "fill_price_cny": 156.70000272386824,
+          "trade_value_cny": 78350.0013619341,
+          "fee_cny": 39.17500068096705,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002120",
+          "side": "buy",
+          "quantity_lots": 35,
+          "status": "filled",
+          "filled_shares": 3500.0,
+          "filled_adjusted_amount": 19456.50291924965,
+          "execution_factor": 0.17988844215869904,
+          "fill_price_cny": 24.110000994855167,
+          "trade_value_cny": 84385.00348199307,
+          "fee_cny": 42.19250174099654,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601100",
+          "side": "buy",
+          "quantity_lots": 13,
+          "status": "filled",
+          "filled_shares": 1300.0,
+          "filled_adjusted_amount": 13291.81565103773,
+          "execution_factor": 0.09780454635620117,
+          "fill_price_cny": 64.57999814734461,
+          "trade_value_cny": 83953.99759154799,
+          "fee_cny": 41.976998795773994,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SZ000661",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 777.7273474239071,
+          "filled_adjusted_amount": 777.727347423907,
+          "execution_factor": 0.1285797655582428,
+          "fill_price_cny": 499.01997788347495,
+          "signed_adjusted_amount": -1.1368683772161603e-13,
+          "signed_shares": -1.4617826941303383e-14,
+          "signed_market_value_cny": -7.294587676953679e-12,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    },
+    {
+      "signal_date": "2020-09-01",
+      "execution_date": "2020-09-02",
+      "decision_orders": [
+        {
+          "instrument": "SH600009",
+          "side": "sell",
+          "quantity_lots": 12
+        },
+        {
+          "instrument": "SH601100",
+          "side": "sell",
+          "quantity_lots": 12
+        },
+        {
+          "instrument": "SH600867",
+          "side": "sell",
+          "quantity_lots": 62
+        },
+        {
+          "instrument": "SH603658",
+          "side": "sell",
+          "quantity_lots": 4
+        },
+        {
+          "instrument": "SZ002120",
+          "side": "sell",
+          "quantity_lots": 35
+        },
+        {
+          "instrument": "SZ002463",
+          "side": "buy",
+          "quantity_lots": 35
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "buy",
+          "quantity_lots": 65
+        },
+        {
+          "instrument": "SZ002916",
+          "side": "buy",
+          "quantity_lots": 5
+        },
+        {
+          "instrument": "SH600183",
+          "side": "buy",
+          "quantity_lots": 29
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "buy",
+          "quantity_lots": 13
+        }
+      ],
+      "orders": [
+        {
+          "instrument": "SH600009",
+          "side": "sell",
+          "quantity_lots": 12,
+          "status": "filled",
+          "filled_shares": 1200.0,
+          "filled_adjusted_amount": 3599.6902851506106,
+          "execution_factor": 0.33336201310157776,
+          "fill_price_cny": 75.4100023306391,
+          "trade_value_cny": 90492.00279676693,
+          "fee_cny": 135.7380041951504,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601100",
+          "side": "sell",
+          "quantity_lots": 12,
+          "status": "filled",
+          "filled_shares": 1200.0,
+          "filled_adjusted_amount": 12269.368293265597,
+          "execution_factor": 0.09780454635620117,
+          "fill_price_cny": 70.98999566088605,
+          "trade_value_cny": 85187.99479306326,
+          "fee_cny": 127.7819921895949,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600867",
+          "side": "sell",
+          "quantity_lots": 62,
+          "status": "filled",
+          "filled_shares": 6200.0,
+          "filled_adjusted_amount": 6061.6041266493185,
+          "execution_factor": 1.0228315591812134,
+          "fill_price_cny": 14.26000086478846,
+          "trade_value_cny": 88412.00536168844,
+          "fee_cny": 132.61800804253267,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH603658",
+          "side": "sell",
+          "quantity_lots": 4,
+          "status": "filled",
+          "filled_shares": 400.0,
+          "filled_adjusted_amount": 8782.976690640797,
+          "execution_factor": 0.0455426461994648,
+          "fill_price_cny": 160.0300047581806,
+          "trade_value_cny": 64012.00190327225,
+          "fee_cny": 96.01800285490837,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002120",
+          "side": "sell",
+          "quantity_lots": 35,
+          "status": "filled",
+          "filled_shares": 3500.0,
+          "filled_adjusted_amount": 19456.50291924965,
+          "execution_factor": 0.17988844215869904,
+          "fill_price_cny": 21.239999075555065,
+          "trade_value_cny": 74339.99676444272,
+          "fee_cny": 111.50999514666408,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002463",
+          "side": "buy",
+          "quantity_lots": 35,
+          "status": "filled",
+          "filled_shares": 3500.0,
+          "filled_adjusted_amount": 24679.671491131936,
+          "execution_factor": 0.1418171226978302,
+          "fill_price_cny": 21.239999302314782,
+          "trade_value_cny": 74339.99755810174,
+          "fee_cny": 37.16999877905087,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002602",
+          "side": "buy",
+          "quantity_lots": 65,
+          "status": "filled",
+          "filled_shares": 6500.0,
+          "filled_adjusted_amount": 16158.818033844762,
+          "execution_factor": 0.40225714445114136,
+          "fill_price_cny": 11.39000126690034,
+          "trade_value_cny": 74035.00823485221,
+          "fee_cny": 37.01750411742611,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002916",
+          "side": "buy",
+          "quantity_lots": 5,
+          "status": "filled",
+          "filled_shares": 500.0,
+          "filled_adjusted_amount": 11415.149355409912,
+          "execution_factor": 0.0438014417886734,
+          "fill_price_cny": 140.710002670554,
+          "trade_value_cny": 70355.00133527699,
+          "fee_cny": 35.1775006676385,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600183",
+          "side": "buy",
+          "quantity_lots": 29,
+          "status": "filled",
+          "filled_shares": 2900.0,
+          "filled_adjusted_amount": 1985.5934841549777,
+          "execution_factor": 1.4605205059051514,
+          "fill_price_cny": 25.01999863856006,
+          "trade_value_cny": 72557.99605182417,
+          "fee_cny": 36.27899802591209,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300003",
+          "side": "buy",
+          "quantity_lots": 13,
+          "status": "filled",
+          "filled_shares": 1300.0,
+          "filled_adjusted_amount": 18108.938641473458,
+          "execution_factor": 0.0717877522110939,
+          "fill_price_cny": 38.9800013263881,
+          "trade_value_cny": 50674.00172430453,
+          "fee_cny": 25.337000862152266,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "inventory_adjustments": [
+        {
+          "instrument": "SH600867",
+          "reason": "qlib_near_full_sale",
+          "opening_adjusted_amount": 6061.604126649319,
+          "filled_adjusted_amount": 6061.6041266493185,
+          "execution_factor": 1.0228315591812134,
+          "fill_price_cny": 14.26000086478846,
+          "signed_adjusted_amount": -9.094947017729282e-13,
+          "signed_shares": -9.302598838814569e-13,
+          "signed_market_value_cny": -1.3265506748627587e-11,
+          "cash_flow_cny": 0.0
+        }
+      ]
+    }
+  ],
+  "reconciliation": {
+    "max_cash_error_cny": 8.149072527885437e-10,
+    "max_daily_fee_error_cny": 2.9558577807620168e-12,
+    "max_daily_notional_error_cny": 2.6193447411060333e-09,
+    "max_share_error": 2.731241014602981e-12
+  }
+}

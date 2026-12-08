@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-09-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.39808462667923106,\"drawdown\":-0.15984528728297265,\"recent_return_20d\":0.0021219511460441876,\"regime\":{\"as_of_date\":\"2020-09-01\",\"breadth_above_ma20\":0.48,\"cs_return_dispersion_5d\":0.04644827364222131,\"index_ret_20d\":0.013886712396716128,\"index_ret_5d\":0.01683555561329042,\"index_ret_60d\":0.21015191661071198,\"limit_down_pct\":0.0,\"limit_up_pct\":0.006666666666666667,\"ma20_vs_ma60_ratio\":1.04662080489608,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.1779041023583418,\"trend_label\":\"BULL_TREND\",\"vol_label\":\"NORMAL_VOL\",\"vol_percentile_252d\":0.6130952380952381,\"vol_percentile_n\":252,\"volume_ratio_20d\":0.8430098989809985,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"BULL_TREND with NORMAL_VOL: 60d index return +21.0%, 5d +1.68%, MA20/MA60 1.047, and no limit-downs support equity exposure. However, breadth is mixed at 48% above MA20, volume ratio is low at 0.843, drawdown is -15.98%, and vol percentile is 61.3, so a defensive tilt is warranted. Current exposure is 39.8%, near the recommended band.\",\"recommended_equity_band\":[0.35,0.45],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 412,
+    "completion_tokens": 936,
+    "total_tokens": 1348,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 798
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 412
+  },
+  "latency_ms": 5146.416,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "BULL_TREND with NORMAL_VOL: 60d index return +21.0%, 5d +1.68%, MA20/MA60 1.047, and no limit-downs support equity exposure. However, breadth is mixed at 48% above MA20, volume ratio is low at 0.843, drawdown is -15.98%, and vol percentile is 61.3, so a defensive tilt is warranted. Current exposure is 39.8%, near the recommended band.",
+    "recommended_equity_band": [
+      0.35,
+      0.45
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

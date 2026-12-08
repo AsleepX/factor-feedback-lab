@@ -1,0 +1,149 @@
+{
+  "CSI300_BH": {
+    "sessions": 0,
+    "submitted_orders": 0,
+    "partial_or_rejected": {},
+    "claims": 0,
+    "incorrect_claims": 0,
+    "hallucination_rate": null,
+    "grounding_score": null,
+    "fail_closed_sessions": 0,
+    "order_flow": {
+      "decision_order_lines": 0,
+      "exchange_submitted": 0,
+      "pre_exchange_rejected": 0,
+      "exchange_zero_fills": 0,
+      "exchange_partial_fills": 0,
+      "exchange_zero_fill_rate": null,
+      "exchange_partial_fill_rate": null,
+      "exchange_zero_fills_by_reason": {},
+      "exchange_partial_fills_by_reason": {},
+      "pre_exchange_rejections_by_reason": {}
+    }
+  },
+  "Full_Agent_Team": {
+    "sessions": 21,
+    "submitted_orders": 120,
+    "partial_or_rejected": {
+      "missing_execution_adjustment": 1
+    },
+    "claims": 1898,
+    "incorrect_claims": 37,
+    "hallucination_rate": 0.019494204425711276,
+    "grounding_score": 0.9805057955742887,
+    "fail_closed_sessions": 0,
+    "order_flow": {
+      "decision_order_lines": 120,
+      "exchange_submitted": 119,
+      "pre_exchange_rejected": 1,
+      "exchange_zero_fills": 0,
+      "exchange_partial_fills": 0,
+      "exchange_zero_fill_rate": 0.0,
+      "exchange_partial_fill_rate": 0.0,
+      "exchange_zero_fills_by_reason": {},
+      "exchange_partial_fills_by_reason": {},
+      "pre_exchange_rejections_by_reason": {
+        "missing_execution_adjustment": 1
+      }
+    },
+    "cap_feasibility": {
+      "reviewed_sessions": 21,
+      "constrained_at_signal": [],
+      "above_at_execution": [
+        "2019-03-04",
+        "2020-03-03"
+      ],
+      "max_projected_excess": 0.0,
+      "max_execution_excess": 0.09302267343644555,
+      "cap_liquidation_orders": 0
+    }
+  },
+  "Exposure_Matched_Rule": {
+    "sessions": 21,
+    "submitted_orders": 207,
+    "partial_or_rejected": {
+      "missing_execution_adjustment": 1
+    },
+    "claims": 0,
+    "incorrect_claims": 0,
+    "hallucination_rate": null,
+    "grounding_score": null,
+    "fail_closed_sessions": 0,
+    "order_flow": {
+      "decision_order_lines": 207,
+      "exchange_submitted": 206,
+      "pre_exchange_rejected": 1,
+      "exchange_zero_fills": 0,
+      "exchange_partial_fills": 0,
+      "exchange_zero_fill_rate": 0.0,
+      "exchange_partial_fill_rate": 0.0,
+      "exchange_zero_fills_by_reason": {},
+      "exchange_partial_fills_by_reason": {},
+      "pre_exchange_rejections_by_reason": {
+        "missing_execution_adjustment": 1
+      }
+    }
+  },
+  "Fixed_Rank_Rule": {
+    "sessions": 21,
+    "submitted_orders": 227,
+    "partial_or_rejected": {
+      "missing_execution_adjustment": 1,
+      "insufficient_execution_cash": 2
+    },
+    "claims": 0,
+    "incorrect_claims": 0,
+    "hallucination_rate": null,
+    "grounding_score": null,
+    "fail_closed_sessions": 0,
+    "order_flow": {
+      "decision_order_lines": 227,
+      "exchange_submitted": 226,
+      "pre_exchange_rejected": 1,
+      "exchange_zero_fills": 1,
+      "exchange_partial_fills": 1,
+      "exchange_zero_fill_rate": 0.004424778761061947,
+      "exchange_partial_fill_rate": 0.004424778761061947,
+      "exchange_zero_fills_by_reason": {
+        "insufficient_execution_cash": 1
+      },
+      "exchange_partial_fills_by_reason": {
+        "insufficient_execution_cash": 1
+      },
+      "pre_exchange_rejections_by_reason": {
+        "missing_execution_adjustment": 1
+      }
+    }
+  },
+  "Single_Agent_PM": {
+    "sessions": 21,
+    "submitted_orders": 227,
+    "partial_or_rejected": {
+      "missing_execution_adjustment": 1,
+      "insufficient_execution_cash": 2
+    },
+    "claims": 345,
+    "incorrect_claims": 30,
+    "hallucination_rate": 0.08695652173913043,
+    "grounding_score": 0.9130434782608696,
+    "fail_closed_sessions": 0,
+    "order_flow": {
+      "decision_order_lines": 227,
+      "exchange_submitted": 226,
+      "pre_exchange_rejected": 1,
+      "exchange_zero_fills": 1,
+      "exchange_partial_fills": 1,
+      "exchange_zero_fill_rate": 0.004424778761061947,
+      "exchange_partial_fill_rate": 0.004424778761061947,
+      "exchange_zero_fills_by_reason": {
+        "insufficient_execution_cash": 1
+      },
+      "exchange_partial_fills_by_reason": {
+        "insufficient_execution_cash": 1
+      },
+      "pre_exchange_rejections_by_reason": {
+        "missing_execution_adjustment": 1
+      }
+    }
+  }
+}

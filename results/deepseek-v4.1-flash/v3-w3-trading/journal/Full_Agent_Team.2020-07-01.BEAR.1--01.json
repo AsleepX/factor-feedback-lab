@@ -1,0 +1,138 @@
+{
+  "key": "Full_Agent_Team.2020-07-01.BEAR.1",
+  "role": "BEAR",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=BEAR\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {argument:concise thesis, high_conviction:[instrument], contested:[instrument], recommended_exits:[instrument], cited_facts:[{instrument,field,claimed_value}]}. Cite observed numeric stock facts. Discuss counterarguments visible from prior speakers. Return only observed IDs in the three stance lists.\nEvidence:\n{\"macro\":{\"defensive_bias\":false,\"recommended_equity_band\":[0.6,0.8],\"regime_assessment\":\"Bull trend with normal volatility: breadth above MA20 is 0.781, MA20/MA60 ratio is 1.034, index returns are positive across 5d/20d/60d (+3.55%/+6.96%/+15.24%), 20d annualized vol is 12.9% at the 37th percentile, and limit-down percentage is 0.0. Current exposure is only 5.06% with a -21.7% drawdown, but the supplied regime evidence is constructive and does not support a defensive bias.\"},\"prior_arguments\":[{\"argument\":\"The supplied macro evidence is constructively bullish: breadth above MA20 is 0.781, MA20/MA60 is 1.034, 5d/20d/60d index returns are positive, 20d vol is 12.9% at the 37th percentile, and limit-down percentage is 0.0; with current exposure only 5.06%, the regime supports adding risk. SH603259 is the cleanest long: rank 1, score 2.673, +5.56% 5d, 30.48% annualized vol, no current holding, and 24 cash-only lots. No prior-speaker counterarguments are supplied; the visible contest is SZ002714, which has stronger +9.52% 5d return but higher 39.26% vol, so keep it watch-only. Exit low-ranked held SH600795 to redeploy.\",\"audit\":{\"checks\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":1},{\"claimed_value\":2.673132145512324,\"field\":\"score\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":2.673132145512324},{\"claimed_value\":0.05558028887160038,\"field\":\"ret_5d\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":0.05558028887160038},{\"claimed_value\":0.3047772249489053,\"field\":\"vol_20d_ann\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":0.3047772249489053},{\"claimed_value\":24,\"field\":\"cash_only_max_buy_lots\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":24},{\"claimed_value\":0,\"field\":\"held_lots\",\"instrument\":\"SH603259\",\"matched\":true,\"observed\":0},{\"claimed_value\":3,\"field\":\"rank\",\"instrument\":\"SZ002714\",\"matched\":true,\"observed\":3},{\"claimed_value\":0.09517548553961452,\"field\":\"ret_5d\",\"instrument\":\"SZ002714\",\"matched\":true,\"observed\":0.09517548553961452},{\"claimed_value\":0.3926135374100182,\"field\":\"vol_20d_ann\",\"instrument\":\"SZ002714\",\"matched\":true,\"observed\":0.3926135374100182},{\"claimed_value\":83,\"field\":\"rank\",\"instrument\":\"SH600795\",\"matched\":true,\"observed\":83},{\"claimed_value\":0.38115213963901984,\"field\":\"score\",\"instrument\":\"SH600795\",\"matched\":true,\"observed\":0.38115213963901984},{\"claimed_value\":250,\"field\":\"held_lots\",\"instrument\":\"SH600795\",\"matched\":true,\"observed\":250},{\"claimed_value\":0.0502886775748936,\"field\":\"holding_weight\",\"instrument\":\"SH600795\",\"matched\":true,\"observed\":0.0502886775748936}],\"grounding_score\":1.0,\"hallucination_rate\":0.0,\"n_claims\":13,\"n_errors\":0},\"cited_facts\":[{\"claimed_value\":1,\"field\":\"rank\",\"instrument\":\"SH603259\"},{\"claimed_value\":2.673132145512324,\"field\":\"score\",\"instrument\":\"SH603259\"},{\"claimed_value\":0.05558028887160038,\"field\":\"ret_5d\",\"instrument\":\"SH603259\"},{\"claimed_value\":0.3047772249489053,\"field\":\"vol_20d_ann\",\"instrument\":\"SH603259\"},{\"claimed_value\":24,\"field\":\"cash_only_max_buy_lots\",\"instrument\":\"SH603259\"},{\"claimed_value\":0,\"field\":\"held_lots\",\"instrument\":\"SH603259\"},{\"claimed_value\":3,\"field\":\"rank\",\"instrument\":\"SZ002714\"},{\"claimed_value\":0.09517548553961452,\"field\":\"ret_5d\",\"instrument\":\"SZ002714\"},{\"claimed_value\":0.3926135374100182,\"field\":\"vol_20d_ann\",\"instrument\":\"SZ002714\"},{\"claimed_value\":83,\"field\":\"rank\",\"instrument\":\"SH600795\"},{\"claimed_value\":0.38115213963901984,\"field\":\"score\",\"instrument\":\"SH600795\"},{\"claimed_value\":250,\"field\":\"held_lots\",\"instrument\":\"SH600795\"},{\"claimed_value\":0.0502886775748936,\"field\":\"holding_weight\",\"instrument\":\"SH600795\"}],\"contested\":[\"SZ002714\"],\"high_conviction\":[\"SH603259\"],\"recommended_exits\":[\"SH600795\"],\"role\":\"BULL\",\"round\":1}],\"round\":1,\"side\":\"BEAR\",\"signal\":{\"action\":\"finish\",\"preferred\":[\"SH603259\"],\"summary\":\"No observations; snapshot favors SH603259: rank 1, score 2.673, 5d return +5.56%, 20d annualized volatility 30.48%, 24 cash-only lots, and no current holding. SZ002714 is watch-only: stronger 5d return +9.52% but higher volatility 39.26%.\",\"watch\":[\"SZ002714\"]},\"snapshot\":{\"candidates\":[{\"cash_only_max_buy_lots\":24,\"close_cny\":94.76999133671782,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH603259\",\"max_buy_lots\":24,\"max_sell_lots\":0,\"previous_rank\":13,\"previous_score\":2.0096683804156843,\"rank\":1,\"rank_5d_ago\":14.0,\"ret_5d\":0.05558028887160038,\"score\":2.673132145512324,\"vol_20d_ann\":0.3047772249489053,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":5,\"close_cny\":427.86998858015943,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ000661\",\"max_buy_lots\":5,\"max_sell_lots\":0,\"previous_rank\":1,\"previous_score\":2.6832028729649076,\"rank\":2,\"rank_5d_ago\":12.0,\"ret_5d\":0.06972841794015272,\"score\":2.673132145512324,\"vol_20d_ann\":0.38044480454027596,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":27,\"close_cny\":83.30999599873978,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002714\",\"max_buy_lots\":27,\"max_sell_lots\":0,\"previous_rank\":8,\"previous_score\":2.1754284853350803,\"rank\":3,\"rank_5d_ago\":9.0,\"ret_5d\":0.09517548553961452,\"score\":2.673132145512324,\"vol_20d_ann\":0.3926135374100182,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":48,\"close_cny\":47.580001075031525,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300014\",\"max_buy_lots\":48,\"max_sell_lots\":0,\"previous_rank\":2,\"previous_score\":2.6832028729649076,\"rank\":4,\"rank_5d_ago\":13.0,\"ret_5d\":0.06969426620391816,\"score\":2.673132145512324,\"vol_20d_ann\":0.3853000245939435,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":103,\"close_cny\":22.30999985271316,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300498\",\"max_buy_lots\":103,\"max_sell_lots\":0,\"previous_rank\":3,\"previous_score\":2.6153254159528503,\"rank\":5,\"rank_5d_ago\":5.0,\"ret_5d\":0.02058548565438545,\"score\":2.5633825464506583,\"vol_20d_ann\":0.28796083094580954,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":362,\"close_cny\":6.380000087993409,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600516\",\"max_buy_lots\":362,\"max_sell_lots\":0,\"previous_rank\":16,\"previous_score\":1.8719799731754003,\"rank\":6,\"rank_5d_ago\":29.0,\"ret_5d\":-0.019969249614564144,\"score\":2.354284721850612,\"vol_20d_ann\":0.2591644813548155,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":92,\"close_cny\":24.879998018573225,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ002120\",\"max_buy_lots\":92,\"max_sell_lots\":0,\"previous_rank\":15,\"previous_score\":1.958921207419648,\"rank\":7,\"rank_5d_ago\":20.0,\"ret_5d\":0.007695299755099194,\"score\":2.3374783905064325,\"vol_20d_ann\":0.4470105988688876,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":409,\"close_cny\":5.649999983023207,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601766\",\"max_buy_lots\":409,\"max_sell_lots\":0,\"previous_rank\":5,\"previous_score\":2.366004553639545,\"rank\":8,\"rank_5d_ago\":8.0,\"ret_5d\":-0.008771997752630156,\"score\":2.2852739793713956,\"vol_20d_ann\":0.1311337230204041,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":266,\"close_cny\":8.68000006264846,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601186\",\"max_buy_lots\":266,\"max_sell_lots\":0,\"previous_rank\":4,\"previous_score\":2.5137640040854317,\"rank\":9,\"rank_5d_ago\":3.0,\"ret_5d\":0.014018589611374699,\"score\":2.28355997700034,\"vol_20d_ann\":0.2103034768558095,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":130,\"close_cny\":17.67000137311015,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SZ300144\",\"max_buy_lots\":130,\"max_sell_lots\":0,\"previous_rank\":6,\"previous_score\":2.345785937574701,\"rank\":10,\"rank_5d_ago\":1.0,\"ret_5d\":-0.022676932142712714,\"score\":2.2164049120112113,\"vol_20d_ann\":0.372381764467027,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":449,\"close_cny\":5.140000087118006,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH601390\",\"max_buy_lots\":449,\"max_sell_lots\":0,\"previous_rank\":7,\"previous_score\":2.3178550944896603,\"rank\":11,\"rank_5d_ago\":7.0,\"ret_5d\":0.005870783816818825,\"score\":2.209764166443093,\"vol_20d_ann\":0.17723504752476424,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":381,\"close_cny\":6.05999997367614,\"held_lots\":0,\"held_shares\":0.0,\"holding_pnl_return\":null,\"holding_weight\":0.0,\"instrument\":\"SH600177\",\"max_buy_lots\":381,\"max_sell_lots\":0,\"previous_rank\":9,\"previous_score\":2.1324498742972207,\"rank\":12,\"rank_5d_ago\":6.0,\"ret_5d\":-0.0032894928092443987,\"score\":2.128448440028771,\"vol_20d_ann\":0.10426308952434768,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":543,\"close_cny\":4.24999989064178,\"held_lots\":0,\"held_shares\":20.05114122902782,\"holding_pnl_return\":-0.17724985479371835,\"holding_weight\":9.216059599806221e-05,\"instrument\":\"SH601857\",\"max_buy_lots\":543,\"max_sell_lots\":0,\"previous_rank\":18,\"previous_score\":1.6635686742775815,\"rank\":21,\"rank_5d_ago\":22.0,\"ret_5d\":0.0008824074099147428,\"score\":1.5856184361241392,\"vol_20d_ann\":0.11134603228687064,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":992,\"close_cny\":1.8600000108458516,\"held_lots\":250,\"held_shares\":25000.0,\"holding_pnl_return\":-0.011132714330710836,\"holding_weight\":0.0502886775748936,\"instrument\":\"SH600795\",\"max_buy_lots\":992,\"max_sell_lots\":250,\"previous_rank\":74,\"previous_score\":0.48280829371788586,\"rank\":83,\"rank_5d_ago\":50.0,\"ret_5d\":0.010869547277655878,\"score\":0.38115213963901984,\"vol_20d_ann\":0.19451761997620998,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":1122,\"close_cny\":2.0600000274055774,\"held_lots\":0,\"held_shares\":3.5211886963271097,\"holding_pnl_return\":-0.287133552787867,\"holding_weight\":7.844653853065038e-06,\"instrument\":\"SZ000709\",\"max_buy_lots\":1122,\"max_sell_lots\":0,\"previous_rank\":114,\"previous_score\":0.1365872332509338,\"rank\":120,\"rank_5d_ago\":102.0,\"ret_5d\":-0.00961536906706828,\"score\":0.07600302488766597,\"vol_20d_ann\":0.24862224297780738,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":208,\"close_cny\":11.069999220682002,\"held_lots\":0,\"held_shares\":17.006834154048164,\"holding_pnl_return\":0.5553851025313778,\"holding_weight\":0.00020360494741942766,\"instrument\":\"SZ000625\",\"max_buy_lots\":208,\"max_sell_lots\":0,\"previous_rank\":190,\"previous_score\":-0.42385791024452923,\"rank\":187,\"rank_5d_ago\":221.0,\"ret_5d\":-0.03318783635439726,\"score\":-0.3822650016352481,\"vol_20d_ann\":0.45385022038420325,\"vol_20d_n\":20},{\"cash_only_max_buy_lots\":0,\"close_cny\":2.2600000462425833,\"held_lots\":0,\"held_shares\":2.004446031967836,\"holding_pnl_return\":-0.29319034990368986,\"holding_weight\":4.8991425424812415e-06,\"instrument\":\"SH601333\",\"max_buy_lots\":0,\"max_sell_lots\":0,\"previous_rank\":null,\"previous_score\":null,\"rank\":null,\"rank_5d_ago\":null,\"ret_5d\":0.00892859712187466,\"score\":null,\"vol_20d_ann\":0.12283153485016685,\"vol_20d_n\":20}],\"cash_cny\":877876.1581102603,\"drawdown\":-0.21725234845329122,\"equity_cny\":924661.4250672046,\"equity_exposure\":0.050597186914706604,\"fees\":{\"close_cost\":0.0015,\"min_cost\":5.0,\"open_cost\":0.0005},\"initial_cash\":1000000.0,\"lot_size\":100,\"max_orders\":12,\"max_position_weight\":0.25,\"max_turnover\":1.8,\"previous_date\":\"2020-06-30\",\"recent_return_20d\":-0.00014008922804675805,\"return_since_start\":-0.07533857493279539,\"shortlist_size\":12,\"signal_date\":\"2020-07-01\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"argument\":\"The BULL macro read is fair, but it does not make SH603259 a clean long: rank 1 and +5.56% 5d come with 30.48% annualized volatility, 0 held lots, and only 24 cash-only lots. SZ002714 is the higher-beta contest: +9.52% 5d but 39.26% annualized volatility, so I treat it as a high-conviction avoid. The visible prior-speaker counterargument is that the regime is constructive, but observed portfolio drawdown is -21.7% with only 5.06% exposure; protect capital and exit held SH600795, which is rank 83, score 0.381, 5.03% weight, and -1.11% holding PnL.\",\"high_conviction\":[\"SZ002714\"],\"contested\":[\"SH603259\"],\"recommended_exits\":[\"SH600795\"],\"cited_facts\":[{\"instrument\":\"SH603259\",\"field\":\"rank\",\"claimed_value\":1},{\"instrument\":\"SH603259\",\"field\":\"score\",\"claimed_value\":2.673132145512324},{\"instrument\":\"SH603259\",\"field\":\"ret_5d\",\"claimed_value\":0.05558028887160038},{\"instrument\":\"SH603259\",\"field\":\"vol_20d_ann\",\"claimed_value\":0.3047772249489053},{\"instrument\":\"SH603259\",\"field\":\"held_lots\",\"claimed_value\":0},{\"instrument\":\"SH603259\",\"field\":\"cash_only_max_buy_lots\",\"claimed_value\":24},{\"instrument\":\"SH603259\",\"field\":\"previous_rank\",\"claimed_value\":13},{\"instrument\":\"SH603259\",\"field\":\"rank_5d_ago\",\"claimed_value\":14.0},{\"instrument\":\"SZ002714\",\"field\":\"rank\",\"claimed_value\":3},{\"instrument\":\"SZ002714\",\"field\":\"ret_5d\",\"claimed_value\":0.09517548553961452},{\"instrument\":\"SZ002714\",\"field\":\"vol_20d_ann\",\"claimed_value\":0.3926135374100182},{\"instrument\":\"SH600795\",\"field\":\"rank\",\"claimed_value\":83},{\"instrument\":\"SH600795\",\"field\":\"score\",\"claimed_value\":0.38115213963901984},{\"instrument\":\"SH600795\",\"field\":\"held_lots\",\"claimed_value\":250},{\"instrument\":\"SH600795\",\"field\":\"holding_weight\",\"claimed_value\":0.0502886775748936},{\"instrument\":\"SH600795\",\"field\":\"holding_pnl_return\",\"claimed_value\":-0.011132714330710836},{\"instrument\":\"SH600795\",\"field\":\"ret_5d\",\"claimed_value\":0.010869547277655878},{\"instrument\":\"SH600795\",\"field\":\"vol_20d_ann\",\"claimed_value\":0.19451761997620998}]}",
+  "usage": {
+    "prompt_tokens": 4294,
+    "completion_tokens": 3222,
+    "total_tokens": 7516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2624
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4294
+  },
+  "latency_ms": 13309.083,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "argument": "The BULL macro read is fair, but it does not make SH603259 a clean long: rank 1 and +5.56% 5d come with 30.48% annualized volatility, 0 held lots, and only 24 cash-only lots. SZ002714 is the higher-beta contest: +9.52% 5d but 39.26% annualized volatility, so I treat it as a high-conviction avoid. The visible prior-speaker counterargument is that the regime is constructive, but observed portfolio drawdown is -21.7% with only 5.06% exposure; protect capital and exit held SH600795, which is rank 83, score 0.381, 5.03% weight, and -1.11% holding PnL.",
+    "high_conviction": [
+      "SZ002714"
+    ],
+    "contested": [
+      "SH603259"
+    ],
+    "recommended_exits": [
+      "SH600795"
+    ],
+    "cited_facts": [
+      {
+        "instrument": "SH603259",
+        "field": "rank",
+        "claimed_value": 1
+      },
+      {
+        "instrument": "SH603259",
+        "field": "score",
+        "claimed_value": 2.673132145512324
+      },
+      {
+        "instrument": "SH603259",
+        "field": "ret_5d",
+        "claimed_value": 0.05558028887160038
+      },
+      {
+        "instrument": "SH603259",
+        "field": "vol_20d_ann",
+        "claimed_value": 0.3047772249489053
+      },
+      {
+        "instrument": "SH603259",
+        "field": "held_lots",
+        "claimed_value": 0
+      },
+      {
+        "instrument": "SH603259",
+        "field": "cash_only_max_buy_lots",
+        "claimed_value": 24
+      },
+      {
+        "instrument": "SH603259",
+        "field": "previous_rank",
+        "claimed_value": 13
+      },
+      {
+        "instrument": "SH603259",
+        "field": "rank_5d_ago",
+        "claimed_value": 14.0
+      },
+      {
+        "instrument": "SZ002714",
+        "field": "rank",
+        "claimed_value": 3
+      },
+      {
+        "instrument": "SZ002714",
+        "field": "ret_5d",
+        "claimed_value": 0.09517548553961452
+      },
+      {
+        "instrument": "SZ002714",
+        "field": "vol_20d_ann",
+        "claimed_value": 0.3926135374100182
+      },
+      {
+        "instrument": "SH600795",
+        "field": "rank",
+        "claimed_value": 83
+      },
+      {
+        "instrument": "SH600795",
+        "field": "score",
+        "claimed_value": 0.38115213963901984
+      },
+      {
+        "instrument": "SH600795",
+        "field": "held_lots",
+        "claimed_value": 250
+      },
+      {
+        "instrument": "SH600795",
+        "field": "holding_weight",
+        "claimed_value": 0.0502886775748936
+      },
+      {
+        "instrument": "SH600795",
+        "field": "holding_pnl_return",
+        "claimed_value": -0.011132714330710836
+      },
+      {
+        "instrument": "SH600795",
+        "field": "ret_5d",
+        "claimed_value": 0.010869547277655878
+      },
+      {
+        "instrument": "SH600795",
+        "field": "vol_20d_ann",
+        "claimed_value": 0.19451761997620998
+      }
+    ]
+  },
+  "parse_error": null,
+  "validation_error": null
+}

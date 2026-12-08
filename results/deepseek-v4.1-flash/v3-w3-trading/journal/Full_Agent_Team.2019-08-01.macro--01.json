@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-08-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.2446238002494855,\"drawdown\":-0.13161786761106598,\"recent_return_20d\":-0.0009842050642715483,\"regime\":{\"as_of_date\":\"2019-08-01\",\"breadth_above_ma20\":0.40404040404040403,\"cs_return_dispersion_5d\":0.03574233925787128,\"index_ret_20d\":-0.017977812907039148,\"index_ret_5d\":-0.012360201253245107,\"index_ret_60d\":0.03708561501832697,\"limit_down_pct\":0.0033444816053511705,\"limit_up_pct\":0.0,\"ma20_vs_ma60_ratio\":1.0195017078546798,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.12573030691993167,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.00992063492063492,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.002719301148297,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"RANGE/LOW_VOL regime. Breadth above MA20 is weak at 0.404, short-term momentum is negative (index_ret_5d=-1.24%, index_ret_20d=-1.80%) while 60d return remains positive (+3.71%). Drawdown is -13.16%, limit_up_pct=0 vs limit_down_pct=0.33%, and vol_percentile_252d=0.99%, indicating low realized volatility but fragile breadth. MA20/MA60=1.0195 is only mildly positive. Current exposure is 24.46%; a defensive bias is warranted, with equity kept in a low 20-30% band.\",\"recommended_equity_band\":[0.2,0.3],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 419,
+    "completion_tokens": 885,
+    "total_tokens": 1304,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 706
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 419
+  },
+  "latency_ms": 4594.003,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "RANGE/LOW_VOL regime. Breadth above MA20 is weak at 0.404, short-term momentum is negative (index_ret_5d=-1.24%, index_ret_20d=-1.80%) while 60d return remains positive (+3.71%). Drawdown is -13.16%, limit_up_pct=0 vs limit_down_pct=0.33%, and vol_percentile_252d=0.99%, indicating low realized volatility but fragile breadth. MA20/MA60=1.0195 is only mildly positive. Current exposure is 24.46%; a defensive bias is warranted, with equity kept in a low 20-30% band.",
+    "recommended_equity_band": [
+      0.2,
+      0.3
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

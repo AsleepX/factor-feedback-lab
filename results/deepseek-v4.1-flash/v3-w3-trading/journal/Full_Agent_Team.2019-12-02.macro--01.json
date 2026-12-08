@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-12-02.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.09941213841883723,\"drawdown\":-0.14952782554725408,\"recent_return_20d\":-0.00046697877202994675,\"regime\":{\"as_of_date\":\"2019-12-02\",\"breadth_above_ma20\":0.3593220338983051,\"cs_return_dispersion_5d\":0.034130863573081746,\"index_ret_20d\":-0.03571034355207414,\"index_ret_5d\":-0.010868431058242867,\"index_ret_60d\":0.009598409147476117,\"limit_down_pct\":0.0,\"limit_up_pct\":0.003355704697986577,\"ma20_vs_ma60_ratio\":1.0004824617607968,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.11221560366863585,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.013888888888888888,\"vol_percentile_n\":252,\"volume_ratio_20d\":0.8980761636709841,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"RANGE/LOW_VOL regime with weak breadth (35.9% above MA20), negative 20d index return (-3.57%) and 5d return (-1.09%), but positive 60d return (+0.96%), no limit-downs, and very low 20d annualized volatility (11.2%, 1.4th percentile); drawdown of -14.95% supports caution despite low volatility.\",\"recommended_equity_band\":[0.05,0.25],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 419,
+    "completion_tokens": 980,
+    "total_tokens": 1399,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 858
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 419
+  },
+  "latency_ms": 4620.751,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "RANGE/LOW_VOL regime with weak breadth (35.9% above MA20), negative 20d index return (-3.57%) and 5d return (-1.09%), but positive 60d return (+0.96%), no limit-downs, and very low 20d annualized volatility (11.2%, 1.4th percentile); drawdown of -14.95% supports caution despite low volatility.",
+    "recommended_equity_band": [
+      0.05,
+      0.25
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

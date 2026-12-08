@@ -1,0 +1,25 @@
+{
+  "sha256": "4a77516f26265bdb87d93b3a4f24c062b4830995b5a41c3f4f4624ca3a38bccc",
+  "data": {
+    "command": "trade",
+    "external_freeze": true,
+    "budget": {
+      "candidate_slots": {
+        "Seed_Rev5": 1,
+        "Random_AST": 21,
+        "Linear_AutoResearch": 21,
+        "Evo_NoMeta": 21,
+        "Evo_SelfImproving": 21
+      },
+      "monthly_decision_dates_expected": 21,
+      "trading_calls_range_before_retries": [
+        189,
+        231
+      ],
+      "research_calls_range_before_retries": [
+        200,
+        272
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-09-02.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.18711181118685705,\"drawdown\":-0.1485736561037786,\"recent_return_20d\":-0.010576478815458534,\"regime\":{\"as_of_date\":\"2019-09-02\",\"breadth_above_ma20\":0.7818791946308725,\"cs_return_dispersion_5d\":0.043916614407518,\"index_ret_20d\":0.04696533095411315,\"index_ret_5d\":0.021883129448350136,\"index_ret_60d\":0.06579811227221644,\"limit_down_pct\":0.0,\"limit_up_pct\":0.006666666666666667,\"ma20_vs_ma60_ratio\":0.9896980944688938,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.1575220258711127,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.09325396825396826,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.2091708268300982,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Low-vol range regime: breadth above MA20 is strong at 78.2%, index returns are positive (5d +2.2%, 20d +4.7%, 60d +6.6%), and annualized vol is low at 15.8% (9th percentile). However, trend is RANGE with MA20/MA60 at 0.990 and macro evidence is microstructure-only; current exposure is 18.7%, drawdown -14.9%, and 20d return -1.1%.\",\"recommended_equity_band\":[0.15,0.25],\"defensive_bias\":false}",
+  "usage": {
+    "prompt_tokens": 415,
+    "completion_tokens": 1516,
+    "total_tokens": 1931,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1374
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 415
+  },
+  "latency_ms": 7649.768,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Low-vol range regime: breadth above MA20 is strong at 78.2%, index returns are positive (5d +2.2%, 20d +4.7%, 60d +6.6%), and annualized vol is low at 15.8% (9th percentile). However, trend is RANGE with MA20/MA60 at 0.990 and macro evidence is microstructure-only; current exposure is 18.7%, drawdown -14.9%, and 20d return -1.1%.",
+    "recommended_equity_band": [
+      0.15,
+      0.25
+    ],
+    "defensive_bias": false
+  },
+  "parse_error": null,
+  "validation_error": null
+}

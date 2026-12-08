@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-04-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.2364341716550472,\"drawdown\":-0.21158634818610023,\"recent_return_20d\":-0.02079942142802238,\"regime\":{\"as_of_date\":\"2020-04-01\",\"breadth_above_ma20\":0.15202702702702703,\"cs_return_dispersion_5d\":0.043231976752644924,\"index_ret_20d\":-0.10691724843372163,\"index_ret_5d\":-0.012744045493892076,\"index_ret_60d\":-0.09960478510606341,\"limit_down_pct\":0.0,\"limit_up_pct\":0.0,\"ma20_vs_ma60_ratio\":0.9556873742097199,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.32641093011013933,\"trend_label\":\"BEAR_TREND\",\"vol_label\":\"HIGH_VOL_STRESS\",\"vol_percentile_252d\":0.8829365079365079,\"vol_percentile_n\":252,\"volume_ratio_20d\":0.7137234125826735,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"BEAR_TREND with HIGH_VOL_STRESS: breadth above MA20 is only 15.2%, 20d index return -10.7%, drawdown -21.2%, and 20d annualized volatility 32.6% at the 88th percentile; maintain defensive positioning.\",\"recommended_equity_band\":[0.20,0.30],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 418,
+    "completion_tokens": 376,
+    "total_tokens": 794,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 282
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 418
+  },
+  "latency_ms": 2043.614,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "BEAR_TREND with HIGH_VOL_STRESS: breadth above MA20 is only 15.2%, 20d index return -10.7%, drawdown -21.2%, and 20d annualized volatility 32.6% at the 88th percentile; maintain defensive positioning.",
+    "recommended_equity_band": [
+      0.2,
+      0.3
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

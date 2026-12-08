@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-05-06.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.17265619322018755,\"drawdown\":-0.2102099260988074,\"recent_return_20d\":-0.0014184553170883962,\"regime\":{\"as_of_date\":\"2020-05-06\",\"breadth_above_ma20\":0.6476510067114094,\"cs_return_dispersion_5d\":0.05717911495049858,\"index_ret_20d\":0.05401477019017631,\"index_ret_5d\":0.03668185049041228,\"index_ret_60d\":0.009351754526477851,\"limit_down_pct\":0.0033444816053511705,\"limit_up_pct\":0.0033444816053511705,\"ma20_vs_ma60_ratio\":0.9840726895483847,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.1463447813604918,\"trend_label\":\"RANGE\",\"vol_label\":\"NORMAL_VOL\",\"vol_percentile_252d\":0.40674603174603174,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.3375854885634266,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"RANGE/NORMAL_VOL with mixed evidence: index 20d +5.40% and breadth above MA20 64.77%, but MA20/MA60 0.984 and 20d portfolio return -0.14%; current exposure 17.27% and drawdown -21.02% support a cautious stance.\",\"recommended_equity_band\":[0.15,0.25],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 424,
+    "completion_tokens": 1020,
+    "total_tokens": 1444,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 919
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 424
+  },
+  "latency_ms": 5151.092,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "RANGE/NORMAL_VOL with mixed evidence: index 20d +5.40% and breadth above MA20 64.77%, but MA20/MA60 0.984 and 20d portfolio return -0.14%; current exposure 17.27% and drawdown -21.02% support a cautious stance.",
+    "recommended_equity_band": [
+      0.15,
+      0.25
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

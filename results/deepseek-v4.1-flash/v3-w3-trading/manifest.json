@@ -1,0 +1,165 @@
+{
+  "sha256": "e043bd996ad9de254b73be1a51bb4188274420c8dcc5be362c7071d55420234d",
+  "data": {
+    "config": {
+      "name": "w3_main",
+      "market": "csi300",
+      "periods": {
+        "development": [
+          "2015-01-05",
+          "2017-12-29"
+        ],
+        "validation": [
+          "2018-01-02",
+          "2018-12-28"
+        ],
+        "test": [
+          "2019-01-02",
+          "2020-09-24"
+        ]
+      },
+      "allowed_fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "market_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+      "index_close_sha256": "483437a2e91919a7e1d81bc8348c6ca2d23d9ba16e936c57388f05b9e024563c",
+      "arms": [
+        "Seed_Rev5",
+        "Random_AST",
+        "Linear_AutoResearch",
+        "Evo_NoMeta",
+        "Evo_SelfImproving"
+      ],
+      "research": {
+        "generations": 6,
+        "slots": 3,
+        "pool_size": 5,
+        "meta_interval": 2,
+        "correlation_limit": 0.65,
+        "crossover_limit": 0.45,
+        "selection_metric": "information_ratio",
+        "enable_meta_evolution": true,
+        "seed": 20261208,
+        "rollback_yield_margin": 0.05,
+        "dsr_reference": "independent_gaussian_null"
+      },
+      "portfolio": {
+        "topk": 30,
+        "n_drop": 5,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0,
+        "account": 10000000.0
+      },
+      "trading": {
+        "initial_cash": 1000000.0,
+        "frequency": "first_session_each_month",
+        "max_position_weight": 0.25,
+        "max_orders": 12,
+        "max_turnover": 1.8,
+        "shortlist_size": 12,
+        "target_names": 5,
+        "fixed_exposure": 0.95,
+        "drawdown_vol_multiple": 2.0,
+        "drawdown_horizon_sessions": 20,
+        "drawdown_limit_floor": 0.05,
+        "drawdown_limit_ceiling": 0.2,
+        "signal_selection": "orthogonal_pool_ew",
+        "run_team": true
+      },
+      "stress": {
+        "cost_scenarios": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "windows": {
+          "2015_Crash": [
+            "2015-06-12",
+            "2015-09-15"
+          ],
+          "2016_Circuit_Breaker": [
+            "2016-01-04",
+            "2016-02-29"
+          ],
+          "2018_Bear": [
+            "2018-01-29",
+            "2018-12-28"
+          ],
+          "2020_COVID_Shock": [
+            "2020-01-20",
+            "2020-03-31"
+          ]
+        },
+        "order_policy": "freeze_base_instructions_reapply_feasibility"
+      },
+      "bootstrap": {
+        "block_size": 10,
+        "n_resamples": 10000,
+        "seed": 20261208
+      },
+      "cases": [
+        "first_critic_revision_or_positive_policy_update",
+        "first_post_build_executed_sale",
+        "first_high_vol_risk_intervention"
+      ]
+    },
+    "provider": {
+      "provider": "openai",
+      "model": "deepseek-flash",
+      "is_llm": true,
+      "reasoning_effort": "high",
+      "json_mode": true,
+      "temperature": null
+    },
+    "runtime": {
+      "pyqlib": "0.9.7",
+      "numpy": "2.5.3",
+      "pandas": "2.2.3",
+      "scipy": "1.18.1"
+    },
+    "macro_sha256": null,
+    "source_sha256": {
+      "autoresearch_provider.py": "d955551c7fc638b1967d705e72d9f5f50c4e77009e20354f7cbee70386aacb36",
+      "cli.py": "b2fb4b952cc93646354987a8064d4c8cc5868dbd824ac7e57f4d32b257fa02a3",
+      "experiment.py": "a9c1b775d097b41a5c1a91c1c113d07aaed6459018c6ffbe6a24ed0592122e89",
+      "market.py": "584d74f96443dabdd9bec4e4d86916e88dd45be3a5572d6b4a9227e301462d26",
+      "order_execution.py": "31c361d8c45dbac72e0fe326f87626a8569126fd8272cb44b61b699e03964c46",
+      "provider.py": "b5afa5c29b73de385370863cf3e79f256be1051d3fe37b4e8ee78984d6dd8413",
+      "v3/__init__.py": "c2b119c5c808ae4e7619c01f2086f66369d5d5f2427ca9c9c76d9e59b4b7cb04",
+      "v3/agent_team.py": "5e66bff38919c4968c55dfc7b2c178a0920726ea1b4cc57556390f6ca60cacdf",
+      "v3/cli.py": "58c763cdfe36b0f3f7389e48297ff6c48b746ee0f9935508d736979317f013df",
+      "v3/config.py": "cf64d21d40b68249e794302e1c9fa59af1b057fc00fb902eba4c1d8ffa21583e",
+      "v3/diagnostics.py": "e19feae0f9af0dda03eb859ff29c9153add2fd8bbd51101e1876ba31f578091f",
+      "v3/dsl.py": "d1f93a607ca4379a84b0104aefe138f823b26058e7430bdb544a5804a8e46625",
+      "v3/evaluation.py": "7bdfb1bedbbc885a5d7e939fac91679c613a3719f3f13f90de4424440dc33688",
+      "v3/evo_research.py": "d801f85d88c1d134cc80d4730ff2558ae7191436696a9701ba98e26d76b05313",
+      "v3/execution_v3.py": "5c1fe4ab975b9ee6678ddf099c295f8ff2c2f2105676086cc351122228fddd13",
+      "v3/factor_pool.py": "ed5aee6a2d982c248e56cfafe2c8f41252f5fe3ea803602e298127b1de70a150",
+      "v3/journal.py": "fbe6b5f1a9d7071244b18165df3c417dc8e702aeb0e083c9d41b1a2ae1df069c",
+      "v3/market_v3.py": "767a9bbb60206d352987a34a6125ecf050b80fd8fc0925e95e5719d48cd32240",
+      "v3/meta_evolver.py": "192023b08757d8033ab5107b2e99c0b54e72cd3a8a48cf15da8f06af04b80a81",
+      "v3/metrics.py": "37207eb85135971da2441efbfac67c3ce8446304baa3e0263aee10343f7e86e2",
+      "v3/provider.py": "c923759f10fbd1a84d0cc32d81f8c3e8c9c9bab9cfe575404a24c834e9f245fa",
+      "v3/regime.py": "fff95e4890c08a86ae4222a29a8afdc89d84943f464a1e3bfcf18ad9c376be8b",
+      "v3/replay.py": "daf2084e1acbb0dcfa2c00f56bc6a1a02c81cd26da7cc8b656b0e93275451041",
+      "v3/report.py": "29ed6d54dffd45b60df725a23634446f053cbc8b55f03db45bb556466286420f",
+      "v3/research.py": "ee92917c8d56a6b4bc0e4e6d3f96687963a4b70ab41240e6865232cc8c4a428c",
+      "v3/stress_test.py": "4454bd4197c6ee7be3dd9fb1767d791bd88730d7086c534e43ec058d5f01dd88"
+    },
+    "project_sha256": "9558f4a626be2a44b433c32d4e470da3338c4995ea29203f4c0a598c060df91a"
+  }
+}

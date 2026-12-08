@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-11-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.10017975967113713,\"drawdown\":-0.1489754528214141,\"recent_return_20d\":-0.000734864836658522,\"regime\":{\"as_of_date\":\"2019-11-01\",\"breadth_above_ma20\":0.4391891891891892,\"cs_return_dispersion_5d\":0.05521591931284532,\"index_ret_20d\":0.02588863807694297,\"index_ret_5d\":0.014268153642460035,\"index_ret_60d\":0.03915368075204784,\"limit_down_pct\":0.0,\"limit_up_pct\":0.01,\"ma20_vs_ma60_ratio\":1.013379719029657,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.1209337535617243,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.03373015873015873,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.2285946966057915,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"RANGE / LOW_VOL regime: index momentum is positive (5d +1.43%, 20d +2.59%, 60d +3.92%) and MA20/MA60 is 1.013, but breadth is weak at 43.9% above MA20, current exposure is only 10.0%, and drawdown is -14.9%. Volatility is low (20d annualized 12.1%, 3.4th percentile), with dispersion 5.5%, volume ratio 1.23, limit-down 0.0%, and limit-up 1.0%. Defensive bias is warranted given weak breadth and drawdown despite low volatility and positive index momentum.\",\"recommended_equity_band\":[0.1,0.25],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 736,
+    "total_tokens": 1146,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 556
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 410
+  },
+  "latency_ms": 3786.64,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "RANGE / LOW_VOL regime: index momentum is positive (5d +1.43%, 20d +2.59%, 60d +3.92%) and MA20/MA60 is 1.013, but breadth is weak at 43.9% above MA20, current exposure is only 10.0%, and drawdown is -14.9%. Volatility is low (20d annualized 12.1%, 3.4th percentile), with dispersion 5.5%, volume ratio 1.23, limit-down 0.0%, and limit-up 1.0%. Defensive bias is warranted given weak breadth and drawdown despite low volatility and positive index momentum.",
+    "recommended_equity_band": [
+      0.1,
+      0.25
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

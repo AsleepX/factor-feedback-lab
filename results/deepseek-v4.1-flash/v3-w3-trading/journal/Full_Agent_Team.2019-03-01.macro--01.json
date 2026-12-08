@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-03-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.4606813992411728,\"drawdown\":-0.005440880486838551,\"recent_return_20d\":0.11566964597477258,\"regime\":{\"as_of_date\":\"2019-03-01\",\"breadth_above_ma20\":0.9823321554770318,\"cs_return_dispersion_5d\":0.05455702818268219,\"index_ret_20d\":0.17749891689270636,\"index_ret_5d\":0.06522219697944465,\"index_ret_60d\":0.1795509433447693,\"limit_down_pct\":0.0,\"limit_up_pct\":0.006688963210702341,\"ma20_vs_ma60_ratio\":1.0651071195235369,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.278666980557525,\"trend_label\":\"BULL_TREND\",\"vol_label\":\"HIGH_VOL_STRESS\",\"vol_percentile_252d\":0.8908730158730159,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.347585707521968,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"BULL_TREND with HIGH_VOL_STRESS: breadth_above_ma20=0.982, index_ret_20d=0.177, ma20_vs_ma60=1.065, and zero limit-downs support bullish breadth and momentum; however vol_20d_ann=0.279 at the 89th percentile and 5d dispersion=0.055 warrant defensive sizing. Current exposure 0.461 and drawdown -0.005 are consistent with a moderate equity band.\",\"recommended_equity_band\":[0.45,0.60],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 417,
+    "completion_tokens": 1529,
+    "total_tokens": 1946,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1390
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 417
+  },
+  "latency_ms": 6223.763,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "BULL_TREND with HIGH_VOL_STRESS: breadth_above_ma20=0.982, index_ret_20d=0.177, ma20_vs_ma60=1.065, and zero limit-downs support bullish breadth and momentum; however vol_20d_ann=0.279 at the 89th percentile and 5d dispersion=0.055 warrant defensive sizing. Current exposure 0.461 and drawdown -0.005 are consistent with a moderate equity band.",
+    "recommended_equity_band": [
+      0.45,
+      0.6
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

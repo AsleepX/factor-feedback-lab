@@ -1,0 +1,3200 @@
+{
+  "research": {
+    "rule": "first_critic_revision_or_positive_policy_update",
+    "selected": {
+      "id": "Evo_SelfImproving.g2.s1",
+      "generation": 2,
+      "slot": 1,
+      "policy_version": "v0",
+      "operator": "exploit",
+      "parents": [
+        "Evo_SelfImproving.g1.s3"
+      ],
+      "react": {
+        "version_id": "Evo_SelfImproving.g1.s3",
+        "bounds": [
+          "2015-01-05",
+          "2017-12-29"
+        ],
+        "trajectory": [
+          {
+            "action": "call_tool",
+            "tool_name": "benchmark_attribution",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "gross_period_return": 0.5570342571599929,
+              "net_period_return": 0.41169254006096434,
+              "n_days": 700,
+              "benchmark_period_return": 0.10690802956530465,
+              "excess_period_return": 0.2753476371612844,
+              "excess_annual_return": 0.0915064074379075,
+              "tracking_error": 0.16154694633769998,
+              "information_ratio": 0.657939874127386,
+              "excess_max_drawdown": -0.3108035055274294,
+              "beta": 1.0807728930319958,
+              "annual_alpha": 0.10042823957283385,
+              "active_win_rate": 0.5142857142857142,
+              "annual_fee_drag": 0.03531289144978243,
+              "turnover": 0.1408058841773957
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "turnover_and_microstructure",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "turnover": 0.1408058841773957,
+              "implied_holding_days": 14.203951856729795,
+              "mean_top30_jaccard": 0.8265220655465391,
+              "suspension_limit_rejection_rate": 0.3358498705780846,
+              "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+              "order_restrictions": {
+                "status": "measured",
+                "ranked_candidates": 4636,
+                "buy_candidates": 1650,
+                "sell_candidates": 2986,
+                "filtered_before_submission": {
+                  "missing_close": 1395,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 85,
+                  "limit_down": 77,
+                  "other": 0
+                },
+                "submitted": 3079,
+                "zero_size": 0,
+                "submitted_positive": 3079,
+                "full_fills": 3079,
+                "partial_fills": 0,
+                "zero_fills_after_submission": {
+                  "missing_close": 0,
+                  "missing_quote": 0,
+                  "invalid_factor": 0,
+                  "limit_up": 0,
+                  "limit_down": 0,
+                  "other": 0
+                },
+                "restricted_candidates": 1557,
+                "positive_order_zero_fill_rate": 0.0,
+                "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+              }
+            }
+          },
+          {
+            "action": "call_tool",
+            "tool_name": "ic_decay",
+            "target_version_id": "Evo_SelfImproving.g1.s3",
+            "observation": {
+              "rank_ic": 0.027585506536746483,
+              "ic_t_stat_nw": 3.474135296848697,
+              "decay_curve": {
+                "1": {
+                  "n_days": 698,
+                  "rank_ic": 0.027585506536746483,
+                  "rank_ic_std": 0.21072375623867787,
+                  "rank_icir": 0.1309083846507631,
+                  "rank_icir_ann": 2.078106181914625
+                },
+                "3": {
+                  "n_days": 696,
+                  "rank_ic": 0.038722805016512145,
+                  "rank_ic_std": 0.21156621948212453,
+                  "rank_icir": 0.18302924309607885,
+                  "rank_icir_ann": 2.9054991593076616
+                },
+                "5": {
+                  "n_days": 694,
+                  "rank_ic": 0.04486631076889066,
+                  "rank_ic_std": 0.21227876544122312,
+                  "rank_icir": 0.21135562323266613,
+                  "rank_icir_ann": 3.3551665036122005
+                },
+                "10": {
+                  "n_days": 689,
+                  "rank_ic": 0.05645340574971036,
+                  "rank_ic_std": 0.20970970392095403,
+                  "rank_icir": 0.2691978706478426,
+                  "rank_icir_ann": 4.273383715213955
+                },
+                "20": {
+                  "n_days": 679,
+                  "rank_ic": 0.06312973952499445,
+                  "rank_ic_std": 0.200411211683829,
+                  "rank_icir": 0.3150010370906227,
+                  "rank_icir_ann": 5.000486441215324
+                }
+              },
+              "first_half_decay_horizon": null
+            }
+          },
+          {
+            "action": "finish",
+            "final_diagnosis": {
+              "primary_bottleneck": "high_turnover",
+              "key_observations": [
+                {
+                  "key": "benchmark_attribution.annual_alpha",
+                  "value": 0.10042823957283385
+                },
+                {
+                  "key": "benchmark_attribution.annual_fee_drag",
+                  "value": 0.03531289144978243
+                },
+                {
+                  "key": "ic_decay.decay_curve.1.rank_ic",
+                  "value": 0.027585506536746483
+                },
+                {
+                  "key": "ic_decay.decay_curve.20.rank_ic",
+                  "value": 0.06312973952499445
+                },
+                {
+                  "key": "turnover_and_microstructure.implied_holding_days",
+                  "value": 14.203951856729795
+                },
+                {
+                  "key": "turnover_and_microstructure.turnover",
+                  "value": 0.1408058841773957
+                },
+                {
+                  "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+                  "value": 0.3358498705780846
+                }
+              ],
+              "economic_diagnosis": "Alpha is positive and statistically supported, but the signal is stronger at a 20-day horizon than at 1 day while the portfolio holds for about 14 days. This mismatch drives turnover, fee drag, and execution friction, making high turnover the primary bottleneck rather than weak alpha.",
+              "actionable_directions": [
+                "Extend the rebalance/holding horizon toward the stronger 20-day IC and re-test net alpha after fee drag.",
+                "Reduce turnover and measure whether lower execution rejection improves net excess return."
+              ]
+            }
+          }
+        ],
+        "final_diagnosis": {
+          "primary_bottleneck": "high_turnover",
+          "key_observations": [
+            {
+              "key": "benchmark_attribution.annual_alpha",
+              "value": 0.10042823957283385
+            },
+            {
+              "key": "benchmark_attribution.annual_fee_drag",
+              "value": 0.03531289144978243
+            },
+            {
+              "key": "ic_decay.decay_curve.1.rank_ic",
+              "value": 0.027585506536746483
+            },
+            {
+              "key": "ic_decay.decay_curve.20.rank_ic",
+              "value": 0.06312973952499445
+            },
+            {
+              "key": "turnover_and_microstructure.implied_holding_days",
+              "value": 14.203951856729795
+            },
+            {
+              "key": "turnover_and_microstructure.turnover",
+              "value": 0.1408058841773957
+            },
+            {
+              "key": "turnover_and_microstructure.suspension_limit_rejection_rate",
+              "value": 0.3358498705780846
+            }
+          ],
+          "economic_diagnosis": "Alpha is positive and statistically supported, but the signal is stronger at a 20-day horizon than at 1 day while the portfolio holds for about 14 days. This mismatch drives turnover, fee drag, and execution friction, making high turnover the primary bottleneck rather than weak alpha.",
+          "actionable_directions": [
+            "Extend the rebalance/holding horizon toward the stronger 20-day IC and re-test net alpha after fee drag.",
+            "Reduce turnover and measure whether lower execution rejection improves net excess return."
+          ]
+        }
+      },
+      "critic": {
+        "verdict": "REVISE",
+        "critique": "AST matches the stated change from mean window 10 to 20, dimensions are consistent, no constants or failures are evident. But the IC-matching and churn-reduction claims are unsupported by the supplied evidence; the proposal is an incremental near-duplicate of parent g1.s3 with unverified turnover and transaction-cost benefit.",
+        "risk_flags": [
+          "unsupported_ic_claim",
+          "turnover_reduction_unverified",
+          "incremental_parameter_change",
+          "near_duplicate_parent",
+          "transaction_cost_not_evaluated"
+        ]
+      },
+      "initial_proposal": {
+        "tree": {
+          "op": "cs_zscore",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "mean",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 20
+              },
+              "window": 20
+            }
+          }
+        },
+        "hypothesis": "Doubling the smoothing window on the 20-day reversal signal lowers turnover while preserving the stronger 20-day IC horizon.",
+        "change": "Exploit the parent by increasing the mean smoothing window from 10 to 20, matching the signal horizon to the 20-day IC and reducing rebalance churn."
+      },
+      "tree": {
+        "op": "cs_rank",
+        "arg": {
+          "op": "div",
+          "left": {
+            "op": "neg",
+            "arg": {
+              "op": "mean",
+              "arg": {
+                "op": "return",
+                "arg": {
+                  "field": "close"
+                },
+                "window": 20
+              },
+              "window": 20
+            }
+          },
+          "right": {
+            "op": "std",
+            "arg": {
+              "op": "return",
+              "arg": {
+                "field": "close"
+              },
+              "window": 20
+            },
+            "window": 20
+          }
+        }
+      },
+      "hypothesis": "A volatility-normalized 20-day reversal should be less noise-sensitive than the parent and less dependent on a single smoothing-window choice.",
+      "change": "Replace the near-duplicate mean-window tweak with cs_rank(neg(mean(return20,20)) / std(return20,20)).",
+      "bounds": [
+        "2015-01-05",
+        "2017-12-29"
+      ],
+      "stats": {
+        "node_count": 9,
+        "depth": 6,
+        "fields_used": [
+          "close"
+        ],
+        "ops_used": [
+          "cs_rank",
+          "div",
+          "mean",
+          "neg",
+          "return",
+          "std"
+        ],
+        "signal_family": "cross_sectional_composite"
+      },
+      "metrics": {
+        "n_days": 700,
+        "period_return": 0.1473461952276225,
+        "annual_return": 0.05072729148701782,
+        "annual_vol": 0.2710825027511902,
+        "sharpe": 0.31951758478838255,
+        "sortino": 0.4248179102398647,
+        "calmar": 0.10726925976502902,
+        "max_drawdown": -0.4728968168339639,
+        "turnover": 0.14773078859891814,
+        "annual_fee_drag": 0.03706875015555738,
+        "avg_exposure": 0.993008080185925,
+        "win_day_rate": 0.5285714285714286,
+        "benchmarks": {
+          "SH000300": {
+            "n_days": 700,
+            "benchmark_period_return": 0.10690802956530465,
+            "excess_period_return": 0.03653254342928425,
+            "excess_annual_return": 0.013000965055316005,
+            "tracking_error": 0.12605554187951445,
+            "information_ratio": 0.11159607058970084,
+            "excess_max_drawdown": -0.3505239261790951,
+            "beta": 0.90471436177391,
+            "annual_alpha": 0.02098011644793913,
+            "active_win_rate": 0.48
+          },
+          "CSI300_EW": {
+            "n_days": 700,
+            "benchmark_period_return": 0.11790684304356458,
+            "excess_period_return": 0.026334351889203633,
+            "excess_annual_return": 0.00940160620547581,
+            "tracking_error": 0.13172025053247155,
+            "information_ratio": -0.04467609333455751,
+            "excess_max_drawdown": -0.29395692392971695,
+            "beta": 0.7708004784378413,
+            "annual_alpha": 0.015316294975056708,
+            "active_win_rate": 0.4828571428571429
+          }
+        },
+        "information_ratio": 0.11159607058970084,
+        "ic_days": 698,
+        "quintile_days": 698,
+        "rank_ic": 0.010368935960123423,
+        "rank_ic_std": 0.1792941886071435,
+        "rank_icir": 0.05783196901514241,
+        "rank_icir_ann": 0.918054047059559,
+        "ic_win_rate": 0.5085959885386819,
+        "ic_t_stat_nw": 1.4779670919922148,
+        "decay_curve": {
+          "1": {
+            "n_days": 698,
+            "rank_ic": 0.010368935960123423,
+            "rank_ic_std": 0.1792941886071435,
+            "rank_icir": 0.05783196901514241,
+            "rank_icir_ann": 0.918054047059559
+          },
+          "3": {
+            "n_days": 696,
+            "rank_ic": 0.01771292687053439,
+            "rank_ic_std": 0.1856608749026737,
+            "rank_icir": 0.0954047366189553,
+            "rank_icir_ann": 1.5145032419482378
+          },
+          "5": {
+            "n_days": 694,
+            "rank_ic": 0.01910435855564847,
+            "rank_ic_std": 0.18766522861028703,
+            "rank_icir": 0.1018002039968807,
+            "rank_icir_ann": 1.616028139148339
+          },
+          "10": {
+            "n_days": 689,
+            "rank_ic": 0.025121287216338946,
+            "rank_ic_std": 0.18849386777740573,
+            "rank_icir": 0.13327376382347314,
+            "rank_icir_ann": 2.1156554121988003
+          },
+          "20": {
+            "n_days": 679,
+            "rank_ic": 0.01845499953798633,
+            "rank_ic_std": 0.17478217071930077,
+            "rank_icir": 0.10558857040186873,
+            "rank_icir_ann": 1.6761665914450803
+          }
+        },
+        "dropped_days": 2,
+        "q_mean_daily_returns": [
+          -0.00010296411276063607,
+          0.00034761789016641545,
+          0.0004927313069836798,
+          0.00043630408926089304,
+          0.0006030245154739171
+        ],
+        "q_annual_returns": [
+          -0.08141279470249752,
+          0.029850695460792442,
+          0.06902742427236896,
+          0.05925123574266977,
+          0.10661481749507673
+        ],
+        "q_sharpe": [
+          -0.07606019012511779,
+          0.25821771056186194,
+          0.3683613818657587,
+          0.3411290098586048,
+          0.4795796947187998
+        ],
+        "long_short_annual": 0.1752677265109448,
+        "long_short_sharpe": 0.9791526940919161,
+        "monotonicity_spearman": 0.8999999999999998,
+        "top_vs_mid_spread": 0.037587393222707766,
+        "mid_vs_bot_spread": 0.15044021897486648
+      },
+      "correlations": {
+        "Evo_SelfImproving.g0.s1": 0.05632399700002493,
+        "Evo_SelfImproving.g0.s2": 0.2579473400265537,
+        "Evo_SelfImproving.g0.s3": 0.08640694543301736,
+        "Evo_SelfImproving.g1.s1": 0.2738191175752583,
+        "Evo_SelfImproving.g1.s2": 0.08593138593267458,
+        "Evo_SelfImproving.g1.s3": 0.7740775699469508
+      },
+      "fitness": 0.43358430914600493,
+      "tools": {
+        "benchmark_attribution": {
+          "gross_period_return": 0.27166848304226754,
+          "net_period_return": 0.1473461952276225,
+          "n_days": 700,
+          "benchmark_period_return": 0.10690802956530465,
+          "excess_period_return": 0.03653254342928425,
+          "excess_annual_return": 0.013000965055316005,
+          "tracking_error": 0.12605554187951445,
+          "information_ratio": 0.11159607058970084,
+          "excess_max_drawdown": -0.3505239261790951,
+          "beta": 0.90471436177391,
+          "annual_alpha": 0.02098011644793913,
+          "active_win_rate": 0.48,
+          "annual_fee_drag": 0.03706875015555738,
+          "turnover": 0.14773078859891814
+        },
+        "ic_decay": {
+          "rank_ic": 0.010368935960123423,
+          "ic_t_stat_nw": 1.4779670919922148,
+          "decay_curve": {
+            "1": {
+              "n_days": 698,
+              "rank_ic": 0.010368935960123423,
+              "rank_ic_std": 0.1792941886071435,
+              "rank_icir": 0.05783196901514241,
+              "rank_icir_ann": 0.918054047059559
+            },
+            "3": {
+              "n_days": 696,
+              "rank_ic": 0.01771292687053439,
+              "rank_ic_std": 0.1856608749026737,
+              "rank_icir": 0.0954047366189553,
+              "rank_icir_ann": 1.5145032419482378
+            },
+            "5": {
+              "n_days": 694,
+              "rank_ic": 0.01910435855564847,
+              "rank_ic_std": 0.18766522861028703,
+              "rank_icir": 0.1018002039968807,
+              "rank_icir_ann": 1.616028139148339
+            },
+            "10": {
+              "n_days": 689,
+              "rank_ic": 0.025121287216338946,
+              "rank_ic_std": 0.18849386777740573,
+              "rank_icir": 0.13327376382347314,
+              "rank_icir_ann": 2.1156554121988003
+            },
+            "20": {
+              "n_days": 679,
+              "rank_ic": 0.01845499953798633,
+              "rank_ic_std": 0.17478217071930077,
+              "rank_icir": 0.10558857040186873,
+              "rank_icir_ann": 1.6761665914450803
+            }
+          },
+          "first_half_decay_horizon": null
+        },
+        "quintile_analysis": {
+          "n_days": 698,
+          "dropped_days": 2,
+          "q_mean_daily_returns": [
+            -0.00010296411276063607,
+            0.00034761789016641545,
+            0.0004927313069836798,
+            0.00043630408926089304,
+            0.0006030245154739171
+          ],
+          "q_annual_returns": [
+            -0.08141279470249752,
+            0.029850695460792442,
+            0.06902742427236896,
+            0.05925123574266977,
+            0.10661481749507673
+          ],
+          "q_sharpe": [
+            -0.07606019012511779,
+            0.25821771056186194,
+            0.3683613818657587,
+            0.3411290098586048,
+            0.4795796947187998
+          ],
+          "long_short_annual": 0.1752677265109448,
+          "long_short_sharpe": 0.9791526940919161,
+          "monotonicity_spearman": 0.8999999999999998,
+          "top_vs_mid_spread": 0.037587393222707766,
+          "mid_vs_bot_spread": 0.15044021897486648
+        },
+        "regime_stability": {
+          "quarter_rank_ic": {
+            "2015Q1": 0.040340709932454775,
+            "2015Q2": 0.05662023280455744,
+            "2015Q3": 0.0347452654924755,
+            "2015Q4": 0.01775641183581266,
+            "2016Q1": 0.00952127836950943,
+            "2016Q2": 0.004345493293368517,
+            "2016Q3": 0.015375423453796602,
+            "2016Q4": -0.004406477906013477,
+            "2017Q1": -0.004583546353926326,
+            "2017Q2": -0.020150574260517858,
+            "2017Q3": 0.0015543269014413775,
+            "2017Q4": -0.023365736029228496
+          },
+          "month_regimes": {
+            "bull": {
+              "n_days": 460,
+              "mean_rank_ic": 0.004076376003327204,
+              "mean_active_return": 1.9465129617205106e-05
+            },
+            "bear_or_flat": {
+              "n_days": 240,
+              "mean_rank_ic": 0.022377237877676204,
+              "mean_active_return": 0.00012550784357870463
+            },
+            "high_vol": {
+              "n_days": 334,
+              "mean_rank_ic": 0.02579174268306386,
+              "mean_active_return": 0.0007857798205965047
+            },
+            "low_vol": {
+              "n_days": 366,
+              "mean_rank_ic": -0.003782760318618622,
+              "mean_active_return": -0.0006103131639246697
+            }
+          }
+        },
+        "turnover_and_microstructure": {
+          "turnover": 0.14773078859891814,
+          "implied_holding_days": 13.538139334176995,
+          "mean_top30_jaccard": 0.8136107447331445,
+          "suspension_limit_rejection_rate": 0.2934144751141056,
+          "rejection_denominator": "Distinct ranked buy/sell intentions by execution date and instrument, before Qlib screens.",
+          "order_restrictions": {
+            "status": "measured",
+            "ranked_candidates": 4601,
+            "buy_candidates": 1664,
+            "sell_candidates": 2937,
+            "filtered_before_submission": {
+              "missing_close": 1274,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 47,
+              "limit_down": 29,
+              "other": 0
+            },
+            "submitted": 3251,
+            "zero_size": 0,
+            "submitted_positive": 3251,
+            "full_fills": 3251,
+            "partial_fills": 0,
+            "zero_fills_after_submission": {
+              "missing_close": 0,
+              "missing_quote": 0,
+              "invalid_factor": 0,
+              "limit_up": 0,
+              "limit_down": 0,
+              "other": 0
+            },
+            "restricted_candidates": 1350,
+            "positive_order_zero_fill_rate": 0.0,
+            "definition": "Qlib treats an absent quote or close as a suspension proxy; the data do not identify its cause. The registered Topk blocks both directions at either 9.5% limit. Invalid execution factors are reported separately because the exchange cannot convert lots to adjusted shares. Other omitted or unfilled orders have no observed price restriction; they are not attributed to suspension or limits."
+          }
+        },
+        "pool_redundancy": {
+          "peer_count": 4,
+          "mean_abs_correlation": 0.29368896310163667,
+          "max_abs_correlation": 0.7740775699469508,
+          "nearest_version_id": "Evo_SelfImproving.g1.s3",
+          "correlations": {
+            "Evo_SelfImproving.g0.s1": 0.05632399700002493,
+            "Evo_SelfImproving.g0.s2": 0.2579473400265537,
+            "Evo_SelfImproving.g0.s3": 0.08640694543301736,
+            "Evo_SelfImproving.g1.s3": 0.7740775699469508
+          },
+          "max_ast_similarity": 0.16666666666666666
+        }
+      },
+      "status": "ok",
+      "cell": [
+        "mid",
+        "cross_sectional_composite"
+      ],
+      "admitted": false,
+      "delta_fitness": -1.2634086559386937,
+      "archive_coverage": 0.3333333333333333,
+      "archive_best": 1.6969929650846987
+    },
+    "performance_key": "research_case"
+  },
+  "first_sale": {
+    "rule": "first_post_build_executed_sale",
+    "session": {
+      "snapshot": {
+        "signal_date": "2019-02-01",
+        "previous_date": "2019-01-31",
+        "cash_cny": 850115.1145793109,
+        "equity_cny": 1004185.123869894,
+        "lot_size": 100,
+        "fees": {
+          "open_cost": 0.0005,
+          "close_cost": 0.0015,
+          "min_cost": 5.0
+        },
+        "max_orders": 12,
+        "max_position_weight": 0.25,
+        "candidates": [
+          {
+            "instrument": "SH601899",
+            "rank": 1,
+            "previous_rank": 2,
+            "score": 2.8978323946902087,
+            "previous_score": 2.8110329717908424,
+            "close_cny": 3.0100001281694886,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 834,
+            "cash_only_max_buy_lots": 834,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 5.0,
+            "vol_20d_ann": 0.12889574413621432,
+            "vol_20d_n": 20,
+            "ret_5d": 0.010067134469748718,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600518",
+            "rank": 2,
+            "previous_rank": 1,
+            "score": 2.640798754983627,
+            "previous_score": 2.8110329717908424,
+            "close_cny": 6.419999894348154,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 391,
+            "cash_only_max_buy_lots": 391,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 1.0,
+            "vol_20d_ann": 0.6826810552388198,
+            "vol_20d_n": 20,
+            "ret_5d": -0.025796685449929413,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600703",
+            "rank": 3,
+            "previous_rank": 3,
+            "score": 2.5439190904108813,
+            "previous_score": 2.7397165125260052,
+            "close_cny": 10.479999434003577,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 239,
+            "cash_only_max_buy_lots": 239,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 2.0,
+            "vol_20d_ann": 0.48951081411048275,
+            "vol_20d_n": 18,
+            "ret_5d": 0.020447730583492696,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SZ002252",
+            "rank": 4,
+            "previous_rank": 6,
+            "score": 2.262419498124957,
+            "previous_score": 2.0758153321835673,
+            "close_cny": 6.19999939744065,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 404,
+            "cash_only_max_buy_lots": 404,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 4.0,
+            "vol_20d_ann": 0.4444199859732616,
+            "vol_20d_n": 20,
+            "ret_5d": -0.07875194027068722,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SZ300072",
+            "rank": 5,
+            "previous_rank": 4,
+            "score": 2.215230027270433,
+            "previous_score": 2.3378817060892674,
+            "close_cny": 7.719999796414439,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 325,
+            "cash_only_max_buy_lots": 325,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 3.0,
+            "vol_20d_ann": 0.4555829822442651,
+            "vol_20d_n": 20,
+            "ret_5d": -0.10128063855848657,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SZ002411",
+            "rank": 6,
+            "previous_rank": 5,
+            "score": 2.1392902975649246,
+            "previous_score": 2.11424773855413,
+            "close_cny": 19.219999478660792,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 130,
+            "cash_only_max_buy_lots": 130,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 21.0,
+            "vol_20d_ann": 0.18061689361189892,
+            "vol_20d_n": 20,
+            "ret_5d": -0.0036289230911374926,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SZ000792",
+            "rank": 7,
+            "previous_rank": 10,
+            "score": 1.9444504832041367,
+            "previous_score": 1.921739099287225,
+            "close_cny": 6.079999788281146,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 412,
+            "cash_only_max_buy_lots": 412,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 7.0,
+            "vol_20d_ann": 0.4563482863816906,
+            "vol_20d_n": 20,
+            "ret_5d": 0.013333325981984112,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600535",
+            "rank": 8,
+            "previous_rank": 7,
+            "score": 1.7759737342526685,
+            "previous_score": 2.031385096621165,
+            "close_cny": 18.610000527434792,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 134,
+            "cash_only_max_buy_lots": 134,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 12.0,
+            "vol_20d_ann": 0.21793545796545605,
+            "vol_20d_n": 20,
+            "ret_5d": 0.012513675188866591,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SZ300070",
+            "rank": 9,
+            "previous_rank": 8,
+            "score": 1.763464692712906,
+            "previous_score": 1.997819487144829,
+            "close_cny": 7.619999588928783,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 329,
+            "cash_only_max_buy_lots": 329,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 9.0,
+            "vol_20d_ann": 0.3726420002817395,
+            "vol_20d_n": 20,
+            "ret_5d": 0.029729743615102278,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600028",
+            "rank": 10,
+            "previous_rank": 9,
+            "score": 1.7028806624991346,
+            "previous_score": 1.9658803001473513,
+            "close_cny": 5.739999689842051,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 437,
+            "cash_only_max_buy_lots": 437,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 8.0,
+            "vol_20d_ann": 0.1642343674655174,
+            "vol_20d_n": 20,
+            "ret_5d": 0.04936017635608381,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600867",
+            "rank": 11,
+            "previous_rank": 11,
+            "score": 1.6519297634395504,
+            "previous_score": 1.6904351396441664,
+            "close_cny": 11.970000768532183,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 209,
+            "cash_only_max_buy_lots": 209,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 22.0,
+            "vol_20d_ann": 0.5728742830179685,
+            "vol_20d_n": 20,
+            "ret_5d": -0.02682926126085694,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600011",
+            "rank": 12,
+            "previous_rank": 15,
+            "score": 1.6076890515285025,
+            "previous_score": 1.4908882049098322,
+            "close_cny": 6.449999725759831,
+            "held_shares": 0.0,
+            "held_lots": 0,
+            "holding_weight": 0.0,
+            "max_buy_lots": 389,
+            "cash_only_max_buy_lots": 389,
+            "max_sell_lots": 0,
+            "rank_5d_ago": 42.0,
+            "vol_20d_ann": 0.3285928991739796,
+            "vol_20d_n": 20,
+            "ret_5d": -0.034431102295841454,
+            "holding_pnl_return": null
+          },
+          {
+            "instrument": "SH600219",
+            "rank": 190,
+            "previous_rank": 194,
+            "score": -0.3650221742902566,
+            "previous_score": -0.3844128135376874,
+            "close_cny": 2.1700001308532832,
+            "held_shares": 71000.0,
+            "held_lots": 710,
+            "holding_weight": 0.1534278945468077,
+            "max_buy_lots": 446,
+            "cash_only_max_buy_lots": 446,
+            "max_sell_lots": 710,
+            "rank_5d_ago": 165.0,
+            "vol_20d_ann": 0.18068334488465337,
+            "vol_20d_n": 20,
+            "ret_5d": -0.013636329122574287,
+            "holding_pnl_return": 0.0279222541895896
+          }
+        ],
+        "shortlist_size": 12,
+        "max_turnover": 1.8,
+        "drawdown": -0.006323116351154456,
+        "return_since_start": 0.004185123869894003,
+        "recent_return_20d": 0.0014160939584526577,
+        "initial_cash": 1000000.0,
+        "equity_exposure": 0.15342789454680772
+      },
+      "decision": {
+        "signal_date": "2019-02-01",
+        "orders": [
+          {
+            "instrument": "SH600219",
+            "side": "sell",
+            "quantity_lots": 710
+          },
+          {
+            "instrument": "SH601899",
+            "side": "buy",
+            "quantity_lots": 500
+          },
+          {
+            "instrument": "SH600703",
+            "side": "buy",
+            "quantity_lots": 76
+          },
+          {
+            "instrument": "SZ002252",
+            "side": "buy",
+            "quantity_lots": 130
+          },
+          {
+            "instrument": "SZ300072",
+            "side": "buy",
+            "quantity_lots": 104
+          }
+        ],
+        "rationale": "Approve drafted orders as sized: exiting SH600219 and rotating into higher-ranked names raises equity exposure to about 38.96%, within the 30%-50% recommended band and under the 40% cap. Risk is moderate and acceptable; key missing measures are point-in-time industry concentration and current correlation breadth, with volatility/correlation estimates based on limited sessions.",
+        "risk_binding": {
+          "cap": 0.4,
+          "projected_exposure": 0.389571786262687,
+          "projected_excess": 0.0,
+          "signal_status": "within_cap",
+          "limiting_constraints": [],
+          "additional_sales": []
+        },
+        "trace": {
+          "regime_snapshot": {
+            "as_of_date": "2019-02-01",
+            "index_ret_5d": 0.019761557461196455,
+            "index_ret_20d": 0.06967693036768097,
+            "index_ret_60d": 0.007911456270122796,
+            "ma20_vs_ma60_ratio": 0.9979694672711312,
+            "trend_label": "RANGE",
+            "market_vol_20d_ann": 0.1402807980436949,
+            "vol_percentile_252d": 0.057539682539682536,
+            "vol_percentile_n": 252,
+            "vol_label": "LOW_VOL",
+            "breadth_above_ma20": 0.6279863481228669,
+            "cs_return_dispersion_5d": 0.04008225444282988,
+            "volume_ratio_20d": 1.0745256988707894,
+            "volume_ratio_basis": "adjusted_close_x_adjusted_volume_proxy",
+            "limit_down_pct": 0.0,
+            "limit_up_pct": 0.01,
+            "macro_source": "market_microstructure_only"
+          },
+          "signal": {
+            "memo": {
+              "action": "finish",
+              "preferred": [
+                "SH601899"
+              ],
+              "watch": [
+                "SH600518"
+              ],
+              "summary": "SH601899 is rank 1 with score 2.8978, 5d return +1.01%, and low 20d annualized volatility 12.9%; its 20-session history shows stable price around 0.41-0.43 with improving rank/score. SH600518 is rank 2 but has much higher 20d volatility 68.3%, 5d return -2.58%, and its history shows a sharp decline from about 28 to 21, so it is watch-only."
+            },
+            "observations": [
+              {
+                "request": {
+                  "action": "inspect_stock_history",
+                  "instrument": "SH601899"
+                },
+                "observation": [
+                  {
+                    "date": "2019-01-07",
+                    "rank": 83.0,
+                    "score": 0.559210493528647,
+                    "close": 0.42612120509147644,
+                    "volume": 1018887872.0
+                  },
+                  {
+                    "date": "2019-01-08",
+                    "rank": 71.0,
+                    "score": 0.6715211561579638,
+                    "close": 0.4205871522426605,
+                    "volume": 805960448.0
+                  },
+                  {
+                    "date": "2019-01-09",
+                    "rank": 56.0,
+                    "score": 0.8338903892030113,
+                    "close": 0.4233541786670685,
+                    "volume": 737472832.0
+                  },
+                  {
+                    "date": "2019-01-10",
+                    "rank": 47.0,
+                    "score": 0.9565491208902135,
+                    "close": 0.42473769187927246,
+                    "volume": 593843840.0
+                  },
+                  {
+                    "date": "2019-01-11",
+                    "rank": 35.0,
+                    "score": 1.0402322888648503,
+                    "close": 0.4219706654548645,
+                    "volume": 475471296.0
+                  },
+                  {
+                    "date": "2019-01-14",
+                    "rank": 32.0,
+                    "score": 1.1593027117927022,
+                    "close": 0.4219706654548645,
+                    "volume": 553875264.0
+                  },
+                  {
+                    "date": "2019-01-15",
+                    "rank": 19.0,
+                    "score": 1.3067327454282947,
+                    "close": 0.4219706654548645,
+                    "volume": 707102208.0
+                  },
+                  {
+                    "date": "2019-01-16",
+                    "rank": 21.0,
+                    "score": 1.3464258014920727,
+                    "close": 0.413669615983963,
+                    "volume": 1016144768.0
+                  },
+                  {
+                    "date": "2019-01-17",
+                    "rank": 21.0,
+                    "score": 1.3449069460350362,
+                    "close": 0.415053129196167,
+                    "volume": 821422080.0
+                  },
+                  {
+                    "date": "2019-01-18",
+                    "rank": 20.0,
+                    "score": 1.4245005039582206,
+                    "close": 0.41920363903045654,
+                    "volume": 922175616.0
+                  },
+                  {
+                    "date": "2019-01-21",
+                    "rank": 16.0,
+                    "score": 1.509168223794868,
+                    "close": 0.41643664240837097,
+                    "volume": 686850752.0
+                  },
+                  {
+                    "date": "2019-01-22",
+                    "rank": 11.0,
+                    "score": 1.6092150010842174,
+                    "close": 0.41228610277175903,
+                    "volume": 544541312.0
+                  },
+                  {
+                    "date": "2019-01-23",
+                    "rank": 7.0,
+                    "score": 1.7039579960014863,
+                    "close": 0.41228610277175903,
+                    "volume": 397048224.0
+                  },
+                  {
+                    "date": "2019-01-24",
+                    "rank": 5.0,
+                    "score": 1.800180880054994,
+                    "close": 0.41090258955955505,
+                    "volume": 409043424.0
+                  },
+                  {
+                    "date": "2019-01-25",
+                    "rank": 5.0,
+                    "score": 1.9260106834298474,
+                    "close": 0.41228610277175903,
+                    "volume": 328940480.0
+                  },
+                  {
+                    "date": "2019-01-28",
+                    "rank": 5.0,
+                    "score": 2.0294750291979207,
+                    "close": 0.413669615983963,
+                    "volume": 675071104.0
+                  },
+                  {
+                    "date": "2019-01-29",
+                    "rank": 5.0,
+                    "score": 2.121191524584914,
+                    "close": 0.4081355929374695,
+                    "volume": 760206144.0
+                  },
+                  {
+                    "date": "2019-01-30",
+                    "rank": 1.0,
+                    "score": 2.8841347484149016,
+                    "close": 0.41090258955955505,
+                    "volume": 355544864.0
+                  },
+                  {
+                    "date": "2019-01-31",
+                    "rank": 2.0,
+                    "score": 2.8110329717908424,
+                    "close": 0.41228610277175903,
+                    "volume": 812280576.0
+                  },
+                  {
+                    "date": "2019-02-01",
+                    "rank": 1.0,
+                    "score": 2.8978323946902087,
+                    "close": 0.41643664240837097,
+                    "volume": 626665600.0
+                  }
+                ]
+              },
+              {
+                "request": {
+                  "action": "inspect_stock_history",
+                  "instrument": "SH600518"
+                },
+                "observation": [
+                  {
+                    "date": "2019-01-07",
+                    "rank": 1.0,
+                    "score": 2.8950480938850163,
+                    "close": 26.177066802978516,
+                    "volume": 39718412.0
+                  },
+                  {
+                    "date": "2019-01-08",
+                    "rank": 1.0,
+                    "score": 2.859210652503519,
+                    "close": 25.599367141723633,
+                    "volume": 26310238.0
+                  },
+                  {
+                    "date": "2019-01-09",
+                    "rank": 4.0,
+                    "score": 2.0695458106467335,
+                    "close": 28.126806259155273,
+                    "volume": 60233012.0
+                  },
+                  {
+                    "date": "2019-01-10",
+                    "rank": 3.0,
+                    "score": 2.163741257273824,
+                    "close": 27.079723358154297,
+                    "volume": 41229116.0
+                  },
+                  {
+                    "date": "2019-01-11",
+                    "rank": 3.0,
+                    "score": 2.2864886691847133,
+                    "close": 27.043617248535156,
+                    "volume": 20801126.0
+                  },
+                  {
+                    "date": "2019-01-14",
+                    "rank": 2.0,
+                    "score": 2.3102280921894156,
+                    "close": 26.06874656677246,
+                    "volume": 20608800.0
+                  },
+                  {
+                    "date": "2019-01-15",
+                    "rank": 2.0,
+                    "score": 2.3470134666601545,
+                    "close": 26.35759925842285,
+                    "volume": 20801944.0
+                  },
+                  {
+                    "date": "2019-01-16",
+                    "rank": 2.0,
+                    "score": 2.444231008228684,
+                    "close": 25.9243221282959,
+                    "volume": 20067752.0
+                  },
+                  {
+                    "date": "2019-01-17",
+                    "rank": 1.0,
+                    "score": 2.4681688421826875,
+                    "close": 26.32149314880371,
+                    "volume": 29227576.0
+                  },
+                  {
+                    "date": "2019-01-18",
+                    "rank": 1.0,
+                    "score": 2.5569868168830863,
+                    "close": 26.538129806518555,
+                    "volume": 23263120.0
+                  },
+                  {
+                    "date": "2019-01-21",
+                    "rank": 1.0,
+                    "score": 2.6336409004393184,
+                    "close": 26.574237823486328,
+                    "volume": 19262512.0
+                  },
+                  {
+                    "date": "2019-01-22",
+                    "rank": 1.0,
+                    "score": 2.637656898606348,
+                    "close": 25.707683563232422,
+                    "volume": 23781324.0
+                  },
+                  {
+                    "date": "2019-01-23",
+                    "rank": 1.0,
+                    "score": 2.6891820204414607,
+                    "close": 24.660602569580078,
+                    "volume": 26290308.0
+                  },
+                  {
+                    "date": "2019-01-24",
+                    "rank": 1.0,
+                    "score": 2.7381006034308344,
+                    "close": 24.73281478881836,
+                    "volume": 16676448.0
+                  },
+                  {
+                    "date": "2019-01-25",
+                    "rank": 1.0,
+                    "score": 2.74587894580242,
+                    "close": 23.794052124023438,
+                    "volume": 28964454.0
+                  },
+                  {
+                    "date": "2019-01-28",
+                    "rank": 1.0,
+                    "score": 2.746927609575346,
+                    "close": 22.422012329101562,
+                    "volume": 34127768.0
+                  },
+                  {
+                    "date": "2019-01-29",
+                    "rank": 1.0,
+                    "score": 2.7388446435740867,
+                    "close": 21.01386833190918,
+                    "volume": 31758548.0
+                  },
+                  {
+                    "date": "2019-01-30",
+                    "rank": 2.0,
+                    "score": 2.7859455778302857,
+                    "close": 21.374929428100586,
+                    "volume": 26472740.0
+                  },
+                  {
+                    "date": "2019-01-31",
+                    "rank": 1.0,
+                    "score": 2.8110329717908424,
+                    "close": 21.086078643798828,
+                    "volume": 21785020.0
+                  },
+                  {
+                    "date": "2019-02-01",
+                    "rank": 2.0,
+                    "score": 2.640798754983627,
+                    "close": 23.18024444580078,
+                    "volume": 37454628.0
+                  }
+                ]
+              }
+            ]
+          },
+          "regime_memo": {
+            "regime_assessment": "Range-bound but constructive: trend_label RANGE, MA20/MA60 0.998 slightly below 1, breadth 62.8% above MA20, index 20d return +6.97% vs 60d +0.79%, annualized vol 14.0% at 5.8th percentile, no limit-downs and 1% limit-ups; low-vol backdrop supports moderate equity exposure rather than defensive posture.",
+            "recommended_equity_band": [
+              0.3,
+              0.5
+            ],
+            "defensive_bias": false
+          },
+          "debate": {
+            "rounds": [
+              {
+                "round": 1,
+                "role": "BULL",
+                "argument": "Bull thesis: constructive low-vol macro and improving rank/score favor SH601899 as the high-conviction long; SH600518 is contested because its rank-2 status is offset by much higher volatility and negative 5d return; SH600219 is the only held position and is weak enough to exit. No prior_arguments were supplied, so no prior-speaker counterarguments are visible.",
+                "high_conviction": [
+                  "SH601899"
+                ],
+                "contested": [
+                  "SH600518"
+                ],
+                "recommended_exits": [
+                  "SH600219"
+                ],
+                "cited_facts": [
+                  {
+                    "instrument": "SH601899",
+                    "field": "rank",
+                    "claimed_value": 1
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "score",
+                    "claimed_value": 2.8978323946902087
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "ret_5d",
+                    "claimed_value": 0.010067134469748718
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.12889574413621432
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "ret_5d",
+                    "claimed_value": -0.025796685449929413
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.6826810552388198
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "rank",
+                    "claimed_value": 190
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "score",
+                    "claimed_value": -0.3650221742902566
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "held_lots",
+                    "claimed_value": 710
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "holding_weight",
+                    "claimed_value": 0.1534278945468077
+                  }
+                ],
+                "audit": {
+                  "n_claims": 11,
+                  "n_errors": 0,
+                  "checks": [
+                    {
+                      "instrument": "SH601899",
+                      "field": "rank",
+                      "claimed_value": 1,
+                      "observed": 1,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "score",
+                      "claimed_value": 2.8978323946902087,
+                      "observed": 2.8978323946902087,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "ret_5d",
+                      "claimed_value": 0.010067134469748718,
+                      "observed": 0.010067134469748718,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.12889574413621432,
+                      "observed": 0.12889574413621432,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "ret_5d",
+                      "claimed_value": -0.025796685449929413,
+                      "observed": -0.025796685449929413,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.6826810552388198,
+                      "observed": 0.6826810552388198,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "rank",
+                      "claimed_value": 190,
+                      "observed": 190,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "score",
+                      "claimed_value": -0.3650221742902566,
+                      "observed": -0.3650221742902566,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "held_lots",
+                      "claimed_value": 710,
+                      "observed": 710,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "holding_weight",
+                      "claimed_value": 0.1534278945468077,
+                      "observed": 0.1534278945468077,
+                      "matched": true
+                    }
+                  ],
+                  "hallucination_rate": 0.0,
+                  "grounding_score": 1.0
+                }
+              },
+              {
+                "round": 1,
+                "role": "BEAR",
+                "argument": "Bear stance: there is no clean high-conviction short. SH601899 is contested, not a fresh bearish high-conviction: the prior bull's rank/score/low-vol case is real (rank 1, score 2.8978, vol 12.9%), but 5d return is only +1.01% and the macro tape is range-bound, so chasing is not compelling. SH600518 remains contested/watch-only as the prior speaker said: rank 2 but 5d -2.58% and 68.3% annualized vol. SH600219 is the clear exit: rank 190, score -0.3650, held 710 lots at 15.3% weight.",
+                "high_conviction": [],
+                "contested": [
+                  "SH601899",
+                  "SH600518"
+                ],
+                "recommended_exits": [
+                  "SH600219"
+                ],
+                "cited_facts": [
+                  {
+                    "instrument": "SH601899",
+                    "field": "rank",
+                    "claimed_value": 1
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "score",
+                    "claimed_value": 2.8978323946902087
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "ret_5d",
+                    "claimed_value": 0.010067134469748718
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.12889574413621432
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "close_cny",
+                    "claimed_value": 3.0100001281694886
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "score",
+                    "claimed_value": 2.640798754983627
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "ret_5d",
+                    "claimed_value": -0.025796685449929413
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.6826810552388198
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "rank",
+                    "claimed_value": 190
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "score",
+                    "claimed_value": -0.3650221742902566
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "held_lots",
+                    "claimed_value": 710
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "holding_weight",
+                    "claimed_value": 0.1534278945468077
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "ret_5d",
+                    "claimed_value": -0.013636329122574287
+                  }
+                ],
+                "audit": {
+                  "n_claims": 14,
+                  "n_errors": 0,
+                  "checks": [
+                    {
+                      "instrument": "SH601899",
+                      "field": "rank",
+                      "claimed_value": 1,
+                      "observed": 1,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "score",
+                      "claimed_value": 2.8978323946902087,
+                      "observed": 2.8978323946902087,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "ret_5d",
+                      "claimed_value": 0.010067134469748718,
+                      "observed": 0.010067134469748718,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.12889574413621432,
+                      "observed": 0.12889574413621432,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "close_cny",
+                      "claimed_value": 3.0100001281694886,
+                      "observed": 3.0100001281694886,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "score",
+                      "claimed_value": 2.640798754983627,
+                      "observed": 2.640798754983627,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "ret_5d",
+                      "claimed_value": -0.025796685449929413,
+                      "observed": -0.025796685449929413,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.6826810552388198,
+                      "observed": 0.6826810552388198,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "rank",
+                      "claimed_value": 190,
+                      "observed": 190,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "score",
+                      "claimed_value": -0.3650221742902566,
+                      "observed": -0.3650221742902566,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "held_lots",
+                      "claimed_value": 710,
+                      "observed": 710,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "holding_weight",
+                      "claimed_value": 0.1534278945468077,
+                      "observed": 0.1534278945468077,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "ret_5d",
+                      "claimed_value": -0.013636329122574287,
+                      "observed": -0.013636329122574287,
+                      "matched": true
+                    }
+                  ],
+                  "hallucination_rate": 0.0,
+                  "grounding_score": 1.0
+                }
+              },
+              {
+                "round": 2,
+                "role": "BULL",
+                "argument": "SH601899 remains the bull high-conviction long: rank improved to 1 from 2, score rose to 2.8978 from 2.8110, 5d return is +1.01%, and 20d annualized volatility is only 12.9%, consistent with the constructive low-vol/range macro. The prior bear's objection that +1.01% is insufficient and range-bound tape makes chasing unattractive is a timing caution, not a thesis break, because rank/score improved and volatility is the lowest among the top candidates. SH600518 is contested/watch-only: despite rank 2, its 5d return is -2.58%, 20d annualized volatility is 68.3%, and rank slipped from 1. SH600219 is the clear exit: rank 190, score -0.3650, held 710 lots at 15.34% weight.",
+                "high_conviction": [
+                  "SH601899"
+                ],
+                "contested": [
+                  "SH600518"
+                ],
+                "recommended_exits": [
+                  "SH600219"
+                ],
+                "cited_facts": [
+                  {
+                    "instrument": "SH601899",
+                    "field": "rank",
+                    "claimed_value": 1
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "score",
+                    "claimed_value": 2.8978323946902087
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "ret_5d",
+                    "claimed_value": 0.010067134469748718
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.12889574413621432
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "previous_rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "previous_score",
+                    "claimed_value": 2.8110329717908424
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "close_cny",
+                    "claimed_value": 3.0100001281694886
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "max_buy_lots",
+                    "claimed_value": 834
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "score",
+                    "claimed_value": 2.640798754983627
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "ret_5d",
+                    "claimed_value": -0.025796685449929413
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.6826810552388198
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "previous_rank",
+                    "claimed_value": 1
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "previous_score",
+                    "claimed_value": 2.8110329717908424
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "rank",
+                    "claimed_value": 190
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "score",
+                    "claimed_value": -0.3650221742902566
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "held_lots",
+                    "claimed_value": 710
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "holding_weight",
+                    "claimed_value": 0.1534278945468077
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "ret_5d",
+                    "claimed_value": -0.013636329122574287
+                  }
+                ],
+                "audit": {
+                  "n_claims": 19,
+                  "n_errors": 0,
+                  "checks": [
+                    {
+                      "instrument": "SH601899",
+                      "field": "rank",
+                      "claimed_value": 1,
+                      "observed": 1,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "score",
+                      "claimed_value": 2.8978323946902087,
+                      "observed": 2.8978323946902087,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "ret_5d",
+                      "claimed_value": 0.010067134469748718,
+                      "observed": 0.010067134469748718,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.12889574413621432,
+                      "observed": 0.12889574413621432,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "previous_rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "previous_score",
+                      "claimed_value": 2.8110329717908424,
+                      "observed": 2.8110329717908424,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "close_cny",
+                      "claimed_value": 3.0100001281694886,
+                      "observed": 3.0100001281694886,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "max_buy_lots",
+                      "claimed_value": 834,
+                      "observed": 834,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "score",
+                      "claimed_value": 2.640798754983627,
+                      "observed": 2.640798754983627,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "ret_5d",
+                      "claimed_value": -0.025796685449929413,
+                      "observed": -0.025796685449929413,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.6826810552388198,
+                      "observed": 0.6826810552388198,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "previous_rank",
+                      "claimed_value": 1,
+                      "observed": 1,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "previous_score",
+                      "claimed_value": 2.8110329717908424,
+                      "observed": 2.8110329717908424,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "rank",
+                      "claimed_value": 190,
+                      "observed": 190,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "score",
+                      "claimed_value": -0.3650221742902566,
+                      "observed": -0.3650221742902566,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "held_lots",
+                      "claimed_value": 710,
+                      "observed": 710,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "holding_weight",
+                      "claimed_value": 0.1534278945468077,
+                      "observed": 0.1534278945468077,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "ret_5d",
+                      "claimed_value": -0.013636329122574287,
+                      "observed": -0.013636329122574287,
+                      "matched": true
+                    }
+                  ],
+                  "hallucination_rate": 0.0,
+                  "grounding_score": 1.0
+                }
+              },
+              {
+                "round": 2,
+                "role": "BEAR",
+                "argument": "Bear conclusion: there is still no clean high-conviction short, so the bear high_conviction list stays empty. The bull's strongest counterargument is real and must be conceded: SH601899 is rank 1 (improved from previous_rank 2), score 2.8978 (up from 2.8110), 5d return +1.01%, and 20d annualized vol only 12.9%, which is consistent with the non-defensive low-vol range macro (trend RANGE, breadth 62.8%, vol at 5.8th percentile). That undermines any aggressive bearish call, so SH601899 is downgraded to contested rather than a short: a +1.01% 5d move in a range tape is not a squeeze setup, and the bear's earlier timing caution (bull correctly notes it is a caution, not a thesis break) still argues against adding size at 3.01. SH600518 remains contested/watch-only: rank 2 but 5d return -2.58% and 20d annualized vol 68.3%, so its rank is not actionable for either side. The only asymmetric action is SH600219: rank 190, score -0.3650, ret_5d -1.36%, held 710 lots at 15.34% weight; with cash 850115 and equity exposure already only 15.3%, this is a position-level exit, not a macro de-risking call.",
+                "high_conviction": [],
+                "contested": [
+                  "SH601899",
+                  "SH600518"
+                ],
+                "recommended_exits": [
+                  "SH600219"
+                ],
+                "cited_facts": [
+                  {
+                    "instrument": "SH601899",
+                    "field": "rank",
+                    "claimed_value": 1
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "previous_rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "score",
+                    "claimed_value": 2.8978323946902087
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "previous_score",
+                    "claimed_value": 2.8110329717908424
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "ret_5d",
+                    "claimed_value": 0.010067134469748718
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.12889574413621432
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "close_cny",
+                    "claimed_value": 3.0100001281694886
+                  },
+                  {
+                    "instrument": "SH601899",
+                    "field": "max_buy_lots",
+                    "claimed_value": 834
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "rank",
+                    "claimed_value": 2
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "score",
+                    "claimed_value": 2.640798754983627
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "ret_5d",
+                    "claimed_value": -0.025796685449929413
+                  },
+                  {
+                    "instrument": "SH600518",
+                    "field": "vol_20d_ann",
+                    "claimed_value": 0.6826810552388198
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "rank",
+                    "claimed_value": 190
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "score",
+                    "claimed_value": -0.3650221742902566
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "ret_5d",
+                    "claimed_value": -0.013636329122574287
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "held_lots",
+                    "claimed_value": 710
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "holding_weight",
+                    "claimed_value": 0.1534278945468077
+                  },
+                  {
+                    "instrument": "SH600219",
+                    "field": "close_cny",
+                    "claimed_value": 2.1700001308532832
+                  }
+                ],
+                "audit": {
+                  "n_claims": 18,
+                  "n_errors": 0,
+                  "checks": [
+                    {
+                      "instrument": "SH601899",
+                      "field": "rank",
+                      "claimed_value": 1,
+                      "observed": 1,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "previous_rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "score",
+                      "claimed_value": 2.8978323946902087,
+                      "observed": 2.8978323946902087,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "previous_score",
+                      "claimed_value": 2.8110329717908424,
+                      "observed": 2.8110329717908424,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "ret_5d",
+                      "claimed_value": 0.010067134469748718,
+                      "observed": 0.010067134469748718,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.12889574413621432,
+                      "observed": 0.12889574413621432,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "close_cny",
+                      "claimed_value": 3.0100001281694886,
+                      "observed": 3.0100001281694886,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH601899",
+                      "field": "max_buy_lots",
+                      "claimed_value": 834,
+                      "observed": 834,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "rank",
+                      "claimed_value": 2,
+                      "observed": 2,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "score",
+                      "claimed_value": 2.640798754983627,
+                      "observed": 2.640798754983627,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "ret_5d",
+                      "claimed_value": -0.025796685449929413,
+                      "observed": -0.025796685449929413,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600518",
+                      "field": "vol_20d_ann",
+                      "claimed_value": 0.6826810552388198,
+                      "observed": 0.6826810552388198,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "rank",
+                      "claimed_value": 190,
+                      "observed": 190,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "score",
+                      "claimed_value": -0.3650221742902566,
+                      "observed": -0.3650221742902566,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "ret_5d",
+                      "claimed_value": -0.013636329122574287,
+                      "observed": -0.013636329122574287,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "held_lots",
+                      "claimed_value": 710,
+                      "observed": 710,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "holding_weight",
+                      "claimed_value": 0.1534278945468077,
+                      "observed": 0.1534278945468077,
+                      "matched": true
+                    },
+                    {
+                      "instrument": "SH600219",
+                      "field": "close_cny",
+                      "claimed_value": 2.1700001308532832,
+                      "observed": 2.1700001308532832,
+                      "matched": true
+                    }
+                  ],
+                  "hallucination_rate": 0.0,
+                  "grounding_score": 1.0
+                }
+              }
+            ],
+            "high_conviction": [
+              "SH601899"
+            ],
+            "contested": [
+              "SH601899",
+              "SH600518"
+            ],
+            "recommended_exits": [
+              "SH600219"
+            ]
+          },
+          "draft": {
+            "signal_date": "2019-02-01",
+            "orders": [
+              {
+                "instrument": "SH600219",
+                "side": "sell",
+                "quantity_lots": 710
+              },
+              {
+                "instrument": "SH601899",
+                "side": "buy",
+                "quantity_lots": 500
+              },
+              {
+                "instrument": "SH600703",
+                "side": "buy",
+                "quantity_lots": 76
+              },
+              {
+                "instrument": "SZ002252",
+                "side": "buy",
+                "quantity_lots": 130
+              },
+              {
+                "instrument": "SZ300072",
+                "side": "buy",
+                "quantity_lots": 104
+              }
+            ],
+            "rationale": "Exit SH600219: rank 190, score -0.3650, held 710 lots at a weak 15.3% portfolio weight. SH601899 is the sole high-conviction long: rank 1, score 2.8978, 5d return +1.01%, 20d annualized vol 12.9%, and max_buy_lots 834; buy 500 lots. SH600518 remains watch-only/contested because rank 2 is offset by 5d return -2.58% and 68.3% annualized vol. Add moderate exposure in SH600703, SZ002252, and SZ300072 within lot caps, single-name limits, cash, and gross turnover constraints.",
+            "cited_facts": [
+              {
+                "instrument": "SH600219",
+                "field": "held_lots",
+                "claimed_value": 710
+              },
+              {
+                "instrument": "SH600219",
+                "field": "max_sell_lots",
+                "claimed_value": 710
+              },
+              {
+                "instrument": "SH600219",
+                "field": "rank",
+                "claimed_value": 190
+              },
+              {
+                "instrument": "SH600219",
+                "field": "score",
+                "claimed_value": -0.3650221742902566
+              },
+              {
+                "instrument": "SH601899",
+                "field": "rank",
+                "claimed_value": 1
+              },
+              {
+                "instrument": "SH601899",
+                "field": "score",
+                "claimed_value": 2.8978323946902087
+              },
+              {
+                "instrument": "SH601899",
+                "field": "ret_5d",
+                "claimed_value": 0.010067134469748718
+              },
+              {
+                "instrument": "SH601899",
+                "field": "vol_20d_ann",
+                "claimed_value": 0.12889574413621432
+              },
+              {
+                "instrument": "SH601899",
+                "field": "close_cny",
+                "claimed_value": 3.0100001281694886
+              },
+              {
+                "instrument": "SH601899",
+                "field": "max_buy_lots",
+                "claimed_value": 834
+              },
+              {
+                "instrument": "SH600518",
+                "field": "rank",
+                "claimed_value": 2
+              },
+              {
+                "instrument": "SH600518",
+                "field": "ret_5d",
+                "claimed_value": -0.025796685449929413
+              },
+              {
+                "instrument": "SH600518",
+                "field": "vol_20d_ann",
+                "claimed_value": 0.6826810552388198
+              },
+              {
+                "instrument": "SH600703",
+                "field": "close_cny",
+                "claimed_value": 10.479999434003577
+              },
+              {
+                "instrument": "SH600703",
+                "field": "max_buy_lots",
+                "claimed_value": 239
+              },
+              {
+                "instrument": "SZ002252",
+                "field": "close_cny",
+                "claimed_value": 6.19999939744065
+              },
+              {
+                "instrument": "SZ002252",
+                "field": "max_buy_lots",
+                "claimed_value": 404
+              },
+              {
+                "instrument": "SZ300072",
+                "field": "close_cny",
+                "claimed_value": 7.719999796414439
+              },
+              {
+                "instrument": "SZ300072",
+                "field": "max_buy_lots",
+                "claimed_value": 325
+              }
+            ],
+            "audit": {
+              "n_claims": 19,
+              "n_errors": 0,
+              "checks": [
+                {
+                  "instrument": "SH600219",
+                  "field": "held_lots",
+                  "claimed_value": 710,
+                  "observed": 710,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600219",
+                  "field": "max_sell_lots",
+                  "claimed_value": 710,
+                  "observed": 710,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600219",
+                  "field": "rank",
+                  "claimed_value": 190,
+                  "observed": 190,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600219",
+                  "field": "score",
+                  "claimed_value": -0.3650221742902566,
+                  "observed": -0.3650221742902566,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "rank",
+                  "claimed_value": 1,
+                  "observed": 1,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "score",
+                  "claimed_value": 2.8978323946902087,
+                  "observed": 2.8978323946902087,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "ret_5d",
+                  "claimed_value": 0.010067134469748718,
+                  "observed": 0.010067134469748718,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "vol_20d_ann",
+                  "claimed_value": 0.12889574413621432,
+                  "observed": 0.12889574413621432,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "close_cny",
+                  "claimed_value": 3.0100001281694886,
+                  "observed": 3.0100001281694886,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH601899",
+                  "field": "max_buy_lots",
+                  "claimed_value": 834,
+                  "observed": 834,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600518",
+                  "field": "rank",
+                  "claimed_value": 2,
+                  "observed": 2,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600518",
+                  "field": "ret_5d",
+                  "claimed_value": -0.025796685449929413,
+                  "observed": -0.025796685449929413,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600518",
+                  "field": "vol_20d_ann",
+                  "claimed_value": 0.6826810552388198,
+                  "observed": 0.6826810552388198,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600703",
+                  "field": "close_cny",
+                  "claimed_value": 10.479999434003577,
+                  "observed": 10.479999434003577,
+                  "matched": true
+                },
+                {
+                  "instrument": "SH600703",
+                  "field": "max_buy_lots",
+                  "claimed_value": 239,
+                  "observed": 239,
+                  "matched": true
+                },
+                {
+                  "instrument": "SZ002252",
+                  "field": "close_cny",
+                  "claimed_value": 6.19999939744065,
+                  "observed": 6.19999939744065,
+                  "matched": true
+                },
+                {
+                  "instrument": "SZ002252",
+                  "field": "max_buy_lots",
+                  "claimed_value": 404,
+                  "observed": 404,
+                  "matched": true
+                },
+                {
+                  "instrument": "SZ300072",
+                  "field": "close_cny",
+                  "claimed_value": 7.719999796414439,
+                  "observed": 7.719999796414439,
+                  "matched": true
+                },
+                {
+                  "instrument": "SZ300072",
+                  "field": "max_buy_lots",
+                  "claimed_value": 325,
+                  "observed": 325,
+                  "matched": true
+                }
+              ],
+              "hallucination_rate": 0.0,
+              "grounding_score": 1.0
+            }
+          },
+          "portfolio_risk": {
+            "as_of": "2019-02-01",
+            "current": {
+              "equity_exposure": 0.1534278945468077,
+              "weights": {
+                "SH600219": 0.1534278945468077
+              },
+              "annualized_portfolio_vol": 0.027721865185327082,
+              "missing_vol": [],
+              "missing_pairs": [],
+              "volatility_status": "estimated",
+              "largest_name_weight": 0.1534278945468077,
+              "equity_sleeve_hhi": 1.0,
+              "weighted_mean_abs_correlation": null
+            },
+            "proposed": {
+              "equity_exposure": 0.389571786262687,
+              "weights": {
+                "SH601899": 0.14993647005683847,
+                "SH600703": 0.07934975955889383,
+                "SZ002252": 0.08029819134550956,
+                "SZ300072": 0.07998736530144515
+              },
+              "annualized_portfolio_vol": 0.08031829594476007,
+              "missing_vol": [],
+              "missing_pairs": [],
+              "volatility_status": "estimated",
+              "largest_name_weight": 0.14993647005683847,
+              "equity_sleeve_hhi": 0.2742581282248115,
+              "weighted_mean_abs_correlation": 0.1532958004948223
+            },
+            "volatility_model": "20-session annualized volatilities and 60-session return correlations, each with at least 10 observations",
+            "industry_concentration": {
+              "status": "unavailable",
+              "reason": "no point-in-time industry classifications"
+            },
+            "drawdown": -0.006323116351154456,
+            "drawdown_limit": 0.05,
+            "drawdown_limit_breached": false,
+            "drawdown_rule": {
+              "horizon_sessions": 20,
+              "vol_multiple": 2.0,
+              "floor": 0.05,
+              "ceiling": 0.2
+            }
+          },
+          "risk": {
+            "portfolio_equity_cap": 0.4,
+            "drawdown_regime_action": "NORMAL",
+            "order_verdicts": [
+              {
+                "instrument": "SH600219",
+                "action": "APPROVE",
+                "approved_lots": 710,
+                "risk_reason": "Recommended exit; rank 190, score -0.3650, weakest holding. Sale removes low-conviction exposure and funds higher-ranked names."
+              },
+              {
+                "instrument": "SH601899",
+                "action": "APPROVE",
+                "approved_lots": 500,
+                "risk_reason": "High-conviction rank 1, score 2.8978, low 20d vol 12.9%; proposed weight 14.99% remains below 25% single-name cap and within lot cap 834."
+              },
+              {
+                "instrument": "SH600703",
+                "action": "APPROVE",
+                "approved_lots": 76,
+                "risk_reason": "Rank 3 positive 5d return; drafted lot size is moderate and proposed weight 7.93%, within cash, lot and position limits."
+              },
+              {
+                "instrument": "SZ002252",
+                "action": "APPROVE",
+                "approved_lots": 130,
+                "risk_reason": "Rank 4 with low portfolio correlation; drafted size keeps proposed weight 8.03%, within limits despite negative 5d return."
+              },
+              {
+                "instrument": "SZ300072",
+                "action": "APPROVE",
+                "approved_lots": 104,
+                "risk_reason": "Rank 5; drafted size keeps proposed weight 8.00%, within limits, though high vol and correlation with SH600703 warrant monitoring."
+              }
+            ],
+            "risk_assessment": {
+              "volatility": "Estimated, not point-in-time exact: current annualized portfolio vol 2.77%, proposed 8.03%, still low and consistent with constructive low-vol regime. Missing current weighted mean absolute correlation; proposed value 0.1533.",
+              "concentration": "Proposed largest name weight 14.99% is below 25% cap; equity sleeve HHI 0.274. Industry concentration is unavailable because no point-in-time classifications are supplied.",
+              "drawdown": "Observed drawdown -0.63%, not breaching the 5% limit; drawdown_rule ceiling 20%/floor 5% over 20 sessions is not triggered, so regime action is NORMAL."
+            },
+            "overall_risk_note": "Approve drafted orders as sized: exiting SH600219 and rotating into higher-ranked names raises equity exposure to about 38.96%, within the 30%-50% recommended band and under the 40% cap. Risk is moderate and acceptable; key missing measures are point-in-time industry concentration and current correlation breadth, with volatility/correlation estimates based on limited sessions."
+          }
+        },
+        "audit": {
+          "n_claims": 81,
+          "n_errors": 0,
+          "checks": [
+            {
+              "instrument": "SH601899",
+              "field": "rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "score",
+              "claimed_value": 2.8978323946902087,
+              "observed": 2.8978323946902087,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "ret_5d",
+              "claimed_value": 0.010067134469748718,
+              "observed": 0.010067134469748718,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.12889574413621432,
+              "observed": 0.12889574413621432,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "ret_5d",
+              "claimed_value": -0.025796685449929413,
+              "observed": -0.025796685449929413,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.6826810552388198,
+              "observed": 0.6826810552388198,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "rank",
+              "claimed_value": 190,
+              "observed": 190,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "score",
+              "claimed_value": -0.3650221742902566,
+              "observed": -0.3650221742902566,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "held_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "holding_weight",
+              "claimed_value": 0.1534278945468077,
+              "observed": 0.1534278945468077,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "score",
+              "claimed_value": 2.8978323946902087,
+              "observed": 2.8978323946902087,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "ret_5d",
+              "claimed_value": 0.010067134469748718,
+              "observed": 0.010067134469748718,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.12889574413621432,
+              "observed": 0.12889574413621432,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "close_cny",
+              "claimed_value": 3.0100001281694886,
+              "observed": 3.0100001281694886,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "score",
+              "claimed_value": 2.640798754983627,
+              "observed": 2.640798754983627,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "ret_5d",
+              "claimed_value": -0.025796685449929413,
+              "observed": -0.025796685449929413,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.6826810552388198,
+              "observed": 0.6826810552388198,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "rank",
+              "claimed_value": 190,
+              "observed": 190,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "score",
+              "claimed_value": -0.3650221742902566,
+              "observed": -0.3650221742902566,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "held_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "holding_weight",
+              "claimed_value": 0.1534278945468077,
+              "observed": 0.1534278945468077,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "ret_5d",
+              "claimed_value": -0.013636329122574287,
+              "observed": -0.013636329122574287,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "score",
+              "claimed_value": 2.8978323946902087,
+              "observed": 2.8978323946902087,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "ret_5d",
+              "claimed_value": 0.010067134469748718,
+              "observed": 0.010067134469748718,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.12889574413621432,
+              "observed": 0.12889574413621432,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "previous_rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "previous_score",
+              "claimed_value": 2.8110329717908424,
+              "observed": 2.8110329717908424,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "close_cny",
+              "claimed_value": 3.0100001281694886,
+              "observed": 3.0100001281694886,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "max_buy_lots",
+              "claimed_value": 834,
+              "observed": 834,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "score",
+              "claimed_value": 2.640798754983627,
+              "observed": 2.640798754983627,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "ret_5d",
+              "claimed_value": -0.025796685449929413,
+              "observed": -0.025796685449929413,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.6826810552388198,
+              "observed": 0.6826810552388198,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "previous_rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "previous_score",
+              "claimed_value": 2.8110329717908424,
+              "observed": 2.8110329717908424,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "rank",
+              "claimed_value": 190,
+              "observed": 190,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "score",
+              "claimed_value": -0.3650221742902566,
+              "observed": -0.3650221742902566,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "held_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "holding_weight",
+              "claimed_value": 0.1534278945468077,
+              "observed": 0.1534278945468077,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "ret_5d",
+              "claimed_value": -0.013636329122574287,
+              "observed": -0.013636329122574287,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "previous_rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "score",
+              "claimed_value": 2.8978323946902087,
+              "observed": 2.8978323946902087,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "previous_score",
+              "claimed_value": 2.8110329717908424,
+              "observed": 2.8110329717908424,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "ret_5d",
+              "claimed_value": 0.010067134469748718,
+              "observed": 0.010067134469748718,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.12889574413621432,
+              "observed": 0.12889574413621432,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "close_cny",
+              "claimed_value": 3.0100001281694886,
+              "observed": 3.0100001281694886,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "max_buy_lots",
+              "claimed_value": 834,
+              "observed": 834,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "score",
+              "claimed_value": 2.640798754983627,
+              "observed": 2.640798754983627,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "ret_5d",
+              "claimed_value": -0.025796685449929413,
+              "observed": -0.025796685449929413,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.6826810552388198,
+              "observed": 0.6826810552388198,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "rank",
+              "claimed_value": 190,
+              "observed": 190,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "score",
+              "claimed_value": -0.3650221742902566,
+              "observed": -0.3650221742902566,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "ret_5d",
+              "claimed_value": -0.013636329122574287,
+              "observed": -0.013636329122574287,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "held_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "holding_weight",
+              "claimed_value": 0.1534278945468077,
+              "observed": 0.1534278945468077,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "close_cny",
+              "claimed_value": 2.1700001308532832,
+              "observed": 2.1700001308532832,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "held_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "max_sell_lots",
+              "claimed_value": 710,
+              "observed": 710,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "rank",
+              "claimed_value": 190,
+              "observed": 190,
+              "matched": true
+            },
+            {
+              "instrument": "SH600219",
+              "field": "score",
+              "claimed_value": -0.3650221742902566,
+              "observed": -0.3650221742902566,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "rank",
+              "claimed_value": 1,
+              "observed": 1,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "score",
+              "claimed_value": 2.8978323946902087,
+              "observed": 2.8978323946902087,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "ret_5d",
+              "claimed_value": 0.010067134469748718,
+              "observed": 0.010067134469748718,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.12889574413621432,
+              "observed": 0.12889574413621432,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "close_cny",
+              "claimed_value": 3.0100001281694886,
+              "observed": 3.0100001281694886,
+              "matched": true
+            },
+            {
+              "instrument": "SH601899",
+              "field": "max_buy_lots",
+              "claimed_value": 834,
+              "observed": 834,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "rank",
+              "claimed_value": 2,
+              "observed": 2,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "ret_5d",
+              "claimed_value": -0.025796685449929413,
+              "observed": -0.025796685449929413,
+              "matched": true
+            },
+            {
+              "instrument": "SH600518",
+              "field": "vol_20d_ann",
+              "claimed_value": 0.6826810552388198,
+              "observed": 0.6826810552388198,
+              "matched": true
+            },
+            {
+              "instrument": "SH600703",
+              "field": "close_cny",
+              "claimed_value": 10.479999434003577,
+              "observed": 10.479999434003577,
+              "matched": true
+            },
+            {
+              "instrument": "SH600703",
+              "field": "max_buy_lots",
+              "claimed_value": 239,
+              "observed": 239,
+              "matched": true
+            },
+            {
+              "instrument": "SZ002252",
+              "field": "close_cny",
+              "claimed_value": 6.19999939744065,
+              "observed": 6.19999939744065,
+              "matched": true
+            },
+            {
+              "instrument": "SZ002252",
+              "field": "max_buy_lots",
+              "claimed_value": 404,
+              "observed": 404,
+              "matched": true
+            },
+            {
+              "instrument": "SZ300072",
+              "field": "close_cny",
+              "claimed_value": 7.719999796414439,
+              "observed": 7.719999796414439,
+              "matched": true
+            },
+            {
+              "instrument": "SZ300072",
+              "field": "max_buy_lots",
+              "claimed_value": 325,
+              "observed": 325,
+              "matched": true
+            }
+          ],
+          "hallucination_rate": 0.0,
+          "grounding_score": 1.0
+        },
+        "target_exposure": 0.389571786262687
+      },
+      "orders": [
+        {
+          "instrument": "SH600219",
+          "side": "sell",
+          "quantity_lots": 710,
+          "status": "filled",
+          "filled_shares": 71000.0,
+          "filled_adjusted_amount": 55273.092008325984,
+          "execution_factor": 1.2845309972763062,
+          "fill_price_cny": 2.2100000306252365,
+          "trade_value_cny": 156910.0021743918,
+          "fee_cny": 235.3650032615877,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH601899",
+          "side": "buy",
+          "quantity_lots": 500,
+          "status": "filled",
+          "filled_shares": 50000.0,
+          "filled_adjusted_amount": 361399.528960973,
+          "execution_factor": 0.13835103809833527,
+          "fill_price_cny": 3.049999994614727,
+          "trade_value_cny": 152499.99973073637,
+          "fee_cny": 76.24999986536818,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SH600703",
+          "side": "buy",
+          "quantity_lots": 76,
+          "status": "filled",
+          "filled_shares": 7600.0,
+          "filled_adjusted_amount": 3855.15043743481,
+          "execution_factor": 1.9713886976242065,
+          "fill_price_cny": 10.90999997762621,
+          "trade_value_cny": 82915.9998299592,
+          "fee_cny": 41.4579999149796,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ002252",
+          "side": "buy",
+          "quantity_lots": 130,
+          "status": "filled",
+          "filled_shares": 13000.0,
+          "filled_adjusted_amount": 1910.1815224054337,
+          "execution_factor": 6.805635929107666,
+          "fill_price_cny": 6.359999924329756,
+          "trade_value_cny": 82679.99901628683,
+          "fee_cny": 41.33999950814342,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        },
+        {
+          "instrument": "SZ300072",
+          "side": "buy",
+          "quantity_lots": 104,
+          "status": "filled",
+          "filled_shares": 10400.0,
+          "filled_adjusted_amount": 26119.285929633046,
+          "execution_factor": 0.3981732130050659,
+          "fill_price_cny": 7.980000113768401,
+          "trade_value_cny": 82992.00118319137,
+          "fee_cny": 41.49600059159569,
+          "rejection_reason": null,
+          "exchange_submitted": true
+        }
+      ],
+      "execution_date": "2019-02-11",
+      "account_before": {
+        "cash_cny": 850115.1145793109,
+        "equity_cny": 1004185.123869894,
+        "holdings": {
+          "SH600219": {
+            "shares": 71000.0,
+            "adjusted_amount": 55273.092008325984,
+            "value_cny": 154070.0092905831
+          }
+        }
+      },
+      "account_after": {
+        "cash_cny": 605501.2079903872,
+        "equity_cny": 1006589.207750561,
+        "holdings": {
+          "SH600703": {
+            "shares": 7600.0,
+            "adjusted_amount": 3855.15043743481,
+            "value_cny": 82915.9998299592
+          },
+          "SH601899": {
+            "shares": 50000.0,
+            "adjusted_amount": 361399.528960973,
+            "value_cny": 152499.99973073637
+          },
+          "SZ002252": {
+            "shares": 13000.0,
+            "adjusted_amount": 1910.181522405434,
+            "value_cny": 82679.99901628683
+          },
+          "SZ300072": {
+            "shares": 10400.0,
+            "adjusted_amount": 26119.285929633046,
+            "value_cny": 82992.00118319137
+          }
+        }
+      },
+      "risk_execution": {
+        "cap": 0.4,
+        "actual_exposure": 0.398462447910097,
+        "actual_excess": 0.0,
+        "execution_status": "within_cap",
+        "reasons": []
+      }
+    },
+    "fill": {
+      "instrument": "SH600219",
+      "side": "sell",
+      "quantity_lots": 710,
+      "status": "filled",
+      "filled_shares": 71000.0,
+      "filled_adjusted_amount": 55273.092008325984,
+      "execution_factor": 1.2845309972763062,
+      "fill_price_cny": 2.2100000306252365,
+      "trade_value_cny": 156910.0021743918,
+      "fee_cny": 235.3650032615877,
+      "rejection_reason": null,
+      "exchange_submitted": true
+    }
+  },
+  "risk": {
+    "rule": "first_high_vol_risk_intervention",
+    "selected": {
+      "decision_date": "2019-03-01",
+      "execution_date": "2019-03-04",
+      "markout_end": "2019-04-01",
+      "vol_label": "HIGH_VOL_STRESS",
+      "portfolio_equity_cap": 0.55,
+      "previous_cap": 0.4,
+      "kind": "order",
+      "instrument": "SZ002450",
+      "side": "buy",
+      "draft_lots": 100,
+      "risk_approved_lots": 50,
+      "final_lots": 50,
+      "withheld_lots": 50,
+      "action": "SCALE_DOWN",
+      "risk_reason": "Rank 1 and high score, but 70.56% annualized vol plus +25% 5-day move and contested status warrant a smaller tactical position.",
+      "forward_20d_return": -0.1497092843055725,
+      "missing_reason": null,
+      "hypothetical_gross_risk_effect_cny": 5149.999108841285
+    }
+  }
+}

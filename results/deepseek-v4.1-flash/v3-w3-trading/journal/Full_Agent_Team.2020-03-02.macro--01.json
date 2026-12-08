@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-03-02.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.30580762943649886,\"drawdown\":-0.19638143866215685,\"recent_return_20d\":0.025317496893222602,\"regime\":{\"as_of_date\":\"2020-03-02\",\"breadth_above_ma20\":0.5966666666666667,\"cs_return_dispersion_5d\":0.06344607650400597,\"index_ret_20d\":0.10338195665512107,\"index_ret_5d\":-0.015284895012659061,\"index_ret_60d\":0.05369076010631102,\"limit_down_pct\":0.0,\"limit_up_pct\":0.03666666666666667,\"ma20_vs_ma60_ratio\":0.9968224230934669,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.2443807875625697,\"trend_label\":\"RANGE\",\"vol_label\":\"NORMAL_VOL\",\"vol_percentile_252d\":0.7083333333333334,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.1471395782088574,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Range/mixed regime: 20d index return is positive (+10.3%) but 5d is negative (-1.5%), MA20/MA60 is ~0.997, and breadth above MA20 is 59.7%. Annualized vol is 24.4% at the 70.8th percentile, with a -19.6% drawdown, so a defensive posture is warranted despite the NORMAL_VOL label.\",\"recommended_equity_band\":[0.25,0.4],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 416,
+    "completion_tokens": 584,
+    "total_tokens": 1000,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 461
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 416
+  },
+  "latency_ms": 3040.406,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Range/mixed regime: 20d index return is positive (+10.3%) but 5d is negative (-1.5%), MA20/MA60 is ~0.997, and breadth above MA20 is 59.7%. Annualized vol is 24.4% at the 70.8th percentile, with a -19.6% drawdown, so a defensive posture is warranted despite the NORMAL_VOL label.",
+    "recommended_equity_band": [
+      0.25,
+      0.4
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

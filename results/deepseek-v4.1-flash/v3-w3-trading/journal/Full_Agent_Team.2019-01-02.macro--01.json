@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-01-02.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.0,\"drawdown\":0.0,\"recent_return_20d\":0.0,\"regime\":{\"as_of_date\":\"2019-01-02\",\"breadth_above_ma20\":0.1388888888888889,\"cs_return_dispersion_5d\":0.039881910473746326,\"index_ret_20d\":-0.08936355629109471,\"index_ret_5d\":-0.02259891885755394,\"index_ret_60d\":-0.09765111434917473,\"limit_down_pct\":0.010067114093959731,\"limit_up_pct\":0.0,\"ma20_vs_ma60_ratio\":0.9837182482360244,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.14317008490406985,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.13293650793650794,\"vol_percentile_n\":252,\"volume_ratio_20d\":0.9769259853890271,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Defensive/weak range: breadth_above_ma20 is very low at 13.9%, index returns are negative over 5d/20d/60d (-2.3%/-8.9%/-9.8%), and MA20 is below MA60 (ratio 0.984). Limit-downs exceed limit-ups, though volatility is low (20d ann 14.3%, 13.3rd percentile) and trend label is RANGE, so recommend a low equity band with defensive bias.\",\"recommended_equity_band\":[0.15,0.30],\"defensive_bias\":true}",
+  "usage": {
+    "prompt_tokens": 402,
+    "completion_tokens": 989,
+    "total_tokens": 1391,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 850
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 402
+  },
+  "latency_ms": 4750.745,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Defensive/weak range: breadth_above_ma20 is very low at 13.9%, index returns are negative over 5d/20d/60d (-2.3%/-8.9%/-9.8%), and MA20 is below MA60 (ratio 0.984). Limit-downs exceed limit-ups, though volatility is low (20d ann 14.3%, 13.3rd percentile) and trend label is RANGE, so recommend a low equity band with defensive bias.",
+    "recommended_equity_band": [
+      0.15,
+      0.3
+    ],
+    "defensive_bias": true
+  },
+  "parse_error": null,
+  "validation_error": null
+}

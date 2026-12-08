@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2019-02-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.15342789454680772,\"drawdown\":-0.006323116351154456,\"recent_return_20d\":0.0014160939584526577,\"regime\":{\"as_of_date\":\"2019-02-01\",\"breadth_above_ma20\":0.6279863481228669,\"cs_return_dispersion_5d\":0.04008225444282988,\"index_ret_20d\":0.06967693036768097,\"index_ret_5d\":0.019761557461196455,\"index_ret_60d\":0.007911456270122796,\"limit_down_pct\":0.0,\"limit_up_pct\":0.01,\"ma20_vs_ma60_ratio\":0.9979694672711312,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.1402807980436949,\"trend_label\":\"RANGE\",\"vol_label\":\"LOW_VOL\",\"vol_percentile_252d\":0.057539682539682536,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.0745256988707894,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Range-bound but constructive: trend_label RANGE, MA20/MA60 0.998 slightly below 1, breadth 62.8% above MA20, index 20d return +6.97% vs 60d +0.79%, annualized vol 14.0% at 5.8th percentile, no limit-downs and 1% limit-ups; low-vol backdrop supports moderate equity exposure rather than defensive posture.\",\"recommended_equity_band\":[0.3,0.5],\"defensive_bias\":false}",
+  "usage": {
+    "prompt_tokens": 411,
+    "completion_tokens": 942,
+    "total_tokens": 1353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 819
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 411
+  },
+  "latency_ms": 4533.116,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Range-bound but constructive: trend_label RANGE, MA20/MA60 0.998 slightly below 1, breadth 62.8% above MA20, index 20d return +6.97% vs 60d +0.79%, annualized vol 14.0% at 5.8th percentile, no limit-downs and 1% limit-ups; low-vol backdrop supports moderate equity exposure rather than defensive posture.",
+    "recommended_equity_band": [
+      0.3,
+      0.5
+    ],
+    "defensive_bias": false
+  },
+  "parse_error": null,
+  "validation_error": null
+}

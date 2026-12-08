@@ -1,0 +1,42 @@
+{
+  "key": "Full_Agent_Team.2020-07-01.macro",
+  "role": "MACRO_ANALYST",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=MACRO_ANALYST\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn {regime_assessment:string,recommended_equity_band:[lower,upper],defensive_bias:bool}.\nEvidence:\n{\"current_exposure\":0.050597186914706604,\"drawdown\":-0.21725234845329122,\"recent_return_20d\":-0.00014008922804675805,\"regime\":{\"as_of_date\":\"2020-07-01\",\"breadth_above_ma20\":0.7811447811447811,\"cs_return_dispersion_5d\":0.0541961976542454,\"index_ret_20d\":0.06960878519607472,\"index_ret_5d\":0.035526168175398665,\"index_ret_60d\":0.1523590995127837,\"limit_down_pct\":0.0,\"limit_up_pct\":0.02,\"ma20_vs_ma60_ratio\":1.0337418696697664,\"macro_source\":\"market_microstructure_only\",\"market_vol_20d_ann\":0.12919001796794696,\"trend_label\":\"BULL_TREND\",\"vol_label\":\"NORMAL_VOL\",\"vol_percentile_252d\":0.37103174603174605,\"vol_percentile_n\":252,\"volume_ratio_20d\":1.4913485175187993,\"volume_ratio_basis\":\"adjusted_close_x_adjusted_volume_proxy\"}}",
+  "provider": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "is_llm": true,
+    "reasoning_effort": "high",
+    "json_mode": true,
+    "temperature": null
+  },
+  "raw_response": "{\"regime_assessment\":\"Bull trend with normal volatility: breadth above MA20 is 0.781, MA20/MA60 ratio is 1.034, index returns are positive across 5d/20d/60d (+3.55%/+6.96%/+15.24%), 20d annualized vol is 12.9% at the 37th percentile, and limit-down percentage is 0.0. Current exposure is only 5.06% with a -21.7% drawdown, but the supplied regime evidence is constructive and does not support a defensive bias.\",\"recommended_equity_band\":[0.6,0.8],\"defensive_bias\":false}",
+  "usage": {
+    "prompt_tokens": 414,
+    "completion_tokens": 1035,
+    "total_tokens": 1449,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 884
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 414
+  },
+  "latency_ms": 6027.404,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "regime_assessment": "Bull trend with normal volatility: breadth above MA20 is 0.781, MA20/MA60 ratio is 1.034, index returns are positive across 5d/20d/60d (+3.55%/+6.96%/+15.24%), 20d annualized vol is 12.9% at the 37th percentile, and limit-down percentage is 0.0. Current exposure is only 5.06% with a -21.7% drawdown, but the supplied regime evidence is constructive and does not support a defensive bias.",
+    "recommended_equity_band": [
+      0.6,
+      0.8
+    ],
+    "defensive_bias": false
+  },
+  "parse_error": null,
+  "validation_error": null
+}
