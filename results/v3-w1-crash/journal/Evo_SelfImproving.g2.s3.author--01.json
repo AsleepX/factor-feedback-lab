@@ -1,0 +1,50 @@
+{
+  "key": "Evo_SelfImproving.g2.s3.author",
+  "role": "FACTOR_RESEARCHER",
+  "policy_version": "v0",
+  "attempt": 1,
+  "prompt": "ROLE=FACTOR_RESEARCHER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn exactly {tree, hypothesis, change}, with a new causal AST and two short nonempty strings. Use {field: name} leaves. Operators use {op,arg} or {op,left,right}; window operators add integer window up to 60 (lag/delta/return >=1, corr/cov/skew >=5, other rolling >=2). Maximum depth 6 and 25 nodes. Use only supplied parents, diagnostics and policy. For crossover combine economic mechanisms of both parents. For explore target an empty niche.\nEvidence:\n{\"candidate_number\":8,\"dev_bounds\":[\"2011-01-04\",\"2013-12-31\"],\"dsl\":{\"arg_window\":[\"delta\",\"ema\",\"lag\",\"mean\",\"return\",\"skew\",\"std\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"binary_left_right\":[\"add\",\"div\",\"max2\",\"min2\",\"mul\",\"sub\"],\"example\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"fields\":[\"open\",\"high\",\"low\",\"close\",\"volume\"],\"left_right_window\":[\"corr\",\"cov\"],\"unary_arg\":[\"abs\",\"cs_rank\",\"cs_zscore\",\"log1p_abs\",\"neg\",\"sign\"]},\"final_diagnosis\":{\"actionable_directions\":[\"Residualize the signal against Evo_SelfImproving.g0.s2 each day, then measure residual 10- and 20-day rank IC and the change in pool returns after fees.\"],\"economic_diagnosis\":\"The signal correlates 0.952 with Evo_SelfImproving.g0.s2. Its positive 10- and 20-day rank IC may reflect predictive information the pool already captures.\",\"key_observations\":[{\"key\":\"pool_redundancy.max_abs_correlation\",\"value\":0.9518895562152606},{\"key\":\"ic_decay.decay_curve.10.rank_ic\",\"value\":0.03324020215891115},{\"key\":\"ic_decay.decay_curve.20.rank_ic\",\"value\":0.033435200419087346},{\"key\":\"benchmark_attribution.annual_fee_drag\",\"value\":0.022516792000720254}],\"primary_bottleneck\":\"redundant\"},\"generation\":2,\"occupied_cells\":[[\"high\",\"cross_sectional_composite\"],[\"high\",\"price_mom_rev\"],[\"high\",\"volume_price\"],[\"low\",\"volatility_risk\"],[\"mid\",\"volatility_risk\"]],\"operator\":\"explore\",\"parents\":[{\"error\":null,\"fitness\":0.41426070251495767,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"ema\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.08999308403069176}],\"policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"recent_development\":[{\"error\":null,\"fitness\":2.255950644451122,\"id\":\"Evo_SelfImproving.g0.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"turnover\":0.30801246629180373},{\"error\":null,\"fitness\":0.13948149026041626,\"id\":\"Evo_SelfImproving.g0.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"neg\"},\"turnover\":0.18519577999429482},{\"error\":null,\"fitness\":-0.5215477246000899,\"id\":\"Evo_SelfImproving.g0.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"turnover\":0.2974798735198867},{\"error\":null,\"fitness\":1.559691215458155,\"id\":\"Evo_SelfImproving.g1.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"mean\",\"window\":3},\"turnover\":0.3141592343888815},{\"error\":null,\"fitness\":-0.40547635203878885,\"id\":\"Evo_SelfImproving.g1.s2\",\"status\":\"ok\",\"tree\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"neg\"},\"op\":\"cs_rank\"},\"op\":\"mul\",\"right\":{\"arg\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"neg\"},\"op\":\"cs_rank\"}},\"turnover\":0.2888068463273012},{\"error\":null,\"fitness\":0.3590439367190082,\"id\":\"Evo_SelfImproving.g1.s3\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":5},\"op\":\"ema\",\"window\":15},\"op\":\"ts_rank\",\"window\":60},\"op\":\"neg\"},\"turnover\":0.3025558300676469},{\"error\":null,\"fitness\":0.41426070251495767,\"id\":\"Evo_SelfImproving.g2.s1\",\"status\":\"ok\",\"tree\":{\"arg\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"ema\",\"window\":10},\"op\":\"neg\"},\"turnover\":0.08999308403069176},{\"error\":null,\"fitness\":-0.6718958785096251,\"id\":\"Evo_SelfImproving.g2.s2\",\"status\":\"ok\",\"tree\":{\"arg\":{\"left\":{\"arg\":{\"arg\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"std\",\"window\":20},\"op\":\"cs_rank\"},\"op\":\"max2\",\"right\":{\"arg\":{\"left\":{\"arg\":{\"field\":\"close\"},\"op\":\"return\",\"window\":1},\"op\":\"corr\",\"right\":{\"field\":\"volume\"},\"window\":10},\"op\":\"cs_rank\"}},\"op\":\"neg\"},\"turnover\":0.31360707853614195}],\"slot\":3}",
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "is_llm": true,
+    "reasoning_effort": "low"
+  },
+  "raw_response": "{\n  \"tree\": {\n    \"op\": \"neg\",\n    \"arg\": {\n      \"op\": \"mean\",\n      \"window\": 40,\n      \"arg\": {\n        \"op\": \"div\",\n        \"left\": {\"field\": \"open\"},\n        \"right\": {\n          \"op\": \"lag\",\n          \"window\": 1,\n          \"arg\": {\"field\": \"close\"}\n        }\n      }\n    }\n  },\n  \"hypothesis\": \"Stocks with persistently negative overnight gaps may rebound over 10–20 days. A 40-day average targets the empty low-turnover price-reversal niche.\",\n  \"change\": \"Replace smoothed volatility, which correlated 0.952 with g0.s2, with overnight gap reversal. Test residual rank IC at both horizons and incremental pool returns after fees.\"\n}",
+  "usage": {
+    "input_tokens": 15221,
+    "cached_input_tokens": 12928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 175,
+    "reasoning_output_tokens": 0
+  },
+  "latency_ms": 11640.836,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "tree": {
+      "op": "neg",
+      "arg": {
+        "op": "mean",
+        "window": 40,
+        "arg": {
+          "op": "div",
+          "left": {
+            "field": "open"
+          },
+          "right": {
+            "op": "lag",
+            "window": 1,
+            "arg": {
+              "field": "close"
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": "Stocks with persistently negative overnight gaps may rebound over 10–20 days. A 40-day average targets the empty low-turnover price-reversal niche.",
+    "change": "Replace smoothed volatility, which correlated 0.952 with g0.s2, with overnight gap reversal. Test residual rank IC at both horizons and incremental pool returns after fees."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

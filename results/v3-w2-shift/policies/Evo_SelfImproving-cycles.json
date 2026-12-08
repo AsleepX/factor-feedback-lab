@@ -1,0 +1,161 @@
+[
+  {
+    "generation": 2,
+    "tested_version": "v0",
+    "policy_yield": 0.1905305622716279,
+    "parent_yield": null,
+    "rollback_event": false,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": -0.592835887170257,
+        "crossover": -0.6794718212838515,
+        "explore": -1.0523281068731474
+      },
+      "family_metrics": {
+        "price_mom_rev": {
+          "information_ratio": 0.36817790980529563,
+          "turnover": 0.17673197810374405
+        },
+        "cross_sectional_composite": {
+          "information_ratio": 0.4000637957246638,
+          "turnover": 0.22506856945539938
+        }
+      },
+      "critic_revisions": 1,
+      "revision_win_rate": 0.0,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g2.s2",
+          "operator": "crossover",
+          "delta_fitness": 0.31837821854008874
+        },
+        {
+          "id": "Evo_SelfImproving.g2.s1",
+          "operator": "exploit",
+          "delta_fitness": -0.37310693711304843
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g1.s2",
+          "operator": "crossover",
+          "delta_fitness": -1.6773218611077918
+        },
+        {
+          "id": "Evo_SelfImproving.g1.s3",
+          "operator": "explore",
+          "delta_fitness": -1.3496306318771842
+        }
+      ]
+    }
+  },
+  {
+    "generation": 4,
+    "tested_version": "v1",
+    "policy_yield": 0.018564697116006057,
+    "parent_yield": 0.1905305622716279,
+    "rollback_event": true,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": -1.0625843207153334,
+        "crossover": -0.9164973107270851,
+        "explore": -0.40478838702372677
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": 0.30854808145547435,
+          "turnover": 0.2053445846474158
+        },
+        "price_mom_rev": {
+          "information_ratio": 0.2196253998142528,
+          "turnover": 0.26494630378109557
+        }
+      },
+      "critic_revisions": 2,
+      "revision_win_rate": 0.0,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g3.s3",
+          "operator": "explore",
+          "delta_fitness": -0.40478838702372677
+        },
+        {
+          "id": "Evo_SelfImproving.g4.s3",
+          "operator": "crossover",
+          "delta_fitness": -0.5947521722730225
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g3.s1",
+          "operator": "exploit",
+          "delta_fitness": -1.3968618120871474
+        },
+        {
+          "id": "Evo_SelfImproving.g3.s2",
+          "operator": "crossover",
+          "delta_fitness": -1.2382424491811477
+        }
+      ]
+    }
+  },
+  {
+    "generation": 6,
+    "tested_version": "v2",
+    "policy_yield": 0.8278852868588426,
+    "parent_yield": 0.1905305622716279,
+    "rollback_event": false,
+    "active_version": "v2",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": 0.47632029450554314,
+        "crossover": -0.160128685256667,
+        "explore": -0.44894837570556545
+      },
+      "family_metrics": {
+        "cross_sectional_composite": {
+          "information_ratio": 0.6204199840127763,
+          "turnover": 0.2540812700961875
+        },
+        "volatility_risk": {
+          "information_ratio": 0.7657160439890324,
+          "turnover": 0.07416231077512629
+        }
+      },
+      "critic_revisions": 2,
+      "revision_win_rate": 0.5,
+      "most_improved": [
+        {
+          "id": "Evo_SelfImproving.g6.s1",
+          "operator": "exploit",
+          "delta_fitness": 1.4436194224998582
+        },
+        {
+          "id": "Evo_SelfImproving.g5.s2",
+          "operator": "crossover",
+          "delta_fitness": 0.5327241817102726
+        }
+      ],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g5.s3",
+          "operator": "explore",
+          "delta_fitness": -1.0027146673690601
+        },
+        {
+          "id": "Evo_SelfImproving.g6.s2",
+          "operator": "crossover",
+          "delta_fitness": -0.8529815522236066
+        }
+      ]
+    }
+  }
+]

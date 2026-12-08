@@ -1,0 +1,38 @@
+{
+  "hypothesis_priors": [
+    "Low-turnover volatility rankings are the strongest candidate for positive net returns.",
+    "Test whether smoothing preserves the volatility signal while reducing trading costs."
+  ],
+  "preferred_operators": [
+    "return",
+    "std",
+    "cs_rank",
+    "ema"
+  ],
+  "avoided_antipatterns": [
+    "Unscaled addition of volume and price",
+    "Selecting on gross returns without checking turnover costs"
+  ],
+  "diagnostic_playbook": [
+    "turnover_and_microstructure",
+    "benchmark_attribution",
+    "regime_stability",
+    "ic_decay",
+    "pool_redundancy"
+  ],
+  "critic_checklist": [
+    "Check units and reject constant signals.",
+    "Compare net returns and turnover with the parent.",
+    "Check whether gains persist across regimes.",
+    "Check redundancy against the existing pool."
+  ],
+  "selection_weights": {
+    "exploit": 0.6,
+    "crossover": 0.15,
+    "explore": 0.25
+  },
+  "meta_rationale": "Across six attempts, exploit had the smallest fitness loss (−0.211), ahead of explore (−1.394) and crossover (−1.874). Volatility risk merits priority because it paired the only positive family information ratio (0.207) with the lowest turnover (0.090).",
+  "expected_improvement_metric": "Next-cycle policy_yield will exceed the v0 baseline of 0.15596807118584127.",
+  "policy_version": "v1",
+  "parent_version": "v0"
+}

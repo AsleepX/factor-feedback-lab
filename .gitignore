@@ -10,3 +10,4 @@ data/
 runs/
 *.log
 scratch/
+/results/v3-*/.lock

@@ -1,0 +1,63 @@
+{
+  "key": "Evo_SelfImproving.meta.after4.v2",
+  "role": "META_EVOLVER",
+  "policy_version": "v1",
+  "attempt": 1,
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (a nonempty measurable prediction). Change at least one workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"Unscaled addition of volume and price\",\"Selecting on gross returns without checking turnover costs\"],\"critic_checklist\":[\"Check units and reject constant signals.\",\"Compare net returns and turnover with the parent.\",\"Check whether gains persist across regimes.\",\"Check redundancy against the existing pool.\"],\"diagnostic_playbook\":[\"turnover_and_microstructure\",\"benchmark_attribution\",\"regime_stability\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"Next-cycle policy_yield will exceed the v0 baseline of 0.15596807118584127.\",\"hypothesis_priors\":[\"Low-turnover volatility rankings are the strongest candidate for positive net returns.\",\"Test whether smoothing preserves the volatility signal while reducing trading costs.\"],\"meta_rationale\":\"Across six attempts, exploit had the smallest fitness loss (−0.211), ahead of explore (−1.394) and crossover (−1.874). Volatility risk merits priority because it paired the only positive family information ratio (0.207) with the lowest turnover (0.090).\",\"parent_version\":\"v0\",\"policy_version\":\"v1\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\",\"ema\"],\"selection_weights\":{\"crossover\":0.15,\"exploit\":0.6,\"explore\":0.25}},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.15596807118584127,\"rollback_event\":false,\"telemetry\":{\"attempts\":6,\"critic_revisions\":1,\"delta_fitness_by_operator\":{\"crossover\":-1.8737917887572468,\"exploit\":-0.21074010836921286,\"explore\":-1.3944076627432467},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.7129864670626472,\"turnover\":0.30120696243172157},\"price_mom_rev\":{\"information_ratio\":-0.2347487231166865,\"turnover\":0.2687304100887159},\"volatility_risk\":{\"information_ratio\":0.20671011601668315,\"turnover\":0.08999308403069176}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-2.661426996489911,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.896906707732114,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[{\"delta_fitness\":0.2747792122545414,\"id\":\"Evo_SelfImproving.g2.s1\",\"operator\":\"exploit\"},{\"delta_fitness\":-0.6962594289929671,\"id\":\"Evo_SelfImproving.g1.s1\",\"operator\":\"exploit\"}],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"},{\"active_version\":\"v1\",\"generation\":4,\"parent_yield\":0.15596807118584127,\"policy_yield\":0.16187378617446996,\"rollback_event\":false,\"telemetry\":{\"attempts\":6,\"critic_revisions\":5,\"delta_fitness_by_operator\":{\"crossover\":-1.3358958903072007,\"exploit\":-0.9319880976986445,\"explore\":null},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":-0.4744605696825278,\"turnover\":0.3027214217383701},\"volatility_risk\":{\"information_ratio\":0.36618583194181653,\"turnover\":0.0692860840979339}},\"invalid_or_duplicate_rate\":0.16666666666666663,\"most_degraded\":[{\"delta_fitness\":-2.789669957503416,\"id\":\"Evo_SelfImproving.g3.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.0667998657091813,\"id\":\"Evo_SelfImproving.g3.s1\",\"operator\":\"exploit\"}],\"most_improved\":[{\"delta_fitness\":0.11787817688901475,\"id\":\"Evo_SelfImproving.g4.s3\",\"operator\":\"crossover\"},{\"delta_fitness\":-0.7631046140329008,\"id\":\"Evo_SelfImproving.g4.s1\",\"operator\":\"exploit\"}],\"revision_win_rate\":0.2},\"tested_version\":\"v1\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "provider": {
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "is_llm": true,
+    "reasoning_effort": "low"
+  },
+  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Low-turnover volatility rankings remain the strongest family to refine.\",\n    \"Changing the smoothing horizon may improve net returns while preserving a distinct volatility signal.\"\n  ],\n  \"preferred_operators\": [\"return\", \"std\", \"cs_rank\", \"ema\"],\n  \"avoided_antipatterns\": [\n    \"Adding unscaled volume to price\",\n    \"Selecting on gross returns alone\",\n    \"Revising a candidate before checking validity and duplication\"\n  ],\n  \"diagnostic_playbook\": [\n    \"pool_redundancy\",\n    \"turnover_and_microstructure\",\n    \"ic_decay\",\n    \"regime_stability\",\n    \"benchmark_attribution\"\n  ],\n  \"critic_checklist\": [\n    \"Check units, signal variation and pool overlap before revision.\",\n    \"Name the failed diagnostic each revision targets.\",\n    \"Compare net returns and turnover with the parent.\",\n    \"Check whether gains persist across regimes.\"\n  ],\n  \"selection_weights\": {\n    \"exploit\": 0.60,\n    \"crossover\": 0.10,\n    \"explore\": 0.30\n  },\n  \"meta_rationale\": \"In v1, volatility risk recorded an information ratio of 0.366 at turnover of 0.069, supporting continued exploitation. Crossover averaged a larger fitness loss than exploit (−1.336 versus −0.932), and exploration had no reported v1 estimate. One of six attempts was invalid or duplicate, and only one of five revisions won. These rates motivate earlier screening and a specific diagnostic target for each revision.\",\n  \"expected_improvement_metric\": \"Next-cycle policy_yield will exceed the v1 value of 0.16187378617446996.\"\n}",
+  "usage": {
+    "input_tokens": 14857,
+    "cached_input_tokens": 12928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 366,
+    "reasoning_output_tokens": 0
+  },
+  "latency_ms": 15902.645,
+  "transport_error": null,
+  "transient": false,
+  "response": {
+    "hypothesis_priors": [
+      "Low-turnover volatility rankings remain the strongest family to refine.",
+      "Changing the smoothing horizon may improve net returns while preserving a distinct volatility signal."
+    ],
+    "preferred_operators": [
+      "return",
+      "std",
+      "cs_rank",
+      "ema"
+    ],
+    "avoided_antipatterns": [
+      "Adding unscaled volume to price",
+      "Selecting on gross returns alone",
+      "Revising a candidate before checking validity and duplication"
+    ],
+    "diagnostic_playbook": [
+      "pool_redundancy",
+      "turnover_and_microstructure",
+      "ic_decay",
+      "regime_stability",
+      "benchmark_attribution"
+    ],
+    "critic_checklist": [
+      "Check units, signal variation and pool overlap before revision.",
+      "Name the failed diagnostic each revision targets.",
+      "Compare net returns and turnover with the parent.",
+      "Check whether gains persist across regimes."
+    ],
+    "selection_weights": {
+      "exploit": 0.6,
+      "crossover": 0.1,
+      "explore": 0.3
+    },
+    "meta_rationale": "In v1, volatility risk recorded an information ratio of 0.366 at turnover of 0.069, supporting continued exploitation. Crossover averaged a larger fitness loss than exploit (−1.336 versus −0.932), and exploration had no reported v1 estimate. One of six attempts was invalid or duplicate, and only one of five revisions won. These rates motivate earlier screening and a specific diagnostic target for each revision.",
+    "expected_improvement_metric": "Next-cycle policy_yield will exceed the v1 value of 0.16187378617446996."
+  },
+  "parse_error": null,
+  "validation_error": null
+}

@@ -1,0 +1,36 @@
+{
+  "hypothesis_priors": [
+    "Test whether smoothing composite ranks reduces turnover while preserving information ratio.",
+    "Use lower-turnover price momentum and reversal signals as cost benchmarks."
+  ],
+  "preferred_operators": [
+    "cs_rank",
+    "ema",
+    "return",
+    "lag"
+  ],
+  "avoided_antipatterns": [
+    "Adding unscaled volume to price",
+    "Selecting composites on information ratio alone"
+  ],
+  "diagnostic_playbook": [
+    "turnover_and_microstructure",
+    "ic_decay",
+    "benchmark_attribution",
+    "pool_redundancy"
+  ],
+  "critic_checklist": [
+    "Compare turnover and cost-adjusted returns with the parent.",
+    "Check whether smoothing preserves rank predictiveness.",
+    "Check units, constant signals, and pool redundancy."
+  ],
+  "selection_weights": {
+    "exploit": 0.5,
+    "crossover": 0.35,
+    "explore": 0.15
+  },
+  "meta_rationale": "Across six attempts, exploit had the smallest mean fitness loss (−0.593) and explore the largest (−1.052). Crossover produced both the best gain (+0.318) and the worst loss (−1.677), supporting a moderate weight. Turnover is the first diagnostic because composites had higher information ratio than price momentum and reversal (0.400 vs 0.368) alongside higher turnover (0.225 vs 0.177).",
+  "expected_improvement_metric": "Next-cycle policy_yield exceeds the v0 baseline of 0.1905305622716279.",
+  "policy_version": "v1",
+  "parent_version": "v0"
+}
