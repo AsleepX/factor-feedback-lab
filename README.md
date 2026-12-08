@@ -7,6 +7,55 @@
 | 自主研究与交易 | 研究员编写和改写表达式，评审员选择诊断工具，组合经理指定证券、买卖方向和整数手数。Qlib 执行通过校验的指令。 | [实验协议](docs/AUTORESEARCH.md) · [配置](configs/autoresearch.json) · [研究代码](src/factorlab/program_research.py) · [订单执行](src/factorlab/order_execution.py) |
 | 等预算反馈对照 | 在相同的候选机会下，比较真实反馈、错配反馈、无指标与随机搜索。由固定规则将选定的因子转换为订单。 | [实验协议](docs/PROTOCOL.md) · [首次模型实验](results/first-run/README.md) |
 
+## v3 双层因子研究与交易团队
+
+v3 先在开发集迭代因子和研究策略，再用验证集选出单因子与低相关组合。系统把候选档案、研究策略和组合权重写入带 SHA-256 的冻结文件。样本外运行使用同一冻结信号和月度交易日历，比较沪深 300 指数、固定排名、匹配目标仓位的排名规则、单个组合经理与完整团队。[执行方案](gemini_factor.md) · [实现与命令入口](src/factorlab/v3/cli.py)
+
+### 助教快速复现
+
+准备含 `calendars/day.txt`、`instruments/csi300.txt` 和 `features/` 的原始课程行情，设置下面的路径。建议使用 Python 3.12。三个关键数值依赖和 SciPy 版本与归档一致时，可以同时验证 v1、v2、v3。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . pandas==2.2.3 numpy==2.5.3 scipy==1.18.1
+export QLIB_DATA_DIR="/path/to/cn_data"
+export PYTHONHASHSEED=0
+
+factorlab-v3 run --config configs/v3_demo.json --provider demo --output runs/v3-demo
+factorlab-v3 replay --evidence runs/v3-demo --output runs/verify-v3-demo
+python -m unittest discover -s tests -v
+```
+
+小窗口 demo 使用课程行情和确定性角色响应，覆盖提案修订、策略更新、队内辩论、独立风控及费用压力测试。回放从日志读取已记录的响应，重算因子、下单、成交与净值。结果见输出目录的 `README.md`，核对结果见回放目录的 `verification.json`。仅核验安装与执行接口时，`python -m unittest discover -s tests -p test_v3_end_to_end_demo.py -v` 会自行创建小型 Qlib 测试行情。
+
+助教可从以下固定版本获取与归档完全一致的课程行情。先验证下载文件的 SHA-256，再解压到数据目录。审计命令会继续核对历史成分文件和指数收盘价的指纹。[市场数据发布页](https://github.com/SunsetWolf/qlib_dataset/releases/tag/v2)
+
+```bash
+curl -fL https://github.com/SunsetWolf/qlib_dataset/releases/download/v2/qlib_data_cn_1d_latest.zip -o /tmp/factorlab-cn.zip
+printf '%s  %s\n' 8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41 /tmp/factorlab-cn.zip | shasum -a 256 -c - && unzip /tmp/factorlab-cn.zip -d data/cn_data
+export QLIB_DATA_DIR="$PWD/data/cn_data"
+```
+
+```bash
+factorlab-v3 audit-data --config configs/v3_w3_main.json --output runs/v3-data-audit
+python -m factorlab.replay --evidence results/first-run --output runs/verify-v1
+factorlab-auto replay --evidence results/autoresearch-v2 --output runs/verify-v2
+```
+
+### 实验命令
+
+`research` 运行开发集进化与验证集冻结。`evaluate` 另行计算冻结策略的样本外结果与费用敏感性。`trade --frozen-from` 使用既有研究归档运行交易团队。`run` 按配置串联所有阶段。`stress` 重新撮合各档费率。每项运行使用独立输出目录，网络中断后以相同命令和目录重试，日志会复用已完成的请求。
+
+```bash
+factorlab-v3 evaluate --config configs/v3_w3_main.json --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/w3-ablation
+factorlab-v3 trade --frozen-from runs/w3-ablation --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/w3-trading
+factorlab-v3 run --config configs/v3_w1_crash.json --provider codex --model gpt-6.2-astra --output runs/w1
+factorlab-v3 run --config configs/v3_w2_shift.json --provider codex --model gpt-6.2-astra --output runs/w2
+```
+
+已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
+
 ## 期末论文与复现材料
 
 [中文论文 PDF](docs/期末论文/基于沪深300的多智能体因子研究与调仓决策（课程报告单栏版）.pdf) · [可下载的 LaTeX 源码包](docs/期末论文/期末论文_课程报告单栏版_LaTeX源码.zip) · [逐章源码与编译说明](docs/期末论文/课程报告单栏版/README.md)
