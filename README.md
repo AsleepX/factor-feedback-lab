@@ -69,6 +69,18 @@ factorlab-v3 run --config configs/v3_w2_shift.json --provider codex --model gpt-
 
 已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
 
+### 核对已归档的账户、图表与论文数值
+
+账户核对器直接读取原始 Qlib 价格和复权因子，逐笔复算费用、非现金零碎股调整和日终资产，并检查三档成本、收益归因及风控干预的 20 日估值。下面的制图、表格和编译命令需要四份通过回放的正式归档。编译使用包含中文字体的 TeX Live、XeLaTeX 和 latexmk。
+
+```bash
+python scripts/verify_v3_accounts.py --trading results/v3-w3-trading --research results/v3-w3-ablation --data "$QLIB_DATA_DIR"
+python scripts/v3_figures.py --research results/v3-w3-ablation --trading results/v3-w3-trading --cross-window results/v3-w1-crash --cross-window results/v3-w2-shift --output 'docs/期末论文/课程报告单栏版/figures' --format pdf
+python scripts/verify_paper_numbers.py --write
+python scripts/verify_paper_numbers.py --check
+python scripts/build_v3_paper.py
+```
+
 ## 期末论文与复现材料
 
 [中文论文 PDF](docs/期末论文/基于沪深300的多智能体因子研究与调仓决策（课程报告单栏版）.pdf) · [可下载的 LaTeX 源码包](docs/期末论文/期末论文_课程报告单栏版_LaTeX源码.zip) · [逐章源码与编译说明](docs/期末论文/课程报告单栏版/README.md)
