@@ -3,58 +3,61 @@
   "role": "META_EVOLVER",
   "policy_version": "v0",
   "attempt": 1,
-  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (a nonempty measurable prediction). Change at least one workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.1905305622716279,\"rollback_event\":false,\"telemetry\":{\"attempts\":6,\"critic_revisions\":1,\"delta_fitness_by_operator\":{\"crossover\":-0.6794718212838515,\"exploit\":-0.592835887170257,\"explore\":-1.0523281068731474},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.4000637957246638,\"turnover\":0.22506856945539938},\"price_mom_rev\":{\"information_ratio\":0.36817790980529563,\"turnover\":0.17673197810374405}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-1.6773218611077918,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.3496306318771842,\"id\":\"Evo_SelfImproving.g1.s3\",\"operator\":\"explore\"}],\"most_improved\":[{\"delta_fitness\":0.31837821854008874,\"id\":\"Evo_SelfImproving.g2.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-0.37310693711304843,\"id\":\"Evo_SelfImproving.g2.s1\",\"operator\":\"exploit\"}],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"},{\"active_version\":\"v0\",\"generation\":4,\"parent_yield\":0.1905305622716279,\"policy_yield\":0.018564697116006057,\"rollback_event\":true,\"telemetry\":{\"attempts\":6,\"critic_revisions\":2,\"delta_fitness_by_operator\":{\"crossover\":-0.9164973107270851,\"exploit\":-1.0625843207153334,\"explore\":-0.40478838702372677},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.30854808145547435,\"turnover\":0.2053445846474158},\"price_mom_rev\":{\"information_ratio\":0.2196253998142528,\"turnover\":0.26494630378109557}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-1.3968618120871474,\"id\":\"Evo_SelfImproving.g3.s1\",\"operator\":\"exploit\"},{\"delta_fitness\":-1.2382424491811477,\"id\":\"Evo_SelfImproving.g3.s2\",\"operator\":\"crossover\"}],\"most_improved\":[{\"delta_fitness\":-0.40478838702372677,\"id\":\"Evo_SelfImproving.g3.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-0.5947521722730225,\"id\":\"Evo_SelfImproving.g4.s3\",\"operator\":\"crossover\"}],\"revision_win_rate\":0.0},\"tested_version\":\"v1\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
+  "prompt": "ROLE=META_EVOLVER\nUse only the supplied evidence. Do not access files, tools, or external sources. Return one JSON object with unique keys and finite values. Give concise conclusions and evidence in the requested fields.\nResponse requirements:\nReturn a replacement for the mutable fields only: hypothesis_priors (1-5 short strings), preferred_operators (list of permitted AST operators), avoided_antipatterns, diagnostic_playbook (ordered tool names), critic_checklist (short lists of strings), selection_weights (three finite positive weights exploit, crossover, explore summing to 1), meta_rationale (explain an observed telemetry statistic), expected_improvement_metric (exactly 'policy_yield_above_parent' or 'lower_invalid_or_duplicate_rate'), and evidence (an object {key,value} citing an exact number from latest_measures). Change a workflow field.\nEvidence:\n{\"current_policy\":{\"avoided_antipatterns\":[\"unscaled addition of volume and price\"],\"critic_checklist\":[\"Check units, constant signals, redundancy, and transaction costs.\"],\"diagnostic_playbook\":[\"benchmark_attribution\",\"ic_decay\",\"pool_redundancy\"],\"expected_improvement_metric\":\"policy_yield\",\"hypothesis_priors\":[\"Seek stable net ranking returns after turnover costs.\"],\"meta_rationale\":\"Registered initial policy\",\"parent_version\":null,\"policy_version\":\"v0\",\"preferred_operators\":[\"return\",\"std\",\"cs_rank\"],\"selection_weights\":{\"crossover\":0.3333333333333333,\"exploit\":0.3333333333333333,\"explore\":0.3333333333333333}},\"latest_measures\":{\"attempts\":6,\"critic_revisions\":3,\"invalid_or_duplicate_rate\":0.0,\"policy_yield\":0.12267532345380017},\"permitted_operators\":[\"abs\",\"add\",\"corr\",\"cov\",\"cs_rank\",\"cs_zscore\",\"delta\",\"div\",\"ema\",\"lag\",\"log1p_abs\",\"max2\",\"mean\",\"min2\",\"mul\",\"neg\",\"return\",\"sign\",\"skew\",\"std\",\"sub\",\"ts_argmax\",\"ts_argmin\",\"ts_max\",\"ts_min\",\"ts_rank\"],\"policy_cycles\":[{\"active_version\":\"v0\",\"generation\":2,\"parent_yield\":null,\"policy_yield\":0.18250877640309338,\"rollback_event\":false,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":2,\"delta_fitness_by_operator\":{\"crossover\":-1.9717571307982933,\"exploit\":-0.5218831701590867,\"explore\":-0.7647733115535792},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.4129743856315351,\"turnover\":0.1704920352470389},\"price_mom_rev\":{\"information_ratio\":0.37342733682378565,\"turnover\":0.28727525584685343},\"volatility_risk\":{\"information_ratio\":0.6461603732213346,\"turnover\":0.0439487508679216}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-2.8157170578199784,\"id\":\"Evo_SelfImproving.g1.s2\",\"operator\":\"crossover\"},{\"delta_fitness\":-1.1277972037766084,\"id\":\"Evo_SelfImproving.g2.s2\",\"operator\":\"crossover\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v0\"},{\"active_version\":\"v0\",\"generation\":4,\"parent_yield\":0.18250877640309338,\"policy_yield\":0.12267532345380017,\"prediction_check\":{\"achieved\":false,\"metric\":\"policy_yield_above_parent\",\"parent_value\":0.18250877640309338,\"value\":0.12267532345380017},\"rollback_event\":true,\"rollback_margin\":0.05,\"telemetry\":{\"attempts\":6,\"critic_revisions\":3,\"delta_fitness_by_operator\":{\"crossover\":-0.7934946823843574,\"exploit\":-0.6523690704462887,\"explore\":-1.1008368583264438},\"family_metrics\":{\"cross_sectional_composite\":{\"information_ratio\":0.27911874348254306,\"turnover\":0.21390425019088857},\"price_mom_rev\":{\"information_ratio\":0.40001721805063734,\"turnover\":0.2809748465740355},\"volume_price\":{\"information_ratio\":0.6258371831088895,\"turnover\":0.07817518060746231}},\"invalid_or_duplicate_rate\":0.0,\"most_degraded\":[{\"delta_fitness\":-1.8072956456754785,\"id\":\"Evo_SelfImproving.g4.s3\",\"operator\":\"explore\"},{\"delta_fitness\":-0.7934946823843574,\"id\":\"Evo_SelfImproving.g3.s2\",\"operator\":\"crossover\"}],\"most_improved\":[],\"revision_win_rate\":0.0},\"tested_version\":\"v1\"}],\"tools\":[\"benchmark_attribution\",\"ic_decay\",\"quintile_analysis\",\"regime_stability\",\"turnover_and_microstructure\",\"pool_redundancy\"]}",
   "provider": {
     "provider": "codex",
     "model": "gpt-6.2-astra",
     "is_llm": true,
-    "reasoning_effort": "low"
+    "reasoning_effort": "high"
   },
-  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Cross-sectional composites may retain their information-ratio advantage after turnover costs.\",\n    \"Smoothing price momentum and reversal signals may reduce turnover while preserving rank information.\"\n  ],\n  \"preferred_operators\": [\"cs_rank\", \"cs_zscore\", \"return\", \"ema\", \"std\"],\n  \"avoided_antipatterns\": [\n    \"Unscaled addition of volume and price\",\n    \"Accepting a revision without comparing its net fitness with its parent's\"\n  ],\n  \"diagnostic_playbook\": [\"turnover_and_microstructure\", \"ic_decay\", \"benchmark_attribution\", \"pool_redundancy\"],\n  \"critic_checklist\": [\n    \"Check units, constant signals, and pool redundancy.\",\n    \"Compare parent and revision on turnover and cost-adjusted fitness.\",\n    \"Check whether smoothing preserves rank IC at the target horizon.\"\n  ],\n  \"selection_weights\": {\"exploit\": 0.30, \"crossover\": 0.32, \"explore\": 0.38},\n  \"meta_rationale\": \"At generation 4, price momentum and reversal had higher turnover than composites (0.265 vs 0.205) and a lower information ratio (0.220 vs 0.309), motivating the cost check first. Exploration gets a modest preference because its mean fitness loss was smallest at generation 4 but largest at generation 2. None of the three critic revisions won.\",\n  \"expected_improvement_metric\": \"Next-cycle policy_yield exceeds the v0 baseline of 0.19053.\"\n}",
+  "raw_response": "{\n  \"hypothesis_priors\": [\n    \"Test whether low-turnover volume-price signals retain their ranking after costs.\",\n    \"Favor small changes to volatility signals and compare each variant with its parent.\"\n  ],\n  \"preferred_operators\": [\"cs_rank\", \"return\", \"std\", \"corr\"],\n  \"avoided_antipatterns\": [\"Adding raw volume to price\", \"Accepting higher turnover without a gain after costs\"],\n  \"diagnostic_playbook\": [\"turnover_and_microstructure\", \"benchmark_attribution\", \"ic_decay\", \"pool_redundancy\"],\n  \"critic_checklist\": [\"Check units and signal variation.\", \"Compare turnover and net performance with the parent.\", \"Check redundancy before selection.\"],\n  \"selection_weights\": {\"exploit\": 0.6, \"crossover\": 0.2, \"explore\": 0.2},\n  \"meta_rationale\": \"Yield fell from 0.18251 to 0.12268, triggering rollback. Exploit had the smallest fitness loss in both cycles, so it receives the largest weight. Volume-price led the latest families on both information ratio and low turnover, motivating an after-cost check first.\",\n  \"expected_improvement_metric\": \"policy_yield_above_parent\",\n  \"evidence\": {\"key\": \"policy_yield\", \"value\": 0.12267532345380017}\n}",
   "usage": {
-    "input_tokens": 14712,
+    "input_tokens": 14757,
     "cached_input_tokens": 12928,
     "cache_write_input_tokens": 0,
-    "output_tokens": 328,
+    "output_tokens": 291,
     "reasoning_output_tokens": 0
   },
-  "latency_ms": 14941.868,
+  "latency_ms": 16088.049,
   "transport_error": null,
   "transient": false,
   "response": {
     "hypothesis_priors": [
-      "Cross-sectional composites may retain their information-ratio advantage after turnover costs.",
-      "Smoothing price momentum and reversal signals may reduce turnover while preserving rank information."
+      "Test whether low-turnover volume-price signals retain their ranking after costs.",
+      "Favor small changes to volatility signals and compare each variant with its parent."
     ],
     "preferred_operators": [
       "cs_rank",
-      "cs_zscore",
       "return",
-      "ema",
-      "std"
+      "std",
+      "corr"
     ],
     "avoided_antipatterns": [
-      "Unscaled addition of volume and price",
-      "Accepting a revision without comparing its net fitness with its parent's"
+      "Adding raw volume to price",
+      "Accepting higher turnover without a gain after costs"
     ],
     "diagnostic_playbook": [
       "turnover_and_microstructure",
-      "ic_decay",
       "benchmark_attribution",
+      "ic_decay",
       "pool_redundancy"
     ],
     "critic_checklist": [
-      "Check units, constant signals, and pool redundancy.",
-      "Compare parent and revision on turnover and cost-adjusted fitness.",
-      "Check whether smoothing preserves rank IC at the target horizon."
+      "Check units and signal variation.",
+      "Compare turnover and net performance with the parent.",
+      "Check redundancy before selection."
     ],
     "selection_weights": {
-      "exploit": 0.3,
-      "crossover": 0.32,
-      "explore": 0.38
+      "exploit": 0.6,
+      "crossover": 0.2,
+      "explore": 0.2
     },
-    "meta_rationale": "At generation 4, price momentum and reversal had higher turnover than composites (0.265 vs 0.205) and a lower information ratio (0.220 vs 0.309), motivating the cost check first. Exploration gets a modest preference because its mean fitness loss was smallest at generation 4 but largest at generation 2. None of the three critic revisions won.",
-    "expected_improvement_metric": "Next-cycle policy_yield exceeds the v0 baseline of 0.19053."
+    "meta_rationale": "Yield fell from 0.18251 to 0.12268, triggering rollback. Exploit had the smallest fitness loss in both cycles, so it receives the largest weight. Volume-price led the latest families on both information ratio and low turnover, motivating an after-cost check first.",
+    "expected_improvement_metric": "policy_yield_above_parent",
+    "evidence": {
+      "key": "policy_yield",
+      "value": 0.12267532345380017
+    }
   },
   "parse_error": null,
   "validation_error": null

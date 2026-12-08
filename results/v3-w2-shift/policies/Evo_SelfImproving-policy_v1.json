@@ -1,36 +1,40 @@
 {
   "hypothesis_priors": [
-    "Test whether smoothing composite ranks reduces turnover while preserving information ratio.",
-    "Use lower-turnover price momentum and reversal signals as cost benchmarks."
+    "Low-turnover volatility ranks may improve net ranking returns.",
+    "Small changes to volatility lookbacks may preserve the family's turnover advantage."
   ],
   "preferred_operators": [
-    "cs_rank",
-    "ema",
     "return",
-    "lag"
+    "std",
+    "cs_rank"
   ],
   "avoided_antipatterns": [
     "Adding unscaled volume to price",
-    "Selecting composites on information ratio alone"
+    "Recombining parents without checking the child's fitness against both"
   ],
   "diagnostic_playbook": [
     "turnover_and_microstructure",
-    "ic_decay",
     "benchmark_attribution",
+    "regime_stability",
+    "ic_decay",
     "pool_redundancy"
   ],
   "critic_checklist": [
-    "Compare turnover and cost-adjusted returns with the parent.",
-    "Check whether smoothing preserves rank predictiveness.",
-    "Check units, constant signals, and pool redundancy."
+    "Check units and reject constant signals.",
+    "Compare turnover and net fitness with each parent.",
+    "Check rank stability across regimes and redundancy with the pool."
   ],
   "selection_weights": {
-    "exploit": 0.5,
-    "crossover": 0.35,
-    "explore": 0.15
+    "exploit": 0.6,
+    "crossover": 0.1,
+    "explore": 0.3
   },
-  "meta_rationale": "Across six attempts, exploit had the smallest mean fitness loss (−0.593) and explore the largest (−1.052). Crossover produced both the best gain (+0.318) and the worst loss (−1.677), supporting a moderate weight. Turnover is the first diagnostic because composites had higher information ratio than price momentum and reversal (0.400 vs 0.368) alongside higher turnover (0.225 vs 0.177).",
-  "expected_improvement_metric": "Next-cycle policy_yield exceeds the v0 baseline of 0.1905305622716279.",
+  "meta_rationale": "Across six attempts, crossover had the largest fitness loss and produced both of the most degraded candidates. Exploit had the smallest loss. Prioritize small edits to volatility factors, whose family had the highest information ratio and lowest turnover.",
+  "expected_improvement_metric": "policy_yield_above_parent",
+  "evidence": {
+    "key": "policy_yield",
+    "value": 0.18250877640309338
+  },
   "policy_version": "v1",
   "parent_version": "v0"
 }

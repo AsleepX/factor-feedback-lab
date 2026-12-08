@@ -1,37 +1,40 @@
 {
   "hypothesis_priors": [
-    "Cross-sectional composites may retain their information-ratio advantage after turnover costs.",
-    "Smoothing price momentum and reversal signals may reduce turnover while preserving rank information."
+    "Test whether low-turnover volume-price signals retain their ranking after costs.",
+    "Favor small changes to volatility signals and compare each variant with its parent."
   ],
   "preferred_operators": [
     "cs_rank",
-    "cs_zscore",
     "return",
-    "ema",
-    "std"
+    "std",
+    "corr"
   ],
   "avoided_antipatterns": [
-    "Unscaled addition of volume and price",
-    "Accepting a revision without comparing its net fitness with its parent's"
+    "Adding raw volume to price",
+    "Accepting higher turnover without a gain after costs"
   ],
   "diagnostic_playbook": [
     "turnover_and_microstructure",
-    "ic_decay",
     "benchmark_attribution",
+    "ic_decay",
     "pool_redundancy"
   ],
   "critic_checklist": [
-    "Check units, constant signals, and pool redundancy.",
-    "Compare parent and revision on turnover and cost-adjusted fitness.",
-    "Check whether smoothing preserves rank IC at the target horizon."
+    "Check units and signal variation.",
+    "Compare turnover and net performance with the parent.",
+    "Check redundancy before selection."
   ],
   "selection_weights": {
-    "exploit": 0.3,
-    "crossover": 0.32,
-    "explore": 0.38
+    "exploit": 0.6,
+    "crossover": 0.2,
+    "explore": 0.2
   },
-  "meta_rationale": "At generation 4, price momentum and reversal had higher turnover than composites (0.265 vs 0.205) and a lower information ratio (0.220 vs 0.309), motivating the cost check first. Exploration gets a modest preference because its mean fitness loss was smallest at generation 4 but largest at generation 2. None of the three critic revisions won.",
-  "expected_improvement_metric": "Next-cycle policy_yield exceeds the v0 baseline of 0.19053.",
+  "meta_rationale": "Yield fell from 0.18251 to 0.12268, triggering rollback. Exploit had the smallest fitness loss in both cycles, so it receives the largest weight. Volume-price led the latest families on both information ratio and low turnover, motivating an after-cost check first.",
+  "expected_improvement_metric": "policy_yield_above_parent",
+  "evidence": {
+    "key": "policy_yield",
+    "value": 0.12267532345380017
+  },
   "policy_version": "v2",
   "parent_version": "v0"
 }

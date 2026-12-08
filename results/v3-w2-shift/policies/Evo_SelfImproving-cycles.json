@@ -2,52 +2,46 @@
   {
     "generation": 2,
     "tested_version": "v0",
-    "policy_yield": 0.1905305622716279,
+    "policy_yield": 0.18250877640309338,
     "parent_yield": null,
+    "rollback_margin": 0.05,
     "rollback_event": false,
     "active_version": "v0",
     "telemetry": {
       "attempts": 6,
       "invalid_or_duplicate_rate": 0.0,
       "delta_fitness_by_operator": {
-        "exploit": -0.592835887170257,
-        "crossover": -0.6794718212838515,
-        "explore": -1.0523281068731474
+        "exploit": -0.5218831701590867,
+        "crossover": -1.9717571307982933,
+        "explore": -0.7647733115535792
       },
       "family_metrics": {
         "price_mom_rev": {
-          "information_ratio": 0.36817790980529563,
-          "turnover": 0.17673197810374405
+          "information_ratio": 0.37342733682378565,
+          "turnover": 0.28727525584685343
         },
         "cross_sectional_composite": {
-          "information_ratio": 0.4000637957246638,
-          "turnover": 0.22506856945539938
+          "information_ratio": 0.4129743856315351,
+          "turnover": 0.1704920352470389
+        },
+        "volatility_risk": {
+          "information_ratio": 0.6461603732213346,
+          "turnover": 0.0439487508679216
         }
       },
-      "critic_revisions": 1,
+      "critic_revisions": 2,
       "revision_win_rate": 0.0,
-      "most_improved": [
-        {
-          "id": "Evo_SelfImproving.g2.s2",
-          "operator": "crossover",
-          "delta_fitness": 0.31837821854008874
-        },
-        {
-          "id": "Evo_SelfImproving.g2.s1",
-          "operator": "exploit",
-          "delta_fitness": -0.37310693711304843
-        }
-      ],
+      "most_improved": [],
       "most_degraded": [
         {
           "id": "Evo_SelfImproving.g1.s2",
           "operator": "crossover",
-          "delta_fitness": -1.6773218611077918
+          "delta_fitness": -2.8157170578199784
         },
         {
-          "id": "Evo_SelfImproving.g1.s3",
-          "operator": "explore",
-          "delta_fitness": -1.3496306318771842
+          "id": "Evo_SelfImproving.g2.s2",
+          "operator": "crossover",
+          "delta_fitness": -1.1277972037766084
         }
       ]
     }
@@ -55,107 +49,109 @@
   {
     "generation": 4,
     "tested_version": "v1",
-    "policy_yield": 0.018564697116006057,
-    "parent_yield": 0.1905305622716279,
+    "policy_yield": 0.12267532345380017,
+    "parent_yield": 0.18250877640309338,
+    "rollback_margin": 0.05,
     "rollback_event": true,
     "active_version": "v0",
     "telemetry": {
       "attempts": 6,
       "invalid_or_duplicate_rate": 0.0,
       "delta_fitness_by_operator": {
-        "exploit": -1.0625843207153334,
-        "crossover": -0.9164973107270851,
-        "explore": -0.40478838702372677
+        "exploit": -0.6523690704462887,
+        "crossover": -0.7934946823843574,
+        "explore": -1.1008368583264438
+      },
+      "family_metrics": {
+        "price_mom_rev": {
+          "information_ratio": 0.40001721805063734,
+          "turnover": 0.2809748465740355
+        },
+        "cross_sectional_composite": {
+          "information_ratio": 0.27911874348254306,
+          "turnover": 0.21390425019088857
+        },
+        "volume_price": {
+          "information_ratio": 0.6258371831088895,
+          "turnover": 0.07817518060746231
+        }
+      },
+      "critic_revisions": 3,
+      "revision_win_rate": 0.0,
+      "most_improved": [],
+      "most_degraded": [
+        {
+          "id": "Evo_SelfImproving.g4.s3",
+          "operator": "explore",
+          "delta_fitness": -1.8072956456754785
+        },
+        {
+          "id": "Evo_SelfImproving.g3.s2",
+          "operator": "crossover",
+          "delta_fitness": -0.7934946823843574
+        }
+      ]
+    },
+    "prediction_check": {
+      "metric": "policy_yield_above_parent",
+      "value": 0.12267532345380017,
+      "parent_value": 0.18250877640309338,
+      "achieved": false
+    }
+  },
+  {
+    "generation": 6,
+    "tested_version": "v2",
+    "policy_yield": 0.0,
+    "parent_yield": 0.18250877640309338,
+    "rollback_margin": 0.05,
+    "rollback_event": true,
+    "active_version": "v0",
+    "telemetry": {
+      "attempts": 6,
+      "invalid_or_duplicate_rate": 0.0,
+      "delta_fitness_by_operator": {
+        "exploit": -0.75656805862947,
+        "crossover": -0.4357708374460021,
+        "explore": 0.18593159190461717
       },
       "family_metrics": {
         "cross_sectional_composite": {
-          "information_ratio": 0.30854808145547435,
-          "turnover": 0.2053445846474158
+          "information_ratio": 0.3264077788039157,
+          "turnover": 0.23179638953500586
         },
         "price_mom_rev": {
-          "information_ratio": 0.2196253998142528,
-          "turnover": 0.26494630378109557
+          "information_ratio": 0.18806354517689483,
+          "turnover": 0.24319454731828521
         }
       },
       "critic_revisions": 2,
       "revision_win_rate": 0.0,
       "most_improved": [
         {
-          "id": "Evo_SelfImproving.g3.s3",
+          "id": "Evo_SelfImproving.g5.s3",
           "operator": "explore",
-          "delta_fitness": -0.40478838702372677
-        },
-        {
-          "id": "Evo_SelfImproving.g4.s3",
-          "operator": "crossover",
-          "delta_fitness": -0.5947521722730225
+          "delta_fitness": 0.18593159190461717
         }
       ],
       "most_degraded": [
         {
-          "id": "Evo_SelfImproving.g3.s1",
+          "id": "Evo_SelfImproving.g6.s2",
           "operator": "exploit",
-          "delta_fitness": -1.3968618120871474
-        },
-        {
-          "id": "Evo_SelfImproving.g3.s2",
-          "operator": "crossover",
-          "delta_fitness": -1.2382424491811477
-        }
-      ]
-    }
-  },
-  {
-    "generation": 6,
-    "tested_version": "v2",
-    "policy_yield": 0.8278852868588426,
-    "parent_yield": 0.1905305622716279,
-    "rollback_event": false,
-    "active_version": "v2",
-    "telemetry": {
-      "attempts": 6,
-      "invalid_or_duplicate_rate": 0.0,
-      "delta_fitness_by_operator": {
-        "exploit": 0.47632029450554314,
-        "crossover": -0.160128685256667,
-        "explore": -0.44894837570556545
-      },
-      "family_metrics": {
-        "cross_sectional_composite": {
-          "information_ratio": 0.6204199840127763,
-          "turnover": 0.2540812700961875
-        },
-        "volatility_risk": {
-          "information_ratio": 0.7657160439890324,
-          "turnover": 0.07416231077512629
-        }
-      },
-      "critic_revisions": 2,
-      "revision_win_rate": 0.5,
-      "most_improved": [
-        {
-          "id": "Evo_SelfImproving.g6.s1",
-          "operator": "exploit",
-          "delta_fitness": 1.4436194224998582
+          "delta_fitness": -1.0687173668178582
         },
         {
           "id": "Evo_SelfImproving.g5.s2",
-          "operator": "crossover",
-          "delta_fitness": 0.5327241817102726
-        }
-      ],
-      "most_degraded": [
-        {
-          "id": "Evo_SelfImproving.g5.s3",
-          "operator": "explore",
-          "delta_fitness": -1.0027146673690601
-        },
-        {
-          "id": "Evo_SelfImproving.g6.s2",
-          "operator": "crossover",
-          "delta_fitness": -0.8529815522236066
+          "operator": "exploit",
+          "delta_fitness": -0.9211600300605178
         }
       ]
+    },
+    "prediction_check": {
+      "metric": "policy_yield_above_parent",
+      "value": 0.0,
+      "parent_value": 0.18250877640309338,
+      "achieved": false
     }
   }
 ]
