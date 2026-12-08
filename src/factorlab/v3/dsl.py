@@ -98,6 +98,30 @@ def ast_similarity(tree_a, tree_b, allowed_fields=FIELDS):
     return sum((a & b).values()) / sum((a | b).values())
 
 
+def history_sessions(tree, allowed_fields=FIELDS):
+    """Minimum prior sessions needed for split-invariant values; None means calendar inception.
+
+    EMA has infinite memory. Shifts need w past rows; a rolling window including
+    today needs w-1. Independent branches share history rather than adding it.
+    """
+    def visit(node):
+        if "field" in node:
+            return 0
+        op = node["op"]
+        if op == "ema":
+            return None
+        children = [visit(node[k]) for k in ("arg", "left", "right") if k in node]
+        if None in children:
+            return None
+        required = max(children)
+        if op in {"return", "delta", "lag"}:
+            return required + node["window"]
+        if "window" in node:
+            return required + node["window"] - 1
+        return required
+    return visit(_normalize(tree, allowed_fields))
+
+
 def to_qlib_expr(tree, allowed_fields=FIELDS):
     """Return executable Qlib text, or None when cross-sectional/pandas evaluation is needed."""
     def emit(n):

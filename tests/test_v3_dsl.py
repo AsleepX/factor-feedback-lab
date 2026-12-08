@@ -6,15 +6,63 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from factorlab.v3.dsl import ast_similarity, ast_stats, canonical_expr, evaluate_frame, to_qlib_expr
+from factorlab.v3.dsl import ast_similarity, ast_stats, canonical_expr, evaluate_frame, history_sessions, to_qlib_expr
 from factorlab.v3.diagnostics import _order_restrictions
 from factorlab.v3.market_v3 import MarketV3
 from qlib.backtest import backtest
 from qlib.contrib.strategy.signal_strategy import TopkDropoutStrategy
+from qlib.data import D
 from test_market import _write_market
 
 
 class DslTests(unittest.TestCase):
+    def test_nested_windows_and_ema_are_invariant_to_split_start_over_350_sessions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            days = pd.bdate_range("2012-01-02", periods=350)
+            codes = ["SH600001", "SH600002", "SH600003"]
+            for directory in ("calendars", "instruments", "features"):
+                (root / directory).mkdir()
+            (root / "calendars/day.txt").write_text("".join(f"{d:%Y-%m-%d}\n" for d in days))
+            (root / "instruments/csi300.txt").write_text("".join(
+                f"{c}\t{days[130 if i == 2 else 0]:%Y-%m-%d}\t{days[-1]:%Y-%m-%d}\n" for i, c in enumerate(codes)))
+            t = np.arange(len(days))
+            for i, code in enumerate(codes):
+                folder = root / "features" / code.lower()
+                folder.mkdir()
+                values = (10 + i + np.cos(t / 11 + i) + (i + 1) * 30 * (t < 145)).astype("<f4")
+                values[55 + i:59 + i] = np.nan
+                np.r_[0., values].astype("<f4").tofile(folder / "close.day.bin")
+            market = MarketV3(root)
+            earlier, start, end = days[150], days[242], days[322]
+            leaf = {"field": "close"}
+            def op(name, child, window=None):
+                return {"op": name, "arg": child, **({"window": window} if window else {})}
+            lag = op("lag", op("lag", op("lag", leaf, 60), 60), 60)
+            ema = op("ema", leaf, 60)
+            pair = {"op": "corr", "left": op("mean", leaf, 60), "right": op("lag", leaf, 60), "window": 60}
+            self.assertEqual(history_sessions(lag), 180)
+            self.assertEqual(history_sessions(pair), 119)
+            self.assertIsNone(history_sessions(op("lag", ema, 60)))
+            price_read = market._prices
+            def causal_read(code, field, pos, size):
+                self.assertLessEqual(pos + size - 1, 322)
+                return price_read(code, field, pos, size)
+            with patch.object(market, "_prices", side_effect=causal_read), patch.object(D, "features", wraps=D.features) as native:
+                fields, membership, _ = market.load_panel(days[0], end, warmup=0)
+                eligible = membership & fields["close"].notna()
+                for tree in (lag, op("cs_rank", lag), ema, op("lag", ema, 60), op("cs_zscore", ema),
+                             op("ema", op("cs_zscore", leaf), 60), op("cs_rank", pair)):
+                    with self.subTest(tree=tree):
+                        observed = market.compute_scores(tree, start, end)
+                        shifted = market.compute_scores(tree, earlier, end).loc[start:end]
+                        reference = evaluate_frame(tree, fields, eligible).loc[start:end]
+                        self.assertTrue(observed.iloc[0].notna().all())
+                        np.testing.assert_allclose(observed, shifted, rtol=1e-7, atol=1e-7, equal_nan=True)
+                        np.testing.assert_allclose(observed, reference, rtol=1e-5, atol=1e-7, equal_nan=True)
+                self.assertTrue(native.called)
+                self.assertTrue(all(pd.Timestamp(call.args[3]) <= end for call in native.call_args_list))
+
     def test_topk_intentions_limits_and_missing_close_preserve_original_qlib_fills(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

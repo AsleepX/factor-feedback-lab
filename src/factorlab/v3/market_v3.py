@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import hashlib
 import math
 
 import numpy as np
@@ -10,8 +11,9 @@ from qlib.backtest import backtest, get_exchange
 from qlib.contrib.strategy.signal_strategy import TopkDropoutStrategy
 from qlib.data import D
 
+from factorlab.experiment import digest
 from factorlab.market import Market
-from .dsl import FIELDS, evaluate_frame, to_qlib_expr
+from .dsl import FIELDS, evaluate_frame, history_sessions, to_qlib_expr
 
 
 class _AuditedTopk(TopkDropoutStrategy):
@@ -172,14 +174,25 @@ class MarketV3(Market):
         """Compute date × stock scores on [start,end], keeping only then-members with observed close."""
         dates = self._dates(start, end)
         expr = to_qlib_expr(tree, self.allowed_fields)
+        required = history_sessions(tree, self.allowed_fields)
         fields, members, _ = self.load_panel(start, end)
+        target = (members & fields["close"].notna()).loc[dates]
         if expr is None:
+            if required is None:
+                # Both pandas and Qlib initialize adjusted EWM at the first
+                # observation. Replay the full past, including historic members
+                # used by a cross-section nested inside an EMA.
+                fields, members, _ = self.load_panel(self.calendar[0], end, warmup=0)
+            elif required > 120:
+                fields, members, _ = self.load_panel(start, end, warmup=required)
             scores = evaluate_frame(tree, fields, members & fields["close"].notna(), self.allowed_fields)
         else:
-            # Both paths observe the same 120 pre-split sessions before slicing.
-            series = D.features(list(members.columns), [expr], members.index[0], dates[-1]).iloc[:, 0]
-            scores = series.unstack("instrument").reindex(index=members.index, columns=members.columns)
-        return scores.replace([np.inf, -np.inf], np.nan).where(members & fields["close"].notna()).loc[dates]
+            # Native Qlib extends each finite operator recursively. Its default
+            # EMA extension is finite, so explicitly set the common inception.
+            query_start = self.calendar[0] if required is None else dates[0]
+            series = D.features(list(target.columns), [expr], query_start, dates[-1]).iloc[:, 0]
+            scores = series.unstack("instrument")
+        return scores.reindex_like(target).replace([np.inf, -np.inf], np.nan).where(target)
 
     def benchmarks(self, start, end):
         """Daily index and PIT equal-weight close returns. Split opens at NAV=1 on its first close.
@@ -273,3 +286,29 @@ class MarketV3(Market):
         if not audit.index.equals(dates[1:]):
             raise RuntimeError("incomplete Topk order audit calendar")
         return nav.join(audit.reindex(dates, fill_value=0).add_prefix("topk_"))
+
+    def input_digest(self, start, end):
+        """Hash observable history through the stage's last session, one quote series at a time.
+
+        Native and hybrid rolling expressions can use observations from before the split
+        or a stock's admission. Cross-sectional operators additionally depend on prior
+        constituents. Future entrants and the eventual end of an open membership are hidden.
+        """
+        split_dates = self._dates(start, end)
+        first, last = self.calendar[0], split_dates[-1]
+        dates = self.calendar[:self.calendar.get_loc(last) + 1]
+        spans = self.spans.loc[(self.spans.start <= last) & (self.spans.end >= first)]
+        membership = sorted((code, max(first, begin).date().isoformat(), min(last, finish).date().isoformat())
+                            for code, begin, finish in spans.itertuples(index=False, name=None))
+        # These are Qlib Exchange's base quote fields, including lot-size adjustment and limit checks.
+        fields = sorted(set(self.allowed_fields) | {"close", "change", "factor", "volume"})
+        header = {"format": "v3-stage-market-history-1", "stage": [str(start), str(end)],
+                  "sessions": len(dates), "membership": membership, "fields": fields,
+                  "benchmark": ["SH000300", "close"]}
+        h = hashlib.sha256(digest(header).encode("ascii"))
+        h.update(dates.to_numpy(dtype="datetime64[D]").astype("<i8").tobytes())
+        for code in sorted(spans.code.unique()):
+            for field in fields:
+                h.update(self._prices(code, field, 0, len(dates)).astype("<f4", copy=False).tobytes())
+        h.update(self._prices("SH000300", "close", 0, len(dates)).astype("<f4", copy=False).tobytes())
+        return h.hexdigest()
