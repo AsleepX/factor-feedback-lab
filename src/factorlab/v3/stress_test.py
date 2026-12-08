@@ -141,7 +141,9 @@ def run_stress(out, market, cfg, frozen, accounts=None):
                 continue
             path = Path("stress-ledgers") / label / f"{key}.json"
             ledger = [{"signal_date": s["snapshot"]["signal_date"],
-                       "decision_orders": s["decision"]["orders"], "orders": s["orders"]}
+                       "execution_date": s["execution_date"],
+                       "decision_orders": s["decision"]["orders"], "orders": s["orders"],
+                       **({"inventory_adjustments": s["inventory_adjustments"]} if s.get("inventory_adjustments") else {})}
                       for s in executed["sessions"]]
             dump(out / path, {"feasibility_adjustments": adjustments, "sessions": ledger,
                               "reconciliation": executed.get("reconciliation")})

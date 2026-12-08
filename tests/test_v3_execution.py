@@ -1,3 +1,4 @@
+import copy
 import tempfile
 import unittest
 from pathlib import Path
@@ -5,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from factorlab.v3.execution_v3 import clip_orders, exposure_gaps, projected_exposure, rank_rule, run_account
+from factorlab.v3.execution_v3 import (
+    _inventory_audit, _reconcile, clip_orders, exposure_gaps, projected_exposure, rank_rule, run_account,
+)
 from factorlab.v3.market_v3 import MarketV3
 
 
@@ -34,6 +37,55 @@ def quotes(root):
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_qlib_near_full_sale_records_noncash_fraction_and_checks_it_on_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scores = quotes(root)
+            code = scores.columns[0]
+            # A small change in the adjustment factor leaves a fractional share
+            # when February's exchange fills the exact 379-lot sale.
+            path = root / "features" / code.lower() / "factor.day.bin"
+            factor = np.fromfile(path, dtype="<f4")
+            factor[1 + scores.index.get_loc("2018-02-01"):] *= 1.0000032
+            factor.tofile(path)
+            cfg = {"periods": {"test": ["2018-01-02", "2018-02-02"]},
+                   "trading": {"frequency": "first_session_each_month", "max_orders": 2,
+                               "shortlist_size": 8, "max_position_weight": .8,
+                               "max_turnover": .95, "initial_cash": 1_000_000.}}
+            def decide(s):
+                side = "buy" if s["signal_date"] == "2018-01-02" else "sell"
+                return {"orders": [{"instrument": code, "side": side, "quantity_lots": 379}]}
+            account = run_account(MarketV3(root), scores, cfg, decide)
+            first, sale = account["sessions"]
+            row, = sale["orders"]
+            adj, = sale["inventory_adjustments"]
+            self.assertEqual(row["filled_shares"], 37900)
+            self.assertNotIn(code, sale["account_after"]["holdings"])
+            self.assertGreater(-adj["signed_shares"], .10)
+            self.assertLess(-adj["signed_shares"], .14)
+            self.assertEqual(adj["signed_market_value_cny"], adj["signed_shares"] * row["fill_price_cny"])
+            self.assertEqual(adj["cash_flow_cny"], 0.)
+            self.assertAlmostEqual(sale["account_before"]["cash_cny"] + row["trade_value_cny"] - row["fee_cny"],
+                                   sale["account_after"]["cash_cny"])
+            self.assertEqual(account["reconciliation"]["max_share_error"], 0.)
+            frame = pd.DataFrame(account["nav"]).set_index("date")
+            frame.index = pd.to_datetime(frame.index)
+            for patch in ([], [dict(adj, signed_shares=0.)]):
+                tampered = dict(sale, inventory_adjustments=patch)
+                with self.assertRaisesRegex(RuntimeError, "noncash inventory adjustments"):
+                    _reconcile([first, tampered], frame)
+            opening = copy.deepcopy(sale["account_before"]["holdings"])
+            opening[code]["adjusted_amount"] += 100
+            with self.assertRaisesRegex(RuntimeError, "outside its full-sale tolerance"):
+                _inventory_audit(opening, {}, [row])
+            remainder = opening[code]["adjusted_amount"] - row["filled_adjusted_amount"]
+            with self.assertRaisesRegex(RuntimeError, "position change do not reconcile"):
+                _inventory_audit(opening, {code: {"adjusted_amount": remainder - 1 / row["execution_factor"]}}, [row])
+            with self.assertRaisesRegex(RuntimeError, "Unexplained holding change between"):
+                _reconcile([first, dict(sale, account_before=dict(sale["account_before"], holdings=opening))], frame)
+            with self.assertRaisesRegex(RuntimeError, "without a fill"):
+                _inventory_audit(opening, {}, [])
+
     def test_qlib_fills_conserve_shares_cash_and_fees_under_slippage(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from qlib.backtest import backtest
 
-from factorlab.order_execution import LOT_SIZE, _ExplicitOrders, _cash_lots, _number, validate_orders
+from factorlab.order_execution import LOT_SIZE, _ExplicitOrders, _cash_lots, _number, real_shares, validate_orders
 from .metrics import compute_portfolio_metrics
 
 
@@ -139,6 +139,51 @@ def rank_rule(snapshot, target_exposure, target_names):
     return {"target_exposure": target_exposure, "orders": clip_orders(snapshot, orders)}
 
 
+def _inventory_audit(before, after, orders):
+    """Reconstruct changes in adjusted units, with physical shares valued on the fill date."""
+    rows = {r["instrument"]: r for r in orders}
+    adjustments = []
+    max_share_error = 0.
+    for code in sorted(before.keys() | after.keys() | rows.keys()):
+        opening = before.get(code, {}).get("adjusted_amount", 0.)
+        closing = after.get(code, {}).get("adjusted_amount", 0.)
+        row = rows.get(code)
+        if not row or not row["filled_adjusted_amount"]:
+            if opening != closing:
+                raise RuntimeError(f"Unexplained holding change without a fill for {code}")
+            continue
+        qty = row["filled_adjusted_amount"]
+        factor, price = row["execution_factor"], row["fill_price_cny"]
+        if not (factor and factor > 0 and price and price > 0 and qty > 0):
+            raise RuntimeError(f"Invalid execution quantity, price or factor for {code}")
+        broker_qty = row["trade_value_cny"] / (price * factor)
+        if not math.isclose(broker_qty, qty, rel_tol=1e-12, abs_tol=1e-12):
+            raise RuntimeError(f"Execution quantity and notional disagree for {code}")
+        bought = row["side"] == "buy"
+        change = qty if bought else -qty
+        adjustment = 0.
+        # Qlib 0.9.7 Position._sell_stock deletes the entire key when
+        # np.isclose(opening, trade_value / adjusted_price). The exchange still
+        # pays for exactly the fill. Reproduce that predicate only on a real exit.
+        if not bought and code in before and code not in after and np.isclose(opening, broker_qty):
+            adjustment = qty - opening
+            if adjustment:
+                adjustments.append({
+                    "instrument": code, "reason": "qlib_near_full_sale",
+                    "opening_adjusted_amount": opening, "filled_adjusted_amount": qty,
+                    "execution_factor": factor, "fill_price_cny": price,
+                    "signed_adjusted_amount": adjustment, "signed_shares": adjustment * factor,
+                    "signed_market_value_cny": adjustment * factor * price, "cash_flow_cny": 0.,
+                })
+        elif not bought and code in before and code not in after:
+            raise RuntimeError(f"Qlib removed a holding outside its full-sale tolerance for {code}")
+        error = abs((closing - opening - change) - adjustment) * factor
+        if error >= .005:
+            raise RuntimeError(f"Broker fills and position change do not reconcile for {code}: {error} shares")
+        max_share_error = max(max_share_error, error)
+    return adjustments, max_share_error
+
+
 class _TeamOrders(_ExplicitOrders):
     """Keep v2's adjustment-factor rounding and broker-to-ledger checks on every executed batch."""
 
@@ -190,11 +235,36 @@ class _TeamOrders(_ExplicitOrders):
         return snapshot, balance
 
     def post_exe_step(self, execute_result):
-        super().post_exe_step(execute_result)
         self.equities.append(float(self.trade_position.calculate_value()))
         if self.active is None:
             return
         s = self.active
+        if len(self._submitted) != len(execute_result):
+            raise RuntimeError("Qlib returned a different number of order results")
+        cash = s["account_before"]["cash_cny"]
+        for index, (order, value, fee, adjusted_price) in zip(self._submitted, execute_result):
+            row = s["orders"][index]
+            if order.stock_id != row["instrument"]:
+                raise RuntimeError("Qlib reordered submitted instructions")
+            factor = _number(order.factor)
+            filled = real_shares(order.deal_amount, factor) if factor is not None else 0.
+            requested = row["quantity_lots"] * LOT_SIZE
+            if filled > requested + 1e-4:
+                raise RuntimeError("A Qlib fill exceeds the requested real shares")
+            full = math.isclose(filled, requested, rel_tol=1e-7, abs_tol=1e-5)
+            row.update(status="filled" if full else ("partial" if filled > 0 else "rejected"),
+                       rejection_reason=None if full else "exchange_cash_holdings_or_tradability_constraint",
+                       filled_shares=filled, execution_factor=factor, filled_adjusted_amount=float(order.deal_amount),
+                       fill_price_cny=float(adjusted_price / factor) if filled else None,
+                       trade_value_cny=float(value), fee_cny=float(fee))
+            cash += (-value if row["side"] == "buy" else value) - fee
+        after = self._balance(pd.Timestamp(s["execution_date"]))
+        if not math.isclose(cash, after["cash_cny"], rel_tol=0., abs_tol=.01):
+            raise RuntimeError("Broker fills and cash fees do not reconcile")
+        s["account_after"] = after
+        adjustments, _ = _inventory_audit(s["account_before"]["holdings"], after["holdings"], s["orders"])
+        if adjustments:
+            s["inventory_adjustments"] = adjustments
         for row in s["orders"]:
             qty = row["filled_adjusted_amount"]
             if qty <= 0:
@@ -213,23 +283,20 @@ def _reconcile(sessions, frame):
     largest_share_error = 0.
     cash = frame.cash_cny.iloc[0]
     flows = pd.DataFrame(0., index=frame.index, columns=["cash_flow", "fee", "traded"])
+    carried = {}
     for session in sessions:
         day = pd.Timestamp(session["execution_date"])
         before, after = session["account_before"], session["account_after"]
-        changes = {}
+        if carried != {code: h["adjusted_amount"] for code, h in before["holdings"].items()}:
+            raise RuntimeError("Unexplained holding change between execution sessions")
+        carried = {code: h["adjusted_amount"] for code, h in after["holdings"].items()}
+        adjustments, error = _inventory_audit(before["holdings"], after["holdings"], session["orders"])
+        if adjustments != session.get("inventory_adjustments", []):
+            raise RuntimeError("Recorded noncash inventory adjustments do not reconcile")
+        largest_share_error = max(largest_share_error, error)
         for row in session["orders"]:
-            code = row["instrument"]
             sign = 1 if row["side"] == "buy" else -1
             flows.loc[day] += [-sign * row["trade_value_cny"] - row["fee_cny"], row["fee_cny"], row["trade_value_cny"]]
-            changes[code] = sign * row["filled_adjusted_amount"]
-        for code in set(before["holdings"]) | set(after["holdings"]) | set(changes):
-            previous = before["holdings"].get(code, {}).get("adjusted_amount", 0.)
-            current = after["holdings"].get(code, {}).get("adjusted_amount", 0.)
-            factor = next((r["execution_factor"] for r in session["orders"] if r["instrument"] == code), None)
-            delta = abs(current - previous - changes.get(code, 0.))
-            if factor is None and delta > 1e-9:
-                raise RuntimeError("unexplained holding change without an execution factor")
-            largest_share_error = max(largest_share_error, delta * (factor or 1.))
     errors = {"max_cash_error_cny": float((cash + flows.cash_flow.cumsum() - frame.cash_cny).abs().max()),
               "max_daily_fee_error_cny": float((flows.fee - frame.fees_cny).abs().max()),
               "max_daily_notional_error_cny": float((flows.traded - frame.traded_cny).abs().max()),
