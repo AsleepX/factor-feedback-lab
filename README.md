@@ -43,6 +43,19 @@ python -m factorlab.replay --evidence results/first-run --output runs/verify-v1
 factorlab-auto replay --evidence results/autoresearch-v2 --output runs/verify-v2
 ```
 
+### 第三至第七阶段的代码入口
+
+从仓库根目录运行下列命令。预算预览只读取四份预登记配置。每个窗口在独立进程中运行，W3 交易使用本次 W3 因子消融的冻结文件。矩阵运行成功会将独立零模型回放的校验文件写入各自的证据目录。
+
+```bash
+python scripts/v3_matrix.py plan
+python scripts/v3_matrix.py run --provider demo --output runs/v3-matrix-demo --jobs 3
+python scripts/v3_matrix.py run --provider codex --model gpt-6.2-astra --reasoning-effort low --output runs/v3-matrix-real --jobs 3
+python scripts/v3_matrix.py replay --output results --replay-output runs/verify-v3-published --jobs 3
+```
+
+每个实验内的模型响应、输入提示和修复尝试按调用保存。同一源码、配置和环境中断后可以沿用原目录恢复。如果研究策略或提示已修改，请使用新的输出目录。历史实验的源码、配置和归档可从它们所在的 Git 提交取回。
+
 ### 实验命令
 
 `research` 运行开发集进化与验证集冻结。`evaluate` 另行计算冻结策略的样本外结果与费用敏感性。`trade --frozen-from` 使用既有研究归档运行交易团队。`run` 按配置串联所有阶段。`stress` 重新撮合各档费率。每项运行使用独立输出目录，网络中断后以相同命令和目录重试，日志会复用已完成的请求。
