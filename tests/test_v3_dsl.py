@@ -1,0 +1,102 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from factorlab.v3.dsl import ast_similarity, ast_stats, canonical_expr, evaluate_frame, to_qlib_expr
+from factorlab.v3.market_v3 import MarketV3
+from test_market import _write_market
+
+
+class DslTests(unittest.TestCase):
+    def test_schema_and_subtree_deduplication(self):
+        close, vol = {"field": "close"}, {"field": "volume"}
+        a = {"op": "corr", "left": close, "right": vol, "window": 5}
+        b = dict(a, left=vol, right=close)
+        self.assertEqual(canonical_expr(a), canonical_expr(b))
+        self.assertEqual(ast_similarity(a, b), 1)
+        self.assertEqual(ast_similarity(a, close), 1 / 3)
+        self.assertEqual(ast_stats(a)["signal_family"], "volume_price")
+        for invalid in (dict(a, window=True), dict(a, window=-5), dict(a, window=3), dict(a, garbage=1),
+                        {"field": "vwap"}, {"op": "Ref", "arg": close, "window": -1}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                canonical_expr(invalid)
+        self.assertEqual(to_qlib_expr({"field": "vwap"}, ("vwap",)), "$vwap")
+        for _ in range(6):
+            close = {"op": "abs", "arg": close}
+        with self.assertRaises(ValueError):
+            canonical_expr(close)
+
+    def test_cross_sections_are_point_in_time(self):
+        dates = pd.bdate_range("2020-01-02", periods=6)
+        close = pd.DataFrame([[1, 2, 99], [3, 1, -90], [2, 2, 7], [1, 3, 1], [5, 4, 9], [9, 2, 1]],
+                             index=dates, columns=list("ABC"))
+        members = pd.DataFrame(True, index=dates, columns=close.columns)
+        members.loc[:dates[2], "C"] = False
+        for op in ("cs_rank", "cs_zscore"):
+            tree = {"op": op, "arg": {"field": "close"}}
+            x = evaluate_frame(tree, {"close": close}, members)
+            altered = close.copy()
+            altered.loc[dates[3]:] *= -100
+            pd.testing.assert_frame_equal(evaluate_frame(tree, {"close": altered}, members).iloc[:3], x.iloc[:3])
+            self.assertTrue(np.isnan(x.iloc[0, 2]))
+            self.assertEqual(x.iloc[0, 0], -.5 if op == "cs_rank" else -1)
+            self.assertEqual(x.iloc[2, 0], 0)
+            self.assertEqual(x.iloc[2, 1], 0)
+        tree = {"op": "lag", "window": 1, "arg": {"op": "cs_rank", "arg": {"field": "close"}}}
+        self.assertTrue(np.isnan(evaluate_frame(tree, {"close": close}, members).loc[dates[3], "C"]))
+
+    def test_qlib_native_operators_match_frame_and_warmup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            days, _ = _write_market(root)
+            rng = np.random.default_rng(39)
+            for directory in sorted((root / "features").iterdir()):
+                # Avoid degenerate correlation cases and cover independent price paths.
+                np.r_[0, rng.uniform(2, 15, len(days))].astype("<f4").tofile(directory / "open.day.bin")
+            market = MarketV3(root, topk=1, n_drop=1)
+            start, end = days[5], days[16]
+            fields, members, _ = market.load_panel(start, end)
+            close, opn = {"field": "close"}, {"field": "open"}
+            trees = [close]
+            trees += [{"op": o, "arg": close} for o in ("abs", "neg", "sign")]
+            trees += [{"op": o, "arg": opn, "window": 5} for o in
+                      ("return", "delta", "lag", "mean", "ema", "std", "ts_rank", "ts_min", "ts_max", "skew")]
+            trees += [{"op": o, "left": close, "right": opn} for o in ("add", "sub", "mul", "div", "min2", "max2")]
+            trees += [{"op": o, "left": close, "right": opn, "window": 5} for o in ("corr", "cov")]
+            for tree in trees:
+                with self.subTest(tree=tree):
+                    expected = evaluate_frame(tree, fields, members).loc[start:end]
+                    actual = market.compute_scores(tree, start, end)
+                    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-7, equal_nan=True)
+            self.assertEqual(members.index[-1], end)
+            for op in ("ts_argmax", "ts_argmin", "log1p_abs"):
+                tree = {"op": op, "arg": opn}
+                if op.startswith("ts_"):
+                    tree["window"] = 5
+                self.assertIsNone(to_qlib_expr(tree))
+                actual = market.compute_scores(tree, start, end)
+                self.assertTrue(actual.iloc[0].notna().all())
+                if op.startswith("ts_"):
+                    self.assertTrue(actual.stack().between(0, 1).all())
+
+    def test_missing_index_benchmarks_audit_and_account(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            days, _ = _write_market(root)
+            market = MarketV3(root, topk=1, n_drop=1)
+            start, end = days[4], days[15]
+            self.assertFalse(market.audit_split_coverage(start, end)["csi300_index_available"])
+            index_ret, ew = market.benchmarks(start, end)
+            self.assertIsNone(index_ret)
+            self.assertEqual(ew.iloc[0], 0)
+            self.assertAlmostEqual(ew.loc[days[9]], .02, places=6)
+            self.assertAlmostEqual(ew.loc[days[10]], .015, places=6)
+            scores = market.compute_scores({"op": "return", "arg": {"field": "close"}, "window": 3}, start, end)
+            nav = market.backtest_scores(scores, start, end)
+            self.assertEqual(nav.exposure.iloc[0], 0)
+            self.assertGreater(nav.cost.sum(), 0)
+            np.testing.assert_allclose(nav.nav, nav.equity_cny / market.account)
+            self.assertTrue(nav.exposure.between(0, 1).all())

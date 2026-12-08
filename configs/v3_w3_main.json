@@ -1,0 +1,107 @@
+{
+  "name": "w3_main",
+  "market": "csi300",
+  "periods": {
+    "development": [
+      "2015-01-05",
+      "2017-12-29"
+    ],
+    "validation": [
+      "2018-01-02",
+      "2018-12-28"
+    ],
+    "test": [
+      "2019-01-02",
+      "2020-09-24"
+    ]
+  },
+  "allowed_fields": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "market_fingerprint": "95ca5c9957eebcc6acef517abeb110ab50ba8244b2318bd0dd129ef34299ae5d",
+  "index_close_sha256": "483437a2e91919a7e1d81bc8348c6ca2d23d9ba16e936c57388f05b9e024563c",
+  "arms": [
+    "Seed_Rev5",
+    "Random_AST",
+    "Linear_AutoResearch",
+    "Evo_NoMeta",
+    "Evo_SelfImproving"
+  ],
+  "research": {
+    "generations": 6,
+    "slots": 3,
+    "pool_size": 5,
+    "meta_interval": 2,
+    "correlation_limit": 0.65,
+    "crossover_limit": 0.45,
+    "selection_metric": "information_ratio",
+    "enable_meta_evolution": true,
+    "seed": 20261208
+  },
+  "portfolio": {
+    "topk": 30,
+    "n_drop": 5,
+    "open_cost": 0.0005,
+    "close_cost": 0.0015,
+    "min_cost": 5.0,
+    "account": 10000000.0
+  },
+  "trading": {
+    "initial_cash": 1000000.0,
+    "frequency": "first_session_each_month",
+    "max_position_weight": 0.25,
+    "max_orders": 12,
+    "max_turnover": 1.8,
+    "shortlist_size": 12,
+    "target_names": 5,
+    "fixed_exposure": 0.95
+  },
+  "stress": {
+    "cost_scenarios": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    "windows": {
+      "2015_Crash": [
+        "2015-06-12",
+        "2015-09-15"
+      ],
+      "2016_Circuit_Breaker": [
+        "2016-01-04",
+        "2016-02-29"
+      ],
+      "2018_Bear": [
+        "2018-01-29",
+        "2018-12-28"
+      ],
+      "2020_COVID_Shock": [
+        "2020-01-20",
+        "2020-03-31"
+      ]
+    }
+  },
+  "bootstrap": {
+    "block_size": 10,
+    "n_resamples": 10000,
+    "seed": 20261208
+  },
+  "cases": [
+    "first_critic_revision_or_positive_policy_update",
+    "first_post_build_executed_sale",
+    "first_high_vol_risk_intervention"
+  ]
+}
