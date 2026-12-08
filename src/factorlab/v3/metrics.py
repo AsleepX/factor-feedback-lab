@@ -113,11 +113,15 @@ def compute_quintile_metrics(scores_df, next_ret_df, n_groups=5):
     """Form portfolios on signal-date ranks before applying forward-return availability.
 
     Equal scores receive the same midrank. Days lacking any group's observed return
-    are omitted from all group comparisons. Counts expose this complete-day filter.
+    are omitted from all group comparisons. Return labels are indexed by signal
+    date t and measure close t+1 to close t+2. The input indices together must
+    cover both execution dates. Wealth starts at the first included entry close
+    and is updated only at the corresponding realized exit closes.
     """
     if type(n_groups) is not int or n_groups < 2:
         raise ValueError("At least two groups are required")
     scores, labels = _wide(scores_df), _wide(next_ret_df)
+    calendar = scores.index.union(labels.index)
     labels = labels.reindex(index=scores.index, columns=scores.columns)
     ranks = scores.rank(axis=1, method="average")
     counts = scores.count(axis=1)
@@ -125,6 +129,14 @@ def compute_quintile_metrics(scores_df, next_ret_df, n_groups=5):
     grouped = pd.DataFrame({f"Q{i + 1}": labels.where(buckets.eq(i)).mean(axis=1)
                             for i in range(n_groups)})
     returns = grouped.dropna(how="any")
+    wealth = _wealth(returns)
+    if not returns.empty:
+        pos = calendar.get_indexer(returns.index)
+        if (pos + 2 >= len(calendar)).any():
+            raise ValueError("Quintile return labels need the t+2 realization close in the supplied calendar")
+        wealth.index = calendar.take(pos + 2)
+        base = pd.DataFrame(1.0, index=calendar.take([pos[0] + 1]), columns=returns.columns)
+        wealth = pd.concat([base, wealth])
     annual = [_annual(returns[q]) for q in returns]
     annual_series = pd.Series(annual, dtype=float)
     monotonicity = None
@@ -135,7 +147,7 @@ def compute_quintile_metrics(scores_df, next_ret_df, n_groups=5):
     return {"n_days": len(returns), "dropped_days": len(scores) - len(returns),
             "q_mean_daily_returns": [_number(x) for x in returns.mean()],
             "q_annual_returns": annual, "q_sharpe": [_sharpe(returns[q]) for q in returns],
-            "q_nav": {q: _dated(_wealth(returns[q])) for q in returns},
+            "q_nav": {q: _dated(wealth[q]) for q in returns},
             "long_short_annual": _annual(long_short), "long_short_sharpe": _sharpe(long_short),
             "monotonicity_spearman": monotonicity,
             "top_vs_mid_spread": _number(annual_series.iloc[-1] - annual_series.iloc[mid]),

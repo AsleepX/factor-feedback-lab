@@ -117,12 +117,22 @@ def _quintiles(directory, output, formats, source):
     if POOL not in test:
         return
     metrics = test[POOL]
-    quintiles = _read(directory / f"signals/test/{POOL}.json")["q_nav"]
+    signal = _read(directory / f"signals/test/{POOL}.json")
+    quintiles = signal["q_nav"]
+    # Earlier v3 archives dated these forward returns on the signal day.
+    basis = signal.get("q_nav_date_basis", "signal_close")
+    if basis not in {"realization_close", "signal_close"}:
+        raise ValueError("Unknown date convention for quintile wealth")
     fig, axes = plt.subplots(2, 2, figsize=(9, 5.6))
     for color, (q, nav) in zip(plt.cm.viridis(np.linspace(.12, .8, len(quintiles))), sorted(quintiles.items())):
         series = pd.Series(nav, dtype=float).sort_index()
+        if basis == "realization_close":
+            n = metrics["quintile_days"]
+            if len(series) != n + int(n > 0) or (n and series.iloc[0] != 1.0):
+                raise ValueError("Quintile wealth must include its initial entry close and all exit closes")
         axes[0, 0].plot(pd.to_datetime(series.index), series, color=color, label=q, linewidth=1.35)
-    _label(axes[0, 0], "Equal-weight pool, test quintiles", "Gross wealth (start = 1)")
+    _label(axes[0, 0], "Equal-weight pool, test quintiles", "Gross wealth")
+    axes[0, 0].set_xlabel("Realized close date" if basis == "realization_close" else "Signal date (forward returns)")
     _dates(axes[0, 0])
     axes[0, 0].legend(ncol=3, fontsize=7)
     annual = metrics["q_annual_returns"]

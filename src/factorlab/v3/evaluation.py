@@ -100,7 +100,8 @@ def write_result(out, split, selection, ev, n_trials):
     base.mkdir(parents=True, exist_ok=True)
     ev.nav.to_csv(base / f"{selection}.csv", index_label="date", date_format="%Y-%m-%d")
     dump(out / "signals" / split / f"{selection}.json",
-         {"rank_ic": ev.signal["daily_rank_ic"], "q_nav": ev.quintile["q_nav"]})
+         {"rank_ic": ev.signal["daily_rank_ic"], "rank_ic_date_basis": "signal_close",
+          "q_nav": ev.quintile["q_nav"], "q_nav_date_basis": "realization_close"})
     return {**ev.metrics(), "dsr": deflated_sharpe_ratio(ev.nav.net_return, n_trials),
             "dsr_trials": n_trials, "dsr_null_dispersion": "independent Gaussian null",
             "nav_file": f"factor-nav/{split}/{selection}.csv"}

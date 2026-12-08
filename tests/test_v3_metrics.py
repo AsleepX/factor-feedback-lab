@@ -38,17 +38,35 @@ class FinancialMetricTests(unittest.TestCase):
     def test_groups_are_formed_before_observing_returns(self):
         r = np.arange(10) * 0.0001
         scores = pd.DataFrame([np.arange(10), np.arange(10)])
-        labels = pd.DataFrame([r, r])
+        labels = pd.DataFrame([r, r, r*np.nan, r*np.nan])
         labels.iloc[1, 1] = np.nan  # Remains in Q1; Q2..Q5 stay unchanged.
         m = compute_quintile_metrics(scores, labels)
         np.testing.assert_allclose(m["q_mean_daily_returns"], [0.000025, 0.00025, 0.00045, 0.00065, 0.00085])
-        self.assertAlmostEqual(m["q_nav"]["Q5"]["1"], (1.00085) ** 2)
+        self.assertEqual(m["q_nav"]["Q5"]["1"], 1)
+        self.assertAlmostEqual(m["q_nav"]["Q5"]["3"], (1.00085) ** 2)
         self.assertAlmostEqual(m["q_annual_returns"][-1], 1.00085 ** 252 - 1)
         self.assertAlmostEqual(m["monotonicity_spearman"], 1.0)
         tied = compute_quintile_metrics(scores * 0, labels)
         self.assertEqual(tied["n_days"], 0)
         self.assertEqual(tied["q_annual_returns"], [None] * 5)
         json.dumps(tied, allow_nan=False)
+
+    def test_quintile_wealth_moves_on_exit_close_across_calendar_gap(self):
+        days = pd.to_datetime(["2020-01-06", "2020-01-07", "2020-01-13", "2020-01-14", "2020-01-15"])
+        prices = pd.DataFrame(1., index=days, columns=list("ABCDE"))
+        prices.loc[days[2]:, "E"] = 2.
+        scores = pd.DataFrame([range(5)]*len(days), index=days, columns=prices.columns, dtype=float)
+        scores.loc[days[1]] = np.nan  # Omit this signal without compressing the execution calendar.
+        labels = prices.shift(-2).div(prices.shift(-1)) - 1
+        stats = compute_quintile_metrics(scores, labels)
+        self.assertEqual(stats["n_days"], 2)
+        self.assertEqual(stats["q_nav"]["Q5"], {"2020-01-07":1., "2020-01-13":2., "2020-01-15":2.})
+        self.assertEqual(stats["q_mean_daily_returns"][-1], .5)
+        ic = compute_signal_metrics(scores, prices)["daily_rank_ic"]
+        self.assertGreater(ic["2020-01-06"], 0)
+        self.assertIsNone(ic["2020-01-13"])
+        with self.assertRaisesRegex(ValueError, r"t\+2"):
+            compute_quintile_metrics(scores.iloc[:1], labels.iloc[:1])
 
     def test_dual_benchmarks_fees_and_exposure(self):
         b = pd.Series([0.0, -0.02, 0.01, 0.05, -0.01, 0.01])
