@@ -1,217 +1,215 @@
-# 自主因子研究与交易决策 Agent
+# Factor-Feedback-Lab v3.0：面向沪深 300 的双层自我进化因子研究与多智能体交易系统
 
-这个项目用沪深 300 日频历史行情研究两个问题：大模型能否利用反馈修改因子，以及它亲自提交的调仓指令能否在相同交易约束下改善组合表现。
+> **课程项目**：《量化金融与深度学习》期末项目 · **方向三：AI 前沿框架的探索（研究框架与范式层面的创新）**  
+> **核心特性**：严格点时因果 AST · 多步 ReAct 量化诊断 · MAP-Elites 与元策略递归自改进（达尔文回滚） · 5 角色对抗辩论与独立风控交易闭环 · Qlib 实盘级撮合精确对账 · 100% 零模型确定性回放
 
-| 实验 | Agent 实际决定什么 | 可核查的交付 |
+---
+
+## 快速导航（答辩与评阅入口）
+
+| 交付物 | 路径 | 说明 |
 | --- | --- | --- |
-| 自主研究与交易 | 研究员编写和改写表达式，评审员选择诊断工具，组合经理指定证券、买卖方向和整数手数。Qlib 执行通过校验的指令。 | [实验协议](docs/AUTORESEARCH.md) · [配置](configs/autoresearch.json) · [研究代码](src/factorlab/program_research.py) · [订单执行](src/factorlab/order_execution.py) |
-| 等预算反馈对照 | 在相同的候选机会下，比较真实反馈、错配反馈、无指标与随机搜索。由固定规则将选定的因子转换为订单。 | [实验协议](docs/PROTOCOL.md) · [首次模型实验](results/first-run/README.md) |
+| **15 分钟答辩 PPT** | [Factor_Feedback_Lab_v3_Pre.pptx](presentation/Factor_Feedback_Lab_v3_Pre.pptx) | 18 页 16:9 纯白 Stanford 极简风演示文稿（含逐页演讲备注与 16 张高清单图） |
+| **15 分钟逐字演讲稿** | [演讲稿_15分钟逐字稿.md](presentation/演讲稿_15分钟逐字稿.md) | 匹配 18 页 PPT（P1–P18）的纯口播逐字文稿（约 15 分钟） |
+| **PPT 原始高清图表集** | [presentation/figures/](presentation/figures/) | 直接由归档 JSON/CSV 渲染的 16 张 300 DPI 中文单图 |
+| **DeepSeek V4.1 Flash 正式实验归档** | [results/deepseek-v4.1-flash/README.md](results/deepseek-v4.1-flash/README.md) | 完整四归档（W1/W2/W3 因子研究与消融 + W3 五账户交易 + 零模型回放） |
+| **系统设计文档与工程验收** | [V3_ARCHITECTURE_DESIGN.md](docs/V3_ARCHITECTURE_DESIGN.md) · [VERIFICATION.md](docs/VERIFICATION.md) | 完整架构规范、121 项单元测试验收凭据与助教复核流程 |
+| **早期版本论文与历史基线** | [docs/期末论文/](docs/期末论文/) · [v1 反馈对照](results/first-run/README.md) · [v2 线性研究](results/autoresearch-v2/README.md) | 项目从 v1 → v2 → v3 迭代演进的完整可复现历史证据 |
 
-## v3 双层因子研究与交易团队
+---
 
-v3 先在开发集迭代因子和研究策略，再用验证集选出单因子与低相关组合。系统把候选档案、研究策略和组合权重写入带 SHA-256 的冻结文件。样本外运行使用同一冻结信号和月度交易日历，比较沪深 300 指数、固定排名、匹配目标仓位的排名规则、单个组合经理与完整团队。[执行方案](gemini_factor.md) · [实现与命令入口](src/factorlab/v3/cli.py)
+## 一、研究动机与核心演进（v1 → v2 → v3）
 
-### 助教快速复现
+大语言模型（LLM）用于量化投资存在两个必须拆解验证的核心问题：**（1）自主研究层**：Agent 能否基于严谨回测反馈持续改进可执行因子公式，而非陷入过拟合或无效微调？**（2）交易执行层**：冻结选股信号后，多智能体对抗辩论与独立风控团队能否减少推理幻觉、控制极端回撤并创造真实净超额？
 
-准备含 `calendars/day.txt`、`instruments/csi300.txt` 和 `features/` 的原始课程行情，设置下面的路径。建议使用 Python 3.12。三个关键数值依赖和 SciPy 版本与归档一致时，可以同时验证 v1、v2、v3。
+项目围绕沪深 300 历史成分股日频行情，在 Qlib 回测框架中历经三代迭代：
+
+| 版本 | 核心范式 | 发现的关键痛点 | 推动下一代的核心重构 |
+| --- | --- | --- | --- |
+| **v1** (`first-run`) | 四臂等预算反馈对照（真实/错配/无指标/随机，4 类参数化信号） | 真实反馈换手最低（5.84%），但缺乏结构化表达力与深度诊断，样本外夏普（0.347）落后于随机与五日反转 | 转向可组合语法树（AST）与诊断工具驱动的程序改写 |
+| **v2** (`autoresearch-v2`) | 线性 3 步程序改写 + 单经理月度下单（2014 H1，6 次调仓） | ① 仅报绝对收益，2011–12 熊市负毛收益误导 Agent 反转符号；② 线性链条退化后无法回溯；③ 固定规则因卖出占满换手额度导致仓位跌至 0.11%，单经理收益差与仓位暴露严重混杂 | 全面重构为 **v3.0 双层自进化研究 + 五角色对抗风控团队 + 等敞口归因框架** |
+| **v3.0** (`src/factorlab/v3/`) | **Level-1 MAP-Elites 抗衰减进化 + Level-2 元策略递归自改进（达尔文回滚）+ 5 角色对抗辩论风控交易闭环** | 完整交付 DeepSeek V4.1 Flash (`high`) 三窗口跨周期实验（W1 股灾熔断、W2 风格切换、W3 疫情冲击与修复）、W3 五账户交易闭环与 1x/2x/3x 费率压力测试 | **当前答辩交付主版本** |
+
+---
+
+## 二、核心实证结果汇总（DeepSeek V4.1 Flash，全部经零模型回放核验）
+
+> **学术诚实声明**：所有时间切分、搜索预算、验证选型标准与案例抽取规则均在采样前写入 `configs/v3_*.json` 并以 SHA-256 锁定；测试集在 `frozen_v3.json` 封存前严格不可见。下文同步如实呈现有效增益与失败/风险边界。
+
+### 2.1 三窗口跨行情因子样本外表现（基础费率 1x，基准：沪深 300 价格指数）
+
+所有组合均在 Qlib `TopkDropoutStrategy`（Top30 / Drop5，买 0.05%、卖 0.15%、最低 5 元，次日收盘成交，含停牌与 ±9.5% 涨跌停代理）下实盘模拟。
+
+| 行情窗口与测试区间（交易日数） | 沪深 300 | 五日反转基线 | 随机 AST 搜索 | 双层进化单因子 | 等权正交池 | ICIR 正交池 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **W1 股灾与熔断** (`2015.01–2016.12`, 456d) | -9.10% | -6.66% | -4.41% | -30.90% | **+10.32%** (IR +0.915) | **+28.66%** (IR +1.298) |
+| **W2 蓝筹牛与去杠杆熊** (`2017.01–2018.12`, 487d) | -9.92% | -31.90% | -9.76% | -19.47% | -26.10% | -27.84% |
+| **W3 疫情冲击与修复** (`2019.01–2020.09`, 423d) | +53.66% | +55.76% | +29.94% | **+78.22%** (IR +0.947) | **+61.97%** (IR +0.320) | **+69.25%** (IR +0.608) |
+
+### 2.2 W3 核心五路消融与 Train / Valid / Test 全三段核验
+
+| 搜索/合成策略 | 开发 IR | 验证 IR | **测试 IR** | 样本外区间收益 | 相对沪深 300 超额 | 费后夏普 | 最大回撤 | 日均换手 | 五分组单调性 | DSR（防过拟合概率） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Seed_Rev5`（5 日反转） | -0.329 | -0.265 | +0.152 | +55.76% | +1.36% | 1.121 | -26.08% | 31.65% | 1.00 | 0.920 |
+| `Random_AST`（21 预算随机） | -1.213 | +0.750 | -0.988 | +29.94% | -15.44% | 0.783 | -26.69% | 12.65% | 0.10 | 0.186 |
+| `Linear_AutoResearch`（线性对照） | +0.830 | +2.039 | **+1.302** | **+87.10%** | **+21.76%** | **1.761** | **-14.11%** | **11.60%** | 0.90 | **0.635** |
+| `Evo_NoMeta`（进化·关元策略） | +0.732 | +0.466 | -0.685 | +40.17% | -8.78% | 1.213 | -16.56% | 12.27% | 0.30 | 0.364 |
+| `Evo_SelfImproving`（双层自进化） | +0.872 | +1.722 | **+0.947** | **+78.22%** | **+15.98%** | **1.618** | **-14.24%** | 14.55% | **1.00** | 0.567 |
+| `orthogonal_pool_ew`（等权正交池） | +0.859 | +1.332 | +0.320 | +61.97% | +5.41% | 1.416 | -15.16% | 16.00% | 0.90 | 0.465 |
+| `orthogonal_pool_icir_ridge`（ICIR 池） | +1.068 | +1.630 | **+0.608** | **+69.25%** | **+10.14%** | **1.512** | -15.85% | 15.32% | 0.90 | 0.514 |
+
+**核心洞见**：
+1. **元策略递归自改进在 W3 显著奏效**：关闭元策略（`Evo_NoMeta`）收益仅 `+40.17%`（IR `-0.685`），开启元策略后于第 2 代后主动将搜索先验从高换手纯价格反转转向“截面复合 + 量价相关性”，第 3 代即发现量价背离反转因子 `cs_zscore(-mean(ret20,20) - mean(corr(ret5,vol_ret5,20),10))`，收益跃升至 **`+78.22%`**（**+38.05 个百分点**，单调性从 `0.30` 升至 `1.00`，20 日 RankIC 达 `0.0645` 较 1 日反增 3.1×）；第 6 代策略退化时达尔文门控自动触发回滚。
+2. **危机穿越与成本韧性**：在 **2015 股灾、2016 熔断、2018 熊市、2020 疫情冲击**全部四次极端行情中，`orthogonal_pool_ew` 均跑赢沪深 300（几何超额分别为 `+17.51%`、`+5.07%`、`+2.16%`、`+0.13%`）；W1 的 ICIR 池自动筛选出平滑低波因子 `cs_rank(-ema(std(ret1,60),60))`（权重 `[0, 1]`），日均换手仅 **3.13%**，即便在 **3 倍费率 + 10bps 滑点** 极端成本下仍录得 **+24.29%** 正收益（IR `+1.15`），而高换手五日反转在 W3 三倍成本下从 `+55.76%` 暴跌至 `+4.39%`。
+3. **自我改进的双刃剑风险（诚实评估）**：在 W1 单因子（`-30.90%`）与 W2 2017“漂亮50”风格剧烈切换中，单因子与进化池均出现验证期向测试期的衰减（W1/W2 各触发 2 次达尔文回滚，W2 DSR 跌至 `0.001–0.004`），而结构更简洁的 `Linear_AutoResearch` 在 W3 录得最高收益（`+87.10%`）——说明高自由度进化必须与正交池、DSR 多重检验及回滚门控协同使用。
+
+### 2.3 W3 五角色对抗辩论交易团队与等敞口归因（2019.01–2020.09，21 次月度调仓）
+
+| 账户 | 全期净收益 | 净 IR | 全期最大回撤 | **2020 疫情冲击收益 / 回撤** | 日均股票仓位 | 事实引用错误率（幻觉率） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `CSI300_BH`（沪深 300 基准） | +53.66% | — | -16.08% | -11.28% / -16.08% | 100.00% | — |
+| `Fixed_Rank_Rule`（固定排名） | +19.10% | -0.744 | -30.94% | -12.22% / -14.88% | 94.21% | — |
+| `Exposure_Matched_Rule`（等敞口对照） | +3.38% | -1.469 | -18.98% | -6.80% / -7.56% | 27.63% | — |
+| `Single_Agent_PM`（单经理消融） | +19.10% | -0.744 | -30.94% | -12.22% / -14.88% | 94.21% | **8.70%** (30/345) |
+| `Full_Agent_Team`（5 角色对抗风控团队） | -3.84% | -1.762 | **-21.85%** | **-5.98% / -6.93%** | 27.60% | **1.95%** (37/1,898) |
+
+**核心洞见**：
+1. **红蓝对抗辩论显著消除幻觉**：引入 2 轮多空辩论与事实引用核查后，事实引用错误率从单经理的 **8.70%** 骤降至 **1.95%**（相对下降 **77.6%**）；同时单经理在提示中看到参考订单后出现 **21/21 个月 100% 锚定照抄**，而 5 角色团队实现了真正的独立审议与 38 次约束性风控干预。
+2. **极端行情防御凸性 vs 牛市现金拖累（精确归因）**：通过 `Exposure_Matched_Rule`（调仓后实际仓位平均绝对误差仅 **0.11 个百分点**），将完整团队相对固定排名的 **-22.94 个百分点**收益差精确拆解为：**-15.72 pp（68.5%）来自防御性仓位现金拖累**（均仓 27.6% vs 94.2%，在 +53.66% 牛市中过度保守）与 **-7.22 pp（31.5%）来自选股与执行差异**。
+3. **风控官的不对称保险效应**：在 **2020 疫情冲击（2020.01.20–03.31）**中，完整团队以 **-5.98% 收益、-6.93% 回撤**位列全部 5 个账户第一（回撤较固定排名/单经理 `-14.88%` 砍半，且在同等 30% 仓位下跑赢等敞口对照 `+0.82%`）；38 次风控事件中有 32 条具备完整 20 日事后估值，除 `2020-07-01` 单月爆发式快牛造成 `-48,540 元` 踏空机会成本外，其余 20 个月累计避险节省 **`+31,677 元`**（如 `2019-03-01` 减仓 `SZ002450` 避开 `-14.97%` 下跌省 `+5,150 元`，`2020-01-02` 疫情前避险省 `+15,883 元`）。
+
+---
+
+## 三、项目目录结构
+
+```text
+factor-feedback-lab/
+├── README.md                             # 本项目总览与复现说明
+├── pyproject.toml                        # 依赖与 CLI 入口 (factorlab / factorlab-auto / factorlab-v3)
+├── configs/                              # 预登记实验配置 (v1/v2 与 v3 W1/W2/W3/demo)
+├── src/factorlab/
+│   ├── (v1/v2 原始模块保持只读锁定，确保历史归档 100% 可回放)
+│   └── v3/                               # v3.0 模块化核心框架（20 个独立模块）
+│       ├── dsl.py                        # 因果 AST（含 cs_rank / cs_zscore / corr / ema 等）
+│       ├── metrics.py                    # 双基准 IR / 五分组单调性 / NW-t / DSR / 配对区块自助
+│       ├── market_v3.py                  # Qlib 双基准回测与点时成分/缺口自动审计
+│       ├── diagnostics.py                # 6 大量化工具 + 多步 ReAct 观测锚点校验
+│       ├── regime.py                     # 点时市场状态快照 + 按发布日对齐宏观数据适配器
+│       ├── evo_research.py               # Level-1: MAP-Elites 档案库 + 变异/交叉 + 红蓝质检员
+│       ├── meta_evolver.py               # Level-2: AgentPolicy 版本化自改进 + 达尔文回滚门控
+│       ├── factor_pool.py                # 验证期正交多因子池筛选 + 冻结哈希锁
+│       ├── execution_v3.py               # Qlib SimulatorExecutor 整手撮合与 0.00 元精确对账
+│       ├── agent_team.py                 # 5 角色对抗辩论风控团队 + 等敞口/单经理 5 账户对照
+│       ├── stress_test.py                # 1x/2x/3x 费率敏感性与 4 大极端行情子区间压力测试
+│       └── cli.py / replay.py / report.py
+├── scripts/                              # 工程验收、多窗口矩阵执行、账户核对与图表验证工具
+├── tests/                                # 31 个测试模块（共 121 项单元测试，含因果与防泄漏断言）
+├── docs/
+│   ├── V3_ARCHITECTURE_DESIGN.md         # v3.0 系统架构与实验设计规范
+│   ├── VERIFICATION.md                   # 工程验收与零模型复核说明
+│   ├── verification-receipt-sampling.json# 采样时点 121 项测试与源码 SHA-256 收据
+│   ├── verification-demo-replay.json     # 离线四归档全矩阵零模型回放证明
+│   ├── PROTOCOL.md / AUTORESEARCH.md     # v1 / v2 实验协议
+│   └── 期末论文/                          # 中文课程报告 PDF 与 LaTeX 源码
+├── results/
+│   ├── deepseek-v4.1-flash/              # [主实验] DeepSeek V4.1 Flash 完整 4 归档与核验账本
+│   ├── first-run/                        # [v1 归档] 等预算反馈对照实验
+│   ├── autoresearch-v2/                  # [v2 归档] 线性自主研究与单经理交易
+│   └── frozen-factor-extension/          # [v2 扩展] 冻结因子跨年度回测
+└── presentation/                         # 期末 15 分钟课堂展示交付包
+    ├── Factor_Feedback_Lab_v3_Pre.pptx   # 可编辑 16:9 PPT（含逐页演讲备注）
+    ├── 演讲稿_15分钟逐字稿.md              # 15 分钟逐字稿、时间分配与 Q&A 预案
+    ├── figures/                          # 16 张 300 DPI 中文高清极简单图
+    └── build_charts.py / build_pptx.py   # 一键从归档数据重建图表与 PPT 的可复现脚本
+```
+
+---
+
+## 四、环境配置与助教一键复现指南
+
+### 4.1 环境安装与课程行情数据准备
+
+推荐使用 **Python 3.12** 虚拟环境。为与归档数值严格对齐，建议安装锁定版本的 `pyqlib`、`pandas`、`numpy` 与 `scipy`：
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e . pandas==2.2.3 numpy==2.5.3 scipy==1.18.1
-export QLIB_DATA_DIR="/path/to/cn_data"
-export PYTHONHASHSEED=0
-
-factorlab-v3 run --config configs/v3_demo.json --provider demo --output runs/v3-demo
-factorlab-v3 replay --evidence runs/v3-demo --output runs/verify-v3-demo
-python -m unittest discover -s tests -v
 ```
 
-小窗口 demo 使用课程行情和确定性角色响应，覆盖提案修订、策略更新、队内辩论、独立风控及费用压力测试。回放从日志读取已记录的响应，重算因子、下单、成交与净值。结果见输出目录的 `README.md`，核对结果见回放目录的 `verification.json`。仅核验安装与执行接口时，`python -m unittest discover -s tests -p test_v3_end_to_end_demo.py -v` 会自行创建小型 Qlib 测试行情。
-
-助教可从以下固定版本获取与归档完全一致的课程行情。先验证下载文件的 SHA-256，再解压到数据目录。审计命令会继续核对历史成分文件和指数收盘价的指纹。[市场数据发布页](https://github.com/SunsetWolf/qlib_dataset/releases/tag/v2)
+下载并校验与归档完全一致的 Qlib 中国股票日频课程行情包（SHA-256 `8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41`）：
 
 ```bash
 curl -fL https://github.com/SunsetWolf/qlib_dataset/releases/download/v2/qlib_data_cn_1d_latest.zip -o /tmp/factorlab-cn.zip
-printf '%s  %s\n' 8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41 /tmp/factorlab-cn.zip | shasum -a 256 -c - && unzip /tmp/factorlab-cn.zip -d data/cn_data
+printf '%s  %s\n' 8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41 /tmp/factorlab-cn.zip | shasum -a 256 -c -
+unzip /tmp/factorlab-cn.zip -d data/cn_data
 export QLIB_DATA_DIR="$PWD/data/cn_data"
-```
-
-```bash
-factorlab-v3 audit-data --config configs/v3_w3_main.json --output runs/v3-data-audit
-python -m factorlab.replay --evidence results/first-run --output runs/verify-v1
-factorlab-auto replay --evidence results/autoresearch-v2 --output runs/verify-v2
-```
-
-### 第三至第七阶段的代码入口
-
-W1、W2、W3 是行情窗口。Phase 0–7 是工程与交付阶段。先对整个项目执行工程验收，再开始正式采样。验收使用合成行情测试、全部回归用例与 v1/v2 的既有归档，不需要模型账户。它核对既有归档锁定的八个源文件，重新执行两次历史回放，并为研究代码、配置、测试和发布工具记录 SHA-256。
-
-```bash
-python scripts/verify_v3_project.py --output runs/phase7-project.json
-python scripts/verify_v3_project.py --check runs/phase7-project.json
-```
-
-本分支交付 DeepSeek V4.1 Flash 的正式实验。W1、W2 覆盖两个独立行情窗口；W3 包含因子消融与五账户交易两个独立归档。每个窗口都保留逐次调用日志、冻结凭据、样本外结果和零模型回放记录。[DeepSeek 正式结果与回放](results/deepseek-v4.1-flash/README.md) · [工程验收](docs/phase7-project.md) · [离线全矩阵回放](docs/phase7-demo-verification.json)
-
-### 复算 DeepSeek 实验
-
-下面的回放读取已发布的回答，使用本地行情重新计算结果，无需 API 凭据。W3 交易采用同一研究窗口已经冻结的因子和权重。
-
-```bash
-python scripts/v3_matrix.py plan
-python scripts/v3_matrix.py replay --output results/deepseek-v4.1-flash --replay-output runs/verify-deepseek --jobs 3
-python scripts/verify_v3_accounts.py --trading results/deepseek-v4.1-flash/v3-w3-trading --research results/deepseek-v4.1-flash/v3-w3-ablation --data "$QLIB_DATA_DIR"
-python results/deepseek-v4.1-flash/tools/summarize.py --data "$QLIB_DATA_DIR"
-```
-
-### 重新采样
-
-DeepSeek 的官方模型 ID 为 `deepseek-flash`，本次服务版本为 DeepSeek-V4.1-Flash-1017，推理设置为 `high`。每个窗口从各自的开发集出发，验证选型后冻结；完整矩阵预登记了 573–759 次逻辑请求，修复和重试另计。[DeepSeek 官方模型说明](https://api-docs.deepseek.com/quick_start/pricing/)
-
-```bash
-export OPENAI_BASE_URL=https://api.deepseek.com
-# 先通过本机凭据管理工具将 DEEPSEEK_API_KEY 注入当前 shell。
-OPENAI_API_KEY="$DEEPSEEK_API_KEY" python scripts/v3_matrix.py run --provider openai --model deepseek-flash --reasoning-effort high --project-receipt docs/phase7-project-verification.json --output runs/v3-deepseek-new --jobs 3
-```
-
-W1、W2、W3 的因子研究由 `--jobs 3` 并行运行。W3 交易生成 `source-freeze` 后，可在第二个终端提前启动独立的单经理账户，与五角色团队同时采样。两者各自按月成交。单经理完成后，主进程逐条校验并复用其响应，仓位匹配基线则使用团队完成的目标仓位序列。
-
-```bash
-python results/deepseek-v4.1-flash/tools/parallel_pm.py --study runs/v3-deepseek-new/v3-w3-trading --scratch runs/v3-deepseek-new-pm
-```
-
-新采样使用空目录，第一次请求之前登记工程收据。每份正式 `manifest.json` 的 `project_sha256` 均可向上追溯至收据。工程验收前的试跑可在[当时的提交](https://github.com/AsleepX/factor-feedback-lab/tree/ac13733/results/deepseek-v4.1-flash)查阅。
-
-已登录的 Codex CLI 可用于真实模型实验。`--provider openai` 支持通过环境变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY` 配置兼容端点，模型名称由 `--model` 传入。可选的 `--macro` 接受包含 `release_date` 的数值 CSV，按发布日期向后匹配，并把输入副本和摘要一同归档。
-
-账户核对器按原始 Qlib 收盘价及复权因子重建股票数量、现金、交易费用和每日净值；它还检查三档交易成本、风险裁决与 20 个交易日的事后价格变化。仓库也保留了完整双模型矩阵的比较与排版工具。[五账户核对器](scripts/verify_v3_accounts.py) · [可选工具说明](docs/phase7-project.md)
-
-## 早期版本的课程报告与复现材料
-
-[中文论文 PDF](docs/期末论文/基于沪深300的多智能体因子研究与调仓决策（课程报告单栏版）.pdf) · [可下载的 LaTeX 源码包](docs/期末论文/期末论文_课程报告单栏版_LaTeX源码.zip) · [逐章源码与编译说明](docs/期末论文/课程报告单栏版/README.md)
-
-论文附录 B 逐步对照模型选择的诊断工具、收到的 RankIC 观测、实际改写的程序节点和验证期结果。正文另用一笔 400 手卖单核对决策时排名、成交与费用。补充实验固定原研究的入选因子和五日反转基线，在 2015、2016 两个年度分别回测。冻结因子在两年的费后夏普分别为 0.705、−0.237，基线分别为 0.495、−0.187。课程包两个年度收录 230、226 个日期。论文说明了日历缺口对结果的影响。[补充回测汇总与四条逐日净值](results/frozen-factor-extension)
-
-按下文配置与原归档一致的环境和课程行情后，从仓库根目录复算补充实验。命令核对数据指纹，输出汇总及逐日净值。
-
-```bash
 export PYTHONHASHSEED=0
-python scripts/check_frozen_factor.py --output runs/extra
-diff -qr results/frozen-factor-extension runs/extra
 ```
 
-## 自主研究结果与成交案例
-
-研究员给出了三个可执行程序。它先用 20 日波动率缩放五日反转，再对反转分子做三日平滑，最后根据 10 日 RankIC 衰减尝试翻转方向。三版在验证期的费后夏普依次为 0.251、−0.079、−0.791，系统冻结了第一版。在统一的日频组合下，冻结因子的样本外夏普为 −0.213，低于五日反转的 0.116。[因子修改与研究报告](results/autoresearch-v2/README.md)
-
-在另一项组合实验中，经理 Agent 与固定排名策略用同一冻结因子分别作出六次月度决策。在 2014 年上半年的 118 个交易日，两者区间费后收益分别为 +5.60% 和 −4.90%，日均股票仓位分别为 72.92% 和 38.91%。持股与现金敞口均有差异，单次历史模拟不足以确认稳定交易优势。[完整订单、费用和日净值](results/autoresearch-v2/portfolios.json)
-
-2014 年 2 月 7 日，SH601238 持仓占 22.40%，截面排名从第 137 升至第 120，仍位列当时所持股票末位。组合经理提交卖出 400 手的指令。2 月 10 日 Qlib 以约 5.7214 元全部成交，成交金额 228,857.21 元，费用 343.29 元，持股从 40,000 股降至零。该笔按预先约定的日期和成交顺序抽取。[中文案例](results/autoresearch-v2/README.md#从指令到成交的逐笔案例) · [原始指令与成交对账](results/autoresearch-v2/trade-case.json)
-
-## 运行自主研究实验
-
-依照下文安装项目并设置 `QLIB_DATA_DIR`。使用已登录的 Codex CLI 时，从仓库根目录运行：
+### 4.2 助教 2 分钟快速验证（无需任何 LLM API Key）
 
 ```bash
-factorlab-auto run --provider codex --model gpt-6.1-sol --output runs/new-autoresearch
-```
-
-只想检查研究阶段，可把 `run` 换成 `research`。系统会保存每版假设、模型编写的可执行 Qlib 表达式、工具诊断和验证期冻结结果。随后用同一目录运行 `run` 会复用记录的调用，继续执行组合实验。支持用 `--provider openai --model 模型名` 切换到已配置的兼容服务。
-
-复算已发布结果，使用课程数据并运行以下命令。回放读取归档响应，重新执行诊断、选型、下单和撮合，逐项比较日净值、交易账本和案例。
-
-```bash
-factorlab-auto replay --evidence results/autoresearch-v2 --output runs/autoresearch-replay
-```
-
-[本次独立回放的核对记录](results/autoresearch-v2/verification.json)
-
-## 等预算反馈对照
-
-在相同的候选预算下，同一大语言模型分饰评审员与研究员，尝试改进沪深 300 日频选股因子。实验改变模型看到的历史反馈，观察它会提出什么新公式，以及按验证集选出的公式在样本外能做到什么。四个搜索组各用 15 个候选位置，另加原始五日反转和五日平滑反转两条固定策略。
-
-### 首次真实模型实验
-
-三组大模型共调用 24 次，四个搜索组合计记录 60 个候选位置。2020 年 1 月 2 日至 9 月 24 日，共 179 个样本外交易日。真实反馈组日均双边换手 5.84%，费后夏普 0.347；无指标反馈组为 0.271，错配反馈组为 0.446，随机组为 0.644，固定五日反转为 0.763。准确反馈组在这一窗口换手最低，风险调整后收益仍落后于错配和随机搜索。只有一个时间窗口、一次模型采样，无法据此判定真实反馈有稳定优势。[完整结果、净值图与逐轮回放](results/first-run/README.md)
-
-独立进程重新执行了 6 个组合，各自的 179 行净值、收益、费用、换手与 RankIC 均与归档一致。真实反馈组的一次调仓使用 2020 年 1 月 3 日收盘信号，在 1 月 6 日收盘产生 7 笔实际模拟成交，总费用 2,247.57 元。[复算校验](results/first-run/verification.json) · [调仓案例](results/first-run/trade-case.json)
-
-### 对照实验入口
-
-| 想了解什么 | 入口 |
-| --- | --- |
-| 各组能看到什么、如何防止前视、怎样计算净收益 | [实验协议与论文对照](docs/PROTOCOL.md) |
-| 样本区间、预算、持股数、初始资金、费率 | [可执行实验配置](configs/course.json) |
-| 如何定义因子、调用两名 Agent、选出赢家 | [公式](src/factorlab/formula.py) · [模型接口](src/factorlab/provider.py) · [实验流程](src/factorlab/experiment.py) |
-| 如何把公式变成订单、核对净值和实际成交 | [Qlib 回测模块](src/factorlab/market.py) · [成交时点回归测试](tests/test_market.py) |
-
-### 整个项目怎样工作
-
-| 步骤 | 做什么 | 留下什么证据 |
-| --- | --- | --- |
-| 1. 固定实验 | 读取沪深 300 历史成分、日频复权量价、时间切分和组合规则，对输入文件计算内容摘要。 | `manifest.json` 记录数据指纹、模型和代码版本。 |
-| 2. 建立共同起点 | 为所有搜索组回测同样的三条公式。大模型组三个起点与随机组一致。 | 各组第一轮的公式和开发结果。 |
-| 3. 评审并提案 | 评审员阅读分配到的历史，写出诊断和修改建议。研究员结合意见生成三个可执行公式。真实反馈组给正确数字，错配组在当轮转移整套指标，盲测组隐藏数字。随机组用程序从相同空间抽样。 | `reviews/` 的评审意见，`batches/` 的可见历史，`trials/` 的真实回测值。 |
-| 4. 执行候选 | 校验只含历史算子的公式。用开发期 Qlib 回测产生新反馈。重复或无效的提案仍消耗位置。 | 每个候选的公式、运行状态、RankIC、换手率与扣费后表现。 |
-| 5. 验证与冻结 | 每组选验证期费后夏普最高的候选；并列时先看换手，再看首次提案顺序。记录赢家以后才打开测试期。 | 带全体试验记录摘要的 `frozen.json`。 |
-| 6. 测试与回放 | 以相同成交规则运行冻结公式。按日期对齐账户净值，比较六组表现，回看评审意见与实际提出的公式。 | 测试期日净值、指标表、净值图、逐轮案例。 |
-
-第一轮三个固定起点占用预算。从第二轮开始，每个大模型组有四次评审和四次批量提案。大模型决定研究哪些因子，Qlib 根据截面排名产生结构化订单并模拟成交。费用采用固定费率；盘口冲击和策略容量留作后续研究。
-
-### 一次可以核查的失败尝试
-
-真实反馈组在开发期观察到，五日反转的 RankIC 为 0.0292，费后夏普为 −0.893。第二轮评审建议将信号做三日平滑，猜想这样能减少交易。研究员提交该公式后，日均双边换手从 **13.37% 上升到 15.89%**，RankIC 降至 0.0264。第三轮评审据此修正了先前的判断，转而建议调整换仓规则。这项建议超出了实验允许的因子修改范围，执行策略保持固定。[第二轮评审](results/first-run/reviews/feedback/02.json) · [候选与实测指标](results/first-run/trials/feedback/02.json) · [第三轮评审](results/first-run/reviews/feedback/03.json)
-
-## 在本机运行
-
-使用 Python 3.12，在本仓库根目录运行。Linux、macOS 或 Windows 的 WSL 可以使用实验目录锁。
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-export PYTHONHASHSEED=0
-export TQDM_DISABLE=1
-export QLIB_DATA_DIR="/path/to/cn_data"
+# 1. 运行全部 121 项单元测试（包含合成行情端到端 demo、防前视门控与对账测试）
 python -m unittest discover -s tests -v
+
+# 2. 在真实课程行情上用离线 demo 模式跑通完整 v3 闭环并独立回放
+factorlab-v3 run --config configs/v3_demo.json --provider demo --output runs/v3-demo
+factorlab-v3 replay --evidence runs/v3-demo --output runs/verify-v3-demo
 ```
 
-数据目录应包含 `calendars/day.txt`、`instruments/csi300.txt` 和 `features/`。课程版采用原始课程包解压后的 `cn_data`，以 2017–2018 年作开发期、2019 年作验证期、2020-01-02 至 2020-09-24 作独立测试期。本次使用的课程 ZIP 的 SHA-256 为 `8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41`，实际读取的行情与成分文件指纹另存于运行清单。若仅希望运行自己的实验，可按 Qlib 仓库的数据准备说明获取社区维护的中国股票数据，并选择对应可用日期。不同快照的价格修订与历史成分可能改变结果。[Qlib 数据准备](https://github.com/microsoft/qlib#data-preparation)
-
-**复算已发布的结果**时，无需调用模型。下列命令会校验数据指纹，按保存的验证值重选各组赢家，在本地重新执行样本外订单，并逐日核对净值、收益、换手和费用。
+### 4.3 零模型独立复算全部已发布正式实验
 
 ```bash
-python -m factorlab.replay --evidence results/first-run --output runs/replay
+# 复算 DeepSeek V4.1 Flash 的全部四份正式归档（W1/W2/W3 研究 + W3 五账户交易）
+python scripts/v3_matrix.py replay \
+  --output results/deepseek-v4.1-flash \
+  --replay-output runs/verify-deepseek --jobs 3
+
+# 从原始 Qlib 收盘价与复权因子独立核对五账户净值、三档成本与 38 条风控裁决
+python scripts/verify_v3_accounts.py \
+  --research results/deepseek-v4.1-flash/v3-w3-ablation \
+  --trading results/deepseek-v4.1-flash/v3-w3-trading \
+  --data "$QLIB_DATA_DIR"
+
+# 复算早期 v1/v2 归档与全量工程核验
+python scripts/verify_v3_project.py --output runs/project-verification.json
 ```
 
-输出的 `verification.json` 记录核对结果，`trade-case.json` 给出真实反馈组调仓时的信号日、成交日、方向与费用。完整模拟成交表 `feedback-orders.csv` 保存在本地复算目录。
-
-**从头重新提案**时，以下命令使用已登录的 Codex CLI 运行两名角色的真实模型调用。研究阶段只向后端发送候选表达式、该组允许看到的开发期统计及评审文本。行情在本机处理。
+### 4.4 使用真实 LLM 重新采样（可选）
 
 ```bash
-factorlab search --provider codex --model gpt-6.1-sol --output runs/my-experiment
-factorlab test   --provider codex --model gpt-6.1-sol --output runs/my-experiment
+export OPENAI_BASE_URL="https://api.deepseek.com"
+export OPENAI_API_KEY="YOUR_API_KEY"
+python scripts/v3_matrix.py run \
+  --provider openai --model deepseek-flash --reasoning-effort high \
+  --output runs/v3-new-run --jobs 3
 ```
 
-也可以用一个命令 `factorlab run` 依次完成以上两步。OpenAI 兼容后端使用 `--provider openai --model 模型名`；按所用服务配置 `OPENAI_BASE_URL` 与 `OPENAI_API_KEY`。没有模型额度时，运行下列命令可用确定性提案器练习整个流程，报告会标记“规则演示模式”。
+### 4.5 重建答辩高清图表与 PPT
 
 ```bash
-factorlab run --provider demo --output runs/offline-demo
+python3 presentation/build_charts.py
+python3 presentation/build_pptx.py
 ```
 
-每次成功的调用与完成的批次都会落盘。网络中断后，使用原命令和输出目录恢复。模型、配置、输入数据或核心源码改变时，应使用新的实验目录。模型服务可能随时间更新，即使同一模型标识，再次采样也可能生成不同公式。
+---
 
-## 一周交付与小组分工
+## 五、数据局限与学术诚信披露
 
-| 时间 | 主要责任 | 验收方式 |
+1. **历史数据覆盖与日历缺口**：各窗口的成分股缺价与停牌率均自动记录于 `data-audit.json`（例如 W1 测试期 2015/2016 年课程日历分别含 230/226 个交易日，较上交所年鉴少 14/18 日，跨缺口维持原样、绝不插值造价）。W3 的点时成分等权基准存在少量缺日，故主净 IR 与超额收益统一以覆盖 100% 交易日的沪深 300 价格指数（`SH000300`）为第一基准。
+2. **执行模型边界**：模拟撮合基于 Qlib 次日收盘价、固定比例费率（买 0.05%/卖 0.15%，最低 5 元）与统一 ±9.5% 近似涨跌停过滤，未逐券复原历史 ST/科创板涨跌停规则，亦未建立盘口流动性冲击模型；本实验通过 `2x` 及 `3x + 10bps 滑点` 压力测试近似评估成本敏感性。
+3. **单次采样与预训练知识边界**：大语言模型在预训练阶段可能接触过 2020 年前的公开市场叙事；本框架严格隔离的是**运行时信息流与点时数据访问**，且每个窗口仅进行单次完整采样，报告同时给出配对圆形区块自助 95% 区间与 DSR 多重检验概率，不夸大统计显著性。
+4. **AI 辅助声明**：本项目的代码重构、实验编排、文档整理与展示材料制作均使用了 AI 编程辅助工具，所有实证数字均由本地 Qlib 确定性回测引擎产生并可通过零模型回放逐字节核验。
+
+---
+
+## 六、小组成员与分工说明
+
+| 成员（姓名 / 学号） | 负责模块与核心贡献 | 对应交付物 |
 | --- | --- | --- |
-| 第 1 天 | 数据与回测 | 核对历史成分、日期边界，验证首笔成交严格晚于信号日。 |
-| 第 2 天 | 因子实现 | 用固定反转和平滑反转跑出净值，核对扣费收益和账户余额。 |
-| 第 3 天 | Agent 实现 | 从一次真实评审追踪到下一批提案，检查盲测和错配条件。 |
-| 第 4 天 | 实验设计 | 跑完等预算搜索，逐一核对无效、重复和有效提案，保存测试前快照。 |
-| 第 5 天 | 实证分析 | 在冻结公式上出具测试指标和逐日净值，解释与简单规则的差异。 |
-| 第 6 天 | 独立复现 | 第二位同学按文档复算选择结果、净值和一笔实际调仓。 |
-| 第 7 天 | 课程汇报 | 用同一轮的真实与错配反馈做演示，呈现失败案例、限制和每位成员实际贡献。 |
-
-后续简历版最有价值的扩展是先登记新的检验区间，再在多个起始因子、多个模型采样和滚动时间窗口上重复。单一窗口与小预算给出的是一次可复核的观察。
+| **胡示然（组长）** · `2022103513` | 总体架构设计、双层自进化（MAP-Elites + 元策略回滚）与消融实验统筹 | `src/factorlab/v3/evo_research.py`, `meta_evolver.py` |
+| **佴毅** · `2026216105` | 因果 AST 编译器、Qlib 双基准回测引擎、五分组与 DSR 统计指标 | `src/factorlab/v3/dsl.py`, `market_v3.py`, `metrics.py` |
+| **赵子轩** · `2026216114` | ReAct 6 工具诊断引擎、点时市场状态模块与极端行情压力测试 | `src/factorlab/v3/diagnostics.py`, `regime.py`, `stress_test.py` |
+| **魏鹏** · `2026216141` | 5 角色对抗辩论交易团队、独立风控裁决、等敞口归因与精确账本核对 | `src/factorlab/v3/agent_team.py`, `execution_v3.py`, `scripts/verify_v3_accounts.py` |
+| **吴宇凡** · `2024111064` | 三窗口正式采样、零模型回放验收、论文写作、答辩图表与 PPT 制作 | `results/`, `docs/期末论文/`, `presentation/` |

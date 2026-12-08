@@ -170,7 +170,7 @@ class ModelComparisonTests(TestCase):
             synthetic_matrix(first,False)
             synthetic_matrix(second,True)
             output=root/"comparison.tex"
-            argv=["--astra",str(first),"--deepseek",str(second),"--output",str(output)]
+            argv=["--reference",str(first),"--challenger",str(second),"--output",str(output)]
             with redirect_stdout(StringIO()):
                 comp.main([*argv,"--write"])
                 comp.main([*argv,"--check"])

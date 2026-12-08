@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash 的三窗口正式实验
 
-研究模型通过官方接口以 `deepseek-flash`、`reasoning_effort=high` 运行。W1、W2、W3 分别完成了一次独立的因子研究。W3 的五账户交易使用该窗口已冻结的信号。四份归档均绑定 [Phase 7 工程验收](../../docs/phase7-project.md)，已用零次模型调用独立回放。[完整指标 CSV](summary.csv) · [结构化结果及口径](summary.json) · [原始行情账户核对](account-verification.json) · [并行账户核验](parallel-verification.json)
+研究模型通过官方接口以 `deepseek-flash`、`reasoning_effort=high` 运行。W1、W2、W3 分别完成了一次独立的因子研究。W3 的五账户交易使用该窗口已冻结的信号。四份归档均绑定 [工程验收与复核说明](../../docs/VERIFICATION.md)，已用零次模型调用独立回放。[完整指标 CSV](summary.csv) · [结构化结果及口径](summary.json) · [原始行情账户核对](account-verification.json) · [并行账户核验](parallel-verification.json)
 
 ## 冻结因子的样本外结果
 

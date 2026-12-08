@@ -1,8 +1,0 @@
-{
-  "attempts": 118,
-  "input_tokens": 1723311,
-  "output_tokens": 17971,
-  "validation_errors": 0,
-  "parse_errors": 1,
-  "transport_errors": 0
-}

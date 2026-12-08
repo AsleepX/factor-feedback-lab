@@ -49,16 +49,16 @@ def verify_bundle(source, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", type=Path, default=SOURCE)
-    parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--deepseek-results", type=Path, help="default: deepseek-v4.1-flash under --results")
-    parser.add_argument("--project-receipt", type=Path, default=ROOT / "docs/phase7-project-verification.json")
+    parser.add_argument("--results", type=Path, default=ROOT / "results/deepseek-v4.1-flash")
+    parser.add_argument("--compare-results", type=Path, help="optional second model archive root for cross-model comparison")
+    parser.add_argument("--project-receipt", type=Path, default=ROOT / "docs/verification-receipt-sampling.json")
     parser.add_argument("--output", type=Path, default=DOCS)
     args = parser.parse_args()
     source, out = args.paper.resolve(), args.output.resolve()
     if out.is_relative_to(source):
         parser.error("keep the output directory outside the LaTeX source tree")
-    secondary = args.deepseek_results or args.results / "deepseek-v4.1-flash"
-    check_study_sources(args.project_receipt, [base/name for base in (args.results, secondary)
+    roots_to_check = [args.results, args.compare_results] if args.compare_results else [args.results]
+    check_study_sources(args.project_receipt, [base/name for base in roots_to_check
                                               for name, _, _ in STUDIES])
     out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".factorlab-tex-", dir=out) as tmp:
@@ -67,9 +67,10 @@ def main():
         shutil.copytree(source, snapshot)
         subprocess.run([sys.executable, ROOT / "scripts/verify_paper_numbers.py", "--check",
                         "--paper", snapshot, "--results", args.results.resolve()], check=True)
-        subprocess.run([sys.executable, ROOT / "scripts/compare_v3_models.py", "--check",
-                        "--astra", args.results.resolve(), "--deepseek", secondary.resolve(),
-                        "--output", snapshot / "sections/v3-model-comparison.tex"], check=True)
+        if args.compare_results:
+            subprocess.run([sys.executable, ROOT / "scripts/compare_v3_models.py", "--check",
+                            "--reference", args.results.resolve(), "--challenger", args.compare_results.resolve(),
+                            "--output", snapshot / "sections/v3-model-comparison.tex"], check=True)
         shutil.copytree(snapshot, build)
         subprocess.run(["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
                        cwd=build, check=True)

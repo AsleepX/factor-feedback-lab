@@ -124,7 +124,7 @@ def main():
     if args.action == "run":
         receipt = args.project_receipt
         if args.provider != "demo" and receipt is None and not (root / "project.json").exists():
-            receipt = ROOT / "docs/phase7-project-verification.json"
+            receipt = ROOT / "docs/verification-receipt-sampling.json"
             if not receipt.is_file():
                 p.error("verify the project first and supply --project-receipt to collect real model samples")
         project_sha = bind_project(root, receipt)

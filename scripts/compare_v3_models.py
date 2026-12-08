@@ -320,8 +320,8 @@ def usage_row(stage, tag, folder):
     return (stage,tag,len(journal),counted,tokens["input_tokens"],tokens["output_tokens"],errors)
 
 
-def comparison_tex(astra, deepseek):
-    roots = [stages(astra), stages(deepseek)]
+def comparison_tex(reference, challenger):
+    roots = [stages(reference), stages(challenger)]
     require(len({p.resolve() for r in roots for p in r.values()}) == 8, "Expected eight distinct stage archives")
     for paths in roots:
         paper._check_matrix({w: paths[w] for w in paper.WINDOWS}, paths[TRADING])
@@ -405,8 +405,8 @@ def comparison_tex(astra, deepseek):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--astra", type=Path, default=paper.ROOT/"results")
-    parser.add_argument("--deepseek", type=Path, default=paper.ROOT/"results/deepseek-v4.1-flash")
+    parser.add_argument("--reference", type=Path, default=paper.ROOT/"results/deepseek-v4.1-flash")
+    parser.add_argument("--challenger", type=Path, default=paper.ROOT/"results/challenger")
     parser.add_argument("--output", type=Path, default=DEFAULT_TEX)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify TeX contents (default)")
@@ -415,10 +415,10 @@ def main(argv=None):
     try:
         target = args.output.resolve()
         require(target.suffix == ".tex", "Choose a .tex comparison output")
-        for root in (args.astra, args.deepseek):
+        for root in (args.reference, args.challenger):
             for path in stages(root).values():
                 require(not target.is_relative_to(path.resolve()), "Output may not overwrite research evidence")
-        contents = comparison_tex(args.astra, args.deepseek)
+        contents = comparison_tex(args.reference, args.challenger)
         if args.write:
             with NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, delete=False) as temp:
                 temp.write(contents)

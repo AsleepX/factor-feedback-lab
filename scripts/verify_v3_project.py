@@ -18,7 +18,7 @@ WINDOW_CONFIGS = ("v3_w1_crash.json", "v3_w2_shift.json", "v3_w3_main.json")
 
 
 def project_sources(root):
-    files = [root / "pyproject.toml", root / "gemini_factor.md",
+    files = [root / "pyproject.toml", root / "docs/V3_ARCHITECTURE_DESIGN.md",
              root / "docs/期末论文/课程报告单栏版/figures/fig_architecture_v3.tex"]
     for pattern in ("src/factorlab/**/*.py", "scripts/*.py", "configs/*.json", "tests/*.py"):
         files.extend(root.glob(pattern))

@@ -36,7 +36,8 @@ class MatrixTests(unittest.TestCase):
             root = Path(temp)
             architecture = root / "docs/期末论文/课程报告单栏版/figures/fig_architecture_v3.tex"
             architecture.parent.mkdir(parents=True)
-            for path in (architecture, root / "pyproject.toml", root / "gemini_factor.md"):
+            for path in (architecture, root / "pyproject.toml", root / "docs/V3_ARCHITECTURE_DESIGN.md"):
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("fixture")
             shutil.copytree(project.ROOT / "src/factorlab", root / "src/factorlab",
                             ignore=shutil.ignore_patterns("__pycache__"))
